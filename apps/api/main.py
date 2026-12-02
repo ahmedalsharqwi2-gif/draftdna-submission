@@ -216,3 +216,16 @@ def analyst(team_id: str):
     if team_id not in {t.team_id for t in _dataset().teams}:
         raise HTTPException(404, "unknown team")
     return _explainer.explain(_dataset(), team_id)
+
+
+# ---- weakness detector (heuristic flags with evidence links; not predictions) ----
+from analytics.weakness import detect_weaknesses, WeaknessReport
+
+
+@app.get("/teams/{team_id}/weaknesses", response_model=WeaknessReport)
+def weaknesses(team_id: str):
+    """Heuristic weakness flags for a team, each linked to the matches behind it.
+    Fixed-threshold rules over recorded games; labelled HEURISTIC, never a win probability."""
+    if team_id not in {t.team_id for t in _dataset().teams}:
+        raise HTTPException(404, "unknown team")
+    return detect_weaknesses(_dataset(), team_id)

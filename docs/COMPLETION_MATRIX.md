@@ -19,7 +19,7 @@ Evidence base: see git log, 134 tests passed (pytest -q, 2026-12-02).
 | 10 | Macro scouting, patch-aware | Unit-tested | analytics/macro |
 | 11-14 | Tactical map, match explorer, player/role fit | Planned | |
 | 15-18 | Draft Lab engine, Fearless constraints, heuristic recommender, counterfactuals | Unit-tested + API integration-tested | analytics/draft, tests/test_full_flow.py. Fearless rule cited from Resources page only, no league ruleset. |
-| 19-20 | Series branching, weakness detector | Planned | |
+| 19-20 | Series branching, weakness detector | Partial | Weakness detector done (analytics/weakness, GET /teams/{id}/weaknesses, Team Radar panel). Series branching not done. |
 | 21 | Evidence explorer | Planned (UI) | evidence ids exist in API |
 | 22-23 | Rule-based analyst, citation checker, injection defences | Unit-tested | analytics/analyst. No LLM used. BYO-key stub off by default. |
 | 24 | Coaching Decision Room | Partly (decision endpoints) | apps/api |

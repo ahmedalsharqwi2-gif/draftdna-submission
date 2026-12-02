@@ -9,6 +9,7 @@ import type {
   QualityReport,
   ScoutingReport,
   Team,
+  WeaknessReport,
 } from "@draftdna/contracts";
 
 // The briefing, analyst and quality responses are typed in openapi.json via
@@ -119,6 +120,8 @@ export const endpoints = {
         opponentId ? `&opponent_id=${encodeURIComponent(opponentId)}` : ""
       }`,
     ),
+  weaknesses: (teamId: string) =>
+    api.get<WeaknessReport>(`/teams/${encodeURIComponent(teamId)}/weaknesses`),
   analyst: (teamId: string) =>
     api.get<AnalystResponse>(`/teams/${encodeURIComponent(teamId)}/analyst`),
   decisions: (sessionId: string) =>

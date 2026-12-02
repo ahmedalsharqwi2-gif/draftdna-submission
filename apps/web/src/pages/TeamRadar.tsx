@@ -3,6 +3,7 @@ import type { EChartsOption } from "../components/Chart";
 import { Link } from "react-router-dom";
 import { useAppData } from "../api/AppDataContext";
 import { BriefingPanels } from "../components/BriefingPanels";
+import { WeaknessPanel } from "../components/WeaknessPanel";
 import { Chart, baseGrid, chartText } from "../components/Chart";
 import { DataTag, Empty, Notice, Panel, Spinner, formatPct } from "../components/ui";
 
@@ -344,6 +345,7 @@ export function TeamRadar() {
       </Panel>
 
       <BriefingPanels teamId={selected} label={label} />
+      <WeaknessPanel teamId={selected} label={label} />
     </div>
   );
 }

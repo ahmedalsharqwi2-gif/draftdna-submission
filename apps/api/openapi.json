@@ -694,6 +694,185 @@
         "title": "ValidationError",
         "type": "object"
       },
+      "WeaknessFinding": {
+        "additionalProperties": false,
+        "properties": {
+          "caveats": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Caveats",
+            "type": "array"
+          },
+          "evidence_ids": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Evidence Ids",
+            "type": "array"
+          },
+          "exploratory": {
+            "title": "Exploratory",
+            "type": "boolean"
+          },
+          "finding_id": {
+            "title": "Finding Id",
+            "type": "string"
+          },
+          "label": {
+            "default": "HEURISTIC",
+            "title": "Label",
+            "type": "string"
+          },
+          "match_ids": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Match Ids",
+            "type": "array"
+          },
+          "metrics": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "default": {},
+            "title": "Metrics",
+            "type": "object"
+          },
+          "rule": {
+            "title": "Rule",
+            "type": "string"
+          },
+          "sample_size": {
+            "title": "Sample Size",
+            "type": "integer"
+          },
+          "severity": {
+            "title": "Severity",
+            "type": "number"
+          },
+          "team_id": {
+            "title": "Team Id",
+            "type": "string"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          },
+          "threshold": {
+            "title": "Threshold",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "finding_id",
+          "team_id",
+          "rule",
+          "title",
+          "text",
+          "severity",
+          "sample_size",
+          "exploratory",
+          "threshold",
+          "evidence_ids",
+          "match_ids"
+        ],
+        "title": "WeaknessFinding",
+        "type": "object"
+      },
+      "WeaknessReport": {
+        "additionalProperties": false,
+        "properties": {
+          "analytics_version": {
+            "title": "Analytics Version",
+            "type": "string"
+          },
+          "dataset_fingerprint": {
+            "title": "Dataset Fingerprint",
+            "type": "string"
+          },
+          "evidence": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/EvidenceItem"
+            },
+            "title": "Evidence",
+            "type": "object"
+          },
+          "findings": {
+            "items": {
+              "$ref": "#/components/schemas/WeaknessFinding"
+            },
+            "title": "Findings",
+            "type": "array"
+          },
+          "not_computable": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Not Computable",
+            "type": "array"
+          },
+          "notices": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Notices",
+            "type": "array"
+          },
+          "report_id": {
+            "title": "Report Id",
+            "type": "string"
+          },
+          "source_type": {
+            "title": "Source Type",
+            "type": "string"
+          },
+          "synthetic": {
+            "title": "Synthetic",
+            "type": "boolean"
+          },
+          "team_id": {
+            "title": "Team Id",
+            "type": "string"
+          },
+          "team_name": {
+            "title": "Team Name",
+            "type": "string"
+          },
+          "weakness_version": {
+            "default": "0.1.0",
+            "title": "Weakness Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "report_id",
+          "team_id",
+          "team_name",
+          "source_type",
+          "synthetic",
+          "dataset_fingerprint",
+          "analytics_version",
+          "findings",
+          "not_computable",
+          "evidence",
+          "notices"
+        ],
+        "title": "WeaknessReport",
+        "type": "object"
+      },
       "analytics__analyst__claims__Claim": {
         "additionalProperties": false,
         "properties": {
@@ -1323,6 +1502,46 @@
           }
         },
         "summary": "Scouting"
+      }
+    },
+    "/teams/{team_id}/weaknesses": {
+      "get": {
+        "description": "Heuristic weakness flags for a team, each linked to the matches behind it.\nFixed-threshold rules over recorded games; labelled HEURISTIC, never a win probability.",
+        "operationId": "weaknesses_teams__team_id__weaknesses_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "team_id",
+            "required": true,
+            "schema": {
+              "title": "Team Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WeaknessReport"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Weaknesses"
       }
     }
   }
