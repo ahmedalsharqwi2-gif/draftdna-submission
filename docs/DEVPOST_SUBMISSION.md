@@ -26,7 +26,7 @@ Category 2 (LoL): Macro Scouting & Draft Management System. (GRID data optional 
 All bundled data is synthetic and fictional (fictional teams, fictional players, "Champion NN") so the method is demonstrated without touching real match data or Riot assets.
 
 ## How we built it
-Python (Pydantic v2, FastAPI, pytest) analytics engine and API; React + TypeScript + Vite frontend; the engine is bundled for the browser through Pyodide with a precomputed JSON fallback; deterministic synthetic data generator (same seed, same SHA-256 dataset fingerprint) with disclosed planted patterns. Git monorepo. [PENDING: JetBrains tooling paragraph, written only from Ahmed's real PyCharm session - tests in the Test Runner, breakpoint debugging of the draft engine, Code Inspection. The .idea folder from that session is committed as supporting evidence.]
+Python (Pydantic v2, FastAPI, pytest) analytics engine and API; React + TypeScript + Vite frontend; the engine is bundled for the browser through Pyodide with a precomputed JSON fallback; deterministic synthetic data generator (same seed, same SHA-256 dataset fingerprint) with disclosed planted patterns. Git monorepo. Built and verified in PyCharm Professional (hackathon All Products Pack license): the full 183-test suite runs green from the project root, the draft engine was breakpoint-debugged inside a real pytest run, and a whole-project Code Inspection was reviewed. The first Windows run surfaced a real cross-platform path bug in the engine-bundle check, fixed during that session (docs/AI_SHOWCASE.md). The session's .idea folder is archived privately as evidence, not committed.
 
 ## Methodology write-up (required field)
 1. Data quality before analysis: every dataset gets a pass/warn/fail report, and metrics the data cannot support are disabled with reasons instead of being estimated.
@@ -52,7 +52,7 @@ Tactical map and match explorer, series branching in Draft Lab, the remaining 3 
 - License: MIT (LICENSE in repo; copyright line flagged for Ahmed to confirm his legal name).
 - Demo URL: [PENDING: none yet; the app runs locally per README and in the video. Optional GitHub Pages/Render deploy only if Ahmed approves.]
 - Video: [PENDING: YouTube URL once recorded and public. Script in docs/DEMO_VIDEO_SCRIPT.md; silent capture of the real UI already exists as assembly material.]
-- AI workflow story (bonus): [PENDING: AI_SHOWCASE.md, written only after genuine JetBrains/Junie usage in Ahmed's session.]
+- AI workflow story (bonus): docs/AI_SHOWCASE.md documents the genuine PyCharm usage. JetBrains AI/Junie has NOT been used yet; if a real session happens before submission this entry is updated, otherwise the bonus category is not claimed.
 
 ## Testing instructions for judges
 pip install -r requirements.txt; python3 scripts/generate_demo.py; python3 -m pytest -q (183 pass); python3 -m uvicorn apps.api.main:app --port 8000; cd apps/web && npm ci && npm run build && npx vite preview --port 4173. The offline build works without the API. Full instructions in README.md.

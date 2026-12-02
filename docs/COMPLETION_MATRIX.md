@@ -5,7 +5,7 @@ Evidence base: see git log, 183 tests passed (pytest -q, 2026-12-02).
 
 | # | Requirement | Status | Evidence |
 |---|---|---|---|
-| 2 | Genuine JetBrains usage (Air/Junie/IDE) | Blocked (gate OPEN) | Needs owner JetBrains account + code activation. No JetBrains usage so far. AI_SHOWCASE.md not created. |
+| 2 | Genuine JetBrains usage (Air/Junie/IDE) | Implemented (IDE verified; Junie/AI deferred) | Real PyCharm Pro 2026.3 session on the owner's laptop Dec 2-3 2026: 183 tests green, breakpoint debug of the draft engine, whole-project Code Inspection; a Windows path bug found and fixed. See docs/AI_SHOWCASE.md |
 | 4 | Provider interface + synthetic fallback | Unit-tested | analytics/providers, tests/test_phase1.py |
 | 4 | Data rights (GRID/Riot) | Partly done | DATA_LICENSES.md. GRID access terms unverified. No Riot or GRID data used. |
 | 4 | DATA_LICENSES.md, DATA_PROVENANCE.md | Implemented | root |
@@ -27,12 +27,12 @@ Evidence base: see git log, 183 tests passed (pytest -q, 2026-12-02).
 | 25 | Match-preparation briefing | Unit-tested + API integration-tested. 12-section report: Implemented (partial) | analytics/briefing/report.py, GET /teams/{id}/report?format=json|html|md|csv|evidence-csv, tests/test_report12.py (12 non-empty sections, evidence integrity, unsupported claims rejected). Printable HTML; PDF is made with the browser's Print (sample PDF built with headless Chrome in docs/sample_report/). Gaps: no charts in the report, live API only (offline build keeps the 5-section brief), no server-side PDF, sections 5/6/11 are rule-built text over roster-fit and weakness output, not analyst-written prose. |
 | 26-27 | Visual identity, navigation | Implemented (4 pages, dark theme, SYNTHETIC badges); screenshots checked | apps/web |
 | 28 | Free deployment, judge-accessible demo | Implemented locally, NOT deployed. Static sub-path build verified in headless Chrome with API off: in-browser Pyodide engine (about 4 s, needs jsdelivr CDN), precomputed fallback verified with CDN blocked | apps/web, apps/web/public/engine. No URL exists |
-| 29 | Open-source license | Implemented (MIT, holder name pending) | LICENSE |
+| 29 | Open-source license | Implemented (MIT, holder: Ahmed Abdelfattah Kamal Husnien Alsharqwi) | LICENSE |
 | 29 | Public repo | Blocked | needs owner approval + GitHub account |
 | 30-31 | Automated tests, analytical validation | Unit-tested. Headline metrics independently recomputed from raw data (114 + 595 values, 0 mismatches; same author, see docs/INDEPENDENT_VALIDATION.md). Heuristic scores not independently recomputed | 183 passing (see Evidence base) |
 | 32 | Security review | Partly | tests/SECURITY_REVIEW.md |
 | 33 | Accessibility/performance | Partly | axe (WCAG 2A/AA/2.1AA) 0 violations on 4 pages via apps/web/scripts/a11y_axe.mjs; no formal keyboard-only or screen-reader walkthrough; performance only spot-checked |
-| 36 | AI_SHOWCASE.md | Blocked | needs real JetBrains usage |
+| 36 | AI_SHOWCASE.md | Implemented | docs/AI_SHOWCASE.md, written only from the real session; Junie section is an explicit negative statement until used |
 | 37-38 | Video | Planned (Phase 6) | draft script held outside repo |
 | 39 | Devpost package | Drafts held outside the repo (being re-tagged against current code). Nothing submitted | not in repo |
 | 44 | Audit package | Implemented | scripts/build_audit_package.py (sha256 manifest, real test output); rerun at the final commit |
