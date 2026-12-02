@@ -114,7 +114,7 @@ export function BriefingPanels({ teamId, label }: { teamId: string; label: strin
                         <span className="flex-1">{c.text}</span>
                       </div>
                       <div className="mt-1">
-                        <EvidenceCount ids={c.evidence_ids} />
+                        <EvidenceCount ids={c.evidence_ids ?? []} />
                       </div>
                     </li>
                   ))}
@@ -140,20 +140,20 @@ export function BriefingPanels({ teamId, label }: { teamId: string; label: strin
           <Spinner label="Running rule-based analyst" />
         ) : error ? (
           <Notice kind="danger">{error}</Notice>
-        ) : analyst && analyst.claims.length ? (
+        ) : analyst && (analyst.claims ?? []).length ? (
           <ul className="space-y-2">
-            {analyst.claims.map((c, i) => (
+            {(analyst.claims ?? []).map((c, i) => (
               <li key={i} className="rounded-lg border border-edge bg-bg/60 px-3 py-2 text-sm">
                 <p>{c.text}</p>
-                {c.caveats.length > 0 && (
+                {(c.caveats ?? []).length > 0 && (
                   <ul className="mt-1 list-disc pl-5 text-xs text-warn">
-                    {c.caveats.map((cv, ci) => (
+                    {(c.caveats ?? []).map((cv, ci) => (
                       <li key={ci}>{cv}</li>
                     ))}
                   </ul>
                 )}
                 <div className="mt-1">
-                  <EvidenceCount ids={c.evidence_ids} />
+                  <EvidenceCount ids={c.evidence_ids ?? []} />
                 </div>
               </li>
             ))}

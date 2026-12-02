@@ -11,12 +11,21 @@ const AXIS_LABELS: Record<string, string> = {
   objective_control: "Objective control",
   tempo: "Tempo",
   side_bias: "Side bias (blue-leaning)",
+  form: "Form (win rate)",
+  first_move: "First to objectives",
+  conversion: "Objective conversion",
 };
 
 /** Axes are 0..1 heuristic indices except side_bias (-1..1); normalize for display. */
 function displayValue(axis: string, v: number | null): number | null {
   if (v === null) return null;
   return axis === "side_bias" ? (v + 1) / 2 : v;
+}
+
+/** Tooltip/table text: side_bias shows its raw signed value, other axes read as 0-1 indices. */
+function rawLabel(axis: string, v: number | null): string {
+  if (v === null) return "n/a";
+  return axis === "side_bias" ? v.toFixed(2) : formatPct(v);
 }
 
 export function TeamRadar() {
@@ -65,9 +74,18 @@ export function TeamRadar() {
         backgroundColor: "#121B2E",
         borderColor: "#1F2C46",
         textStyle: { color: "#E6EDF7" },
+        // side_bias is plotted normalized ((v+1)/2); the tooltip shows raw values.
+        formatter: () =>
+          axes
+            .map(
+              (a) =>
+                `${AXIS_LABELS[a]}: ${rawLabel(a, fp?.axes[a]?.value ?? null)}` +
+                ` (avg ${rawLabel(a, leagueAvg[a] ?? null)})`,
+            )
+            .join("<br/>"),
       },
       radar: {
-        indicator: axes.map((a) => ({ name: AXIS_LABELS[a], max: 1 })),
+        indicator: axes.map((a) => ({ name: AXIS_LABELS[a], min: 0, max: 1 })),
         axisName: { color: "#94A3B8", fontSize: 12 },
         splitLine: { lineStyle: { color: "#1F2C46" } },
         splitArea: { areaStyle: { color: ["transparent", "rgba(31,44,70,0.25)"] } },
@@ -199,7 +217,7 @@ export function TeamRadar() {
                 option={radarOption}
                 height={340}
                 ariaLabel={`Radar chart of tactical fingerprint for ${team?.name}. ${axes
-                  .map((a) => `${AXIS_LABELS[a]} ${formatPct(displayValue(a, fp.axes[a]?.value ?? null))}`)
+                  .map((a) => `${AXIS_LABELS[a]} ${rawLabel(a, fp.axes[a]?.value ?? null)}`)
                   .join(", ")}`}
               />
               <details className="mt-2">
@@ -219,10 +237,10 @@ export function TeamRadar() {
                       <tr key={a} className="border-b border-edge/50">
                         <td className="py-1.5 pr-4">{AXIS_LABELS[a]}</td>
                         <td className="py-1.5 pr-4 tabular-nums">
-                          {formatPct(displayValue(a, fp.axes[a]?.value ?? null))}
+                          {rawLabel(a, fp.axes[a]?.value ?? null)}
                         </td>
                         <td className="py-1.5 tabular-nums">
-                          {formatPct(displayValue(a, leagueAvg[a] ?? null))}
+                          {rawLabel(a, leagueAvg[a] ?? null)}
                         </td>
                       </tr>
                     ))}

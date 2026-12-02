@@ -27,7 +27,7 @@
   "series_id": "S004",
   "tournament_id": "T-SYN-1",
   "team_a_id": "TM4",
-  "team_b_id": "TM5",
+  "team_b_id": "TM2",
   "best_of": 3,
   "fearless": true
  },
@@ -43,14 +43,14 @@
   "series_id": "S006",
   "tournament_id": "T-SYN-1",
   "team_a_id": "TM5",
-  "team_b_id": "TM2",
-  "best_of": 5,
-  "fearless": true
+  "team_b_id": "TM6",
+  "best_of": 1,
+  "fearless": false
  },
  {
   "series_id": "S007",
   "tournament_id": "T-SYN-1",
-  "team_a_id": "TM4",
+  "team_a_id": "TM3",
   "team_b_id": "TM6",
   "best_of": 1,
   "fearless": false
@@ -58,40 +58,40 @@
  {
   "series_id": "S008",
   "tournament_id": "T-SYN-1",
-  "team_a_id": "TM3",
-  "team_b_id": "TM6",
-  "best_of": 5,
-  "fearless": true
+  "team_a_id": "TM5",
+  "team_b_id": "TM3",
+  "best_of": 1,
+  "fearless": false
  },
  {
   "series_id": "S009",
   "tournament_id": "T-SYN-1",
-  "team_a_id": "TM3",
-  "team_b_id": "TM6",
-  "best_of": 5,
+  "team_a_id": "TM4",
+  "team_b_id": "TM2",
+  "best_of": 3,
   "fearless": true
  },
  {
   "series_id": "S010",
   "tournament_id": "T-SYN-1",
-  "team_a_id": "TM2",
-  "team_b_id": "TM1",
-  "best_of": 3,
+  "team_a_id": "TM4",
+  "team_b_id": "TM2",
+  "best_of": 5,
   "fearless": true
  },
  {
   "series_id": "S011",
   "tournament_id": "T-SYN-1",
-  "team_a_id": "TM6",
-  "team_b_id": "TM1",
-  "best_of": 3,
+  "team_a_id": "TM1",
+  "team_b_id": "TM5",
+  "best_of": 5,
   "fearless": true
  },
  {
   "series_id": "S012",
   "tournament_id": "T-SYN-1",
-  "team_a_id": "TM6",
-  "team_b_id": "TM2",
+  "team_a_id": "TM1",
+  "team_b_id": "TM5",
   "best_of": 3,
   "fearless": true
  },
@@ -99,46 +99,46 @@
   "series_id": "S013",
   "tournament_id": "T-SYN-1",
   "team_a_id": "TM2",
-  "team_b_id": "TM5",
+  "team_b_id": "TM3",
   "best_of": 1,
   "fearless": false
  },
  {
   "series_id": "S014",
   "tournament_id": "T-SYN-1",
-  "team_a_id": "TM4",
-  "team_b_id": "TM5",
-  "best_of": 5,
-  "fearless": true
- },
- {
-  "series_id": "S015",
-  "tournament_id": "T-SYN-1",
-  "team_a_id": "TM6",
+  "team_a_id": "TM3",
   "team_b_id": "TM4",
   "best_of": 1,
   "fearless": false
  },
  {
-  "series_id": "S016",
+  "series_id": "S015",
   "tournament_id": "T-SYN-1",
-  "team_a_id": "TM3",
-  "team_b_id": "TM6",
-  "best_of": 1,
-  "fearless": false
+  "team_a_id": "TM6",
+  "team_b_id": "TM5",
+  "best_of": 3,
+  "fearless": true
  },
  {
-  "series_id": "S017",
+  "series_id": "S016",
   "tournament_id": "T-SYN-1",
-  "team_a_id": "TM4",
+  "team_a_id": "TM1",
   "team_b_id": "TM2",
   "best_of": 5,
   "fearless": true
  },
  {
+  "series_id": "S017",
+  "tournament_id": "T-SYN-1",
+  "team_a_id": "TM5",
+  "team_b_id": "TM4",
+  "best_of": 3,
+  "fearless": true
+ },
+ {
   "series_id": "S018",
   "tournament_id": "T-SYN-1",
-  "team_a_id": "TM6",
+  "team_a_id": "TM1",
   "team_b_id": "TM3",
   "best_of": 5,
   "fearless": true
@@ -146,49 +146,49 @@
  {
   "series_id": "S019",
   "tournament_id": "T-SYN-1",
-  "team_a_id": "TM2",
-  "team_b_id": "TM4",
-  "best_of": 1,
-  "fearless": false
+  "team_a_id": "TM1",
+  "team_b_id": "TM2",
+  "best_of": 3,
+  "fearless": true
  },
  {
   "series_id": "S020",
   "tournament_id": "T-SYN-1",
   "team_a_id": "TM3",
-  "team_b_id": "TM4",
-  "best_of": 1,
-  "fearless": false
+  "team_b_id": "TM6",
+  "best_of": 5,
+  "fearless": true
  },
  {
   "series_id": "S021",
   "tournament_id": "T-SYN-1",
-  "team_a_id": "TM6",
-  "team_b_id": "TM2",
-  "best_of": 1,
-  "fearless": false
+  "team_a_id": "TM4",
+  "team_b_id": "TM5",
+  "best_of": 3,
+  "fearless": true
  },
  {
   "series_id": "S022",
   "tournament_id": "T-SYN-1",
-  "team_a_id": "TM6",
+  "team_a_id": "TM4",
   "team_b_id": "TM1",
-  "best_of": 5,
-  "fearless": true
+  "best_of": 1,
+  "fearless": false
  },
  {
   "series_id": "S023",
   "tournament_id": "T-SYN-1",
   "team_a_id": "TM3",
-  "team_b_id": "TM1",
-  "best_of": 5,
-  "fearless": true
+  "team_b_id": "TM2",
+  "best_of": 1,
+  "fearless": false
  },
  {
   "series_id": "S024",
   "tournament_id": "T-SYN-1",
-  "team_a_id": "TM4",
-  "team_b_id": "TM1",
-  "best_of": 3,
-  "fearless": true
+  "team_a_id": "TM1",
+  "team_b_id": "TM3",
+  "best_of": 1,
+  "fearless": false
  }
 ]

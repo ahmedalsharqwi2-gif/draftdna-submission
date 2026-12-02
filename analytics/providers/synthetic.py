@@ -1,6 +1,13 @@
 """Deterministic synthetic generator. Output is FICTIONAL: invented teams, handles and champions.
-It is never real professional match data and must be labelled as synthetic everywhere."""
+It is never real professional match data and must be labelled as synthetic everywhere.
+
+Planted demo patterns (DISCLOSED, see docs/DATA_PROVENANCE.md):
+- PATTERN_TEAM_ID has a recurring, readable tendency (signature first-pick and
+  herald-first play) so the scouting/briefing layers have a real pattern to surface.
+- load_quality_demo() adds a few contradictory records on top of the clean dataset
+  so the quality checker has something to catch. The default load() stays clean."""
 from __future__ import annotations
+import copy
 import random
 from analytics.schemas import *
 from analytics.providers.base import DataProvider, Dataset
@@ -8,6 +15,21 @@ from analytics.providers.base import DataProvider, Dataset
 ROLES = list(Role)
 TAGS = ["engage", "scaling", "split_push", "poke", "pick", "peel"]
 TEAM_NAMES = ["Aurora Vale", "Ironfen", "Skyhollow", "Redmarsh", "Tidebreak", "Quillstone"]
+
+# --- Planted, disclosed demo pattern: the recurring opponent -----------------
+# Tidebreak (TM5) first-picks PATTERN_SIGNATURE_CHAMPION whenever it is open
+# (not banned, not Fearless-locked) and usually secures herald first. Both are
+# deterministic under the generator seed and documented in docs/DATA_PROVENANCE.md.
+PATTERN_TEAM_ID = "TM5"                     # Tidebreak
+PATTERN_TEAM_NAME = "Tidebreak"
+PATTERN_SIGNATURE_CHAMPION = "C01"          # a top-role champion by construction
+PATTERN_SIGNATURE_RATE = 0.85               # first-pick rate when the champion is open
+PATTERN_HERALD_FIRST_RATE = 0.80            # share of herald-first plants
+
+# Contradictory records planted only by load_quality_demo(); the codes the
+# quality checker is expected to raise for them.
+PLANTED_QUALITY_CODES = ["MISSING_OUTCOME", "MISSING_DURATION", "EVENT_AFTER_END",
+                         "DUPLICATE_PICK", "OBJECTIVE_NOT_IN_PATCH"]
 PATCHES = [("S1.1", ["first_blood", "turret", "dragon", "herald", "baron"]),
            ("S1.2", ["first_blood", "turret", "dragon", "herald", "baron"]),
            ("S1.3", ["first_blood", "turret", "dragon", "void_grubs", "baron"])]  # fictional patch change
@@ -67,7 +89,14 @@ class SyntheticProvider(DataProvider):
                     picks[team] = []
                 for r in ROLES:
                     for team in (blue, red):
-                        c = rng.choice([c for c in by_role[r] if c.champion_id not in taken]); taken.add(c.champion_id)
+                        # Planted pattern: Tidebreak locks its signature champion first when open.
+                        if (team == PATTERN_TEAM_ID and r == ROLES[0]
+                                and PATTERN_SIGNATURE_CHAMPION not in taken
+                                and rng.random() < PATTERN_SIGNATURE_RATE):
+                            c = next(c for c in d.champions if c.champion_id == PATTERN_SIGNATURE_CHAMPION)
+                        else:
+                            c = rng.choice([c for c in by_role[r] if c.champion_id not in taken])
+                        taken.add(c.champion_id)
                         picks[team].append((r, c))
                 for team in (blue, red):
                     for r, c in picks[team]:
@@ -90,7 +119,41 @@ class SyntheticProvider(DataProvider):
                 d.objectives.append(ObjectiveEvent(match_id=m, t_s=rng.randint(150, 420), team_id=fb, objective="first_blood"))
                 objs = dict(PATCHES)[patch]
                 for obj in objs[1:]:
-                    for _ in range(rng.randint(1, 3 if obj == "dragon" else 1)):
-                        d.objectives.append(ObjectiveEvent(match_id=m, t_s=rng.randint(400, dur - 60), team_id=rng.choice([blue, red]), objective=obj))
+                    for i in range(rng.randint(1, 3 if obj == "dragon" else 1)):
+                        t_s = rng.randint(400, dur - 60)
+                        team = rng.choice([blue, red])
+                        # Planted pattern: Tidebreak usually takes the first herald, early.
+                        if (obj == "herald" and i == 0 and PATTERN_TEAM_ID in (blue, red)
+                                and rng.random() < PATTERN_HERALD_FIRST_RATE):
+                            team, t_s = PATTERN_TEAM_ID, rng.randint(400, 560)
+                        d.objectives.append(ObjectiveEvent(match_id=m, t_s=t_s, team_id=team, objective=obj))
                 d.objectives.sort(key=lambda e: (e.match_id, e.t_s))
+        return d
+
+    def load_quality_demo(self) -> Dataset:
+        """The clean dataset plus DISCLOSED contradictory records, so the demo can show
+        the quality checker catching them (docs/DATA_PROVENANCE.md). Never the default:
+        load() stays error-free and /quality on the default dataset keeps passing."""
+        d = copy.deepcopy(self.load())
+        # 1. A completed-looking game with no recorded winner.
+        m1 = d.matches[1]
+        m1.winner_team_id = None
+        # 2. A game with no recorded duration.
+        d.matches[2].duration_s = None
+        # 3. An objective event after the game ended.
+        m3 = d.matches[3]
+        assert m3.duration_s is not None
+        d.objectives.append(ObjectiveEvent(match_id=m3.match_id, t_s=m3.duration_s + 120,
+                                           team_id=m3.blue_team_id, objective="baron"))
+        # 4. A champion picked twice in one game.
+        m4 = d.matches[4]
+        m4_picks = [e for e in d.drafts if e.match_id == m4.match_id and e.action == "pick"]
+        max_order = max(e.order for e in d.drafts if e.match_id == m4.match_id)
+        d.drafts.append(DraftEvent(match_id=m4.match_id, order=max_order + 1,
+                                   team_id=m4.blue_team_id, action="pick",
+                                   champion_id=m4_picks[0].champion_id))
+        # 5. A herald event on a patch that does not define herald (S1.3).
+        m5 = next(m for m in d.matches if m.patch == PATCHES[2][0] and m.duration_s)
+        d.objectives.append(ObjectiveEvent(match_id=m5.match_id, t_s=min(700, m5.duration_s - 60),
+                                           team_id=m5.blue_team_id, objective="herald"))
         return d

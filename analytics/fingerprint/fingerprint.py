@@ -8,6 +8,14 @@ Axes (each 0-1 unless noted):
 - pick_style: raw share of each champion tag across the team's picks (not normalized).
 - side_bias: side_win_rate:blue minus side_win_rate:red, range -1..1.
 
+- side_bias: side_win_rate:blue minus side_win_rate:red, range -1..1.
+- form: min-max-normalized win_rate across the teams in the dataset.
+- first_move: mean of the team's patch-aware first_objective_rate values
+  (how often the team is first to an objective), raw 0..1.
+- conversion: mean win-conversion across objectives (from
+  analytics.macro.tendencies): when the team secures an objective, how often
+  it won that game, raw 0..1. Observed record, not a prediction.
+
 Min-max normalization is across the teams present in the dataset; teams whose
 metric value is None stay out of the normalization range and get axis None.
 """
@@ -16,10 +24,11 @@ from typing import Optional
 from pydantic import BaseModel, ConfigDict
 from analytics import ANALYTICS_VERSION
 from analytics.metrics.compute import MetricResult, compute_team_metrics
+from analytics.macro.tendencies import macro_tendencies
 from analytics.providers.base import Dataset
 from analytics.validation import fingerprint as dataset_fingerprint
 
-FINGERPRINT_VERSION = "0.1.0"
+FINGERPRINT_VERSION = "0.2.0"
 
 
 class FingerprintAxis(BaseModel):
@@ -82,6 +91,7 @@ def build_fingerprints(ds: Dataset) -> dict[str, TacticalFingerprint]:
 
     gold_norm = _minmax({tid: metrics[tid]["gold_diff_15|all"].value for tid in team_ids})
     dur_norm = _minmax({tid: metrics[tid]["avg_duration_s|all"].value for tid in team_ids})
+    win_norm = _minmax({tid: metrics[tid]["win_rate|all"].value for tid in team_ids})
 
     out: dict[str, TacticalFingerprint] = {}
     for tid in team_ids:
@@ -116,6 +126,31 @@ def build_fingerprints(ds: Dataset) -> dict[str, TacticalFingerprint]:
         axes["side_bias"] = _axis("side_bias", bias,
                                   {"blue_win_rate": blue.value, "red_win_rate": red.value},
                                   [blue, red], [] if bias is not None else ["incomplete_side_data"])
+
+        # form: where the team's win rate sits inside this dataset
+        wr = m["win_rate|all"]
+        axes["form"] = _axis("form", win_norm[tid],
+                             {"win_rate": wr.value, "win_rate_norm": win_norm[tid]}, [wr],
+                             [] if win_norm[tid] is not None else ["no_completed_matches"])
+
+        # first_move: mean patch-aware first-to-objective rate
+        firsts = [r for k, r in m.items() if k.startswith("first_objective_rate|") and r.value is not None]
+        fm = (sum(r.value for r in firsts) / len(firsts)) if firsts else None
+        axes["first_move"] = _axis(
+            "first_move", fm,
+            {r.scope.split(":")[-1]: r.value for r in firsts}, firsts,
+            [] if firsts else ["no_objective_data"])
+
+        # conversion: mean observed win-conversion after securing an objective
+        mt = macro_tendencies(ds, tid)
+        convs = [t for t in mt.objective_tendencies if t.win_conversion is not None]
+        cv = (sum(t.win_conversion for t in convs) / len(convs)) if convs else None
+        axes["conversion"] = FingerprintAxis(
+            axis="conversion", value=cv,
+            components={t.objective: t.win_conversion for t in convs},
+            evidence_ids=[e for t in convs for e in t.evidence_ids],
+            match_ids=sorted({mm for t in convs for mm in t.match_ids}),
+            caveats=[] if convs else ["no_conversion_data"])
 
         # pick_style (champion tag shares over the team's picks)
         picks = [e for e in ds.drafts if e.team_id == tid and e.action == "pick"]

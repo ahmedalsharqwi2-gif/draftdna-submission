@@ -1,12 +1,12 @@
 {
  "analytics_version": "0.0.1-phase1",
- "dataset_fingerprint": "84e8d95ca0bfc6ba520dcf148b369bc6ef39ef517d8541c91b9c6e4191ec7dd6",
+ "dataset_fingerprint": "e9bf76ff8a8bc65359819ca9eb1a1e158b97c8d53954112be7dedad6b65349f6",
  "source_type": "synthetic",
  "counts": {
-  "matches": 66,
-  "stats": 660,
-  "drafts": 1056,
-  "objectives": 392
+  "matches": 59,
+  "stats": 590,
+  "drafts": 944,
+  "objectives": 352
  },
  "errors": 0,
  "warnings": 0,

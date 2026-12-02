@@ -10,6 +10,11 @@ from analytics.fingerprint.fingerprint import build_fingerprint
 from analytics.macro.tendencies import macro_tendencies
 
 
+def _pct(v) -> str:
+    """Rates in finding text read as percents with one decimal, never raw floats."""
+    return "n/a" if v is None else f"{v * 100:.1f}%"
+
+
 def build_report(ds: Dataset, team_id: str) -> ScoutingReport:
     fp = build_fingerprint(ds, team_id)
     mt = macro_tendencies(ds, team_id)
@@ -24,7 +29,7 @@ def build_report(ds: Dataset, team_id: str) -> ScoutingReport:
         ev += ax.evidence_ids
     if mt.objective_priority:
         findings.append("Objective priority by first-take rate: " + ", ".join(mt.objective_priority) + ".")
-    findings.append(f"Preferred side: {mt.preferred_side} (blue {mt.blue_win_rate}, red {mt.red_win_rate}).")
+    findings.append(f"Preferred side: {mt.preferred_side} (blue {_pct(mt.blue_win_rate)}, red {_pct(mt.red_win_rate)}).")
     ev += mt.evidence_ids
     for t in mt.objective_tendencies:
         ev += t.evidence_ids

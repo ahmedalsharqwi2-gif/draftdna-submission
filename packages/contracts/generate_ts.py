@@ -25,6 +25,8 @@ sys.path.insert(0, str(ROOT))
 
 from analytics import ANALYTICS_VERSION  # noqa: E402
 from analytics import schemas  # noqa: E402
+from analytics.briefing import model as briefing_model  # noqa: E402
+from analytics.analyst import claims as analyst_claims  # noqa: E402
 from apps.api import main as api_main  # noqa: E402
 
 OUT = Path(__file__).resolve().parent / "src" / "index.ts"
@@ -56,12 +58,34 @@ API_MODELS = [
     api_main.Health,
     api_main.DatasetInfo,
     api_main.IngestResponse,
+    api_main.QualityIssue,
+    api_main.QualityReport,
     api_main.SessionCreate,
     api_main.SessionUpdate,
     api_main.DecisionCreate,
 ]
 
+# Response models of /briefing and /analyst. Both modules define a `Claim`,
+# so the exported TypeScript names are disambiguated here; ts_type resolves
+# field references through the same overrides.
+RESPONSE_MODELS = [
+    briefing_model.Briefing,
+    briefing_model.Claim,
+    briefing_model.EvidenceItem,
+    analyst_claims.Explanation,
+    analyst_claims.Claim,
+]
+
+NAME_OVERRIDES = {
+    briefing_model.Claim: "BriefingClaim",
+    analyst_claims.Claim: "AnalystClaim",
+}
+
 PRIMITIVES = {str: "string", int: "number", float: "number", bool: "boolean"}
+
+
+def ts_name(model: type) -> str:
+    return NAME_OVERRIDES.get(model, model.__name__)
 
 
 def ts_type(annotation: typing.Any) -> str:
@@ -76,7 +100,7 @@ def ts_type(annotation: typing.Any) -> str:
         if issubclass(annotation, Enum):
             return annotation.__name__
         if issubclass(annotation, BaseModel):
-            return annotation.__name__
+            return ts_name(annotation)
     origin = typing.get_origin(annotation)
     args = typing.get_args(annotation)
     if origin in (list, tuple):
@@ -119,7 +143,7 @@ def emit_enum(enum_cls: type[Enum]) -> str:
 
 
 def emit_model(model: type[BaseModel]) -> str:
-    lines = [f"export interface {model.__name__} {{"]
+    lines = [f"export interface {ts_name(model)} {{"]
     for name, field in model.model_fields.items():
         comment = constraint_comment(field)
         doc = field.description or ""
@@ -157,6 +181,8 @@ def main() -> None:
     parts += [emit_model(m) + "\n" for m in SCHEMA_MODELS]
     parts.append("// ---- API DTOs (apps/api/main.py) ----\n")
     parts += [emit_model(m) + "\n" for m in API_MODELS]
+    parts.append("// ---- /quality, /briefing and /analyst response models ----\n")
+    parts += [emit_model(m) + "\n" for m in RESPONSE_MODELS]
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text("\n".join(parts).rstrip() + "\n")

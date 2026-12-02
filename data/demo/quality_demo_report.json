@@ -1,0 +1,50 @@
+{
+ "analytics_version": "0.0.1-phase1",
+ "dataset_fingerprint": "b97890cd4e06227bc793c0770b8eedb2774dc5dd27ebdc8b34571547906169c9",
+ "source_type": "synthetic",
+ "counts": {
+  "matches": 59,
+  "stats": 590,
+  "drafts": 945,
+  "objectives": 354
+ },
+ "errors": 2,
+ "warnings": 3,
+ "status": "fail",
+ "issues": [
+  {
+   "severity": "warning",
+   "code": "MISSING_OUTCOME",
+   "message": "no winner recorded; incomplete record",
+   "ref": "M0002"
+  },
+  {
+   "severity": "warning",
+   "code": "MISSING_DURATION",
+   "message": "duration missing; excluded from duration metrics",
+   "ref": "M0003"
+  },
+  {
+   "severity": "error",
+   "code": "DUPLICATE_PICK",
+   "message": "champion picked twice in one game",
+   "ref": "M0005"
+  },
+  {
+   "severity": "error",
+   "code": "EVENT_AFTER_END",
+   "message": "baron at 2051s after game end",
+   "ref": "M0004"
+  },
+  {
+   "severity": "warning",
+   "code": "OBJECTIVE_NOT_IN_PATCH",
+   "message": "herald not defined for patch S1.3",
+   "ref": "M0042"
+  }
+ ],
+ "unsupported_metrics": [
+  "position heatmaps (no PositionEvent in dataset)",
+  "ward clears (no VisionEvent in dataset)"
+ ]
+}
