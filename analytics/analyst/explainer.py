@@ -72,8 +72,8 @@ def explain(ds: Dataset, team_id: str) -> Explanation:
         claims.append(Claim(text="Objective priority by first-take rate: " + ", ".join(sanitize_label(o) for o in mt.objective_priority) + ".",
                             evidence_ids=ev, caveats=["Objectives only count on patches that define them."]))
     if mt.preferred_side != "unknown":
-        b = "n/a" if mt.blue_win_rate is None else f"{mt.blue_win_rate:.0%}"
-        r = "n/a" if mt.red_win_rate is None else f"{mt.red_win_rate:.0%}"
+        b = "n/a" if mt.blue_win_rate is None else f"{mt.blue_win_rate:.1%}"
+        r = "n/a" if mt.red_win_rate is None else f"{mt.red_win_rate:.1%}"
         claims.append(Claim(text=f"Preferred side is {mt.preferred_side} (blue win rate {b}, red {r}).",
                             evidence_ids=mt.evidence_ids, caveats=["Win rates over few games are noisy.", f"Source: {src}."]))
     # drop any claim with no evidence, rather than emit it

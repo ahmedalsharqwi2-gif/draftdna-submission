@@ -18,6 +18,84 @@
         "title": "Body_ingest_ingest_post",
         "type": "object"
       },
+      "Briefing": {
+        "additionalProperties": false,
+        "properties": {
+          "analytics_version": {
+            "title": "Analytics Version",
+            "type": "string"
+          },
+          "briefing_id": {
+            "title": "Briefing Id",
+            "type": "string"
+          },
+          "claims": {
+            "items": {
+              "$ref": "#/components/schemas/analytics__briefing__model__Claim"
+            },
+            "title": "Claims",
+            "type": "array"
+          },
+          "dataset_fingerprint": {
+            "title": "Dataset Fingerprint",
+            "type": "string"
+          },
+          "evidence": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/EvidenceItem"
+            },
+            "title": "Evidence",
+            "type": "object"
+          },
+          "notices": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Notices",
+            "type": "array"
+          },
+          "opponent_id": {
+            "title": "Opponent Id",
+            "type": "string"
+          },
+          "scouting_report_id": {
+            "title": "Scouting Report Id",
+            "type": "string"
+          },
+          "source_type": {
+            "title": "Source Type",
+            "type": "string"
+          },
+          "synthetic": {
+            "title": "Synthetic",
+            "type": "boolean"
+          },
+          "team_id": {
+            "title": "Team Id",
+            "type": "string"
+          },
+          "team_name": {
+            "title": "Team Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "briefing_id",
+          "team_id",
+          "team_name",
+          "opponent_id",
+          "source_type",
+          "synthetic",
+          "dataset_fingerprint",
+          "analytics_version",
+          "scouting_report_id",
+          "claims",
+          "evidence",
+          "notices"
+        ],
+        "title": "Briefing",
+        "type": "object"
+      },
       "CoachDecision": {
         "additionalProperties": false,
         "properties": {
@@ -212,6 +290,78 @@
         "title": "DraftSession",
         "type": "object"
       },
+      "EvidenceItem": {
+        "additionalProperties": false,
+        "properties": {
+          "evidence_id": {
+            "title": "Evidence Id",
+            "type": "string"
+          },
+          "kind": {
+            "default": "record",
+            "title": "Kind",
+            "type": "string"
+          },
+          "match_id": {
+            "default": "",
+            "title": "Match Id",
+            "type": "string"
+          },
+          "note": {
+            "default": "",
+            "title": "Note",
+            "type": "string"
+          }
+        },
+        "required": [
+          "evidence_id"
+        ],
+        "title": "EvidenceItem",
+        "type": "object"
+      },
+      "Explanation": {
+        "additionalProperties": false,
+        "properties": {
+          "claims": {
+            "items": {
+              "$ref": "#/components/schemas/analytics__analyst__claims__Claim"
+            },
+            "title": "Claims",
+            "type": "array"
+          },
+          "is_synthetic": {
+            "default": true,
+            "title": "Is Synthetic",
+            "type": "boolean"
+          },
+          "mode": {
+            "default": "Rule-based",
+            "title": "Mode",
+            "type": "string"
+          },
+          "notes": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
+          "rejected": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Rejected",
+            "type": "array"
+          },
+          "team_id": {
+            "default": "",
+            "title": "Team Id",
+            "type": "string"
+          }
+        },
+        "title": "Explanation",
+        "type": "object"
+      },
       "HTTPValidationError": {
         "properties": {
           "detail": {
@@ -295,6 +445,110 @@
           "originals_intact"
         ],
         "title": "IngestResponse",
+        "type": "object"
+      },
+      "QualityIssue": {
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "message": {
+            "title": "Message",
+            "type": "string"
+          },
+          "ref": {
+            "default": "",
+            "title": "Ref",
+            "type": "string"
+          },
+          "severity": {
+            "description": "error | warning",
+            "title": "Severity",
+            "type": "string"
+          }
+        },
+        "required": [
+          "severity",
+          "code",
+          "message"
+        ],
+        "title": "QualityIssue",
+        "type": "object"
+      },
+      "QualityReport": {
+        "description": "Shape of analytics.validation.quality_report (plus ingest-only extras).\nExtra keys an ingest report carries (files, accepted_counts) are dropped by\nthe response model; the full report is stored server-side.",
+        "properties": {
+          "analytics_version": {
+            "title": "Analytics Version",
+            "type": "string"
+          },
+          "counts": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "title": "Counts",
+            "type": "object"
+          },
+          "dataset_fingerprint": {
+            "title": "Dataset Fingerprint",
+            "type": "string"
+          },
+          "errors": {
+            "title": "Errors",
+            "type": "integer"
+          },
+          "issues": {
+            "items": {
+              "$ref": "#/components/schemas/QualityIssue"
+            },
+            "title": "Issues",
+            "type": "array"
+          },
+          "rows_rejected": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rows Rejected"
+          },
+          "source_type": {
+            "title": "Source Type",
+            "type": "string"
+          },
+          "status": {
+            "description": "pass | warn | fail",
+            "title": "Status",
+            "type": "string"
+          },
+          "unsupported_metrics": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Unsupported Metrics",
+            "type": "array"
+          },
+          "warnings": {
+            "title": "Warnings",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "analytics_version",
+          "dataset_fingerprint",
+          "source_type",
+          "counts",
+          "errors",
+          "warnings",
+          "status",
+          "issues"
+        ],
+        "title": "QualityReport",
         "type": "object"
       },
       "ScoutingReport": {
@@ -438,6 +692,79 @@
           "type"
         ],
         "title": "ValidationError",
+        "type": "object"
+      },
+      "analytics__analyst__claims__Claim": {
+        "additionalProperties": false,
+        "properties": {
+          "caveats": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Caveats",
+            "type": "array"
+          },
+          "evidence_ids": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Evidence Ids",
+            "type": "array"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "title": "Claim",
+        "type": "object"
+      },
+      "analytics__briefing__model__Claim": {
+        "additionalProperties": false,
+        "properties": {
+          "caveats": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Caveats",
+            "type": "array"
+          },
+          "claim_id": {
+            "title": "Claim Id",
+            "type": "string"
+          },
+          "evidence_ids": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Evidence Ids",
+            "type": "array"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "section": {
+            "title": "Section",
+            "type": "string"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "claim_id",
+          "section",
+          "text",
+          "label"
+        ],
+        "title": "Claim",
         "type": "object"
       }
     }
@@ -786,15 +1113,47 @@
     },
     "/quality": {
       "get": {
+        "description": "Quality report for the active dataset. `?demo=planted` runs the checker over\nthe disclosed contradictory-records demo dataset (docs/DATA_PROVENANCE.md) so the\ndemo can show it catching them; the default dataset stays clean.",
         "operationId": "quality_quality_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "demo",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "pattern": "^planted$",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Demo"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "content": {
               "application/json": {
-                "schema": {}
+                "schema": {
+                  "$ref": "#/components/schemas/QualityReport"
+                }
               }
             },
             "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
           }
         },
         "summary": "Quality"
@@ -840,7 +1199,9 @@
           "200": {
             "content": {
               "application/json": {
-                "schema": {}
+                "schema": {
+                  "$ref": "#/components/schemas/Explanation"
+                }
               }
             },
             "description": "Successful Response"
@@ -904,7 +1265,9 @@
           "200": {
             "content": {
               "application/json": {
-                "schema": {}
+                "schema": {
+                  "$ref": "#/components/schemas/Briefing"
+                }
               }
             },
             "description": "Successful Response"

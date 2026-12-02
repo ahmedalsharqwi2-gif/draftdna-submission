@@ -1,12 +1,20 @@
 import type {
+  Briefing,
   CoachDecision,
   DatasetInfo,
   DraftRecommendation,
   DraftSession,
+  Explanation,
   Health,
+  QualityReport,
   ScoutingReport,
   Team,
 } from "@draftdna/contracts";
+
+// The briefing, analyst and quality responses are typed in openapi.json via
+// response_model; the generated contracts are the single source of truth.
+export type AnalystResponse = Explanation;
+export type { Briefing, QualityReport };
 
 /**
  * API client. The UI always tries the live API first (paths from
@@ -74,65 +82,7 @@ export const api = {
   put: <T>(path: string, body?: unknown) => request<T>("PUT", path, body),
 };
 
-/** GET /teams/{id}/briefing?format=json returns an untyped JSON object (openapi.json schema {}). */
-export interface BriefingClaim {
-  claim_id: string;
-  section: string;
-  text: string;
-  label: string;
-  evidence_ids: string[];
-}
-
-export interface Briefing {
-  briefing_id: string;
-  team_id: string;
-  team_name: string;
-  opponent_id?: string | null;
-  source_type: string;
-  synthetic: boolean;
-  dataset_fingerprint: string;
-  analytics_version: string;
-  scouting_report_id?: string;
-  claims: BriefingClaim[];
-  [k: string]: unknown;
-}
-
-/** GET /teams/{id}/analyst - rule-based explainer output (untyped schema {}). */
-export interface AnalystClaim {
-  text: string;
-  evidence_ids: string[];
-  caveats: string[];
-}
-
-export interface AnalystResponse {
-  mode: string;
-  team_id: string;
-  is_synthetic: boolean;
-  claims: AnalystClaim[];
-  [k: string]: unknown;
-}
-
-/** Untyped quality report - /quality returns a free-form dict (see openapi.json). */
-export interface QualityIssue {
-  severity: string;
-  code: string;
-  message: string;
-  ref?: string;
-}
-
-export interface QualityReport {
-  analytics_version?: string;
-  dataset_fingerprint?: string;
-  source_type?: string;
-  counts?: Record<string, number>;
-  errors: number;
-  warnings: number;
-  status: string;
-  issues?: QualityIssue[];
-  unsupported_metrics?: string[];
-  rows_rejected?: number;
-  [k: string]: unknown;
-}
+/** GET /teams/{id}/briefing returns a typed Briefing (see @draftdna/contracts). */
 
 export const endpoints = {
   health: () => api.get<Health>("/health"),

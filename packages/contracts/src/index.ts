@@ -214,6 +214,28 @@ export interface IngestResponse {
   originals_intact: boolean;
 }
 
+export interface QualityIssue {
+  /** error | warning */
+  severity: string;
+  code: string;
+  message: string;
+  ref?: string;
+}
+
+export interface QualityReport {
+  analytics_version: string;
+  dataset_fingerprint: string;
+  source_type: string;
+  counts: Record<string, number>;
+  errors: number;
+  warnings: number;
+  /** pass | warn | fail */
+  status: string;
+  issues: QualityIssue[];
+  unsupported_metrics?: string[];
+  rows_rejected?: number | null;
+}
+
 export interface SessionCreate {
   series_id: string;
   fearless?: boolean;
@@ -227,4 +249,52 @@ export interface DecisionCreate {
   recommendation_ref?: string | null;
   decision: string;
   rationale: string;
+}
+
+// ---- /quality, /briefing and /analyst response models ----
+
+export interface Briefing {
+  briefing_id: string;
+  team_id: string;
+  team_name: string;
+  opponent_id: string;
+  source_type: string;
+  synthetic: boolean;
+  dataset_fingerprint: string;
+  analytics_version: string;
+  scouting_report_id: string;
+  claims: BriefingClaim[];
+  evidence: Record<string, EvidenceItem>;
+  notices: string[];
+}
+
+export interface BriefingClaim {
+  claim_id: string;
+  section: string;
+  text: string;
+  label: string;
+  evidence_ids?: string[];
+  caveats?: string[];
+}
+
+export interface EvidenceItem {
+  evidence_id: string;
+  match_id?: string;
+  kind?: string;
+  note?: string;
+}
+
+export interface Explanation {
+  mode?: string;
+  team_id?: string;
+  is_synthetic?: boolean;
+  claims?: AnalystClaim[];
+  notes?: string[];
+  rejected?: string[];
+}
+
+export interface AnalystClaim {
+  text: string;
+  evidence_ids?: string[];
+  caveats?: string[];
 }

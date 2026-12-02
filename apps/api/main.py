@@ -13,6 +13,8 @@ from analytics.providers.synthetic import SyntheticProvider
 from analytics.providers.base import Dataset
 from analytics.ingest.pipeline import ingest_files, verify_originals
 from analytics.validation import quality_report, fingerprint
+from analytics.briefing.model import Briefing
+from analytics.analyst.claims import Explanation
 from . import adapters
 
 app = FastAPI(title="DraftDNA API", version="0.1.0",
@@ -70,6 +72,29 @@ class DecisionCreate(BaseModel):
     rationale: str
 
 
+class QualityIssue(BaseModel):
+    severity: str = Field(description="error | warning")
+    code: str
+    message: str
+    ref: str = ""
+
+
+class QualityReport(BaseModel):
+    """Shape of analytics.validation.quality_report (plus ingest-only extras).
+    Extra keys an ingest report carries (files, accepted_counts) are dropped by
+    the response model; the full report is stored server-side."""
+    analytics_version: str
+    dataset_fingerprint: str
+    source_type: str
+    counts: dict[str, int]
+    errors: int
+    warnings: int
+    status: str = Field(description="pass | warn | fail")
+    issues: list[QualityIssue]
+    unsupported_metrics: list[str] = []
+    rows_rejected: Optional[int] = None
+
+
 @app.get("/health", response_model=Health)
 def health():
     return Health(status="ok", analytics_version=ANALYTICS_VERSION,
@@ -107,8 +132,13 @@ async def ingest(files: list[UploadFile] = File(...)):
                           report=res.report, originals_intact=not verify_originals(store / "store"))
 
 
-@app.get("/quality")
-def quality():
+@app.get("/quality", response_model=QualityReport)
+def quality(demo: Optional[str] = Query(None, pattern="^planted$")):
+    """Quality report for the active dataset. `?demo=planted` runs the checker over
+    the disclosed contradictory-records demo dataset (docs/DATA_PROVENANCE.md) so the
+    demo can show it catching them; the default dataset stays clean."""
+    if demo == "planted":
+        return quality_report(SyntheticProvider().load_quality_demo())
     return STATE["report"] or quality_report(_dataset())
 
 
@@ -168,7 +198,7 @@ from analytics.briefing import build_briefing, to_html, to_markdown, BriefingErr
 from analytics.analyst import explainer as _explainer
 
 
-@app.get("/teams/{team_id}/briefing")
+@app.get("/teams/{team_id}/briefing", response_model=Briefing)
 def briefing(team_id: str, opponent_id: Optional[str] = None, format: str = Query("json", pattern="^(json|html|md)$")):
     try:
         b = build_briefing(_dataset(), team_id, opponent_id)
@@ -178,13 +208,11 @@ def briefing(team_id: str, opponent_id: Optional[str] = None, format: str = Quer
         return HTMLResponse(to_html(b))
     if format == "md":
         return PlainTextResponse(to_markdown(b), media_type="text/markdown")
-    return b.model_dump(mode="json") if hasattr(b, "model_dump") else b
+    return b
 
 
-@app.get("/teams/{team_id}/analyst")
+@app.get("/teams/{team_id}/analyst", response_model=Explanation)
 def analyst(team_id: str):
     if team_id not in {t.team_id for t in _dataset().teams}:
         raise HTTPException(404, "unknown team")
-    e = _explainer.explain(_dataset(), team_id)
-    out = e.model_dump(mode="json") if hasattr(e, "model_dump") else e
-    return out
+    return _explainer.explain(_dataset(), team_id)
