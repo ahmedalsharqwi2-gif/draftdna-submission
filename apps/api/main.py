@@ -1,0 +1,162 @@
+"""DraftDNA API (FastAPI). Data is SYNTHETIC unless the user uploads files.
+Run: uvicorn apps.api.main:app   Export spec: python -m apps.api.export_openapi"""
+from __future__ import annotations
+import tempfile, uuid
+from pathlib import Path
+from typing import Optional
+from fastapi import FastAPI, UploadFile, File, HTTPException, Query
+from pydantic import BaseModel, Field
+from analytics import ANALYTICS_VERSION
+from analytics.schemas import (Team, ScoutingReport, DraftSession, DraftRecommendation,
+                               CoachDecision, DataSourceType)
+from analytics.providers.synthetic import SyntheticProvider
+from analytics.providers.base import Dataset
+from analytics.ingest.pipeline import ingest_files, verify_originals
+from analytics.validation import quality_report, fingerprint
+from . import adapters
+
+app = FastAPI(title="DraftDNA API", version="0.1.0",
+              description="Esports draft analytics. Default data is SYNTHETIC. Recommendations are heuristics, not probabilities.")
+
+STORE_ROOT = Path(tempfile.gettempdir()) / "draftdna_api"
+STATE: dict = {"dataset": None, "label": None, "store": None, "report": None}
+SESSIONS: dict[str, DraftSession] = {}
+DECISIONS: list[CoachDecision] = []
+MAX_UPLOAD = 25 * 1024 * 1024
+
+
+def _dataset() -> Dataset:
+    if STATE["dataset"] is None:
+        STATE.update(dataset=SyntheticProvider().load(), label="SYNTHETIC", store=None, report=None)
+    return STATE["dataset"]
+
+
+class Health(BaseModel):
+    status: str
+    analytics_version: str
+    scouting_mock: bool
+    draft_mock: bool
+
+
+class DatasetInfo(BaseModel):
+    label: str = Field(description="SYNTHETIC or USER_FILE")
+    source_type: DataSourceType
+    fingerprint: str
+    counts: dict[str, int]
+
+
+class IngestResponse(BaseModel):
+    label: str
+    status: str
+    errors: int
+    warnings: int
+    rows_rejected: int
+    report: dict
+    originals_intact: bool
+
+
+class SessionCreate(BaseModel):
+    series_id: str
+    fearless: bool = False
+
+
+class SessionUpdate(BaseModel):
+    used_champions: list[str]
+
+
+class DecisionCreate(BaseModel):
+    recommendation_ref: Optional[str] = None
+    decision: str = Field(pattern="^(accepted|rejected|modified)$")
+    rationale: str
+
+
+@app.get("/health", response_model=Health)
+def health():
+    return Health(status="ok", analytics_version=ANALYTICS_VERSION,
+                  scouting_mock=adapters.scouting_is_mock(), draft_mock=adapters.draft_is_mock())
+
+
+@app.get("/dataset", response_model=DatasetInfo)
+def dataset_info():
+    ds = _dataset()
+    names = ("teams", "players", "champions", "patches", "series", "matches", "stats", "drafts", "objectives", "golds")
+    return DatasetInfo(label=STATE["label"], source_type=ds.source_type, fingerprint=fingerprint(ds),
+                       counts={n: len(getattr(ds, n)) for n in names})
+
+
+@app.post("/dataset/synthetic", response_model=DatasetInfo)
+def reset_synthetic():
+    STATE.update(dataset=None); return dataset_info()
+
+
+@app.post("/ingest", response_model=IngestResponse)
+async def ingest(files: list[UploadFile] = File(...)):
+    store = STORE_ROOT / uuid.uuid4().hex
+    inbox = store / "inbox"; inbox.mkdir(parents=True)
+    paths = []
+    for f in files:
+        data = await f.read(MAX_UPLOAD + 1)
+        if len(data) > MAX_UPLOAD:
+            raise HTTPException(413, f"{f.filename} exceeds {MAX_UPLOAD} bytes")
+        p = inbox / Path(f.filename or "upload").name
+        p.write_bytes(data); paths.append(p)
+    res = ingest_files(paths, store / "store")
+    STATE.update(dataset=res.dataset, label="USER_FILE", store=store / "store", report=res.report)
+    return IngestResponse(label="USER_FILE", status=res.report["status"], errors=res.report["errors"],
+                          warnings=res.report["warnings"], rows_rejected=res.report["rows_rejected"],
+                          report=res.report, originals_intact=not verify_originals(store / "store"))
+
+
+@app.get("/quality")
+def quality():
+    return STATE["report"] or quality_report(_dataset())
+
+
+@app.get("/teams", response_model=list[Team])
+def teams():
+    return _dataset().teams
+
+
+@app.get("/teams/{team_id}/scouting", response_model=ScoutingReport)
+def scouting(team_id: str):
+    ds = _dataset()
+    if team_id not in {t.team_id for t in ds.teams}:
+        raise HTTPException(404, "unknown team")
+    return adapters.build_report(ds, team_id)
+
+
+@app.post("/draft/sessions", response_model=DraftSession, status_code=201)
+def create_session(body: SessionCreate):
+    if body.series_id not in {s.series_id for s in _dataset().series}:
+        raise HTTPException(404, "unknown series")
+    s = DraftSession(session_id=uuid.uuid4().hex[:12], series_id=body.series_id, fearless=body.fearless)
+    SESSIONS[s.session_id] = s; return s
+
+
+@app.put("/draft/sessions/{session_id}", response_model=DraftSession)
+def update_session(session_id: str, body: SessionUpdate):
+    s = SESSIONS.get(session_id)
+    if not s: raise HTTPException(404, "unknown session")
+    known = {c.champion_id for c in _dataset().champions}
+    bad = [c for c in body.used_champions if c not in known]
+    if bad: raise HTTPException(422, f"unknown champions: {bad}")
+    s = s.model_copy(update={"used_champions": body.used_champions}); SESSIONS[session_id] = s; return s
+
+
+@app.get("/draft/sessions/{session_id}/recommendations", response_model=list[DraftRecommendation])
+def recommendations(session_id: str, action: str = Query("pick", pattern="^(pick|ban)$"), k: int = Query(5, ge=1, le=20)):
+    s = SESSIONS.get(session_id)
+    if not s: raise HTTPException(404, "unknown session")
+    return adapters.recommend(_dataset(), s, action, k)
+
+
+@app.post("/draft/sessions/{session_id}/decisions", response_model=CoachDecision, status_code=201)
+def record_decision(session_id: str, body: DecisionCreate):
+    if session_id not in SESSIONS: raise HTTPException(404, "unknown session")
+    d = CoachDecision(decision_id=uuid.uuid4().hex[:12], session_id=session_id, **body.model_dump())
+    DECISIONS.append(d); return d
+
+
+@app.get("/draft/sessions/{session_id}/decisions", response_model=list[CoachDecision])
+def list_decisions(session_id: str):
+    return [d for d in DECISIONS if d.session_id == session_id]
