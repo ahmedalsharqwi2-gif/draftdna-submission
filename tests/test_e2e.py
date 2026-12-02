@@ -1,5 +1,5 @@
 """End-to-end: demo data files -> ingest -> quality report -> provider contract. SYNTHETIC data only.
-If later streams add `analytics.scouting`/`analytics.drafting`, extend here (see test_optional_layers)."""
+Smoke-tests the merged downstream streams (analytics.scouting, analytics.draft, analytics.fingerprint)."""
 import importlib, json, shutil
 import pytest
 from pathlib import Path
@@ -51,9 +51,12 @@ def test_fingerprint_changes_when_data_changes():
     assert fingerprint(a) != fingerprint(b)
 
 
-@pytest.mark.parametrize("mod", ["analytics.scouting", "analytics.drafting", "analytics.evidence"])
+# Real module names of the merged downstream streams. The old placeholders
+# ("analytics.drafting", "analytics.evidence") never existed; the evidence-linked
+# layer is analytics.fingerprint (every axis keeps its evidence ids).
+@pytest.mark.parametrize("mod", ["analytics.scouting", "analytics.draft", "analytics.fingerprint"])
 def test_optional_layers(mod):
-    """Smoke-test downstream streams when merged; skipped until they exist."""
+    """Smoke-test the merged downstream streams."""
     try:
         m = importlib.import_module(mod)
     except ModuleNotFoundError:

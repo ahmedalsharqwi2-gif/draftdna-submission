@@ -18,8 +18,9 @@ from analytics.draft import (
     recommend,
 )
 from analytics.draft import engine as eng
+from analytics.providers.base import Dataset
 from analytics.providers.synthetic import SyntheticProvider
-from analytics.schemas import Champion, Role
+from analytics.schemas import Champion, DataSourceType, Match, PlayerMatchStats, Role
 
 
 def pool(n=12):
@@ -193,6 +194,32 @@ def test_recommender_flags_small_samples():
     # champions with few recorded games must carry the weak-signal caveat
     assert any(any("form signal is weak" in c or "No recorded games" in c
                    for c in r.caveats) for r in recs)
+
+
+def test_recommender_spreads_scores_and_breaks_ties_deterministically():
+    """Identical win shares must not pile onto one score: the form component
+    is shrunk toward neutral by sample size, and remaining ties resolve by
+    games played, then champion id."""
+    wins = {"CA": 1, "CB": 4, "CC": 2, "CD": 2}   # all wins; CA and CB share a 100% raw rate
+    ds = Dataset(source_type=DataSourceType.SYNTHETIC)
+    ds.champions = [Champion(champion_id=c, name=c, roles=[Role.TOP], tags=["engage"]) for c in wins]
+    n = 0
+    for c, w in wins.items():
+        for _ in range(w):
+            n += 1
+            ds.matches.append(Match(match_id=f"M{n}", series_id="S", game_number=1, patch="p",
+                                    played_at="2026-01-01", blue_team_id="T1", red_team_id="T2",
+                                    winner_team_id="T1", source_type=DataSourceType.SYNTHETIC))
+            ds.stats.append(PlayerMatchStats(match_id=f"M{n}", player_id="P", team_id="T1",
+                                             role=Role.TOP, champion_id=c))
+    e = DraftEngine(champions={c.champion_id: c for c in ds.champions}, series_id="S",
+                    session_id="DS-TIE", team_ids=("T1", "T2"))
+    recs, _ = recommend(e, ds, "T1", top_n=4)
+    assert [r.champion_id for r in recs] == ["CB", "CC", "CD", "CA"]
+    scores = {r.champion_id: r.score for r in recs}
+    assert scores["CB"] > scores["CA"]            # sample size spreads identical raw win shares
+    assert scores["CC"] == scores["CD"]           # equal data still ties on score...
+    assert recs[1].champion_id < recs[2].champion_id  # ...and the order is the deterministic tie-break
 
 
 # ----------------------------------------------------------- counterfactuals

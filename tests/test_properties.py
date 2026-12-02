@@ -9,6 +9,16 @@ from analytics.ingest.pipeline import ingest_files, verify_originals
 SET = settings(max_examples=60, deadline=None)
 txt = st.text(min_size=1, max_size=20)
 
+# Team-id strategy: draw from a CSV-safe ASCII alphabet directly, then strip,
+# instead of filtering general text (the old filter kept <1% of draws and
+# tripped Hypothesis's filter_too_much health check). Uniqueness is applied to
+# the stripped value, matching what the ingest row will contain.
+team_id_txt = st.text(
+    alphabet=st.characters(codec="ascii", blacklist_categories=("Cc",), blacklist_characters=',"'),
+    min_size=1,
+    max_size=20,
+).map(str.strip).filter(lambda s: s != "")
+
 
 @SET
 @given(st.integers(0, 10**6))
@@ -82,8 +92,7 @@ def test_ingest_never_crashes_and_preserves_originals(tmp_path_factory, data, st
 
 
 @SET
-@given(st.lists(st.tuples(txt.filter(lambda s: s.isascii() and s.strip() and "," not in s and '"' not in s),
-                          st.booleans()), min_size=1, max_size=8, unique_by=lambda t: t[0]))
+@given(st.lists(st.tuples(team_id_txt, st.booleans()), min_size=1, max_size=8, unique_by=lambda t: t[0]))
 def test_ingest_accepts_valid_team_rows_roundtrip(tmp_path_factory, rows):
     d = tmp_path_factory.mktemp("q")
     buf = io.StringIO(); w = csv.writer(buf); w.writerow(["team_id", "name", "is_synthetic"])

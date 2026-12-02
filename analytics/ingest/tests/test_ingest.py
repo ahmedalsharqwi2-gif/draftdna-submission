@@ -1,6 +1,7 @@
 import sys, pathlib, shutil, json, os
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[3]))
-from analytics.ingest import ingest_files, verify_originals
+import pytest
+from analytics.ingest import ingest_files, verify_originals, UserFileProvider, IngestFailed
 from analytics.providers.synthetic import SyntheticProvider
 FIX = pathlib.Path(__file__).resolve().parents[3] / "data/demo/bad_fixtures"
 
@@ -50,3 +51,28 @@ def test_pipe_lists_and_nonexistent(tmp_path):
     p.write_text("champion_id,name,roles,tags\nC1,Fake,top|mid,engage|poke\n")
     r = ingest_files([p, tmp_path / "nope.csv"], tmp_path / "s")
     assert r.dataset.champions[0].roles[1].value == "mid" and "UNREADABLE_FILE" in codes(r.report)
+
+
+def test_formula_prefixes_flagged_but_signed_numbers_pass(tmp_path):
+    p = tmp_path / "teams.csv"
+    p.write_text('team_id,name,is_synthetic\n"+SUM(A1:A2)",X,true\n-1,Neg,true\n@cmd,Y,true\n')
+    r = ingest_files([p], tmp_path / "s")
+    flags = [i for i in r.report["issues"] if i["code"] == "FORMULA_LIKE_CELL"]
+    assert len(flags) == 2                       # the + and @ rows; the plain -1 number row is clean
+    assert {t.team_id for t in r.dataset.teams} == {"+SUM(A1:A2)", "-1", "@cmd"}
+
+
+def test_user_file_provider_raises_on_failed_ingest(tmp_path):
+    p = tmp_path / "teams.json"; p.write_text("not json")
+    prov = UserFileProvider([p], tmp_path / "s")
+    with pytest.raises(IngestFailed) as ei:
+        prov.load()
+    assert ei.value.result.report["status"] == "fail" and ei.value.result.report["errors"] > 0
+    assert prov.last is ei.value.result          # full report + manifest stay reachable
+
+
+def test_user_file_provider_returns_dataset_on_warn_or_pass(tmp_path):
+    p = tmp_path / "teams.csv"
+    p.write_text("team_id,name,is_synthetic\nT1,Alpha,true\n")
+    ds = UserFileProvider([p], tmp_path / "s").load()
+    assert [t.team_id for t in ds.teams] == ["T1"]
