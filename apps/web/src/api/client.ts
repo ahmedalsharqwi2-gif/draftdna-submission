@@ -1,5 +1,6 @@
 import type {
   Briefing,
+  ChampionFit,
   CoachDecision,
   DatasetInfo,
   DraftRecommendation,
@@ -89,6 +90,10 @@ export const endpoints = {
   dataset: () => api.get<DatasetInfo>("/dataset"),
   quality: () => api.get<QualityReport>("/quality"),
   teams: () => api.get<Team[]>("/teams"),
+  championFit: (teamId: string, championId: string) =>
+    api.get<ChampionFit[]>(
+      `/teams/${encodeURIComponent(teamId)}/roster-fit/champions/${encodeURIComponent(championId)}`,
+    ),
   scouting: (teamId: string) =>
     api.get<ScoutingReport>(`/teams/${encodeURIComponent(teamId)}/scouting`),
   createSession: (seriesId: string, fearless: boolean) =>

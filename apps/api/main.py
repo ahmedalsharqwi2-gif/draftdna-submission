@@ -216,3 +216,8 @@ def analyst(team_id: str):
     if team_id not in {t.team_id for t in _dataset().teams}:
         raise HTTPException(404, "unknown team")
     return _explainer.explain(_dataset(), team_id)
+
+
+# ---- player / roster fit (analytics.rosterfit) ----
+from .rosterfit_routes import make_router as _rosterfit_router
+app.include_router(_rosterfit_router(_dataset))

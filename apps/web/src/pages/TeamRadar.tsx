@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import type { EChartsOption } from "../components/Chart";
 import { Link } from "react-router-dom";
 import { useAppData } from "../api/AppDataContext";
+import { RosterFitPanel } from "../components/RosterFitPanel";
 import { BriefingPanels } from "../components/BriefingPanels";
 import { Chart, baseGrid, chartText } from "../components/Chart";
 import { DataTag, Empty, Notice, Panel, Spinner, formatPct } from "../components/ui";
@@ -342,6 +343,8 @@ export function TeamRadar() {
           <Empty>No macro tendencies computed for this team.</Empty>
         )}
       </Panel>
+
+      <RosterFitPanel teamId={selected} label={label} />
 
       <BriefingPanels teamId={selected} label={label} />
     </div>

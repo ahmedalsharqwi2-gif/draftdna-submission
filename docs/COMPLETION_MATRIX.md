@@ -17,7 +17,7 @@ Evidence base: see git log, 134 tests passed (pytest -q, 2026-12-02).
 | 8 | Executive dashboard metrics with definitions/denominators/evidence | Unit-tested (engine). UI Planned | analytics/metrics |
 | 9 | Tactical fingerprint, evidence-linked | Unit-tested. Partial: 7 of 10 dimensions (fingerprint v0.2.0) | analytics/fingerprint |
 | 10 | Macro scouting, patch-aware | Unit-tested | analytics/macro |
-| 11-14 | Tactical map, match explorer, player/role fit | Planned | |
+| 11-14 | Tactical map, match explorer, player/role fit | Partial | Player/role fit done (analytics.rosterfit, /teams/{id}/roster-fit, Team Radar panel). Tactical map, match explorer not in this change. |
 | 15-18 | Draft Lab engine, Fearless constraints, heuristic recommender, counterfactuals | Unit-tested + API integration-tested | analytics/draft, tests/test_full_flow.py. Fearless rule cited from Resources page only, no league ruleset. |
 | 19-20 | Series branching, weakness detector | Planned | |
 | 21 | Evidence explorer | Planned (UI) | evidence ids exist in API |
