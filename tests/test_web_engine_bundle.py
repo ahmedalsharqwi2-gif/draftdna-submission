@@ -9,7 +9,7 @@ def test_engine_zip_matches_sources():
     names = {rel.as_posix() for rel, _ in B.files()}
     assert set(z.namelist()) == names, "run apps/web/scripts/build_engine_bundle.py"
     for rel, p in B.files():
-        assert z.read(str(rel)) == p.read_bytes(), f"stale: {rel}"
+        assert z.read(rel.as_posix()) == p.read_bytes(), f"stale: {rel}"
 
 
 def test_precomputed_matches_engine_and_respects_fearless():
