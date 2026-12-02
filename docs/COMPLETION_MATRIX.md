@@ -1,22 +1,36 @@
 # Completion matrix
 Statuses: Planned, Implemented, Unit-tested, Integration-tested, Live-verified, Blocked, Deferred.
-Evidence column is filled with commit SHA once committed.
+"Live-verified" means run against the deployed demo. Nothing is Live-verified yet. All data is synthetic.
+Evidence base: commit 705b339, 125 tests passed, 1 skipped (pytest -q, 2026-12-02).
 
 | # | Requirement | Status | Evidence |
 |---|---|---|---|
-| 2 | Genuine JetBrains usage (Air/Junie/IDE) | Blocked (gate open) | Needs owner JetBrains account + code activation. None used so far. |
+| 2 | Genuine JetBrains usage (Air/Junie/IDE) | Blocked (gate OPEN) | Needs owner JetBrains account + code activation. No JetBrains usage so far. AI_SHOWCASE.md not created. |
 | 4 | Provider interface + synthetic fallback | Unit-tested | analytics/providers, tests/test_phase1.py |
-| 4 | Data rights check (GRID/Riot) | Partly done | DATA_LICENSES.md. GRID access terms not yet verified. |
+| 4 | Data rights (GRID/Riot) | Partly done | DATA_LICENSES.md. GRID access terms unverified. No Riot or GRID data used. |
 | 4 | DATA_LICENSES.md, DATA_PROVENANCE.md | Implemented | root |
-| 5 | Monorepo layout | Implemented (empty web/api) | dirs |
-| 6 | Ingestion pipeline (CSV/JSON) | Planned (Phase 2) | |
-| 6 | Quality checks (duplicates, missing, invalid champion, event after end, Fearless violation, unknown patch/team) | Unit-tested | analytics/validation.py |
-| 7 | Canonical schemas (18 entities) | Implemented (Pydantic) | analytics/schemas.py. Generated TS contracts: Planned |
-| 8-10 | Dashboard, fingerprint, macro scouting | Planned | |
-| 15-18 | Draft Lab, Fearless engine, recommender, counterfactuals | Planned (Phase 3) | Fearless check exists only as data validation |
-| 24-25 | Decision room, briefing | Planned | |
-| 29 | Open-source license | Implemented (MIT, owner name pending) | LICENSE |
-| 29 | Public repo | Blocked | Needs owner approval + GitHub account |
-| 30 | Automated tests | Unit-tested (6 tests) | tests/ |
-| 37 | Video | Planned (Phase 6) | |
+| 5 | Monorepo layout + Docker | Implemented, Docker build unverified | Dockerfile, docker-compose.yml, DEPLOY.md |
+| 5 | Runs without external AI | Integration-tested | tests/test_full_flow.py |
+| 6 | Ingestion CSV/JSON, validation, originals kept, quality report | Integration-tested | analytics/ingest, apps/api tests |
+| 7 | 18 canonical schemas + TS contracts | Unit-tested | analytics/schemas.py, packages/contracts (tsc passes) |
+| 8 | Executive dashboard metrics with definitions/denominators/evidence | Unit-tested (engine). UI Planned | analytics/metrics |
+| 9 | Tactical fingerprint, evidence-linked | Unit-tested | analytics/fingerprint |
+| 10 | Macro scouting, patch-aware | Unit-tested | analytics/macro |
+| 11-14 | Tactical map, match explorer, player/role fit | Planned | |
+| 15-18 | Draft Lab engine, Fearless constraints, heuristic recommender, counterfactuals | Unit-tested + API integration-tested | analytics/draft, tests/test_full_flow.py. Fearless rule cited from Resources page only, no league ruleset. |
+| 19-20 | Series branching, weakness detector | Planned | |
+| 21 | Evidence explorer | Planned (UI) | evidence ids exist in API |
+| 22-23 | Rule-based analyst, citation checker, injection defences | Unit-tested | analytics/analyst. No LLM used. BYO-key stub off by default. |
+| 24 | Coaching Decision Room | Partly (decision endpoints) | apps/api |
+| 25 | Match-preparation briefing | Unit-tested + API integration-tested | analytics/briefing, /teams/{id}/briefing. 12-section check vs brief not done. |
+| 26-27 | Visual identity, navigation | In progress (UI stream) | not merged |
+| 28 | Free deployment, judge-accessible demo | Planned | none exists |
+| 29 | Open-source license | Implemented (MIT, holder name pending) | LICENSE |
+| 29 | Public repo | Blocked | needs owner approval + GitHub account |
+| 30-31 | Automated tests, analytical validation | Unit-tested | 125 passing |
+| 32 | Security review | Partly | docs/ SECURITY_REVIEW.md from tests stream |
+| 33 | Accessibility/performance | Planned | |
+| 36 | AI_SHOWCASE.md | Blocked | needs real JetBrains usage |
+| 37-38 | Video | Planned (Phase 6) | draft script in docs/drafts |
+| 39 | Devpost package | Draft only | docs/drafts, stale vs current code, nothing submitted |
 | 44 | Audit package | Planned (Phase 5) | |
