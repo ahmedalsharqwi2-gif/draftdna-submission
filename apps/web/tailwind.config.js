@@ -13,7 +13,7 @@ export default {
         ink: {
           DEFAULT: "#E6EDF7",
           mute: "#94A3B8",
-          faint: "#64748B",
+          faint: "#8393AA",
         },
         warn: "#F59E0B",
         danger: "#F87171",

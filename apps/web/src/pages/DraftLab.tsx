@@ -322,7 +322,7 @@ export function DraftLab() {
                     }`}
                   >
                     <span className="block font-medium">{c.name}</span>
-                    <span className="text-[10px] uppercase tracking-wide opacity-70">
+                    <span className="text-[10px] uppercase tracking-wide opacity-90">
                       {c.roles.join("/")}
                     </span>
                   </button>
