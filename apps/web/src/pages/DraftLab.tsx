@@ -66,13 +66,10 @@ export function DraftLab() {
       }
     } catch {
       // Labelled offline fallback: local session, mock recommender below.
-      setSession({
-        session_id: `local-${Math.random().toString(36).slice(2, 10)}`,
-        series_id: selectedSeries.series_id,
-        fearless,
-        used_champions: [],
-      });
+      const localId = `local-${Math.random().toString(36).slice(2, 10)}`;
+      setSession({ session_id: localId, series_id: selectedSeries.series_id, fearless, used_champions: [] });
       setLocalOnly(true);
+      loadRecs(localId, true, []).catch((e) => setError(e instanceof Error ? e.message : String(e)));
     } finally {
       setBusy(false);
     }
