@@ -1,7 +1,7 @@
 # Completion matrix
 Statuses: Planned, Implemented, Unit-tested, Integration-tested, Live-verified, Blocked, Deferred.
 "Live-verified" means run against the deployed demo. Nothing is Live-verified yet. All data is synthetic.
-Evidence base: see git log, 178 tests passed (pytest -q, 2026-12-02).
+Evidence base: see git log, 182 tests passed (pytest -q, 2026-12-02).
 
 | # | Requirement | Status | Evidence |
 |---|---|---|---|
@@ -18,7 +18,7 @@ Evidence base: see git log, 178 tests passed (pytest -q, 2026-12-02).
 | 9 | Tactical fingerprint, evidence-linked | Unit-tested. Partial: 7 of 10 dimensions (fingerprint v0.2.0) | analytics/fingerprint |
 | 10 | Macro scouting, patch-aware | Unit-tested | analytics/macro |
 | 11-14 | Tactical map, match explorer, player/role fit | Partial | Player/role fit done (analytics.rosterfit, /teams/{id}/roster-fit, Team Radar panel). Tactical map, match explorer not in this change. |
-| 15-18 | Draft Lab engine, Fearless constraints, heuristic recommender, counterfactuals | Unit-tested + API integration-tested | analytics/draft, tests/test_full_flow.py. Fearless is DraftDNA's own simplified model: the Resources page only names Fearless restrictions across a series and defines no rule; no league ruleset is cited. Draft Lab has undo/redo of the used-champion list (browser-verified). |
+| 15-18 | Draft Lab engine, Fearless constraints, heuristic recommender, counterfactuals | Unit-tested + API integration-tested | analytics/draft, tests/test_full_flow.py. Fearless is DraftDNA's own simplified model: the Resources page only names Fearless restrictions across a series and defines no rule; no league ruleset is cited. Draft Lab has undo/redo of the used-champion list and a "Try a pick" check (engine legality rule, reason code and legal alternatives; live API and in-browser engine both browser-verified, tests/test_check_pick.py). No side-by-side scenario comparison UI. |
 | 19-20 | Series branching, weakness detector | Partial | Weakness detector done (analytics/weakness, GET /teams/{id}/weaknesses, Team Radar panel). Series branching not done. |
 | 21 | Evidence explorer | Implemented (Evidence page, match drill-down from every claim link); browser-checked | apps/web/src/pages/Evidence.tsx. No fully featured match explorer yet. |
 | 22-23 | Rule-based analyst, citation checker, injection defences | Unit-tested | analytics/analyst. No LLM used. BYO-key stub off by default. |
@@ -29,7 +29,7 @@ Evidence base: see git log, 178 tests passed (pytest -q, 2026-12-02).
 | 28 | Free deployment, judge-accessible demo | Implemented locally, NOT deployed. Static sub-path build verified in headless Chrome with API off: in-browser Pyodide engine (about 4 s, needs jsdelivr CDN), precomputed fallback verified with CDN blocked | apps/web, apps/web/public/engine. No URL exists |
 | 29 | Open-source license | Implemented (MIT, holder name pending) | LICENSE |
 | 29 | Public repo | Blocked | needs owner approval + GitHub account |
-| 30-31 | Automated tests, analytical validation | Unit-tested | 178 passing (see Evidence base) |
+| 30-31 | Automated tests, analytical validation | Unit-tested | 182 passing (see Evidence base) |
 | 32 | Security review | Partly | tests/SECURITY_REVIEW.md |
 | 33 | Accessibility/performance | Partly | axe (WCAG 2A/AA/2.1AA) 0 violations on 4 pages via apps/web/scripts/a11y_axe.mjs; no formal keyboard-only or screen-reader walkthrough; performance only spot-checked |
 | 36 | AI_SHOWCASE.md | Blocked | needs real JetBrains usage |

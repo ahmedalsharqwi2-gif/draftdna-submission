@@ -21,3 +21,24 @@ def recommend_for_session(ds: Dataset, session_id: str, series_id: str, fearless
                 for c in eng.available()[:k]]
     recs, _ = _recommend(eng, ds, series.team_a_id, None, k)
     return recs
+
+
+def check_pick(ds: Dataset, session_id: str, series_id: str, fearless: bool, used: list[str], champion_id: str,
+               alternatives: int = 3) -> dict:
+    """Would picking this champion be legal now? Uses the engine's own availability rule and reason code.
+    A blocked champion returns the reason plus the engine's top legal alternatives (heuristic, not probabilities)."""
+    series = next(s for s in ds.series if s.series_id == series_id)
+    eng = DraftEngine(champions={c.champion_id: c for c in ds.champions}, series_id=series_id, session_id=session_id,
+                      team_ids=(series.team_a_id, series.team_b_id), fearless=fearless)
+    if fearless:
+        eng._series_locked |= set(used)
+    elif used:
+        eng._picks |= set(used)
+    reason = eng.unavailable_reason(champion_id)
+    out = {"champion_id": champion_id, "allowed": reason is None, "reason": reason, "alternatives": [],
+           "rule": "DraftDNA's simplified Fearless model: a champion used earlier in the series is locked for both teams.",
+           "caveats": ["Alternatives are ranked by a heuristic score, not a win probability."]}
+    if reason is not None:
+        recs, _ = _recommend(eng, ds, series.team_a_id, None, alternatives)
+        out["alternatives"] = [{"champion_id": r.champion_id, "score": r.score, "evidence_ids": list(r.evidence_ids)} for r in recs]
+    return out

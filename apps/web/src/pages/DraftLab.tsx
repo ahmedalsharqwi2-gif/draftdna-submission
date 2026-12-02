@@ -1,4 +1,4 @@
-import { engineRecommend, precomputedRecommend } from "../api/engine";
+import { engineCheckPick, engineRecommend, precomputedRecommend, type PickCheck } from "../api/engine";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useAppData } from "../api/AppDataContext";
 import { ApiError, endpoints } from "../api/client";
@@ -48,6 +48,9 @@ export function DraftLab() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [search, setSearch] = useState("");
+  const [tryId, setTryId] = useState("");
+  const [check, setCheck] = useState<PickCheck | null>(null);
+  const [checkErr, setCheckErr] = useState<string | null>(null);
   const [engineState, setEngineState] = useState<"idle" | "loading" | "in-browser" | "precomputed" | "mock">("idle");
 
   const selectedSeries = series.find((s) => s.series_id === (seriesId || series[0]?.series_id));
@@ -80,6 +83,20 @@ export function DraftLab() {
 
   function toggleChampion(cid: string) {
     setUsed((u) => (u.includes(cid) ? u.filter((c) => c !== cid) : [...u, cid]));
+  }
+
+  async function tryPick() {
+    if (!session || !tryId) return;
+    setCheck(null);
+    setCheckErr(null);
+    try {
+      const r = localOnly
+        ? await engineCheckPick({ sessionId: session.session_id, seriesId: session.series_id, fearless, used, championId: tryId })
+        : await endpoints.checkPick(session.session_id, tryId, used);
+      setCheck(r);
+    } catch (e) {
+      setCheckErr(e instanceof Error ? e.message : String(e));
+    }
   }
 
   async function stepHistory(dir: "undo" | "redo") {
@@ -344,6 +361,38 @@ export function DraftLab() {
                   </button>
                 );
               })}
+            </div>
+          </Panel>
+
+          <Panel
+            title="Try a pick"
+            subtitle="Asks the draft engine whether a pick is legal under the series rules. A blocked pick returns the reason and legal alternatives."
+          >
+            <div className="flex flex-wrap items-center gap-3">
+              <label htmlFor="try-champion" className="text-sm font-medium text-ink-mute">Champion</label>
+              <select id="try-champion" value={tryId} onChange={(e) => { setTryId(e.target.value); setCheck(null); }}
+                className="rounded-lg border border-edge bg-panel px-3 py-1.5 text-sm text-ink">
+                <option value="">Select a champion</option>
+                {filteredChampions.map((c) => (
+                  <option key={c.champion_id} value={c.champion_id}>{c.name} ({c.champion_id}){used.includes(c.champion_id) ? " - used" : ""}</option>
+                ))}
+              </select>
+              <button onClick={tryPick} disabled={!tryId} className={btnGhost}>Check pick</button>
+            </div>
+            <div role="status" className="mt-3 text-sm">
+              {checkErr && <Notice kind="danger">{checkErr}</Notice>}
+              {check && (check.allowed ? (
+                <p>{check.champion_id}: legal pick under the current rules.</p>
+              ) : (
+                <div className="space-y-1">
+                  <p className="font-medium text-warn">{check.champion_id}: pick rejected ({check.reason}).</p>
+                  <p className="text-ink-mute">{check.rule}</p>
+                  <p className="text-ink-mute">
+                    Legal alternatives (heuristic scores, not probabilities):{" "}
+                    {check.alternatives.map((a) => `${a.champion_id} ${a.score.toFixed(1)}`).join(", ") || "none"}
+                  </p>
+                </div>
+              ))}
             </div>
           </Panel>
 

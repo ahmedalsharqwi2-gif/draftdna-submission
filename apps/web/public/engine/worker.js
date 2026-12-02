@@ -15,9 +15,12 @@ _ds = SyntheticProvider().load()
 def rec(session_id, series_id, fearless, used, action, k):
     r = recommend_for_session(_ds, session_id, series_id, bool(fearless), list(used), action, int(k))
     return json.dumps([x.model_dump(mode="json") for x in r])
+from analytics.service import check_pick
 from analytics.briefing import build_briefing
 from analytics.analyst import explainer as _explainer
 from analytics.rosterfit import rank_players_for_champion
+def checkpick(session_id, series_id, fearless, used, champion_id):
+    return json.dumps(check_pick(_ds, session_id, series_id, bool(fearless), list(used), champion_id))
 def brief(team_id):
     return build_briefing(_ds, team_id).model_dump_json()
 def analyst(team_id):
@@ -38,6 +41,10 @@ self.onmessage = async (e) => {
       const py = await ready;
       const fn = py.globals.get("rec");
       const out = fn(m.session_id, m.series_id, m.fearless, py.toPy(m.used), m.action, m.k);
+      self.postMessage({ id: m.id, ok: true, result: JSON.parse(out) });
+    } else if (m.type === "checkpick") {
+      const py = await ready;
+      const out = py.globals.get("checkpick")(m.session_id, m.series_id, m.fearless, py.toPy(m.used), m.champion_id);
       self.postMessage({ id: m.id, ok: true, result: JSON.parse(out) });
     } else if (m.type === "brief" || m.type === "analyst" || m.type === "champfit") {
       const py = await ready;

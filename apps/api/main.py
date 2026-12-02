@@ -180,6 +180,15 @@ def recommendations(session_id: str, action: str = Query("pick", pattern="^(pick
     return adapters.recommend(_dataset(), s, action, k)
 
 
+@app.get("/draft/sessions/{session_id}/check-pick")
+def check_pick_endpoint(session_id: str, champion_id: str, used: Optional[str] = None):
+    """Legality check from the draft engine's own rule; blocked picks return the reason and legal alternatives."""
+    s = SESSIONS.get(session_id)
+    if not s: raise HTTPException(404, "unknown session")
+    from analytics.service import check_pick
+    return check_pick(_dataset(), s.session_id, s.series_id, s.fearless, ([u for u in used.split(',') if u] if used is not None else list(s.used_champions or [])), champion_id)
+
+
 @app.post("/draft/sessions/{session_id}/decisions", response_model=CoachDecision, status_code=201)
 def record_decision(session_id: str, body: DecisionCreate):
     if session_id not in SESSIONS: raise HTTPException(404, "unknown session")

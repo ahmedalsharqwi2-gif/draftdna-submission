@@ -87,6 +87,8 @@ export const api = {
 /** GET /teams/{id}/briefing returns a typed Briefing (see @draftdna/contracts). */
 
 export const endpoints = {
+  checkPick: (sessionId: string, championId: string, used: string[]) =>
+    api.get<import("./engine").PickCheck>(`/draft/sessions/${encodeURIComponent(sessionId)}/check-pick?champion_id=${encodeURIComponent(championId)}&used=${encodeURIComponent(used.join(","))}`),
   health: () => api.get<Health>("/health"),
   dataset: () => api.get<DatasetInfo>("/dataset"),
   quality: () => api.get<QualityReport>("/quality"),

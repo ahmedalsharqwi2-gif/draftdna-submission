@@ -114,3 +114,12 @@ export const offlineAnalyst = (teamId: string) =>
   offline<any>({ type: "analyst", team_id: teamId }, (s) => s.analyst[teamId]);
 export const offlineChampionFit = (teamId: string, championId: string) =>
   offline<any[]>({ type: "champfit", team_id: teamId, champion_id: championId }, (s) => s.champion_fit[teamId][championId]);
+
+export interface PickCheck {
+  champion_id: string; allowed: boolean; reason: string | null; rule: string; caveats: string[];
+  alternatives: { champion_id: string; score: number; evidence_ids: string[] }[];
+}
+export async function engineCheckPick(a: { sessionId: string; seriesId: string; fearless: boolean; used: string[]; championId: string }) {
+  await initEngine();
+  return (await call({ type: "checkpick", session_id: a.sessionId, series_id: a.seriesId, fearless: a.fearless, used: a.used, champion_id: a.championId })) as PickCheck;
+}
