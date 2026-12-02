@@ -15,7 +15,9 @@ services:
   # stays behind the "web" profile: `docker compose --profile web up`.
   web:
     profiles: ["web"]
-    build: ./apps/web
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
     image: draftdna-web:local
     ports:
       - "3000:3000"
