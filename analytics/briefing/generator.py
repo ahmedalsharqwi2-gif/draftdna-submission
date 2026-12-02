@@ -20,6 +20,7 @@ from analytics.briefing.model import (Briefing, Claim, EvidenceItem, BriefingErr
 
 SEC_SCOUT = "Scouting"
 SEC_SIGNATURE = "Signature champions"
+SEC_WEAK = "Possible weaknesses (heuristic)"
 SEC_DRAFT = "Draft suggestions"
 SEC_WHATIF = "Unavailable champions (what-if)"
 SYN_NOTICE = "SYNTHETIC: all data is fictional demo data, not real matches or teams."
@@ -108,6 +109,18 @@ def build_briefing(ds: Dataset, team_id: str, opponent_id: Optional[str] = None,
             eids.append(add_ev(f"ev-sig-{team_id}-{cid}-{i}", m, "match", f"{cid} played by {team_id}"))
         add(SEC_SIGNATURE, f"{champ_name.get(cid, cid)} ({cid}) recorded in {n} game(s) for {names[team_id]}.",
             DESCRIPTIVE, eids, [f"Evidence lists up to 3 of {len(set(mids[cid]))} games."])
+
+    # --- weaknesses: fixed-threshold flags from analytics.weakness (not predictions)
+    from analytics.weakness import detect_weaknesses  # lazy: weakness imports briefing.model
+    wk = detect_weaknesses(ds, team_id)
+    for f in wk.findings:
+        for e in f.evidence_ids:
+            ev = wk.evidence.get(e)
+            add_ev(e, ev.match_id if ev else "", ev.kind if ev else "record", ev.note if ev else "")
+        cav = list(f.caveats) + ["Heuristic flag from a fixed threshold; not a prediction or probability."]
+        if f.exploratory:
+            cav.append(f"Exploratory: only {f.sample_size} games behind this flag.")
+        add(SEC_WEAK, f"{f.title}. {f.text} Rule: {f.threshold}.", HEURISTIC, list(f.evidence_ids), cav)
 
     # --- draft: recommendations for the scouted team
     if engine is None:

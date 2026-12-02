@@ -1,0 +1,15 @@
+import puppeteer from "puppeteer-core";
+const b=await puppeteer.launch({executablePath:"/usr/bin/google-chrome",headless:"new",args:["--no-sandbox"]});
+const p=await b.newPage(); await p.setViewport({width:1440,height:1000});
+await p.goto("http://127.0.0.1:4173/#/draft",{waitUntil:"networkidle0"});
+const click=(re)=>p.evaluate((s)=>{const x=[...document.querySelectorAll("button")].find(e=>new RegExp(s).test(e.textContent));x.click();return !!x},re.source);
+const txt=()=>p.evaluate(()=>document.body.innerText.match(/(\d+) used/)[1]);
+const dis=(n)=>p.evaluate((s)=>[...document.querySelectorAll("button")].find(e=>e.textContent.trim()===s).disabled,n);
+await click(/Create session/); await new Promise(r=>setTimeout(r,3000));
+console.log("start used",await txt(),"undo disabled",await dis("Undo"));
+const picks=async(n)=>{await p.evaluate((n)=>{const g=[...document.querySelectorAll("button[aria-pressed]")];for(let i=0;i<n;i++)g[i].click()},n)};
+await picks(2); console.log("after 2 picks used",await txt(),"undo disabled",await dis("Undo"));
+await click(/^Undo$/); await new Promise(r=>setTimeout(r,2500)); console.log("after undo",await txt(),"redo disabled",await dis("Redo"));
+await click(/^Redo$/); await new Promise(r=>setTimeout(r,2500)); console.log("after redo",await txt());
+await p.screenshot({path:"/tmp/shots2/draft-undo.png"});
+await b.close();

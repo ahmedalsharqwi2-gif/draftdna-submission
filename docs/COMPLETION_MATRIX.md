@@ -1,7 +1,7 @@
 # Completion matrix
 Statuses: Planned, Implemented, Unit-tested, Integration-tested, Live-verified, Blocked, Deferred.
 "Live-verified" means run against the deployed demo. Nothing is Live-verified yet. All data is synthetic.
-Evidence base: see git log, 157 tests passed (pytest -q, 2026-12-02).
+Evidence base: see git log, 165 tests passed (pytest -q, 2026-12-02).
 
 | # | Requirement | Status | Evidence |
 |---|---|---|---|
@@ -9,7 +9,7 @@ Evidence base: see git log, 157 tests passed (pytest -q, 2026-12-02).
 | 4 | Provider interface + synthetic fallback | Unit-tested | analytics/providers, tests/test_phase1.py |
 | 4 | Data rights (GRID/Riot) | Partly done | DATA_LICENSES.md. GRID access terms unverified. No Riot or GRID data used. |
 | 4 | DATA_LICENSES.md, DATA_PROVENANCE.md | Implemented | root |
-| 5 | Monorepo layout + Docker | Implemented, Docker build unverified | Dockerfile, docker-compose.yml, DEPLOY.md |
+| 5 | Monorepo layout + Docker | Implemented; Docker build NOT run (no Docker in the build sandbox) | Dockerfile, docker-compose.yml, DEPLOY.md. Substitute check: clean `git archive` checkout, fresh venv `pip install -r requirements.txt`, uvicorn /health OK; web `npm ci && npm run build` from only packages/contracts + apps/web OK |
 | 5 | Runs without external AI | Integration-tested | tests/test_full_flow.py |
 | 4 | Disclosed planted demo patterns (recurring opponent, 5 contradictory records via /quality?demo=planted) | Unit-tested | tests/test_planted_patterns.py, docs/DATA_PROVENANCE.md |
 | 6 | Ingestion CSV/JSON, validation, originals kept, quality report | Integration-tested | analytics/ingest, apps/api tests |
@@ -23,12 +23,12 @@ Evidence base: see git log, 157 tests passed (pytest -q, 2026-12-02).
 | 21 | Evidence explorer | Planned (UI) | evidence ids exist in API |
 | 22-23 | Rule-based analyst, citation checker, injection defences | Unit-tested | analytics/analyst. No LLM used. BYO-key stub off by default. |
 | 24 | Coaching Decision Room | Partly (decision endpoints) | apps/api |
-| 25 | Match-preparation briefing | Unit-tested + API integration-tested | analytics/briefing, /teams/{id}/briefing. 12-section check vs brief not done. |
+| 25 | Match-preparation briefing | Unit-tested + API integration-tested | analytics/briefing, /teams/{id}/briefing. 12-section check vs brief not done. Includes weakness section (heuristic, evidence-linked). |
 | 26-27 | Visual identity, navigation | In progress (UI stream) | not merged |
 | 28 | Free deployment, judge-accessible demo | Implemented locally, NOT deployed. Static sub-path build verified in headless Chrome with API off: in-browser Pyodide engine (about 4 s, needs jsdelivr CDN), precomputed fallback verified with CDN blocked | apps/web, apps/web/public/engine. No URL exists |
 | 29 | Open-source license | Implemented (MIT, holder name pending) | LICENSE |
 | 29 | Public repo | Blocked | needs owner approval + GitHub account |
-| 30-31 | Automated tests, analytical validation | Unit-tested | 157 passing (see Evidence base) |
+| 30-31 | Automated tests, analytical validation | Unit-tested | 165 passing (see Evidence base) |
 | 32 | Security review | Partly | tests/SECURITY_REVIEW.md |
 | 33 | Accessibility/performance | Planned | |
 | 36 | AI_SHOWCASE.md | Blocked | needs real JetBrains usage |

@@ -3,6 +3,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { useAppData } from "../api/AppDataContext";
 import { ApiError, endpoints } from "../api/client";
 import type { CoachDecision, DraftRecommendation, DraftSession } from "@draftdna/contracts";
+import { commit, emptyHistory, redo as redoH, undo as undoH, type History } from "../lib/history";
 import { DataTag, Empty, Notice, Panel, Spinner, btnGhost, btnPrimary } from "../components/ui";
 
 const DECISION_LABELS = { accepted: "Accept", rejected: "Reject", modified: "Modify" } as const;
@@ -36,7 +37,9 @@ export function DraftLab() {
   const [fearless, setFearless] = useState(true);
   const [session, setSession] = useState<DraftSession | null>(null);
   const [localOnly, setLocalOnly] = useState(false);
-  const [used, setUsed] = useState<string[]>([]);
+  const [hist, setHist] = useState<History>(emptyHistory());
+  const used = hist.present;
+  const setUsed = (f: (u: string[]) => string[]) => setHist((h) => commit(h, f(h.present)));
   const [action, setAction] = useState<"pick" | "ban">("pick");
   const [k, setK] = useState(5);
   const [recs, setRecs] = useState<DraftRecommendation[] | null>(null);
@@ -55,7 +58,7 @@ export function DraftLab() {
     setError(null);
     setRecs(null);
     setDecisions([]);
-    setUsed([]);
+    setHist(emptyHistory());
     try {
       if (live) {
         const s = await endpoints.createSession(selectedSeries.series_id, fearless);
@@ -79,18 +82,25 @@ export function DraftLab() {
     setUsed((u) => (u.includes(cid) ? u.filter((c) => c !== cid) : [...u, cid]));
   }
 
-  async function saveUsed() {
+  async function stepHistory(dir: "undo" | "redo") {
+    const nh = dir === "undo" ? undoH(hist) : redoH(hist);
+    if (nh === hist) return;
+    setHist(nh);
+    await saveUsed(nh.present);
+  }
+
+  async function saveUsed(list: string[] = used) {
     if (!session) return;
     setBusy(true);
     setError(null);
     try {
       if (!localOnly) {
-        const s = await endpoints.updateSession(session.session_id, used);
+        const s = await endpoints.updateSession(session.session_id, list);
         setSession(s);
       } else {
-        setSession({ ...session, used_champions: used });
+        setSession({ ...session, used_champions: list });
       }
-      await loadRecs(session.session_id, localOnly, used);
+      await loadRecs(session.session_id, localOnly, list);
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
     } finally {
@@ -302,8 +312,14 @@ export function DraftLab() {
               <span className="text-sm text-ink-mute" role="status">
                 {used.length} used
               </span>
-              <button onClick={saveUsed} disabled={busy} className={btnGhost}>
+              <button onClick={() => saveUsed()} disabled={busy} className={btnGhost}>
                 Save used champions
+              </button>
+              <button onClick={() => stepHistory("undo")} disabled={busy || hist.past.length === 0} className={btnGhost}>
+                Undo
+              </button>
+              <button onClick={() => stepHistory("redo")} disabled={busy || hist.future.length === 0} className={btnGhost}>
+                Redo
               </button>
             </div>
             <div className="grid max-h-64 grid-cols-2 gap-1.5 overflow-y-auto sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
