@@ -1,0 +1,7 @@
+.git
+**/node_modules
+**/__pycache__
+**/*.pyc
+packages/contracts/node_modules
+apps/web/node_modules
+.tmp

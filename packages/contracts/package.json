@@ -1,0 +1,15 @@
+{
+  "name": "@draftdna/contracts",
+  "version": "0.1.0",
+  "private": true,
+  "description": "TypeScript contracts generated from the DraftDNA Pydantic schemas. Do not edit src/index.ts by hand.",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "scripts": {
+    "generate": "python3 generate_ts.py",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.0"
+  }
+}
