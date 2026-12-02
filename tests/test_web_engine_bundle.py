@@ -6,7 +6,7 @@ import build_engine_bundle as B
 
 def test_engine_zip_matches_sources():
     z = zipfile.ZipFile(ROOT / "apps/web/public/engine/analytics.zip")
-    names = {str(rel) for rel, _ in B.files()}
+    names = {rel.as_posix() for rel, _ in B.files()}
     assert set(z.namelist()) == names, "run apps/web/scripts/build_engine_bundle.py"
     for rel, p in B.files():
         assert z.read(str(rel)) == p.read_bytes(), f"stale: {rel}"

@@ -13,7 +13,7 @@ def files():
 def build():
     with zipfile.ZipFile(OUT, "w", zipfile.ZIP_DEFLATED) as z:
         for rel, p in files():
-            zi = zipfile.ZipInfo(str(rel), date_time=(2026, 1, 1, 0, 0, 0))
+            zi = zipfile.ZipInfo(rel.as_posix(), date_time=(2026, 1, 1, 0, 0, 0))
             zi.compress_type = zipfile.ZIP_DEFLATED
             z.writestr(zi, p.read_bytes())
     return OUT
