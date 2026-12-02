@@ -1,7 +1,7 @@
 # Completion matrix
 Statuses: Planned, Implemented, Unit-tested, Integration-tested, Live-verified, Blocked, Deferred.
 "Live-verified" means run against the deployed demo. Nothing is Live-verified yet. All data is synthetic.
-Evidence base: see git log, 165 tests passed (pytest -q, 2026-12-02).
+Evidence base: see git log, 168 tests passed (pytest -q, 2026-12-02).
 
 | # | Requirement | Status | Evidence |
 |---|---|---|---|
@@ -14,24 +14,25 @@ Evidence base: see git log, 165 tests passed (pytest -q, 2026-12-02).
 | 4 | Disclosed planted demo patterns (recurring opponent, 5 contradictory records via /quality?demo=planted) | Unit-tested | tests/test_planted_patterns.py, docs/DATA_PROVENANCE.md |
 | 6 | Ingestion CSV/JSON, validation, originals kept, quality report | Integration-tested | analytics/ingest, apps/api tests |
 | 7 | 18 canonical schemas + TS contracts | Unit-tested | analytics/schemas.py, packages/contracts (tsc passes) |
-| 8 | Executive dashboard metrics with definitions/denominators/evidence | Unit-tested (engine). UI Planned | analytics/metrics |
+| 8 | Executive dashboard metrics with definitions/denominators/evidence | Unit-tested (engine). Dashboard page built | analytics/metrics |
 | 9 | Tactical fingerprint, evidence-linked | Unit-tested. Partial: 7 of 10 dimensions (fingerprint v0.2.0) | analytics/fingerprint |
 | 10 | Macro scouting, patch-aware | Unit-tested | analytics/macro |
 | 11-14 | Tactical map, match explorer, player/role fit | Partial | Player/role fit done (analytics.rosterfit, /teams/{id}/roster-fit, Team Radar panel). Tactical map, match explorer not in this change. |
-| 15-18 | Draft Lab engine, Fearless constraints, heuristic recommender, counterfactuals | Unit-tested + API integration-tested | analytics/draft, tests/test_full_flow.py. Fearless rule cited from Resources page only, no league ruleset. |
+| 15-18 | Draft Lab engine, Fearless constraints, heuristic recommender, counterfactuals | Unit-tested + API integration-tested | analytics/draft, tests/test_full_flow.py. Fearless is DraftDNA's own simplified model: the Resources page only names Fearless restrictions across a series and defines no rule; no league ruleset is cited. Draft Lab has undo/redo of the used-champion list (browser-verified). |
 | 19-20 | Series branching, weakness detector | Partial | Weakness detector done (analytics/weakness, GET /teams/{id}/weaknesses, Team Radar panel). Series branching not done. |
-| 21 | Evidence explorer | Planned (UI) | evidence ids exist in API |
+| 21 | Evidence explorer | Implemented (Evidence page, match drill-down from every claim link); browser-checked | apps/web/src/pages/Evidence.tsx. No fully featured match explorer yet. |
 | 22-23 | Rule-based analyst, citation checker, injection defences | Unit-tested | analytics/analyst. No LLM used. BYO-key stub off by default. |
 | 24 | Coaching Decision Room | Partly (decision endpoints) | apps/api |
+| 28b | Offline panels | Browser-verified | Briefing, analyst, champion-fit ranking and weaknesses work with the API off: in-browser engine, else precomputed apps/web/public/data/static-analysis.json (tests/test_static_analysis.py keeps it equal to the engine). |
 | 25 | Match-preparation briefing | Unit-tested + API integration-tested | analytics/briefing, /teams/{id}/briefing. 12-section check vs brief not done. Includes weakness section (heuristic, evidence-linked). |
-| 26-27 | Visual identity, navigation | In progress (UI stream) | not merged |
+| 26-27 | Visual identity, navigation | Implemented (4 pages, dark theme, SYNTHETIC badges); screenshots checked | apps/web |
 | 28 | Free deployment, judge-accessible demo | Implemented locally, NOT deployed. Static sub-path build verified in headless Chrome with API off: in-browser Pyodide engine (about 4 s, needs jsdelivr CDN), precomputed fallback verified with CDN blocked | apps/web, apps/web/public/engine. No URL exists |
 | 29 | Open-source license | Implemented (MIT, holder name pending) | LICENSE |
 | 29 | Public repo | Blocked | needs owner approval + GitHub account |
-| 30-31 | Automated tests, analytical validation | Unit-tested | 165 passing (see Evidence base) |
+| 30-31 | Automated tests, analytical validation | Unit-tested | 168 passing (see Evidence base) |
 | 32 | Security review | Partly | tests/SECURITY_REVIEW.md |
-| 33 | Accessibility/performance | Planned | |
+| 33 | Accessibility/performance | Partly | axe (WCAG 2A/AA/2.1AA) 0 violations on 4 pages via apps/web/scripts/a11y_axe.mjs; no formal keyboard-only or screen-reader walkthrough; performance only spot-checked |
 | 36 | AI_SHOWCASE.md | Blocked | needs real JetBrains usage |
 | 37-38 | Video | Planned (Phase 6) | draft script held outside repo |
 | 39 | Devpost package | Drafts held outside the repo (being re-tagged against current code). Nothing submitted | not in repo |
-| 44 | Audit package | Planned (Phase 5) | |
+| 44 | Audit package | Implemented | scripts/build_audit_package.py (sha256 manifest, real test output); rerun at the final commit |

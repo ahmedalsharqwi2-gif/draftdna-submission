@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { useAppData } from "../api/AppDataContext";
 import { endpoints, type AnalystResponse, type Briefing } from "../api/client";
 import { matchIdFromEvidence } from "../api/bundle";
+import { offlineAnalyst, offlineBriefing } from "../api/engine";
 import { DataTag, Empty, Notice, Panel, Spinner } from "./ui";
 
 const LABEL_STYLES: Record<string, string> = {
@@ -38,8 +39,7 @@ function EvidenceCount({ ids }: { ids: string[] }) {
 
 /**
  * Coaching brief (GET /teams/{id}/briefing) and rule-based analyst
- * (GET /teams/{id}/analyst). Live-API only; offline they say so rather than
- * fabricating claims.
+ * (GET /teams/{id}/analyst). Offline they run in the browser engine, or show precomputed output of the same code, and say which.
  */
 export function BriefingPanels({ teamId, label }: { teamId: string; label: string }) {
   const { status } = useAppData();
@@ -48,9 +48,10 @@ export function BriefingPanels({ teamId, label }: { teamId: string; label: strin
   const [analyst, setAnalyst] = useState<AnalystResponse | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  const [src, setSrc] = useState<string | undefined>(undefined);
 
   useEffect(() => {
-    if (!live || !teamId) {
+    if (!teamId || status === "connecting") {
       setBriefing(null);
       setAnalyst(null);
       return;
@@ -58,18 +59,22 @@ export function BriefingPanels({ teamId, label }: { teamId: string; label: strin
     let cancelled = false;
     setLoading(true);
     setError(null);
-    Promise.all([endpoints.briefing(teamId), endpoints.analyst(teamId)])
-      .then(([b, a]) => {
+    const run = live
+      ? Promise.all([endpoints.briefing(teamId), endpoints.analyst(teamId)]).then(([b, a]) => ({ b, a, s: "live API" }))
+      : Promise.all([offlineBriefing(teamId), offlineAnalyst(teamId)]).then(([b, a]) => ({ b: b.data as Briefing, a: a.data as AnalystResponse, s: b.source }));
+    run
+      .then(({ b, a, s }) => {
         if (cancelled) return;
         setBriefing(b);
         setAnalyst(a);
+        setSrc(s);
       })
       .catch((e) => !cancelled && setError(e instanceof Error ? e.message : String(e)))
       .finally(() => !cancelled && setLoading(false));
     return () => {
       cancelled = true;
     };
-  }, [live, teamId]);
+  }, [live, status, teamId]);
 
   const sections = useMemo(() => {
     const map = new Map<string, Briefing["claims"]>();
@@ -84,14 +89,9 @@ export function BriefingPanels({ teamId, label }: { teamId: string; label: strin
       <Panel
         title="Coaching brief"
         subtitle="GET /teams/{id}/briefing - claims carry labels and evidence ids; heuristics are marked, never presented as probabilities."
-        actions={<DataTag label={label} extra={live ? "live API" : undefined} />}
+        actions={<DataTag label={label} extra={src} />}
       >
-        {!live ? (
-          <Empty>
-            Briefing needs the live API. Offline, the radar and macro panels above still show the
-            engine-computed {label} data.
-          </Empty>
-        ) : loading ? (
+        {loading ? (
           <Spinner label="Composing brief" />
         ) : error ? (
           <Notice kind="danger">{error}</Notice>
@@ -132,11 +132,9 @@ export function BriefingPanels({ teamId, label }: { teamId: string; label: strin
       <Panel
         title="Analyst (rule-based)"
         subtitle="GET /teams/{id}/analyst - deterministic rule-based explanations with citations and caveats. No external AI service."
-        actions={<DataTag label={label} extra={analyst?.mode ?? undefined} />}
+        actions={<DataTag label={label} extra={[src, analyst?.mode].filter(Boolean).join(" · ") || undefined} />}
       >
-        {!live ? (
-          <Empty>Analyst needs the live API.</Empty>
-        ) : loading ? (
+        {loading ? (
           <Spinner label="Running rule-based analyst" />
         ) : error ? (
           <Notice kind="danger">{error}</Notice>

@@ -85,3 +85,32 @@ export async function precomputedRecommend(seriesId: string, fearless: boolean, 
     caveats: ["PRECOMPUTED output of the real engine (not live, fixed game states).", ...(r.caveats ?? [])],
   }));
 }
+
+export type OfflineSource = "in-browser engine" | "precomputed";
+export interface Offline<T> { data: T; source: OfflineSource }
+
+let staticAnalysis: Promise<any> | null = null;
+function loadStatic() {
+  staticAnalysis = staticAnalysis ?? fetch(`${import.meta.env.BASE_URL}data/static-analysis.json`).then((r) => {
+    if (!r.ok) throw new Error(`static-analysis.json HTTP ${r.status}`);
+    return r.json();
+  });
+  return staticAnalysis;
+}
+
+/** Offline path for briefing / analyst / champion fit: real Python in the browser, else precomputed output of the same code. */
+async function offline<T>(msg: Record<string, unknown>, pick: (s: any) => T): Promise<Offline<T>> {
+  try {
+    await initEngine();
+    return { data: (await call(msg)) as T, source: "in-browser engine" };
+  } catch {
+    return { data: pick(await loadStatic()), source: "precomputed" };
+  }
+}
+
+export const offlineBriefing = (teamId: string) =>
+  offline<any>({ type: "brief", team_id: teamId }, (s) => s.briefing[teamId]);
+export const offlineAnalyst = (teamId: string) =>
+  offline<any>({ type: "analyst", team_id: teamId }, (s) => s.analyst[teamId]);
+export const offlineChampionFit = (teamId: string, championId: string) =>
+  offline<any[]>({ type: "champfit", team_id: teamId, champion_id: championId }, (s) => s.champion_fit[teamId][championId]);

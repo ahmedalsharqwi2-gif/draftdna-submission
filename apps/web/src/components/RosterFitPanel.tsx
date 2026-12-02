@@ -4,6 +4,7 @@ import type { ChampionFit } from "@draftdna/contracts";
 import { useAppData } from "../api/AppDataContext";
 import { endpoints } from "../api/client";
 import { matchIdFromEvidence } from "../api/bundle";
+import { offlineChampionFit } from "../api/engine";
 import { DataTag, Empty, Notice, Panel, formatNum, formatPct } from "./ui";
 
 const OBSERVED = "border-cyan/50 bg-cyan/10 text-cyan-dim";
@@ -43,7 +44,7 @@ function EvidenceLink({ ids }: { ids: string[] }) {
 
 /**
  * Player / roster fit. Roster profile comes from the engine bundle (same offline and online).
- * The per-champion fit ranking calls the live API and says so when offline.
+ * The per-champion fit ranking uses the live API, else the in-browser engine, else precomputed output (labelled).
  */
 export function RosterFitPanel({ teamId, label }: { teamId: string; label: string }) {
   const { status, bundle } = useAppData();
@@ -52,21 +53,25 @@ export function RosterFitPanel({ teamId, label }: { teamId: string; label: strin
   const [championId, setChampionId] = useState("");
   const [fits, setFits] = useState<ChampionFit[] | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [fitSrc, setFitSrc] = useState<string | undefined>(undefined);
   const live = status === "live";
 
   useEffect(() => {
     setFits(null);
     setError(null);
-    if (!live || !championId) return;
+    setFitSrc(undefined);
+    if (status === "connecting" || !championId) return;
     let cancelled = false;
-    endpoints
-      .championFit(teamId, championId)
-      .then((r) => !cancelled && setFits(r))
+    const run = live
+      ? endpoints.championFit(teamId, championId).then((r) => ({ r, s: "live API" }))
+      : offlineChampionFit(teamId, championId).then((o) => ({ r: o.data as ChampionFit[], s: o.source }));
+    run
+      .then(({ r, s }) => { if (!cancelled) { setFits(r); setFitSrc(s); } })
       .catch((e) => !cancelled && setError(e instanceof Error ? e.message : String(e)));
     return () => {
       cancelled = true;
     };
-  }, [live, teamId, championId]);
+  }, [live, status, teamId, championId]);
 
   return (
     <Panel
@@ -150,10 +155,9 @@ export function RosterFitPanel({ teamId, label }: { teamId: string; label: strin
                 ))}
               </select>
               <Tag kind="HEURISTIC" />
+              {fitSrc && <span className="text-xs text-ink-faint">source: {fitSrc}</span>}
             </div>
-            {!live ? (
-              <p className="mt-2 text-sm text-ink-mute">Champion fit ranking needs the live API.</p>
-            ) : error ? (
+            {error ? (
               <div className="mt-2"><Notice kind="danger">{error}</Notice></div>
             ) : fits ? (
               <ul className="mt-3 space-y-2">

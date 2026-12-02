@@ -6,5 +6,5 @@
 - Also required: text description, methodology write-up, working demo link or test build, English materials. Bonus: AI_SHOWCASE.md URL.
 - Stage 1 pass/fail on theme fit and use of JetBrains tools. Stage 2: five equal criteria.
 - Eligibility: age of majority; excluded residents include Brazil, Quebec, Russia, Crimea, Cuba, Iran, North Korea and OFAC-sanctioned countries. Egypt is not named in the text read. Owner to confirm his own eligibility.
-- Each registrant gets 1 All Products Pack code + 1 AI Ultimate code (activation needs owner account).
-- Riot policy: product must be registered/audited on the Developer Portal, use supported data services, show non-endorsement notice.
+- Each registrant gets 1 All Products Pack code + 1 AI Ultimate code, while supplies last; unlocking AI Ultimate needs a JetBrains IDE/All Products Pack licence or a trial/EAP, and student licences are not valid (https://cloud9.devpost.com/rules, Hackathon Requirements, read 2026-12-02). Activation needs the owner's own JetBrains account; nothing has been activated.
+- Riot General Policies (https://developer.riotgames.com/policies/general, read 2026-12-02): products must be registered in and audited by Riot through the Developer Portal; new features or changes need auditing; the product must carry a non-endorsement notice. DraftDNA is NOT registered with Riot and uses no Riot data (synthetic only), so it carries the non-endorsement notice and makes no Riot-approval claim. Registration would be the owner's decision if real Riot data were ever used.
