@@ -1,0 +1,61 @@
+# Devpost submission text for DraftDNA (DRAFT, unsubmitted)
+
+GATES: draft only. Nothing is submitted. Ahmed approves the final text before anything is entered. Verified against the repository at the current head; every claim below is built and tested unless tagged [PENDING]. Slots in [brackets] wait on Ahmed.
+
+## Project title
+DraftDNA
+
+## One-sentence pitch
+Evidence-linked League of Legends macro scouting and Fearless Draft planning for coaches: every number carries its sample size and source matches, and no score is ever presented as a win probability.
+
+## Category
+Category 2 (LoL): Macro Scouting & Draft Management System. (GRID data optional and not used.)
+
+## Inspiration
+[PENDING: Ahmed's own sentence. Factual framing he can use or replace: pre-match prep for a draft series means tracking opponent pick/ban history, objective habits and Fearless availability by hand in spreadsheets, which is the problem the category brief names.]
+
+## What it does
+- Loads a match dataset (CSV/JSON) and validates it first: duplicates, unknown references, impossible event times, patch-inconsistent objectives, Fearless re-picks. Unsupported metrics are shown disabled with reasons, never faked.
+- Team Radar: opponent scouting with a tactical fingerprint (7 of 10 planned axes; the other 3 are shown disabled with the data they would need), patch-aware macro tendencies, pick style, and per-player role and champion-pool profiles. Every claim shows its sample size and links to the matches behind it.
+- Weakness detector: fixed-threshold flags over recorded games, each linked to its matches, labelled heuristic.
+- Draft Lab: plans a Fearless series (DraftDNA's own simplified model, not an official ruleset). Used champions lock for the series; "Try a pick" returns the rejection reason and legal alternatives; recommendations are a heuristic 0-100 index with caveats and evidence links; undo/redo for the used-champion list; a coach rationale is required to record a decision.
+- Coaching briefing and a 12-section printable report (HTML/Markdown/CSV) plus a rule-based analyst that explains each tendency with citations. No language model is used.
+- Runs as a FastAPI service with a React UI, and the same analysis also runs offline in the browser via Pyodide (WebAssembly), with a precomputed fallback when the server is unreachable.
+- 183 automated tests pass. An independent validation script (standard library only) recomputes all published numbers from the raw data: 114 team-metric and 595 champion/pool values, 0 mismatches.
+
+All bundled data is synthetic and fictional (fictional teams, fictional players, "Champion NN") so the method is demonstrated without touching real match data or Riot assets.
+
+## How we built it
+Python (Pydantic v2, FastAPI, pytest) analytics engine and API; React + TypeScript + Vite frontend; the engine is bundled for the browser through Pyodide with a precomputed JSON fallback; deterministic synthetic data generator (same seed, same SHA-256 dataset fingerprint) with disclosed planted patterns. Git monorepo. [PENDING: JetBrains tooling paragraph, written only from Ahmed's real PyCharm session - tests in the Test Runner, breakpoint debugging of the draft engine, Code Inspection. The .idea folder from that session is committed as supporting evidence.]
+
+## Methodology write-up (required field)
+1. Data quality before analysis: every dataset gets a pass/warn/fail report, and metrics the data cannot support are disabled with reasons instead of being estimated.
+2. Interpretability over cleverness: every tendency is a documented heuristic over recorded games with the denominator shown; thin samples are marked; scores are indices, never probabilities or predictions.
+3. Evidence on every claim: each finding carries evidence ids that resolve to match records; the UI drills from any number to the matches behind it.
+4. Reproducibility: deterministic generator, dataset fingerprint, analytics version string, and a stdlib-only script that recomputes every published number from the raw files.
+5. Honesty about the demo itself: all data is synthetic and labelled SYNTHETIC on every screen; planted patterns are disclosed in DATA_PROVENANCE.md; no real team, player or champion names appear.
+
+## Challenges
+[PENDING: confirm with Ahmed. True candidates: making synthetic data realistic enough to exercise the analytics without ever presenting it as real; keeping every score interpretable (fixed weights, shown denominators) instead of chasing accuracy; running the same Python in the browser so the demo works offline.]
+
+## Accomplishments
+183 passing tests; the independent recomputation of all 709 published values matches the engine exactly; the full flow (data quality gate, scouting, weakness flags, Fearless planning with legality checks, briefing export) works end to end, offline included. No coach time-saving is claimed; none was measured.
+
+## What we learned
+[PENDING: Ahmed's voice. Offered draft: coaches do not need another black-box score; they need to see why a number exists and how much data backs it, so the product is built around evidence drill-down.]
+
+## What's next
+Tactical map and match explorer, series branching in Draft Lab, the remaining 3 fingerprint axes when position/vision data exists, GRID data if access is granted and terms allow, deployment.
+
+## Links
+- Code repository: [PENDING: public GitHub URL. Repo goes public only with Ahmed's approval; currently private.]
+- License: MIT (LICENSE in repo; copyright line flagged for Ahmed to confirm his legal name).
+- Demo URL: [PENDING: none yet; the app runs locally per README and in the video. Optional GitHub Pages/Render deploy only if Ahmed approves.]
+- Video: [PENDING: YouTube URL once recorded and public. Script in docs/DEMO_VIDEO_SCRIPT.md; silent capture of the real UI already exists as assembly material.]
+- AI workflow story (bonus): [PENDING: AI_SHOWCASE.md, written only after genuine JetBrains/Junie usage in Ahmed's session.]
+
+## Testing instructions for judges
+pip install -r requirements.txt; python3 scripts/generate_demo.py; python3 -m pytest -q (183 pass); python3 -m uvicorn apps.api.main:app --port 8000; cd apps/web && npm ci && npm run build && npx vite preview --port 4173. The offline build works without the API. Full instructions in README.md.
+
+## Disclosures
+All data synthetic and fictional. No Riot Games champion names, art or data. No GRID data. Not affiliated with or endorsed by Cloud9, JetBrains or Riot Games. No language model is used in the product; the analyst is rule-based.
