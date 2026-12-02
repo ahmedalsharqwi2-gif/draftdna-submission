@@ -1,7 +1,7 @@
 import sys, pathlib, zipfile, json
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "apps/web/scripts"))
-import build_engine_bundle as B
+import build_engine_bundle as B  # noinspection PyUnresolvedReferences (path added above; IDE static analysis only)
 
 
 def test_engine_zip_matches_sources():
