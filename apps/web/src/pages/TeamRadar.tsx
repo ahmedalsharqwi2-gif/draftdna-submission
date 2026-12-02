@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import { useAppData } from "../api/AppDataContext";
 import { RosterFitPanel } from "../components/RosterFitPanel";
 import { BriefingPanels } from "../components/BriefingPanels";
+import { WeaknessPanel } from "../components/WeaknessPanel";
 import { Chart, baseGrid, chartText } from "../components/Chart";
 import { DataTag, Empty, Notice, Panel, Spinner, formatPct } from "../components/ui";
 
@@ -347,6 +348,7 @@ export function TeamRadar() {
       <RosterFitPanel teamId={selected} label={label} />
 
       <BriefingPanels teamId={selected} label={label} />
+      <WeaknessPanel teamId={selected} label={label} />
     </div>
   );
 }

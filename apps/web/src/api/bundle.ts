@@ -16,6 +16,7 @@ import type {
   ObjectiveEvent,
   GoldSnapshot,
   RosterFit,
+  WeaknessReport,
 } from "@draftdna/contracts";
 
 export type { DraftEvent, ObjectiveEvent, GoldSnapshot };
@@ -29,6 +30,7 @@ export interface BundleMeta {
   metrics_version: string;
   fingerprint_version: string;
   macro_version: string;
+  weakness_version?: string;
   generator: string;
   notice: string;
 }
@@ -151,6 +153,8 @@ export interface WebBundle {
   fingerprints: Record<string, TacticalFingerprint>;
   macro: Record<string, MacroTendencies>;
   roster_fit: Record<string, RosterFit>;
+  /** Heuristic weakness flags per team (engine output; offline fallback for the weakness panel). */
+  weaknesses?: Record<string, WeaknessReport>;
   matches: Record<string, MatchBundle>;
 }
 

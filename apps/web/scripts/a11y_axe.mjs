@@ -10,7 +10,7 @@ for (const h of ["#/", "#/radar", "#/draft", "#/evidence"]) {
   await p.goto(BASE + h, { waitUntil: "networkidle0" }); await new Promise((r) => setTimeout(r, 1500));
   if (h === "#/draft") {
     await p.evaluate(() => [...document.querySelectorAll("button")].find((x) => /Create session/.test(x.textContent)).click());
-    await p.waitForFunction(() => /HEURISTIC, NOT/.test(document.body.innerText), { timeout: 60000 });
+    await p.waitForFunction(() => /HEURISTIC|heuristic score/i.test(document.body.innerText), { timeout: 60000 });
   }
   await p.evaluate(axe);
   const v = await p.evaluate(async () => (await axe.run(document, { runOnly: ["wcag2a", "wcag2aa", "wcag21aa"] })).violations.map((x) => `${x.id}:${x.nodes.length}`));

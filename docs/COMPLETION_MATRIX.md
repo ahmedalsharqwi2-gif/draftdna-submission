@@ -1,7 +1,7 @@
 # Completion matrix
 Statuses: Planned, Implemented, Unit-tested, Integration-tested, Live-verified, Blocked, Deferred.
 "Live-verified" means run against the deployed demo. Nothing is Live-verified yet. All data is synthetic.
-Evidence base: see git log, 134 tests passed (pytest -q, 2026-12-02).
+Evidence base: see git log, 157 tests passed (pytest -q, 2026-12-02).
 
 | # | Requirement | Status | Evidence |
 |---|---|---|---|
@@ -19,7 +19,7 @@ Evidence base: see git log, 134 tests passed (pytest -q, 2026-12-02).
 | 10 | Macro scouting, patch-aware | Unit-tested | analytics/macro |
 | 11-14 | Tactical map, match explorer, player/role fit | Partial | Player/role fit done (analytics.rosterfit, /teams/{id}/roster-fit, Team Radar panel). Tactical map, match explorer not in this change. |
 | 15-18 | Draft Lab engine, Fearless constraints, heuristic recommender, counterfactuals | Unit-tested + API integration-tested | analytics/draft, tests/test_full_flow.py. Fearless rule cited from Resources page only, no league ruleset. |
-| 19-20 | Series branching, weakness detector | Planned | |
+| 19-20 | Series branching, weakness detector | Partial | Weakness detector done (analytics/weakness, GET /teams/{id}/weaknesses, Team Radar panel). Series branching not done. |
 | 21 | Evidence explorer | Planned (UI) | evidence ids exist in API |
 | 22-23 | Rule-based analyst, citation checker, injection defences | Unit-tested | analytics/analyst. No LLM used. BYO-key stub off by default. |
 | 24 | Coaching Decision Room | Partly (decision endpoints) | apps/api |
@@ -28,7 +28,7 @@ Evidence base: see git log, 134 tests passed (pytest -q, 2026-12-02).
 | 28 | Free deployment, judge-accessible demo | Implemented locally, NOT deployed. Static sub-path build verified in headless Chrome with API off: in-browser Pyodide engine (about 4 s, needs jsdelivr CDN), precomputed fallback verified with CDN blocked | apps/web, apps/web/public/engine. No URL exists |
 | 29 | Open-source license | Implemented (MIT, holder name pending) | LICENSE |
 | 29 | Public repo | Blocked | needs owner approval + GitHub account |
-| 30-31 | Automated tests, analytical validation | Unit-tested | 134 passing (see Evidence base) |
+| 30-31 | Automated tests, analytical validation | Unit-tested | 157 passing (see Evidence base) |
 | 32 | Security review | Partly | tests/SECURITY_REVIEW.md |
 | 33 | Accessibility/performance | Planned | |
 | 36 | AI_SHOWCASE.md | Blocked | needs real JetBrains usage |

@@ -58,3 +58,14 @@ def test_briefing_and_analyst_endpoints():
     a = c.get("/teams/TM1/analyst")
     assert a.status_code == 200 and a.json()["mode"] == "rule_based" or "rule" in a.json()["mode"].lower()
     assert c.get("/teams/NOPE/analyst").status_code == 404
+
+
+def test_weaknesses_endpoint():
+    c.post("/dataset/synthetic")
+    r = c.get("/teams/TM3/weaknesses")
+    assert r.status_code == 200
+    j = r.json()
+    assert j["synthetic"] is True and j["findings"]
+    assert all(f["label"] == "HEURISTIC" and f["evidence_ids"] and all(e in j["evidence"] for e in f["evidence_ids"])
+               for f in j["findings"])
+    assert c.get("/teams/NOPE/weaknesses").status_code == 404

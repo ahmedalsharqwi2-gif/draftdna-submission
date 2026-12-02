@@ -368,3 +368,35 @@ export interface ChampionFitComponent {
   weight: number;
   note?: string;
 }
+
+export interface WeaknessFinding {
+  finding_id: string;
+  team_id: string;
+  rule: string;
+  title: string;
+  text: string;
+  label?: string;
+  severity: number;
+  sample_size: number;
+  exploratory: boolean;
+  metrics?: Record<string, number | null>;
+  threshold: string;
+  evidence_ids: string[];
+  match_ids: string[];
+  caveats?: string[];
+}
+
+export interface WeaknessReport {
+  report_id: string;
+  team_id: string;
+  team_name: string;
+  source_type: string;
+  synthetic: boolean;
+  dataset_fingerprint: string;
+  analytics_version: string;
+  weakness_version?: string;
+  findings: WeaknessFinding[];
+  not_computable: string[];
+  evidence: Record<string, EvidenceItem>;
+  notices: string[];
+}

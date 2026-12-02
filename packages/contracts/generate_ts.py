@@ -28,6 +28,7 @@ from analytics import schemas  # noqa: E402
 from analytics.briefing import model as briefing_model  # noqa: E402
 from analytics.analyst import claims as analyst_claims  # noqa: E402
 from analytics.rosterfit import fit as rosterfit_model  # noqa: E402
+from analytics.weakness import model as weakness_model  # noqa: E402
 from apps.api import main as api_main  # noqa: E402
 
 OUT = Path(__file__).resolve().parent / "src" / "index.ts"
@@ -80,6 +81,8 @@ RESPONSE_MODELS = [
     rosterfit_model.PoolEntry,
     rosterfit_model.ChampionFit,
     rosterfit_model.ChampionFitComponent,
+    weakness_model.WeaknessFinding,
+    weakness_model.WeaknessReport,
 ]
 
 NAME_OVERRIDES = {
