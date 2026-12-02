@@ -1,0 +1,91 @@
+"""Generate apps/web/public/data/web-bundle.json from the analytics engine.
+
+The web UI calls the live API for everything apps/api/openapi.json exposes.
+Views the API does not cover yet (team radar metrics, macro tendencies,
+match-level evidence drill-down) read this bundle, which is computed by the
+real analytics engine (analytics.metrics / fingerprint / macro) over the
+bundled dataset - never hand-written numbers.
+
+Run from the repo root:
+    python3 apps/web/scripts/generate_web_bundle.py
+"""
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT))
+
+from analytics import ANALYTICS_VERSION  # noqa: E402
+from analytics.metrics.compute import compute_team_metrics  # noqa: E402
+from analytics.metrics.definitions import METRICS_VERSION  # noqa: E402
+from analytics.fingerprint.fingerprint import FINGERPRINT_VERSION, build_fingerprint  # noqa: E402
+from analytics.macro.tendencies import MACRO_VERSION, macro_tendencies  # noqa: E402
+from analytics.providers.synthetic import SyntheticProvider  # noqa: E402
+from analytics.validation import fingerprint as dataset_fingerprint  # noqa: E402
+
+OUT = ROOT / "apps" / "web" / "public" / "data" / "web-bundle.json"
+
+
+def main() -> None:
+    ds = SyntheticProvider().load()
+    fp = dataset_fingerprint(ds)
+
+    matches: dict[str, dict] = {}
+    for m in ds.matches:
+        matches[m.match_id] = {"match": json.loads(m.model_dump_json()),
+                               "drafts": [], "objectives": [], "golds": [], "stats": []}
+    for d in ds.drafts:
+        if d.match_id in matches:
+            matches[d.match_id]["drafts"].append(json.loads(d.model_dump_json()))
+    for o in ds.objectives:
+        if o.match_id in matches:
+            matches[o.match_id]["objectives"].append(json.loads(o.model_dump_json()))
+    for g in ds.golds:
+        if g.match_id in matches:
+            matches[g.match_id]["golds"].append(json.loads(g.model_dump_json()))
+    for s in ds.stats:
+        if s.match_id in matches:
+            matches[s.match_id]["stats"].append(json.loads(s.model_dump_json()))
+    for v in matches.values():
+        v["drafts"].sort(key=lambda d: d["order"])
+        v["objectives"].sort(key=lambda o: o["t_s"])
+        v["golds"].sort(key=lambda g: g["t_s"])
+
+    bundle = {
+        "meta": {
+            "label": "SYNTHETIC",
+            "source_type": ds.source_type.value,
+            "dataset_fingerprint": fp,
+            "analytics_version": ANALYTICS_VERSION,
+            "metrics_version": METRICS_VERSION,
+            "fingerprint_version": FINGERPRINT_VERSION,
+            "macro_version": MACRO_VERSION,
+            "generator": "apps/web/scripts/generate_web_bundle.py",
+            "notice": "All values computed by the analytics engine over the bundled SYNTHETIC "
+                      "demonstration dataset. Fictional teams and champions; not real results.",
+        },
+        "teams": [json.loads(t.model_dump_json()) for t in ds.teams],
+        "players": [json.loads(p.model_dump_json()) for p in ds.players],
+        "champions": [json.loads(c.model_dump_json()) for c in ds.champions],
+        "patches": [json.loads(p.model_dump_json()) for p in ds.patches],
+        "series": [json.loads(s.model_dump_json()) for s in ds.series],
+        "team_metrics": {t.team_id: [json.loads(r.model_dump_json())
+                                     for r in compute_team_metrics(ds, t.team_id)]
+                         for t in ds.teams},
+        "fingerprints": {t.team_id: json.loads(build_fingerprint(ds, t.team_id).model_dump_json())
+                         for t in ds.teams},
+        "macro": {t.team_id: json.loads(macro_tendencies(ds, t.team_id).model_dump_json())
+                  for t in ds.teams},
+        "matches": matches,
+    }
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    OUT.write_text(json.dumps(bundle, separators=(",", ":")))
+    print(f"wrote {OUT} ({OUT.stat().st_size} bytes), fingerprint {fp[:16]}, "
+          f"{len(matches)} matches, {len(ds.teams)} teams")
+
+
+if __name__ == "__main__":
+    main()

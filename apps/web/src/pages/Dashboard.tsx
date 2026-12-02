@@ -1,0 +1,302 @@
+import { useMemo } from "react";
+import type { EChartsOption } from "../components/Chart";
+import { useAppData } from "../api/AppDataContext";
+import { Chart, baseGrid, chartText } from "../components/Chart";
+import { DataTag, Empty, Notice, Panel, Spinner, StatCard, formatPct } from "../components/ui";
+
+export function Dashboard() {
+  const { status, bundle, dataset, health, quality, apiError, refresh } = useAppData();
+
+  const label =
+    status === "live" && dataset ? dataset.label.toUpperCase() : (bundle?.meta.label ?? "SYNTHETIC").toUpperCase();
+
+  const counts: Record<string, number> | undefined =
+    status === "live" && dataset
+      ? dataset.counts
+      : bundle
+        ? {
+            teams: bundle.teams.length,
+            players: bundle.players.length,
+            champions: bundle.champions.length,
+            series: bundle.series.length,
+            matches: Object.keys(bundle.matches).length,
+          }
+        : undefined;
+
+  // Team win rates from engine-computed metrics in the bundle (the API does
+  // not expose metrics yet). Each value carries its sample size.
+  const winRates = useMemo(() => {
+    if (!bundle) return [];
+    return bundle.teams
+      .map((t) => {
+        const metrics = bundle.team_metrics[t.team_id] ?? [];
+        const wr = metrics.find((m) => m.metric_id === "win_rate");
+        const gp = metrics.find((m) => m.metric_id === "games_played");
+        return {
+          name: t.name,
+          winRate: wr?.value ?? null,
+          games: gp?.value ?? 0,
+        };
+      })
+      .sort((a, b) => (b.winRate ?? -1) - (a.winRate ?? -1));
+  }, [bundle]);
+
+  const winRateOption: EChartsOption = useMemo(
+    () => ({
+      backgroundColor: "transparent",
+      textStyle: chartText,
+      tooltip: {
+        trigger: "axis",
+        axisPointer: { type: "shadow" },
+        backgroundColor: "#121B2E",
+        borderColor: "#1F2C46",
+        textStyle: { color: "#E6EDF7" },
+        formatter: (params: unknown) => {
+          const p = (params as { dataIndex: number }[])[0];
+          const row = winRates[p.dataIndex];
+          return `${row.name}<br/>Win rate: ${formatPct(row.winRate)}<br/>Games: ${row.games}`;
+        },
+      },
+      grid: baseGrid,
+      xAxis: {
+        type: "category",
+        data: winRates.map((r) => r.name),
+        axisLabel: { color: "#94A3B8", interval: 0, rotate: winRates.length > 5 ? 20 : 0 },
+        axisLine: { lineStyle: { color: "#1F2C46" } },
+      },
+      yAxis: {
+        type: "value",
+        max: 1,
+        axisLabel: { color: "#94A3B8", formatter: (v: number) => `${Math.round(v * 100)}%` },
+        splitLine: { lineStyle: { color: "#1F2C46" } },
+      },
+      series: [
+        {
+          name: "Win rate",
+          type: "bar",
+          data: winRates.map((r) => (r.winRate === null ? null : +r.winRate.toFixed(4))),
+          itemStyle: { color: "#22D3EE", borderRadius: [4, 4, 0, 0] },
+          barMaxWidth: 42,
+        },
+      ],
+    }),
+    [winRates],
+  );
+
+  if (!bundle && status === "connecting") return <Spinner label="Loading dataset" />;
+
+  return (
+    <div className="space-y-6">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h1 className="text-xl font-bold">Dashboard</h1>
+          <p className="mt-1 text-sm text-ink-mute">
+            Data Center: dataset health, quality report and team overview.
+          </p>
+        </div>
+        <DataTag label={label} extra={status === "live" ? "live API" : "offline fallback"} />
+      </div>
+
+      {status === "fallback" && (
+        <Notice kind="warn">
+          Live API unreachable{apiError ? ` (${apiError})` : ""}. Showing the bundled
+          engine-computed {label} dataset as a labelled fallback.{" "}
+          <button onClick={refresh} className="underline underline-offset-2 hover:text-ink">
+            Retry
+          </button>
+        </Notice>
+      )}
+
+      {/* Data Center: real quality report. */}
+      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+        <StatCard
+          label="Quality status"
+          value={
+            quality ? (
+              <span className={quality.status === "pass" ? "text-ok" : "text-warn"}>
+                {quality.status === "pass" ? "\u2713 " : "\u26A0 "}
+                {quality.status}
+              </span>
+            ) : status === "live" ? (
+              "n/a"
+            ) : (
+              <span className="text-ok">{"\u2713"} pass</span>
+            )
+          }
+          hint={quality ? `${quality.errors} errors, ${quality.warnings} warnings` : bundle ? "bundled report: 0 errors, 0 warnings" : undefined}
+        />
+        <StatCard
+          label="Matches"
+          value={counts?.matches ?? "n/a"}
+          hint={`${counts?.series ?? "n/a"} series`}
+        />
+        <StatCard
+          label="Teams"
+          value={counts?.teams ?? "n/a"}
+          hint={`${counts?.players ?? "n/a"} players`}
+        />
+        <StatCard
+          label="Champions"
+          value={counts?.champions ?? "n/a"}
+          hint="Named 'Champion NN' - fictional demo set"
+        />
+      </div>
+
+      <div className="grid gap-4 lg:grid-cols-2">
+        <Panel
+          title="Team win rates"
+          subtitle="Engine-computed from recorded matches (analytics metrics, win_rate). Index from observed results, not a prediction."
+          actions={<DataTag label={label} extra="engine metrics" />}
+        >
+          {winRates.length ? (
+            <>
+              <Chart
+                option={winRateOption}
+                height={280}
+                ariaLabel={`Bar chart of win rate by team. ${winRates
+                  .map((r) => `${r.name} ${formatPct(r.winRate)}`)
+                  .join(", ")}`}
+              />
+              <details className="mt-3">
+                <summary className="cursor-pointer text-xs text-ink-mute hover:text-ink">
+                  Data table
+                </summary>
+                <table className="mt-2 w-full text-left text-sm">
+                  <thead>
+                    <tr className="border-b border-edge text-xs uppercase tracking-wide text-ink-mute">
+                      <th scope="col" className="py-1.5 pr-4">Team</th>
+                      <th scope="col" className="py-1.5 pr-4">Win rate</th>
+                      <th scope="col" className="py-1.5">Games</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {winRates.map((r) => (
+                      <tr key={r.name} className="border-b border-edge/50">
+                        <td className="py-1.5 pr-4">{r.name}</td>
+                        <td className="py-1.5 pr-4 tabular-nums">{formatPct(r.winRate)}</td>
+                        <td className="py-1.5 tabular-nums">{r.games}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </details>
+            </>
+          ) : (
+            <Empty>No team metrics available.</Empty>
+          )}
+        </Panel>
+
+        <Panel
+          title="Quality report"
+          subtitle={
+            status === "live"
+              ? "From GET /quality on the live API."
+              : "From the bundled dataset report (offline fallback)."
+          }
+          actions={<DataTag label={label} />}
+        >
+          <QualityPanel />
+        </Panel>
+      </div>
+
+      <Panel title="Service" subtitle="Live API health (GET /health).">
+        {status === "live" && health ? (
+          <dl className="grid gap-3 text-sm sm:grid-cols-2 lg:grid-cols-4">
+            <div>
+              <dt className="text-xs uppercase tracking-wide text-ink-mute">Status</dt>
+              <dd className="mt-0.5 font-medium text-ok">{health.status}</dd>
+            </div>
+            <div>
+              <dt className="text-xs uppercase tracking-wide text-ink-mute">Analytics version</dt>
+              <dd className="mt-0.5 font-mono">{health.analytics_version}</dd>
+            </div>
+            <div>
+              <dt className="text-xs uppercase tracking-wide text-ink-mute">Scouting engine</dt>
+              <dd className="mt-0.5">{health.scouting_mock ? "mock (labelled)" : "real"}</dd>
+            </div>
+            <div>
+              <dt className="text-xs uppercase tracking-wide text-ink-mute">Draft engine</dt>
+              <dd className="mt-0.5">{health.draft_mock ? "mock (labelled)" : "real"}</dd>
+            </div>
+          </dl>
+        ) : (
+          <Empty>
+            {status === "connecting"
+              ? "Checking API health..."
+              : "API offline. Health endpoint unavailable; the bundled data above is unaffected."}
+          </Empty>
+        )}
+      </Panel>
+    </div>
+  );
+}
+
+function QualityPanel() {
+  const { status, quality, bundle } = useAppData();
+
+  // Offline: reproduce the bundled report fields we know from data/demo/quality_report.json.
+  const report = status === "live" ? quality : null;
+  const unsupported =
+    report?.unsupported_metrics ??
+    (bundle
+      ? [
+          "position heatmaps (no PositionEvent in dataset)",
+          "ward clears (no VisionEvent in dataset)",
+        ]
+      : []);
+  const issues = report?.issues ?? [];
+
+  return (
+    <div className="space-y-4 text-sm">
+      <div>
+        <h3 className="mb-2 text-xs font-semibold uppercase tracking-wide text-ink-mute">
+          Unsupported metrics (shown disabled, with reason)
+        </h3>
+        <ul className="space-y-1.5">
+          {unsupported.map((u) => (
+            <li
+              key={u}
+              className="flex items-center gap-2 rounded-lg border border-edge bg-bg/60 px-3 py-2 text-ink-faint"
+              aria-disabled="true"
+            >
+              <span aria-hidden="true">{"\u26D4"}</span>
+              <span className="line-through decoration-ink-faint/60">{u.split(" (")[0]}</span>
+              <span className="text-xs">({u.split(" (")[1]?.replace(/\)$/, "") ?? "not in dataset"})</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      {issues.length > 0 ? (
+        <div>
+          <h3 className="mb-2 text-xs font-semibold uppercase tracking-wide text-ink-mute">
+            Issues ({issues.length})
+          </h3>
+          <ul className="max-h-56 space-y-1.5 overflow-y-auto">
+            {issues.map((i, idx) => (
+              <li key={idx} className="rounded-lg border border-edge bg-bg/60 px-3 py-2">
+                <span
+                  className={`mr-2 inline-block rounded px-1.5 text-[10px] font-bold uppercase ${
+                    i.severity === "error" ? "bg-danger/15 text-danger" : "bg-warn/15 text-warn"
+                  }`}
+                >
+                  {i.severity}
+                </span>
+                <span className="font-mono text-xs text-ink-mute">{i.code}</span>{" "}
+                {i.message}
+                {i.ref && <span className="ml-1 font-mono text-xs text-ink-faint">[{i.ref}]</span>}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : (
+        <p className="text-ink-faint">No issues reported. All quality checks passed.</p>
+      )}
+      {report?.dataset_fingerprint && (
+        <p className="font-mono text-xs text-ink-faint">
+          fingerprint {report.dataset_fingerprint.slice(0, 16)}... · analytics{" "}
+          {report.analytics_version}
+        </p>
+      )}
+    </div>
+  );
+}

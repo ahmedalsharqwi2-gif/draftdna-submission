@@ -1,0 +1,466 @@
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { useAppData } from "../api/AppDataContext";
+import { ApiError, endpoints } from "../api/client";
+import type { CoachDecision, DraftRecommendation, DraftSession } from "@draftdna/contracts";
+import { DataTag, Empty, Notice, Panel, Spinner, btnGhost, btnPrimary } from "../components/ui";
+
+const DECISION_LABELS = { accepted: "Accept", rejected: "Reject", modified: "Modify" } as const;
+
+function scorePct(score: number): number {
+  return Math.min(100, Math.max(0, score > 1 ? score : score * 100));
+}
+
+/**
+ * Draft Lab. Uses the live draft API (POST/PUT /draft/sessions, GET
+ * recommendations, POST/GET decisions). When the API is offline the session
+ * is local and recommendations come from a client-side mock that mirrors the
+ * API's labelled mock adapter - always flagged as MOCK, never as analysis.
+ */
+export function DraftLab() {
+  const { status, bundle } = useAppData();
+  const live = status === "live";
+  const label = (bundle?.meta.label ?? "SYNTHETIC").toUpperCase();
+
+  const series = bundle?.series ?? [];
+  const champions = useMemo(
+    () => [...(bundle?.champions ?? [])].sort((a, b) => a.name.localeCompare(b.name)),
+    [bundle],
+  );
+  const teamName = useCallback(
+    (id: string) => bundle?.teams.find((t) => t.team_id === id)?.name ?? id,
+    [bundle],
+  );
+
+  const [seriesId, setSeriesId] = useState("");
+  const [fearless, setFearless] = useState(true);
+  const [session, setSession] = useState<DraftSession | null>(null);
+  const [localOnly, setLocalOnly] = useState(false);
+  const [used, setUsed] = useState<string[]>([]);
+  const [action, setAction] = useState<"pick" | "ban">("pick");
+  const [k, setK] = useState(5);
+  const [recs, setRecs] = useState<DraftRecommendation[] | null>(null);
+  const [decisions, setDecisions] = useState<CoachDecision[]>([]);
+  const [rationale, setRationale] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [search, setSearch] = useState("");
+
+  const selectedSeries = series.find((s) => s.series_id === (seriesId || series[0]?.series_id));
+
+  async function createSession() {
+    if (!selectedSeries) return;
+    setBusy(true);
+    setError(null);
+    setRecs(null);
+    setDecisions([]);
+    setUsed([]);
+    try {
+      if (live) {
+        const s = await endpoints.createSession(selectedSeries.series_id, fearless);
+        setSession(s);
+        setLocalOnly(false);
+      } else {
+        throw new ApiError("offline");
+      }
+    } catch {
+      // Labelled offline fallback: local session, mock recommender below.
+      setSession({
+        session_id: `local-${Math.random().toString(36).slice(2, 10)}`,
+        series_id: selectedSeries.series_id,
+        fearless,
+        used_champions: [],
+      });
+      setLocalOnly(true);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  function toggleChampion(cid: string) {
+    setUsed((u) => (u.includes(cid) ? u.filter((c) => c !== cid) : [...u, cid]));
+  }
+
+  async function saveUsed() {
+    if (!session) return;
+    setBusy(true);
+    setError(null);
+    try {
+      if (!localOnly) {
+        const s = await endpoints.updateSession(session.session_id, used);
+        setSession(s);
+      } else {
+        setSession({ ...session, used_champions: used });
+      }
+      await loadRecs(session.session_id, localOnly, used);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : String(e));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  const loadRecs = useCallback(
+    async (sid: string, isLocal: boolean, usedList: string[]) => {
+      if (isLocal) {
+        // Mirror of apps/api/adapters.py::_mock_recommend, clearly labelled.
+        const out: DraftRecommendation[] = [];
+        for (const c of champions) {
+          if (fearless && usedList.includes(c.champion_id)) continue;
+          out.push({
+            session_id: sid,
+            champion_id: c.champion_id,
+            action,
+            score: +(1 / (1 + out.length)).toFixed(3),
+            evidence_ids: [],
+            caveats: ["MOCK recommendation (offline fallback): draft engine unreachable; not real analysis"],
+            is_heuristic_not_probability: true,
+          });
+          if (out.length >= k) break;
+        }
+        setRecs(out);
+        return;
+      }
+      const r = await endpoints.recommendations(sid, action, k);
+      setRecs(r);
+    },
+    [action, champions, fearless, k],
+  );
+
+  useEffect(() => {
+    if (!session) return;
+    setRecs(null);
+    loadRecs(session.session_id, localOnly, session.used_champions ?? used).catch((e) =>
+      setError(e instanceof Error ? e.message : String(e)),
+    );
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [action, k]);
+
+  async function record(decision: "accepted" | "rejected" | "modified", rec?: DraftRecommendation) {
+    if (!session || !rationale.trim()) {
+      setError("Add a short rationale before recording a decision.");
+      return;
+    }
+    setBusy(true);
+    setError(null);
+    try {
+      const body = {
+        decision,
+        rationale: rationale.trim(),
+        recommendation_ref: rec ? `${rec.action}:${rec.champion_id}` : null,
+      };
+      if (!localOnly) {
+        await endpoints.recordDecision(session.session_id, body);
+        const ds = await endpoints.decisions(session.session_id);
+        setDecisions(ds);
+      } else {
+        setDecisions((d) => [
+          ...d,
+          {
+            decision_id: `local-${d.length + 1}`,
+            session_id: session.session_id,
+            ...body,
+          },
+        ]);
+      }
+      setRationale("");
+    } catch (e) {
+      setError(e instanceof Error ? e.message : String(e));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  const filteredChampions = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    if (!q) return champions;
+    return champions.filter(
+      (c) =>
+        c.name.toLowerCase().includes(q) ||
+        c.champion_id.toLowerCase().includes(q) ||
+        c.roles.some((r) => r.includes(q)) ||
+        c.tags.some((t) => t.includes(q)),
+    );
+  }, [champions, search]);
+
+  if (!bundle) return <Spinner label="Loading engine data" />;
+
+  return (
+    <div className="space-y-6">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h1 className="text-xl font-bold">Draft Lab</h1>
+          <p className="mt-1 text-sm text-ink-mute">
+            Fearless draft planning with evidence-linked recommendations. Heuristics, not
+            probabilities.
+          </p>
+        </div>
+        <DataTag label={label} extra={live ? "live API" : "offline fallback"} />
+      </div>
+
+      {!live && (
+        <Notice kind="warn">
+          API offline. Sessions are local and recommendations are a labelled MOCK fallback (the
+          same placeholder logic the API ships), not draft analysis.
+        </Notice>
+      )}
+      {error && <Notice kind="danger">{error}</Notice>}
+
+      <Panel title="1 · Session" subtitle="Pick a series and ruleset, then create a draft session.">
+        <div className="flex flex-wrap items-end gap-4">
+          <div>
+            <label htmlFor="series-select" className="mb-1 block text-xs font-medium uppercase tracking-wide text-ink-mute">
+              Series
+            </label>
+            <select
+              id="series-select"
+              value={seriesId || series[0]?.series_id || ""}
+              onChange={(e) => setSeriesId(e.target.value)}
+              className="rounded-lg border border-edge bg-bg px-3 py-1.5 text-sm"
+            >
+              {series.map((s) => (
+                <option key={s.series_id} value={s.series_id}>
+                  {s.series_id}: {teamName(s.team_a_id)} vs {teamName(s.team_b_id)} (Bo
+                  {s.best_of}
+                  {s.fearless ? ", fearless" : ""})
+                </option>
+              ))}
+            </select>
+          </div>
+          <label className="flex items-center gap-2 text-sm">
+            <input
+              type="checkbox"
+              checked={fearless}
+              onChange={(e) => setFearless(e.target.checked)}
+              className="h-4 w-4 rounded border-edge bg-bg accent-cyan"
+            />
+            Fearless ruleset (used champions locked for the series)
+          </label>
+          <button onClick={createSession} disabled={busy || !selectedSeries} className={btnPrimary}>
+            {session ? "Restart session" : "Create session"}
+          </button>
+          {session && (
+            <p className="text-sm text-ink-mute" role="status">
+              Session <span className="font-mono text-cyan-dim">{session.session_id}</span>
+              {localOnly && (
+                <span className="ml-2 rounded border border-warn/50 bg-warn/10 px-1.5 py-0.5 text-[10px] font-bold uppercase text-warn">
+                  local mock
+                </span>
+              )}
+            </p>
+          )}
+        </div>
+      </Panel>
+
+      {session && (
+        <>
+          <Panel
+            title="2 · Used champions"
+            subtitle={
+              session.fearless
+                ? "Champions already picked this series - locked out by Fearless rules."
+                : "Champions already picked or banned in this draft."
+            }
+          >
+            <div className="mb-3 flex flex-wrap items-center gap-3">
+              <label htmlFor="champ-search" className="sr-only">
+                Search champions
+              </label>
+              <input
+                id="champ-search"
+                type="search"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                placeholder="Search by name, role or tag"
+                className="w-64 rounded-lg border border-edge bg-bg px-3 py-1.5 text-sm placeholder:text-ink-faint"
+              />
+              <span className="text-sm text-ink-mute" role="status">
+                {used.length} used
+              </span>
+              <button onClick={saveUsed} disabled={busy} className={btnGhost}>
+                Save used champions
+              </button>
+            </div>
+            <div className="grid max-h-64 grid-cols-2 gap-1.5 overflow-y-auto sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
+              {filteredChampions.map((c) => {
+                const isUsed = used.includes(c.champion_id);
+                return (
+                  <button
+                    key={c.champion_id}
+                    onClick={() => toggleChampion(c.champion_id)}
+                    aria-pressed={isUsed}
+                    title={`${c.name} · ${c.roles.join(", ")} · ${c.tags.join(", ")}`}
+                    className={`rounded-lg border px-2 py-1.5 text-left text-xs transition-colors ${
+                      isUsed
+                        ? "border-violet/60 bg-violet/15 text-violet-dim"
+                        : "border-edge bg-bg/60 text-ink-mute hover:border-cyan/50 hover:text-ink"
+                    }`}
+                  >
+                    <span className="block font-medium">{c.name}</span>
+                    <span className="text-[10px] uppercase tracking-wide opacity-70">
+                      {c.roles.join("/")}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </Panel>
+
+          <Panel
+            title="3 · Recommendations"
+            subtitle="Every recommendation is a heuristic index with caveats and evidence links - never a win probability."
+            actions={
+              <div className="flex items-center gap-2">
+                <div role="group" aria-label="Recommendation action" className="flex rounded-lg border border-edge">
+                  {(["pick", "ban"] as const).map((a) => (
+                    <button
+                      key={a}
+                      onClick={() => setAction(a)}
+                      aria-pressed={action === a}
+                      className={`px-3 py-1 text-sm capitalize ${
+                        action === a ? "bg-cyan/15 text-cyan-dim" : "text-ink-mute hover:text-ink"
+                      }`}
+                    >
+                      {a}
+                    </button>
+                  ))}
+                </div>
+                <label className="flex items-center gap-1.5 text-xs text-ink-mute">
+                  top
+                  <input
+                    type="number"
+                    min={1}
+                    max={20}
+                    value={k}
+                    onChange={(e) => setK(Math.min(20, Math.max(1, +e.target.value || 1)))}
+                    className="w-14 rounded-lg border border-edge bg-bg px-2 py-1 text-sm"
+                    aria-label="Number of recommendations"
+                  />
+                </label>
+              </div>
+            }
+          >
+            {recs === null ? (
+              <Spinner label="Scoring champions" />
+            ) : recs.length === 0 ? (
+              <Empty>No available champions under this ruleset.</Empty>
+            ) : (
+              <ol className="space-y-2">
+                {recs.map((r, i) => {
+                  const champ = champions.find((c) => c.champion_id === r.champion_id);
+                  return (
+                    <li
+                      key={`${r.champion_id}-${i}`}
+                      className="rounded-lg border border-edge bg-bg/60 px-3 py-2"
+                    >
+                      <div className="flex flex-wrap items-center gap-3">
+                        <span className="w-6 text-center font-mono text-sm text-ink-faint">
+                          {i + 1}
+                        </span>
+                        <div className="min-w-32">
+                          <p className="font-medium">{champ?.name ?? r.champion_id}</p>
+                          <p className="text-[10px] uppercase tracking-wide text-ink-faint">
+                            {champ?.roles.join("/")}
+                          </p>
+                        </div>
+                        <div className="flex-1">
+                          {/* Engine scores on a 0-100 scale; the labelled mock uses 0-1. */}
+                          <div
+                            className="h-2 rounded-full bg-edge"
+                            role="meter"
+                            aria-valuemin={0}
+                            aria-valuemax={100}
+                            aria-valuenow={scorePct(r.score)}
+                            aria-label={`Heuristic score ${r.score.toFixed(2)}`}
+                          >
+                            <div
+                              className="h-2 rounded-full bg-cyan"
+                              style={{ width: `${scorePct(r.score)}%` }}
+                            />
+                          </div>
+                        </div>
+                        <span className="font-mono text-sm tabular-nums text-cyan-dim">
+                          {r.score.toFixed(2)}
+                        </span>
+                        {r.is_heuristic_not_probability !== false && (
+                          <span className="rounded border border-violet/50 bg-violet/10 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-violet-dim">
+                            heuristic, not probability
+                          </span>
+                        )}
+                        <div className="flex gap-1">
+                          {(["accepted", "rejected", "modified"] as const).map((d) => (
+                            <button
+                              key={d}
+                              onClick={() => record(d, r)}
+                              disabled={busy}
+                              className={`${btnGhost} px-2 py-1 text-xs`}
+                            >
+                              {DECISION_LABELS[d]}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                      {r.caveats && r.caveats.length > 0 && (
+                        <ul className="ml-9 mt-1.5 list-disc space-y-0.5 pl-4 text-xs text-warn">
+                          {r.caveats.map((c, ci) => (
+                            <li key={ci}>{c}</li>
+                          ))}
+                        </ul>
+                      )}
+                      {r.evidence_ids.length > 0 && (
+                        <p className="ml-9 mt-1 text-xs text-ink-faint">
+                          evidence: {r.evidence_ids.slice(0, 3).join(", ")}
+                          {r.evidence_ids.length > 3 && ` +${r.evidence_ids.length - 3} more`}
+                        </p>
+                      )}
+                    </li>
+                  );
+                })}
+              </ol>
+            )}
+            <div className="mt-4">
+              <label htmlFor="rationale" className="mb-1 block text-xs font-medium uppercase tracking-wide text-ink-mute">
+                Coach rationale (required to record a decision)
+              </label>
+              <textarea
+                id="rationale"
+                value={rationale}
+                onChange={(e) => setRationale(e.target.value)}
+                rows={2}
+                placeholder="Why this call? Recorded with the decision."
+                className="w-full rounded-lg border border-edge bg-bg px-3 py-2 text-sm placeholder:text-ink-faint"
+              />
+            </div>
+          </Panel>
+
+          <Panel title="4 · Decision log" subtitle="Coach decisions recorded against this session.">
+            {decisions.length === 0 ? (
+              <Empty>No decisions recorded yet.</Empty>
+            ) : (
+              <ul className="space-y-2">
+                {decisions.map((d) => (
+                  <li key={d.decision_id} className="rounded-lg border border-edge bg-bg/60 px-3 py-2 text-sm">
+                    <span
+                      className={`mr-2 inline-block rounded px-1.5 py-0.5 text-[10px] font-bold uppercase ${
+                        d.decision === "accepted"
+                          ? "bg-ok/15 text-ok"
+                          : d.decision === "rejected"
+                            ? "bg-danger/15 text-danger"
+                            : "bg-warn/15 text-warn"
+                      }`}
+                    >
+                      {d.decision}
+                    </span>
+                    {d.recommendation_ref && (
+                      <span className="mr-2 font-mono text-xs text-cyan-dim">{d.recommendation_ref}</span>
+                    )}
+                    {d.rationale}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </Panel>
+        </>
+      )}
+    </div>
+  );
+}

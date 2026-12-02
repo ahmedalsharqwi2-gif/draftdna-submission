@@ -1,0 +1,104 @@
+import { NavLink, Outlet } from "react-router-dom";
+import { DataSourceBadge } from "./DataSourceBadge";
+import { useAppData } from "../api/AppDataContext";
+
+const NAV = [
+  { to: "/", label: "Dashboard", end: true },
+  { to: "/radar", label: "Team Radar", end: false },
+  { to: "/draft", label: "Draft Lab", end: false },
+  { to: "/evidence", label: "Evidence", end: false },
+];
+
+export function Layout() {
+  const { dataset, bundle, quality, health, status } = useAppData();
+  const fp =
+    status === "live" && dataset
+      ? dataset.fingerprint
+      : bundle?.meta.dataset_fingerprint ?? "";
+  const version =
+    status === "live" && health
+      ? health.analytics_version
+      : bundle?.meta.analytics_version ?? "";
+  const qStatus =
+    status === "live" ? quality?.status : undefined;
+
+  return (
+    <div className="flex min-h-full flex-col">
+      <a href="#main" className="skip-link">
+        Skip to main content
+      </a>
+      <header className="sticky top-0 z-40 border-b border-edge bg-bg/95 backdrop-blur">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-3">
+          <div className="flex items-center gap-2.5">
+            <span
+              aria-hidden="true"
+              className="flex h-8 w-8 items-center justify-center rounded-lg border border-cyan/50 bg-cyan/10 text-cyan"
+            >
+              {/* Original double-helix glyph, no third-party marks. */}
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+                <path d="M7 3c0 6 10 6 10 12M17 3c0 6-10 6-10 12" />
+                <path d="M8 6h8M8 12h8M8 18h8" strokeWidth="1.4" />
+              </svg>
+            </span>
+            <div>
+              <p className="text-sm font-bold leading-tight tracking-wide">DraftDNA</p>
+              <p className="text-[10px] leading-tight text-ink-faint">
+                Read the opponent. Rewrite the game.
+              </p>
+            </div>
+          </div>
+          <nav aria-label="Primary" className="order-3 -mx-1 w-full sm:order-none sm:w-auto">
+            <ul className="flex gap-1">
+              {NAV.map((n) => (
+                <li key={n.to}>
+                  <NavLink
+                    to={n.to}
+                    end={n.end}
+                    className={({ isActive }) =>
+                      `rounded-md px-3 py-1.5 text-sm font-medium transition-colors ${
+                        isActive
+                          ? "bg-cyan/15 text-cyan-dim"
+                          : "text-ink-mute hover:bg-panel hover:text-ink"
+                      }`
+                    }
+                  >
+                    {n.label}
+                  </NavLink>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <div className="ml-auto flex flex-wrap items-center gap-3 text-xs text-ink-mute">
+            {qStatus && (
+              <span
+                className={`inline-flex items-center gap-1 rounded border px-1.5 py-0.5 font-semibold uppercase tracking-wider ${
+                  qStatus === "pass"
+                    ? "border-ok/50 bg-ok/10 text-ok"
+                    : "border-warn/50 bg-warn/10 text-warn"
+                }`}
+              >
+                quality: {qStatus}
+              </span>
+            )}
+            {fp && (
+              <span className="font-mono" title="Dataset fingerprint (SHA-256)">
+                fp {fp.slice(0, 8)}
+              </span>
+            )}
+            {version && <span title="Analytics version">v{version}</span>}
+            <DataSourceBadge />
+          </div>
+        </div>
+      </header>
+      <main id="main" className="mx-auto w-full max-w-7xl flex-1 px-4 py-6">
+        <Outlet />
+      </main>
+      <footer className="border-t border-edge py-4">
+        <p className="mx-auto max-w-7xl px-4 text-xs text-ink-faint">
+          DraftDNA is an independent hackathon project. Not affiliated with or endorsed by
+          Cloud9, JetBrains or Riot Games. Recommendations are heuristics, not probabilities.
+        </p>
+      </footer>
+    </div>
+  );
+}

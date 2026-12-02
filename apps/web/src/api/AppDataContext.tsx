@@ -1,0 +1,94 @@
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+  type ReactNode,
+} from "react";
+import type { DatasetInfo, Health, Team } from "@draftdna/contracts";
+import { endpoints, type QualityReport } from "./client";
+import { loadBundle, type WebBundle } from "./bundle";
+
+export type ApiStatus = "connecting" | "live" | "fallback";
+
+export interface AppData {
+  status: ApiStatus;
+  /** Engine-computed bundle (radar metrics, macro, match evidence). Always loaded. */
+  bundle: WebBundle | null;
+  dataset: DatasetInfo | null;
+  health: Health | null;
+  quality: QualityReport | null;
+  teams: Team[] | null;
+  /** Short reason the live API is not in use, when status === "fallback". */
+  apiError: string | null;
+  refresh: () => void;
+}
+
+const Ctx = createContext<AppData | null>(null);
+
+export function AppDataProvider({ children }: { children: ReactNode }) {
+  const [bundle, setBundle] = useState<WebBundle | null>(null);
+  const [dataset, setDataset] = useState<DatasetInfo | null>(null);
+  const [health, setHealth] = useState<Health | null>(null);
+  const [quality, setQuality] = useState<QualityReport | null>(null);
+  const [teams, setTeams] = useState<Team[] | null>(null);
+  const [status, setStatus] = useState<ApiStatus>("connecting");
+  const [apiError, setApiError] = useState<string | null>(null);
+  const [tick, setTick] = useState(0);
+
+  useEffect(() => {
+    const ctrl = new AbortController();
+    loadBundle(ctrl.signal)
+      .then(setBundle)
+      .catch(() => setBundle(null));
+    return () => ctrl.abort();
+  }, []);
+
+  useEffect(() => {
+    let cancelled = false;
+    setStatus("connecting");
+    Promise.all([
+      endpoints.dataset(),
+      endpoints.health(),
+      endpoints.quality(),
+      endpoints.teams(),
+    ])
+      .then(([ds, h, q, t]) => {
+        if (cancelled) return;
+        setDataset(ds);
+        setHealth(h);
+        setQuality(q);
+        setTeams(t);
+        setApiError(null);
+        setStatus("live");
+      })
+      .catch((e: unknown) => {
+        if (cancelled) return;
+        setDataset(null);
+        setHealth(null);
+        setQuality(null);
+        setTeams(null);
+        setApiError(e instanceof Error ? e.message : String(e));
+        setStatus("fallback");
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [tick]);
+
+  const refresh = useCallback(() => setTick((t) => t + 1), []);
+
+  const value = useMemo<AppData>(
+    () => ({ status, bundle, dataset, health, quality, teams, apiError, refresh }),
+    [status, bundle, dataset, health, quality, teams, apiError, refresh],
+  );
+  return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
+}
+
+export function useAppData(): AppData {
+  const v = useContext(Ctx);
+  if (!v) throw new Error("useAppData outside AppDataProvider");
+  return v;
+}
