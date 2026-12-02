@@ -25,7 +25,10 @@ export function DraftLab() {
 
   const series = bundle?.series ?? [];
   const champions = useMemo(
-    () => [...(bundle?.champions ?? [])].sort((a, b) => a.name.localeCompare(b.name)),
+    () =>
+      [...(bundle?.champions ?? [])].sort((a, b) =>
+        a.name.localeCompare(b.name, undefined, { numeric: true }),
+      ),
     [bundle],
   );
   const teamName = useCallback(

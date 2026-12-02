@@ -36,6 +36,23 @@ export function Evidence() {
   const label = (bundle?.meta.label ?? "SYNTHETIC").toUpperCase();
   const matchBundle = matchId && bundle ? bundle.matches[matchId] : undefined;
 
+  // The report carries one evidence id per finding, so the same match can
+  // back several findings and appear many times. Dedupe by match for the
+  // chip list; the heading keeps the full evidence-id count.
+  const evidenceChips = useMemo(() => {
+    if (!report) return [];
+    const seen = new Set<string>();
+    const items: { key: string; mid: string | null; ev: string }[] = [];
+    for (const ev of report.evidence_ids) {
+      const mid = matchIdFromEvidence(ev);
+      const k = mid ?? ev;
+      if (seen.has(k)) continue;
+      seen.add(k);
+      items.push({ key: k, mid, ev });
+    }
+    return items;
+  }, [report]);
+
   useEffect(() => {
     if (!live || !selectedTeam) {
       setReport(null);
@@ -236,15 +253,14 @@ export function Evidence() {
               </ul>
               <div>
                 <h3 className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-ink-mute">
-                  Evidence ids ({report.evidence_ids.length}) - click to open the match
+                  Evidence ids ({report.evidence_ids.length} total, {evidenceChips.length} unique) - click to open the match
                 </h3>
                 <div className="flex max-h-40 flex-wrap gap-1.5 overflow-y-auto">
-                  {report.evidence_ids.map((ev) => {
-                    const mid = matchIdFromEvidence(ev);
+                  {evidenceChips.map(({ key, mid, ev }) => {
                     const known = mid && bundle.matches[mid];
                     return (
                       <button
-                        key={ev}
+                        key={key}
                         onClick={() => jumpToMatch(mid)}
                         disabled={!known}
                         title={ev}
