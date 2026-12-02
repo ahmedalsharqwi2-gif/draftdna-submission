@@ -28,7 +28,7 @@ Evidence base: commit 705b339, 125 tests passed, 1 skipped (pytest -q, 2026-12-0
 | 29 | Open-source license | Implemented (MIT, holder name pending) | LICENSE |
 | 29 | Public repo | Blocked | needs owner approval + GitHub account |
 | 30-31 | Automated tests, analytical validation | Unit-tested | 125 passing |
-| 32 | Security review | Partly | docs/ SECURITY_REVIEW.md from tests stream |
+| 32 | Security review | Partly | tests/SECURITY_REVIEW.md |
 | 33 | Accessibility/performance | Planned | |
 | 36 | AI_SHOWCASE.md | Blocked | needs real JetBrains usage |
 | 37-38 | Video | Planned (Phase 6) | draft script in docs/drafts |
