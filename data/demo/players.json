@@ -1,0 +1,182 @@
+[
+ {
+  "player_id": "TM1-P1",
+  "handle": "Aurora_top",
+  "team_id": "TM1",
+  "primary_role": "top"
+ },
+ {
+  "player_id": "TM1-P2",
+  "handle": "Aurora_jungle",
+  "team_id": "TM1",
+  "primary_role": "jungle"
+ },
+ {
+  "player_id": "TM1-P3",
+  "handle": "Aurora_mid",
+  "team_id": "TM1",
+  "primary_role": "mid"
+ },
+ {
+  "player_id": "TM1-P4",
+  "handle": "Aurora_bot",
+  "team_id": "TM1",
+  "primary_role": "bot"
+ },
+ {
+  "player_id": "TM1-P5",
+  "handle": "Aurora_support",
+  "team_id": "TM1",
+  "primary_role": "support"
+ },
+ {
+  "player_id": "TM2-P1",
+  "handle": "Ironfen_top",
+  "team_id": "TM2",
+  "primary_role": "top"
+ },
+ {
+  "player_id": "TM2-P2",
+  "handle": "Ironfen_jungle",
+  "team_id": "TM2",
+  "primary_role": "jungle"
+ },
+ {
+  "player_id": "TM2-P3",
+  "handle": "Ironfen_mid",
+  "team_id": "TM2",
+  "primary_role": "mid"
+ },
+ {
+  "player_id": "TM2-P4",
+  "handle": "Ironfen_bot",
+  "team_id": "TM2",
+  "primary_role": "bot"
+ },
+ {
+  "player_id": "TM2-P5",
+  "handle": "Ironfen_support",
+  "team_id": "TM2",
+  "primary_role": "support"
+ },
+ {
+  "player_id": "TM3-P1",
+  "handle": "Skyhollow_top",
+  "team_id": "TM3",
+  "primary_role": "top"
+ },
+ {
+  "player_id": "TM3-P2",
+  "handle": "Skyhollow_jungle",
+  "team_id": "TM3",
+  "primary_role": "jungle"
+ },
+ {
+  "player_id": "TM3-P3",
+  "handle": "Skyhollow_mid",
+  "team_id": "TM3",
+  "primary_role": "mid"
+ },
+ {
+  "player_id": "TM3-P4",
+  "handle": "Skyhollow_bot",
+  "team_id": "TM3",
+  "primary_role": "bot"
+ },
+ {
+  "player_id": "TM3-P5",
+  "handle": "Skyhollow_support",
+  "team_id": "TM3",
+  "primary_role": "support"
+ },
+ {
+  "player_id": "TM4-P1",
+  "handle": "Redmarsh_top",
+  "team_id": "TM4",
+  "primary_role": "top"
+ },
+ {
+  "player_id": "TM4-P2",
+  "handle": "Redmarsh_jungle",
+  "team_id": "TM4",
+  "primary_role": "jungle"
+ },
+ {
+  "player_id": "TM4-P3",
+  "handle": "Redmarsh_mid",
+  "team_id": "TM4",
+  "primary_role": "mid"
+ },
+ {
+  "player_id": "TM4-P4",
+  "handle": "Redmarsh_bot",
+  "team_id": "TM4",
+  "primary_role": "bot"
+ },
+ {
+  "player_id": "TM4-P5",
+  "handle": "Redmarsh_support",
+  "team_id": "TM4",
+  "primary_role": "support"
+ },
+ {
+  "player_id": "TM5-P1",
+  "handle": "Tidebreak_top",
+  "team_id": "TM5",
+  "primary_role": "top"
+ },
+ {
+  "player_id": "TM5-P2",
+  "handle": "Tidebreak_jungle",
+  "team_id": "TM5",
+  "primary_role": "jungle"
+ },
+ {
+  "player_id": "TM5-P3",
+  "handle": "Tidebreak_mid",
+  "team_id": "TM5",
+  "primary_role": "mid"
+ },
+ {
+  "player_id": "TM5-P4",
+  "handle": "Tidebreak_bot",
+  "team_id": "TM5",
+  "primary_role": "bot"
+ },
+ {
+  "player_id": "TM5-P5",
+  "handle": "Tidebreak_support",
+  "team_id": "TM5",
+  "primary_role": "support"
+ },
+ {
+  "player_id": "TM6-P1",
+  "handle": "Quillstone_top",
+  "team_id": "TM6",
+  "primary_role": "top"
+ },
+ {
+  "player_id": "TM6-P2",
+  "handle": "Quillstone_jungle",
+  "team_id": "TM6",
+  "primary_role": "jungle"
+ },
+ {
+  "player_id": "TM6-P3",
+  "handle": "Quillstone_mid",
+  "team_id": "TM6",
+  "primary_role": "mid"
+ },
+ {
+  "player_id": "TM6-P4",
+  "handle": "Quillstone_bot",
+  "team_id": "TM6",
+  "primary_role": "bot"
+ },
+ {
+  "player_id": "TM6-P5",
+  "handle": "Quillstone_support",
+  "team_id": "TM6",
+  "primary_role": "support"
+ }
+]

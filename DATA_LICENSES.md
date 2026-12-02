@@ -1,0 +1,9 @@
+# Data licenses
+| Source | Status | Notes |
+|---|---|---|
+| Synthetic generator (analytics/providers/synthetic.py) | Bundled, MIT | Fictional teams, players, champions. Not real results. |
+| GRID official esports data | NOT USED yet | Hackathon Resources page lists "Official Esports Data GRID Hackathon Data Access" as optional. Access terms unverified. Raw GRID data must never be committed or redistributed. |
+| Riot Games API | NOT USED | Riot policy requires the product to be registered and audited on the Developer Portal, to use supported services for ingestion, and to carry the non-endorsement notice. No scraping, no rate-limit bypass. |
+| User-provided files | Supported by design (Phase 2) | User must hold rights. Originals preserved, never redistributed. |
+Source pages read 2026-12-02: https://cloud9.devpost.com/resources , https://cloud9.devpost.com/rules , https://developer.riotgames.com/policies/general
+Riot notice to display when relevant: "DraftDNA isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc."

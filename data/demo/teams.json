@@ -1,0 +1,32 @@
+[
+ {
+  "team_id": "TM1",
+  "name": "Aurora Vale",
+  "is_synthetic": true
+ },
+ {
+  "team_id": "TM2",
+  "name": "Ironfen",
+  "is_synthetic": true
+ },
+ {
+  "team_id": "TM3",
+  "name": "Skyhollow",
+  "is_synthetic": true
+ },
+ {
+  "team_id": "TM4",
+  "name": "Redmarsh",
+  "is_synthetic": true
+ },
+ {
+  "team_id": "TM5",
+  "name": "Tidebreak",
+  "is_synthetic": true
+ },
+ {
+  "team_id": "TM6",
+  "name": "Quillstone",
+  "is_synthetic": true
+ }
+]

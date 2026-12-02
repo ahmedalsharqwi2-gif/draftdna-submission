@@ -1,0 +1,35 @@
+[
+ {
+  "patch": "S1.1",
+  "objectives": [
+   "first_blood",
+   "turret",
+   "dragon",
+   "herald",
+   "baron"
+  ],
+  "released": null
+ },
+ {
+  "patch": "S1.2",
+  "objectives": [
+   "first_blood",
+   "turret",
+   "dragon",
+   "herald",
+   "baron"
+  ],
+  "released": null
+ },
+ {
+  "patch": "S1.3",
+  "objectives": [
+   "first_blood",
+   "turret",
+   "dragon",
+   "void_grubs",
+   "baron"
+  ],
+  "released": null
+ }
+]

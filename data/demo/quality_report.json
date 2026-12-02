@@ -1,0 +1,19 @@
+{
+ "analytics_version": "0.0.1-phase1",
+ "dataset_fingerprint": "84e8d95ca0bfc6ba520dcf148b369bc6ef39ef517d8541c91b9c6e4191ec7dd6",
+ "source_type": "synthetic",
+ "counts": {
+  "matches": 66,
+  "stats": 660,
+  "drafts": 1056,
+  "objectives": 392
+ },
+ "errors": 0,
+ "warnings": 0,
+ "status": "pass",
+ "issues": [],
+ "unsupported_metrics": [
+  "position heatmaps (no PositionEvent in dataset)",
+  "ward clears (no VisionEvent in dataset)"
+ ]
+}
