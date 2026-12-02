@@ -160,3 +160,31 @@ def record_decision(session_id: str, body: DecisionCreate):
 @app.get("/draft/sessions/{session_id}/decisions", response_model=list[CoachDecision])
 def list_decisions(session_id: str):
     return [d for d in DECISIONS if d.session_id == session_id]
+
+
+# ---- briefing and rule-based analyst (no external AI service is called) ----
+from fastapi.responses import HTMLResponse, PlainTextResponse
+from analytics.briefing import build_briefing, to_html, to_markdown, BriefingError
+from analytics.analyst import explainer as _explainer
+
+
+@app.get("/teams/{team_id}/briefing")
+def briefing(team_id: str, opponent_id: Optional[str] = None, format: str = Query("json", pattern="^(json|html|md)$")):
+    try:
+        b = build_briefing(_dataset(), team_id, opponent_id)
+    except BriefingError as e:
+        raise HTTPException(404, str(e))
+    if format == "html":
+        return HTMLResponse(to_html(b))
+    if format == "md":
+        return PlainTextResponse(to_markdown(b), media_type="text/markdown")
+    return b.model_dump(mode="json") if hasattr(b, "model_dump") else b
+
+
+@app.get("/teams/{team_id}/analyst")
+def analyst(team_id: str):
+    if team_id not in {t.team_id for t in _dataset().teams}:
+        raise HTTPException(404, "unknown team")
+    e = _explainer.explain(_dataset(), team_id)
+    out = e.model_dump(mode="json") if hasattr(e, "model_dump") else e
+    return out

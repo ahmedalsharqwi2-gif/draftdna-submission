@@ -46,3 +46,15 @@ def test_ingest_bad_fixtures_reports_not_repairs():
     assert r["label"] == "USER_FILE" and r["errors"] > 0 and r["originals_intact"]
     assert c.get("/dataset").json()["label"] == "USER_FILE"
     c.post("/dataset/synthetic")
+
+
+def test_briefing_and_analyst_endpoints():
+    c.post("/dataset/synthetic")
+    r = c.get("/teams/TM1/briefing")
+    assert r.status_code == 200
+    assert "SYNTHETIC" in c.get("/teams/TM1/briefing?format=md").text.upper()
+    assert c.get("/teams/TM1/briefing?format=html").status_code == 200
+    assert c.get("/teams/NOPE/briefing").status_code == 404
+    a = c.get("/teams/TM1/analyst")
+    assert a.status_code == 200 and a.json()["mode"] == "rule_based" or "rule" in a.json()["mode"].lower()
+    assert c.get("/teams/NOPE/analyst").status_code == 404
