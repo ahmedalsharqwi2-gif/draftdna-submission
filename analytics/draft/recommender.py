@@ -34,7 +34,7 @@ FORM_SHRINK_GAMES = 2        # pseudo-games shrinking win share toward neutral
 
 NOT_A_PROBABILITY_CAVEAT = (
     "Heuristic score on a 0-100 scale; not a win probability and not a "
-    "model output. Components: role fit, recorded results (win share shrunk "
+    "model output. Components: role fit, recorded results of this champion across ALL teams in the dataset (win share shrunk "
     "toward neutral when few games are recorded; ties broken by games played, "
     "then champion id), tag synergy."
 )

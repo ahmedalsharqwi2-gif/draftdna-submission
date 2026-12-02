@@ -28,10 +28,10 @@ Evidence base: see git log, 134 tests passed (pytest -q, 2026-12-02).
 | 28 | Free deployment, judge-accessible demo | Implemented locally, NOT deployed. Static sub-path build verified in headless Chrome with API off: in-browser Pyodide engine (about 4 s, needs jsdelivr CDN), precomputed fallback verified with CDN blocked | apps/web, apps/web/public/engine. No URL exists |
 | 29 | Open-source license | Implemented (MIT, holder name pending) | LICENSE |
 | 29 | Public repo | Blocked | needs owner approval + GitHub account |
-| 30-31 | Automated tests, analytical validation | Unit-tested | 125 passing |
+| 30-31 | Automated tests, analytical validation | Unit-tested | 134 passing (see Evidence base) |
 | 32 | Security review | Partly | tests/SECURITY_REVIEW.md |
 | 33 | Accessibility/performance | Planned | |
 | 36 | AI_SHOWCASE.md | Blocked | needs real JetBrains usage |
-| 37-38 | Video | Planned (Phase 6) | draft script in docs/drafts |
-| 39 | Devpost package | Draft only | docs/drafts, stale vs current code, nothing submitted |
+| 37-38 | Video | Planned (Phase 6) | draft script held outside repo |
+| 39 | Devpost package | Drafts held outside the repo (being re-tagged against current code). Nothing submitted | not in repo |
 | 44 | Audit package | Planned (Phase 5) | |

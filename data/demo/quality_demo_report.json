@@ -1,5 +1,5 @@
 {
- "analytics_version": "0.0.1-phase1",
+ "analytics_version": "0.2.0",
  "dataset_fingerprint": "b97890cd4e06227bc793c0770b8eedb2774dc5dd27ebdc8b34571547906169c9",
  "source_type": "synthetic",
  "counts": {

@@ -43,7 +43,7 @@ def main():
     for f in ["DEPLOY.md", "Dockerfile", "docker-compose.yml"]: put("09_Deployment", ROOT / f)
     (stage / "09_Deployment" / "STATUS.txt").write_text("No deployed demo exists yet. Docker image build has not been verified.\n")
     (stage / "10_Screenshots_Recordings" / "STATUS.txt").write_text("Add real UI screenshots and the recorded video here. None bundled by this script.\n")
-    put("11_Competition_Package", ROOT / "docs/drafts", "drafts"); put("11_Competition_Package", ROOT / "docs/RULES_CHECK.md")
+    put("11_Competition_Package", ROOT / "docs/RULES_CHECK.md")
     put("11_Competition_Package", ROOT / "docs/COMPLETION_MATRIX.md")
     (stage / "12_Known_Limitations" / "LIMITATIONS.md").write_text(
         "- All data is synthetic and fictional. No GRID or Riot data.\n- Heuristic indices are not probabilities.\n- Fingerprint covers 7 of 10 dimensions.\n"

@@ -2,7 +2,7 @@
 /**
  * GENERATED FILE - do not edit by hand.
  * Source of truth: analytics/schemas.py (frozen) and apps/api/main.py DTOs.
- * analytics version: 0.0.1-phase1
+ * analytics version: 0.2.0
  * Regenerate: python3 packages/contracts/generate_ts.py
  *
  * Numeric constraints from the Pydantic models are documented in JSDoc
