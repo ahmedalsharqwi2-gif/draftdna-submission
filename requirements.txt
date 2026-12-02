@@ -1,0 +1,8 @@
+pydantic>=2
+fastapi
+python-multipart
+uvicorn
+httpx
+pytest
+hypothesis
+duckdb
