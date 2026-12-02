@@ -1,0 +1,27 @@
+# DraftDNA local stack. Free, local-only development; see DEPLOY.md.
+services:
+  api:
+    build: .
+    image: draftdna-api:local
+    ports:
+      - "8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  # Web UI lives in apps/web (stream 5). Until that folder lands, this service
+  # stays behind the "web" profile: `docker compose --profile web up`.
+  web:
+    profiles: ["web"]
+    build: ./apps/web
+    image: draftdna-web:local
+    ports:
+      - "3000:3000"
+    environment:
+      # Browser-side base URL for the API (Vite-style name; adjust to the web app).
+      VITE_API_URL: http://localhost:8000
+    depends_on:
+      api:
+        condition: service_healthy
