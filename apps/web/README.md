@@ -84,3 +84,8 @@ declares `build: ./apps/web`. Change it to:
 ```
 
 (compose is outside the UI stream's folder, so the change is left to you.)
+
+## Static build for a sub-path host (e.g. GitHub Pages)
+`npx vite build --base /<repo>/ --outDir <dir>`. Uses HashRouter, relative config.js/favicon, BASE_URL for data/web-bundle.json.
+Verified locally under /draftdna/ with the API offline: pages load with the SYNTHETIC badge and "offline fallback" label.
+LIMITATION: with the API offline, Draft Lab shows a labelled MOCK fallback, not real draft analysis. Judges need either a live API or a precomputed/in-browser engine for the flagship feature.
