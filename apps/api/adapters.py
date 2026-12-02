@@ -24,8 +24,8 @@ def scouting_is_mock() -> bool:
 
 
 def draft_is_mock() -> bool:
-    m = _try("analytics.draft")
-    return not (m and hasattr(m, "DraftEngine"))
+    m = _try("analytics.service")
+    return m is None
 
 
 def build_report(ds, team_id: str) -> ScoutingReport:
@@ -39,23 +39,12 @@ def build_report(ds, team_id: str) -> ScoutingReport:
 
 
 def recommend(ds, session: DraftSession, action: str, k: int) -> list[DraftRecommendation]:
-    """Real engine path. Fearless exclusion is enforced by DraftEngine (series-locked champions)."""
-    m = _try("analytics.draft")
-    if not (m and hasattr(m, "DraftEngine")):
+    """Real engine path (analytics.service). Fearless exclusion is enforced by DraftEngine."""
+    m = _try("analytics.service")
+    if not m:
         return _mock_recommend(ds, session, action, k)
-    series = next(s for s in ds.series if s.series_id == session.series_id)
-    eng = m.DraftEngine(champions={c.champion_id: c for c in ds.champions}, series_id=session.series_id,
-                        session_id=session.session_id, team_ids=(series.team_a_id, series.team_b_id), fearless=session.fearless)
-    if session.fearless:
-        eng._series_locked |= set(session.used_champions)
-    elif session.used_champions:
-        eng._picks |= set(session.used_champions)
-    if action == "ban":
-        avail = eng.available()[:k]
-        return [DraftRecommendation(session_id=session.session_id, champion_id=c, action="ban", score=0.0, evidence_ids=[],
-                caveats=["Ban suggestions are not implemented; this is an availability list, not analysis."]) for c in avail]
-    recs, _evidence = m.recommend(eng, ds, series.team_a_id, None, k)
-    return recs
+    return m.recommend_for_session(ds, session.session_id, session.series_id, session.fearless,
+                                   list(session.used_champions), action, k)
 
 
 def _mock_recommend(ds, session, action, k):

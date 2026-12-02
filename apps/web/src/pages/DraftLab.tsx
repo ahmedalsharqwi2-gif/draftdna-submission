@@ -1,3 +1,4 @@
+import { engineRecommend, precomputedRecommend } from "../api/engine";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useAppData } from "../api/AppDataContext";
 import { ApiError, endpoints } from "../api/client";
@@ -44,6 +45,7 @@ export function DraftLab() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [search, setSearch] = useState("");
+  const [engineState, setEngineState] = useState<"idle" | "loading" | "in-browser" | "precomputed" | "mock">("idle");
 
   const selectedSeries = series.find((s) => s.series_id === (seriesId || series[0]?.series_id));
 
@@ -102,7 +104,27 @@ export function DraftLab() {
   const loadRecs = useCallback(
     async (sid: string, isLocal: boolean, usedList: string[]) => {
       if (isLocal) {
-        // Mirror of apps/api/adapters.py::_mock_recommend, clearly labelled.
+        // Preferred offline path: the real Python engine in the browser (Pyodide).
+        try {
+          setEngineState("loading");
+          const r = await engineRecommend({
+            sessionId: sid, seriesId: session?.series_id ?? selectedSeries?.series_id ?? "",
+            fearless, used: usedList, action, k,
+          });
+          setEngineState("in-browser");
+          setRecs(r);
+          return;
+        } catch {
+          try {
+            const r = await precomputedRecommend(session?.series_id ?? selectedSeries?.series_id ?? "", fearless, usedList, k);
+            setEngineState("precomputed");
+            setRecs(r as DraftRecommendation[]);
+            return;
+          } catch {
+            setEngineState("mock");
+          }
+        }
+        // Last resort: labelled MOCK, mirror of apps/api/adapters.py::_mock_recommend.
         const out: DraftRecommendation[] = [];
         for (const c of champions) {
           if (fearless && usedList.includes(c.champion_id)) continue;
@@ -123,7 +145,7 @@ export function DraftLab() {
       const r = await endpoints.recommendations(sid, action, k);
       setRecs(r);
     },
-    [action, champions, fearless, k],
+    [action, champions, fearless, k, session, selectedSeries],
   );
 
   useEffect(() => {
@@ -199,8 +221,15 @@ export function DraftLab() {
 
       {!live && (
         <Notice kind="warn">
-          API offline. Sessions are local and recommendations are a labelled MOCK fallback (the
-          same placeholder logic the API ships), not draft analysis.
+          {engineState === "in-browser"
+            ? "API offline. Recommendations come from the real Python draft engine running in your browser (Pyodide) on SYNTHETIC data. Sessions are local."
+            : engineState === "precomputed"
+              ? "API offline and the in-browser engine could not load. Showing PRECOMPUTED output of the real engine for recorded game states (not live)."
+            : engineState === "loading"
+              ? "API offline. Loading the in-browser draft engine (about 7 MB, a few seconds)..."
+              : engineState === "mock"
+                ? "API offline and the in-browser engine could not load. Recommendations are a labelled MOCK fallback, not draft analysis."
+                : "API offline. Sessions are local; recommendations will use the in-browser draft engine."}
         </Notice>
       )}
       {error && <Notice kind="danger">{error}</Notice>}
@@ -243,7 +272,7 @@ export function DraftLab() {
               Session <span className="font-mono text-cyan-dim">{session.session_id}</span>
               {localOnly && (
                 <span className="ml-2 rounded border border-warn/50 bg-warn/10 px-1.5 py-0.5 text-[10px] font-bold uppercase text-warn">
-                  local mock
+                  {engineState === "in-browser" ? "local session, in-browser engine" : "local mock"}
                 </span>
               )}
             </p>
