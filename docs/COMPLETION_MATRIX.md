@@ -1,7 +1,7 @@
 # Completion matrix
 Statuses: Planned, Implemented, Unit-tested, Integration-tested, Live-verified, Blocked, Deferred.
 "Live-verified" means run against the deployed demo. Nothing is Live-verified yet. All data is synthetic.
-Evidence base: see git log, 182 tests passed (pytest -q, 2026-12-02).
+Evidence base: see git log, 183 tests passed (pytest -q, 2026-12-02).
 
 | # | Requirement | Status | Evidence |
 |---|---|---|---|
@@ -29,7 +29,7 @@ Evidence base: see git log, 182 tests passed (pytest -q, 2026-12-02).
 | 28 | Free deployment, judge-accessible demo | Implemented locally, NOT deployed. Static sub-path build verified in headless Chrome with API off: in-browser Pyodide engine (about 4 s, needs jsdelivr CDN), precomputed fallback verified with CDN blocked | apps/web, apps/web/public/engine. No URL exists |
 | 29 | Open-source license | Implemented (MIT, holder name pending) | LICENSE |
 | 29 | Public repo | Blocked | needs owner approval + GitHub account |
-| 30-31 | Automated tests, analytical validation | Unit-tested | 182 passing (see Evidence base) |
+| 30-31 | Automated tests, analytical validation | Unit-tested. Headline metrics independently recomputed from raw data (114 + 595 values, 0 mismatches; same author, see docs/INDEPENDENT_VALIDATION.md). Heuristic scores not independently recomputed | 183 passing (see Evidence base) |
 | 32 | Security review | Partly | tests/SECURITY_REVIEW.md |
 | 33 | Accessibility/performance | Partly | axe (WCAG 2A/AA/2.1AA) 0 violations on 4 pages via apps/web/scripts/a11y_axe.mjs; no formal keyboard-only or screen-reader walkthrough; performance only spot-checked |
 | 36 | AI_SHOWCASE.md | Blocked | needs real JetBrains usage |
