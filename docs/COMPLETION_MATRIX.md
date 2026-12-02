@@ -1,7 +1,7 @@
 # Completion matrix
 Statuses: Planned, Implemented, Unit-tested, Integration-tested, Live-verified, Blocked, Deferred.
 "Live-verified" means run against the deployed demo. Nothing is Live-verified yet. All data is synthetic.
-Evidence base: commit 705b339, 125 tests passed, 1 skipped (pytest -q, 2026-12-02).
+Evidence base: see git log, 134 tests passed (pytest -q, 2026-12-02).
 
 | # | Requirement | Status | Evidence |
 |---|---|---|---|
@@ -11,10 +11,11 @@ Evidence base: commit 705b339, 125 tests passed, 1 skipped (pytest -q, 2026-12-0
 | 4 | DATA_LICENSES.md, DATA_PROVENANCE.md | Implemented | root |
 | 5 | Monorepo layout + Docker | Implemented, Docker build unverified | Dockerfile, docker-compose.yml, DEPLOY.md |
 | 5 | Runs without external AI | Integration-tested | tests/test_full_flow.py |
+| 4 | Disclosed planted demo patterns (recurring opponent, 5 contradictory records via /quality?demo=planted) | Unit-tested | tests/test_planted_patterns.py, docs/DATA_PROVENANCE.md |
 | 6 | Ingestion CSV/JSON, validation, originals kept, quality report | Integration-tested | analytics/ingest, apps/api tests |
 | 7 | 18 canonical schemas + TS contracts | Unit-tested | analytics/schemas.py, packages/contracts (tsc passes) |
 | 8 | Executive dashboard metrics with definitions/denominators/evidence | Unit-tested (engine). UI Planned | analytics/metrics |
-| 9 | Tactical fingerprint, evidence-linked | Unit-tested | analytics/fingerprint |
+| 9 | Tactical fingerprint, evidence-linked | Unit-tested. Partial: 7 of 10 dimensions (fingerprint v0.2.0) | analytics/fingerprint |
 | 10 | Macro scouting, patch-aware | Unit-tested | analytics/macro |
 | 11-14 | Tactical map, match explorer, player/role fit | Planned | |
 | 15-18 | Draft Lab engine, Fearless constraints, heuristic recommender, counterfactuals | Unit-tested + API integration-tested | analytics/draft, tests/test_full_flow.py. Fearless rule cited from Resources page only, no league ruleset. |
@@ -24,7 +25,7 @@ Evidence base: commit 705b339, 125 tests passed, 1 skipped (pytest -q, 2026-12-0
 | 24 | Coaching Decision Room | Partly (decision endpoints) | apps/api |
 | 25 | Match-preparation briefing | Unit-tested + API integration-tested | analytics/briefing, /teams/{id}/briefing. 12-section check vs brief not done. |
 | 26-27 | Visual identity, navigation | In progress (UI stream) | not merged |
-| 28 | Free deployment, judge-accessible demo | Planned | none exists |
+| 28 | Free deployment, judge-accessible demo | Implemented locally, NOT deployed. Static sub-path build verified in headless Chrome with API off: in-browser Pyodide engine (about 4 s, needs jsdelivr CDN), precomputed fallback verified with CDN blocked | apps/web, apps/web/public/engine. No URL exists |
 | 29 | Open-source license | Implemented (MIT, holder name pending) | LICENSE |
 | 29 | Public repo | Blocked | needs owner approval + GitHub account |
 | 30-31 | Automated tests, analytical validation | Unit-tested | 125 passing |
