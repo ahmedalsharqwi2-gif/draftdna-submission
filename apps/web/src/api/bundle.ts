@@ -15,6 +15,7 @@ import type {
   DraftEvent,
   ObjectiveEvent,
   GoldSnapshot,
+  RosterFit,
 } from "@draftdna/contracts";
 
 export type { DraftEvent, ObjectiveEvent, GoldSnapshot };
@@ -149,6 +150,7 @@ export interface WebBundle {
   team_metrics: Record<string, MetricResult[]>;
   fingerprints: Record<string, TacticalFingerprint>;
   macro: Record<string, MacroTendencies>;
+  roster_fit: Record<string, RosterFit>;
   matches: Record<string, MatchBundle>;
 }
 

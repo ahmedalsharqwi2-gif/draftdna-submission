@@ -298,3 +298,73 @@ export interface AnalystClaim {
   evidence_ids?: string[];
   caveats?: string[];
 }
+
+export interface RosterFit {
+  team_id: string;
+  team_name: string;
+  is_synthetic: boolean;
+  players: PlayerFit[];
+  roles_covered: string[];
+  roles_missing: string[];
+  caveats: string[];
+  evidence_ids: string[];
+  rosterfit_version?: string;
+  analytics_version?: string;
+}
+
+export interface PlayerFit {
+  player_id: string;
+  handle: string;
+  primary_role: string;
+  games: number;
+  wins: number;
+  win_rate?: number | null;
+  role_consistency?: number | null;
+  off_role_games?: number;
+  pool?: PoolEntry[];
+  pool_size?: number;
+  top_champion_share?: number | null;
+  effective_pool_size?: number | null;
+  role_eligible_pick_rate?: number | null;
+  tag_affinity?: Record<string, number>;
+  avg_damage?: number | null;
+  avg_damage_share?: number | null;
+  avg_vision?: number | null;
+  avg_deaths?: number | null;
+  labels?: Record<string, string>;
+  exploratory?: boolean;
+  caveats?: string[];
+  evidence_ids?: string[];
+}
+
+export interface PoolEntry {
+  champion_id: string;
+  games: number;
+  wins: number;
+  win_rate?: number | null;
+  avg_kills?: number | null;
+  avg_deaths?: number | null;
+  avg_assists?: number | null;
+  evidence_ids?: string[];
+}
+
+export interface ChampionFit {
+  player_id: string;
+  handle: string;
+  champion_id: string;
+  fit_index: number;
+  label?: string;
+  is_heuristic_not_probability?: boolean;
+  components: ChampionFitComponent[];
+  games_on_champion: number;
+  evidence_ids: string[];
+  caveats?: string[];
+  note?: string;
+}
+
+export interface ChampionFitComponent {
+  name: string;
+  value?: number | null;
+  weight: number;
+  note?: string;
+}

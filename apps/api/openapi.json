@@ -96,6 +96,114 @@
         "title": "Briefing",
         "type": "object"
       },
+      "ChampionFit": {
+        "additionalProperties": false,
+        "properties": {
+          "caveats": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Caveats",
+            "type": "array"
+          },
+          "champion_id": {
+            "title": "Champion Id",
+            "type": "string"
+          },
+          "components": {
+            "items": {
+              "$ref": "#/components/schemas/ChampionFitComponent"
+            },
+            "title": "Components",
+            "type": "array"
+          },
+          "evidence_ids": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Evidence Ids",
+            "type": "array"
+          },
+          "fit_index": {
+            "title": "Fit Index",
+            "type": "number"
+          },
+          "games_on_champion": {
+            "title": "Games On Champion",
+            "type": "integer"
+          },
+          "handle": {
+            "title": "Handle",
+            "type": "string"
+          },
+          "is_heuristic_not_probability": {
+            "default": true,
+            "title": "Is Heuristic Not Probability",
+            "type": "boolean"
+          },
+          "label": {
+            "default": "HEURISTIC",
+            "title": "Label",
+            "type": "string"
+          },
+          "note": {
+            "default": "HEURISTIC fit index (0-1) from role eligibility, familiarity and tag overlap. It ranks options; it is not a win probability and was not validated against outcomes.",
+            "title": "Note",
+            "type": "string"
+          },
+          "player_id": {
+            "title": "Player Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "player_id",
+          "handle",
+          "champion_id",
+          "fit_index",
+          "components",
+          "games_on_champion",
+          "evidence_ids"
+        ],
+        "title": "ChampionFit",
+        "type": "object"
+      },
+      "ChampionFitComponent": {
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "note": {
+            "default": "",
+            "title": "Note",
+            "type": "string"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value"
+          },
+          "weight": {
+            "title": "Weight",
+            "type": "number"
+          }
+        },
+        "required": [
+          "name",
+          "weight"
+        ],
+        "title": "ChampionFitComponent",
+        "type": "object"
+      },
       "CoachDecision": {
         "additionalProperties": false,
         "properties": {
@@ -447,6 +555,270 @@
         "title": "IngestResponse",
         "type": "object"
       },
+      "PlayerFit": {
+        "additionalProperties": false,
+        "properties": {
+          "avg_damage": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Avg Damage"
+          },
+          "avg_damage_share": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Avg Damage Share"
+          },
+          "avg_deaths": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Avg Deaths"
+          },
+          "avg_vision": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Avg Vision"
+          },
+          "caveats": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Caveats",
+            "type": "array"
+          },
+          "effective_pool_size": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Effective Pool Size"
+          },
+          "evidence_ids": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Evidence Ids",
+            "type": "array"
+          },
+          "exploratory": {
+            "default": false,
+            "title": "Exploratory",
+            "type": "boolean"
+          },
+          "games": {
+            "title": "Games",
+            "type": "integer"
+          },
+          "handle": {
+            "title": "Handle",
+            "type": "string"
+          },
+          "labels": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "default": {},
+            "title": "Labels",
+            "type": "object"
+          },
+          "off_role_games": {
+            "default": 0,
+            "title": "Off Role Games",
+            "type": "integer"
+          },
+          "player_id": {
+            "title": "Player Id",
+            "type": "string"
+          },
+          "pool": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/PoolEntry"
+            },
+            "title": "Pool",
+            "type": "array"
+          },
+          "pool_size": {
+            "default": 0,
+            "title": "Pool Size",
+            "type": "integer"
+          },
+          "primary_role": {
+            "title": "Primary Role",
+            "type": "string"
+          },
+          "role_consistency": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Role Consistency"
+          },
+          "role_eligible_pick_rate": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Role Eligible Pick Rate"
+          },
+          "tag_affinity": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "default": {},
+            "title": "Tag Affinity",
+            "type": "object"
+          },
+          "top_champion_share": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Top Champion Share"
+          },
+          "win_rate": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Win Rate"
+          },
+          "wins": {
+            "title": "Wins",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "player_id",
+          "handle",
+          "primary_role",
+          "games",
+          "wins"
+        ],
+        "title": "PlayerFit",
+        "type": "object"
+      },
+      "PoolEntry": {
+        "additionalProperties": false,
+        "properties": {
+          "avg_assists": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Avg Assists"
+          },
+          "avg_deaths": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Avg Deaths"
+          },
+          "avg_kills": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Avg Kills"
+          },
+          "champion_id": {
+            "title": "Champion Id",
+            "type": "string"
+          },
+          "evidence_ids": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Evidence Ids",
+            "type": "array"
+          },
+          "games": {
+            "title": "Games",
+            "type": "integer"
+          },
+          "win_rate": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Win Rate"
+          },
+          "wins": {
+            "title": "Wins",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "champion_id",
+          "games",
+          "wins"
+        ],
+        "title": "PoolEntry",
+        "type": "object"
+      },
       "QualityIssue": {
         "properties": {
           "code": {
@@ -549,6 +921,80 @@
           "issues"
         ],
         "title": "QualityReport",
+        "type": "object"
+      },
+      "RosterFit": {
+        "additionalProperties": false,
+        "properties": {
+          "analytics_version": {
+            "default": "0.0.1-phase1",
+            "title": "Analytics Version",
+            "type": "string"
+          },
+          "caveats": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Caveats",
+            "type": "array"
+          },
+          "evidence_ids": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Evidence Ids",
+            "type": "array"
+          },
+          "is_synthetic": {
+            "title": "Is Synthetic",
+            "type": "boolean"
+          },
+          "players": {
+            "items": {
+              "$ref": "#/components/schemas/PlayerFit"
+            },
+            "title": "Players",
+            "type": "array"
+          },
+          "roles_covered": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Roles Covered",
+            "type": "array"
+          },
+          "roles_missing": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Roles Missing",
+            "type": "array"
+          },
+          "rosterfit_version": {
+            "default": "0.1.0",
+            "title": "Rosterfit Version",
+            "type": "string"
+          },
+          "team_id": {
+            "title": "Team Id",
+            "type": "string"
+          },
+          "team_name": {
+            "title": "Team Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "team_id",
+          "team_name",
+          "is_synthetic",
+          "players",
+          "roles_covered",
+          "roles_missing",
+          "caveats",
+          "evidence_ids"
+        ],
+        "title": "RosterFit",
         "type": "object"
       },
       "ScoutingReport": {
@@ -1284,6 +1730,105 @@
           }
         },
         "summary": "Briefing"
+      }
+    },
+    "/teams/{team_id}/roster-fit": {
+      "get": {
+        "description": "Per-player role, pool and tag profile. OBSERVED counts plus labelled HEURISTIC indices; no win probability.",
+        "operationId": "roster_fit_teams__team_id__roster_fit_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "team_id",
+            "required": true,
+            "schema": {
+              "title": "Team Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RosterFit"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Roster Fit",
+        "tags": [
+          "roster-fit"
+        ]
+      }
+    },
+    "/teams/{team_id}/roster-fit/champions/{champion_id}": {
+      "get": {
+        "description": "Rank the team's players for one champion with a HEURISTIC fit index (components and evidence shown).",
+        "operationId": "champion_fit_teams__team_id__roster_fit_champions__champion_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "team_id",
+            "required": true,
+            "schema": {
+              "title": "Team Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "champion_id",
+            "required": true,
+            "schema": {
+              "title": "Champion Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ChampionFit"
+                  },
+                  "title": "Response Champion Fit Teams  Team Id  Roster Fit Champions  Champion Id  Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Champion Fit",
+        "tags": [
+          "roster-fit"
+        ]
       }
     },
     "/teams/{team_id}/scouting": {
