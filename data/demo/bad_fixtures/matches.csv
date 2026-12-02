@@ -1,0 +1,6 @@
+match_id,series_id,game_number,patch,played_at,duration_s,blue_team_id,red_team_id,winner_team_id,source_type
+B1,S1,1,S1.1,2026-09-01,1800,TA,TB,TA,user_file
+B2,S1,x,S1.1,2026-09-01,-5,TA,TA,TC,user_file
+B3,S1,2,S9,2026-09-02,,TA,TB,,user_file
+B1,S1,3,S1.1,2026-09-03,1700,TA,TB,TB,user_file
+B4,S1,,S1.1,2026-09-03,1700,TA,TB,TB,synthetic,extra
