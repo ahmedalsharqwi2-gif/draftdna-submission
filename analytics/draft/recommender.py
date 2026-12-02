@@ -1,0 +1,146 @@
+"""Heuristic draft recommender (brief section 17).
+
+Scores are heuristic points on a 0-100 scale built from transparent,
+checkable components. They are NOT win probabilities and must never be
+presented as such: every recommendation carries
+``is_heuristic_not_probability=True`` plus explicit caveats, and every
+score links EvidenceReference ids so a coach can see where a signal came
+from. Champions that are banned, picked or Fearless-locked are never
+recommended.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from typing import Optional
+
+from analytics.draft.engine import DraftEngine
+from analytics.providers.base import Dataset
+from analytics.schemas import DraftRecommendation, EvidenceReference, Role
+
+# Score components (heuristic points, summing to 100 at most).
+ROLE_FIT_POINTS = 30.0       # champion can play the requested slot
+FORM_POINTS = 50.0           # recorded results on the champion (win share)
+SYNERGY_POINTS = 20.0        # tag overlap with allies already picked
+SMALL_SAMPLE_N = 5           # below this many games the form signal is weak
+
+NOT_A_PROBABILITY_CAVEAT = (
+    "Heuristic score on a 0-100 scale; not a win probability and not a "
+    "model output. Components: role fit, recorded results, tag synergy."
+)
+SYNTHETIC_CAVEAT = "Signals come from SYNTHETIC fictional data, not real matches."
+
+
+@dataclass
+class ChampionHistory:
+    games: int = 0
+    wins: int = 0
+    match_ids: list[str] = field(default_factory=list)
+
+
+def champion_histories(ds: Dataset) -> dict[str, ChampionHistory]:
+    """Per-champion recorded results from PlayerMatchStats + Match winners."""
+    winner = {m.match_id: m.winner_team_id for m in ds.matches}
+    hist: dict[str, ChampionHistory] = {}
+    for s in ds.stats:
+        h = hist.setdefault(s.champion_id, ChampionHistory())
+        h.games += 1
+        if s.match_id not in h.match_ids:
+            h.match_ids.append(s.match_id)
+        w = winner.get(s.match_id)
+        if w is not None and w == s.team_id:
+            h.wins += 1
+    return hist
+
+
+def _score_components(
+    champ_id: str,
+    engine: DraftEngine,
+    hist: dict[str, ChampionHistory],
+    role: Optional[Role],
+    ally_tags: set[str],
+) -> tuple[float, list[str], list[str]]:
+    """Return (score, caveats, evidence_match_ids) for one champion."""
+    c = engine.champions[champ_id]
+    caveats: list[str] = []
+    h = hist.get(champ_id)
+
+    role_pts = 0.0
+    if role is None:
+        role_pts = ROLE_FIT_POINTS
+    elif role in c.roles:
+        role_pts = ROLE_FIT_POINTS
+
+    form_pts = FORM_POINTS / 2.0  # neutral when nothing is recorded
+    if h is not None and h.games > 0:
+        form_pts = FORM_POINTS * (h.wins / h.games)
+        if h.games < SMALL_SAMPLE_N:
+            caveats.append(f"Only {h.games} recorded game(s) on this champion; form signal is weak.")
+    else:
+        caveats.append("No recorded games on this champion; form component is neutral.")
+
+    syn_pts = 0.0
+    if c.tags:
+        overlap = len(set(c.tags) & ally_tags)
+        syn_pts = SYNERGY_POINTS * (overlap / len(c.tags)) if ally_tags else SYNERGY_POINTS / 2.0
+    else:
+        caveats.append("Champion has no tags; synergy component is zero.")
+
+    return role_pts + form_pts + syn_pts, caveats, (h.match_ids if h else [])
+
+
+def recommend(
+    engine: DraftEngine,
+    ds: Dataset,
+    team_id: str,
+    role: Optional[Role] = None,
+    top_n: int = 5,
+) -> tuple[list[DraftRecommendation], dict[str, EvidenceReference]]:
+    """Score every currently-pickable champion for ``team_id``.
+
+    Returns (recommendations, evidence). Recommendations are sorted by
+    score, deterministic for identical inputs, and only ever contain
+    champions the engine reports as available.
+    """
+    engine._check_team(team_id)
+    hist = champion_histories(ds)
+
+    ally_picks = [
+        e.champion_id
+        for e in engine.events
+        if e.action == "pick" and e.team_id == team_id
+    ]
+    ally_tags = {
+        t for cid in ally_picks if cid in engine.champions for t in engine.champions[cid].tags
+    }
+
+    recs: list[DraftRecommendation] = []
+    evidence: dict[str, EvidenceReference] = {}
+    for cid in engine.available(role.value if role else None):
+        score, caveats, match_ids = _score_components(cid, engine, hist, role, ally_tags)
+        ev_ids: list[str] = []
+        for i, mid in enumerate(match_ids[:3]):
+            ev_id = f"ev-rec-{engine.session_id}-{cid}-{i}"
+            evidence[ev_id] = EvidenceReference(
+                evidence_id=ev_id,
+                kind="match",
+                match_id=mid,
+                ref="player_match_stats",
+                note=f"{cid} appeared in this recorded game",
+            )
+            ev_ids.append(ev_id)
+        all_caveats = [NOT_A_PROBABILITY_CAVEAT] + caveats
+        if ds.source_type.value == "synthetic":
+            all_caveats.append(SYNTHETIC_CAVEAT)
+        recs.append(
+            DraftRecommendation(
+                session_id=engine.session_id,
+                champion_id=cid,
+                action="pick",
+                score=round(score, 2),
+                is_heuristic_not_probability=True,
+                evidence_ids=ev_ids,
+                caveats=all_caveats,
+            )
+        )
+    recs.sort(key=lambda r: (-r.score, r.champion_id))
+    return recs[:top_n], evidence
