@@ -109,11 +109,11 @@ def build_fixture() -> Dataset:
                                          role=ROLE_OF_PLAYER[suffix], champion_id=CHAMP_OF_PLAYER[suffix],
                                          kills=k, deaths=d, assists=a, gold=gold,
                                          damage_to_champions=dmg, vision_score=vis))
-    order = 1
     for mid, _patch, _b, _r, _w, _d in MATCHES:
+        order = 1
         for team in ("TM1", "TM2"):
             for cid in PICKS[mid][team]:
-                ds.drafts.append(DraftEvent(match_id=mid, order=order, team_id=team, action="ban" if False else "pick",
+                ds.drafts.append(DraftEvent(match_id=mid, order=order, team_id=team, action="pick",
                                             champion_id=cid))
                 order += 1
     return ds

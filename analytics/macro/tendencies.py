@@ -13,7 +13,7 @@ from __future__ import annotations
 from typing import Optional
 from pydantic import BaseModel, ConfigDict
 from analytics import ANALYTICS_VERSION
-from analytics.metrics.compute import MetricResult, compute_team_metrics
+from analytics.metrics.compute import compute_team_metrics
 from analytics.providers.base import Dataset
 
 MACRO_VERSION = "0.1.0"
