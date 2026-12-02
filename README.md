@@ -9,12 +9,14 @@ All bundled data is SYNTHETIC and fictional (fictional teams, "Champion NN"). No
 ## What works today
 - Data model (18 Pydantic entities), CSV/JSON ingestion with a data-quality report, original files preserved.
 - Opponent scouting: metrics with definitions and evidence ids, tactical fingerprint (7 of 10 planned dimensions), patch-aware macro tendencies.
-- Draft Lab: Fearless constraint engine and a heuristic recommender (a 0-100 index, not a win probability). The recommender's win signal is each champion's results across all teams in the dataset, not the opponent's own history.
-- Coaching briefing (Markdown/HTML, 4 sections) and a rule-based explainer. No language model is used.
-- FastAPI service and a React UI (Dashboard, Team Radar, Draft Lab, Evidence). With the API offline, the UI runs the same Python engine in the browser via Pyodide (loads from a CDN), with precomputed output as a labelled backup.
+- Player and role fit: per-player role, champion pool and tag profile, and a champion-to-player fit ranking (a heuristic index with fixed 0.4/0.4/0.2 weights, not a win probability). Synthetic players play one role only.
+- Weakness detector: fixed-threshold flags over recorded games, each linked to its matches (heuristic, not a prediction). Two rules fire on no synthetic team and are covered by hand-built tests only.
+- Draft Lab: Fearless constraint engine (DraftDNA's own simplified model, not an official ruleset), a heuristic recommender (0-100 index, not a win probability; its win signal is each champion's results across all teams in the dataset), and undo/redo of the used-champion list. No series branching.
+- Coaching briefing (Markdown/HTML, 5 sections: scouting, signature champions, possible weaknesses, draft suggestions, what-if) and a rule-based explainer. No language model is used.
+- FastAPI service and a React UI (Dashboard, Team Radar, Draft Lab, Evidence). With the API offline, the UI runs the same Python in the browser via Pyodide (loads from the jsdelivr CDN), with precomputed output as a labelled backup. Weaknesses and roster profiles come from the bundled engine output offline.
 
 ## Not done yet
-Tactical map, match explorer, player/roster fit, series branching, undo/redo, PDF export, deployment. See docs/COMPLETION_MATRIX.md for the honest status of every requirement.
+Tactical map, match explorer, series branching, PDF export, 3 of 10 fingerprint dimensions, deployment. The Docker files have not been built (no Docker was available); the Python install and web build were checked from a clean checkout instead. See docs/COMPLETION_MATRIX.md for the status of every requirement.
 
 ## Run it
 ```
