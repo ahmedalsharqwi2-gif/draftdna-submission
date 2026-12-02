@@ -50,6 +50,21 @@ def _coerce_csv_row(row: dict) -> dict:
     return out
 
 
+def _formula_like(cell: str) -> bool:
+    """Excel/Sheets execute cells starting with =, @, + or - as formulas.
+    A leading +/- on a plain number (e.g. a negative delta) is data, not a formula."""
+    s = cell.strip()
+    if s[:1] in ("=", "@"):
+        return True
+    if s[:1] in ("+", "-"):
+        try:
+            float(s)
+            return False                   # legit signed number
+        except ValueError:
+            return True
+    return False
+
+
 def _parse(name: str, data: bytes, issues: list):
     """Return list of (row_number, dict) or None when the file is unusable."""
     try:
@@ -70,18 +85,21 @@ def _parse(name: str, data: bytes, issues: list):
             if isinstance(r, dict): rows.append((i, r))
             else: issues.append(_issue("error", "ROW_NOT_OBJECT", "row is not an object, rejected", f"{name}#{i}"))
         return rows
-    rdr = csv.DictReader(io.StringIO(text, newline=""))
-    if not rdr.fieldnames:
-        issues.append(_issue("error", "NO_HEADER", "CSV has no header row", name)); return None
-    dup = {h for h in rdr.fieldnames if rdr.fieldnames.count(h) > 1}
-    if dup:
-        issues.append(_issue("error", "DUPLICATE_COLUMN", f"duplicate columns {sorted(dup)}", name)); return None
-    rows = []
-    for i, r in enumerate(rdr, 1):
-        if any(isinstance(c, str) and c[:1] in "=@" for c in r.values() if c):
-            issues.append(_issue("warning", "FORMULA_LIKE_CELL", "cell starts with = or @; treated as plain text", f"{name}#{i}"))
-        rows.append((i, _coerce_csv_row(r)))
-    return rows
+    try:
+        rdr = csv.DictReader(io.StringIO(text, newline=""))
+        if not rdr.fieldnames:
+            issues.append(_issue("error", "NO_HEADER", "CSV has no header row", name)); return None
+        dup = {h for h in rdr.fieldnames if rdr.fieldnames.count(h) > 1}
+        if dup:
+            issues.append(_issue("error", "DUPLICATE_COLUMN", f"duplicate columns {sorted(dup)}", name)); return None
+        rows = []
+        for i, r in enumerate(rdr, 1):
+            if any(isinstance(c, str) and _formula_like(c) for c in r.values() if c):
+                issues.append(_issue("warning", "FORMULA_LIKE_CELL", "cell starts with =, @, + or -; treated as plain text", f"{name}#{i}"))
+            rows.append((i, _coerce_csv_row(r)))
+        return rows
+    except csv.Error as e:
+        issues.append(_issue("error", "BAD_CSV", f"unparseable CSV: {e}", name)); return None
 
 
 def _store_original(store: Path, name: str, data: bytes, sha: str) -> Path:
@@ -166,6 +184,18 @@ def verify_originals(store_dir) -> list:
     return problems
 
 
+class IngestFailed(ValueError):
+    """Raised by UserFileProvider.load when the ingest report has errors.
+    Carries the full IngestResult so the caller keeps the report, the manifest
+    and the preserved originals."""
+
+    def __init__(self, result: IngestResult):
+        self.result = result
+        errs = result.report["errors"]
+        codes = sorted({i["code"] for i in result.report["issues"] if i["severity"] == "error"})
+        super().__init__(f"ingest failed with {errs} error(s) {codes}; inspect .result.report['issues']")
+
+
 class UserFileProvider(DataProvider):
     source_type = DataSourceType.USER_FILE
 
@@ -173,7 +203,13 @@ class UserFileProvider(DataProvider):
         self.paths, self.store_dir, self.last = list(paths), store_dir, None
 
     def load(self) -> Dataset:
-        self.last = ingest_files(self.paths, self.store_dir); return self.last.dataset
+        """Ingest and return the dataset. Raises IngestFailed when the quality
+        report has errors; a warn/pass report returns the dataset and stays
+        available as ``self.last`` (full report + manifest)."""
+        self.last = ingest_files(self.paths, self.store_dir)
+        if self.last.report["status"] == "fail":
+            raise IngestFailed(self.last)
+        return self.last.dataset
 
     def license_note(self) -> str:
         return "User-provided files. The user is responsible for holding the right to use this data."

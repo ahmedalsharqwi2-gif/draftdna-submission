@@ -7,6 +7,14 @@ presented as such: every recommendation carries
 score links EvidenceReference ids so a coach can see where a signal came
 from. Champions that are banned, picked or Fearless-locked are never
 recommended.
+
+Score spread and ties: the form component shrinks a champion's recorded
+win share toward neutral by FORM_SHRINK_GAMES pseudo-games, so champions
+with the same raw win share but different sample sizes get different
+scores (a 1/1 record scores below a 4/4 record). Champions that still tie
+on the rounded score are ordered deterministically: more recorded games
+first, then champion id. Equal displayed scores remain possible; the
+ordering, never the score, carries the tie-break.
 """
 from __future__ import annotations
 
@@ -22,10 +30,13 @@ ROLE_FIT_POINTS = 30.0       # champion can play the requested slot
 FORM_POINTS = 50.0           # recorded results on the champion (win share)
 SYNERGY_POINTS = 20.0        # tag overlap with allies already picked
 SMALL_SAMPLE_N = 5           # below this many games the form signal is weak
+FORM_SHRINK_GAMES = 2        # pseudo-games shrinking win share toward neutral
 
 NOT_A_PROBABILITY_CAVEAT = (
     "Heuristic score on a 0-100 scale; not a win probability and not a "
-    "model output. Components: role fit, recorded results, tag synergy."
+    "model output. Components: role fit, recorded results (win share shrunk "
+    "toward neutral when few games are recorded; ties broken by games played, "
+    "then champion id), tag synergy."
 )
 SYNTHETIC_CAVEAT = "Signals come from SYNTHETIC fictional data, not real matches."
 
@@ -72,7 +83,9 @@ def _score_components(
 
     form_pts = FORM_POINTS / 2.0  # neutral when nothing is recorded
     if h is not None and h.games > 0:
-        form_pts = FORM_POINTS * (h.wins / h.games)
+        # shrink toward neutral so identical win shares with different sample
+        # sizes spread out instead of piling onto the same score
+        form_pts = FORM_POINTS * (h.wins + FORM_SHRINK_GAMES * 0.5) / (h.games + FORM_SHRINK_GAMES)
         if h.games < SMALL_SAMPLE_N:
             caveats.append(f"Only {h.games} recorded game(s) on this champion; form signal is weak.")
     else:
@@ -142,5 +155,7 @@ def recommend(
                 caveats=all_caveats,
             )
         )
-    recs.sort(key=lambda r: (-r.score, r.champion_id))
+    recs.sort(key=lambda r: (-r.score,
+                             -(hist[r.champion_id].games if r.champion_id in hist else 0),
+                             r.champion_id))
     return recs[:top_n], evidence
