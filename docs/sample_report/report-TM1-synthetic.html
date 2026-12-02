@@ -1,0 +1,606 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Match-preparation report: Aurora Vale</title>
+<style>body{font-family:Arial,sans-serif;max-width:56rem;margin:2rem auto;line-height:1.45;color:#111}.badge{background:#b00020;color:#fff;padding:.2rem .6rem;border-radius:.3rem;font-weight:bold}.label{border:1px solid #444;padding:0 .3rem;border-radius:.2rem;font-size:.75rem;font-weight:bold}h2{border-bottom:2px solid #333;margin-top:1.6rem}li{margin:.35rem 0}small{color:#444}table{border-collapse:collapse;font-size:.8rem}td,th{border:1px solid #999;padding:.15rem .4rem}@media print{@page{size:A4;margin:14mm}h2{break-after:avoid}li{break-inside:avoid}tr{break-inside:avoid}}</style>
+</head><body><main>
+<h1>Match-preparation report: Aurora Vale vs Ironfen</h1>
+<p><span class="badge">SYNTHETIC DATA</span></p>
+<p><em>SYNTHETIC: all data is fictional demo data, not real matches or teams.</em></p>
+<p><em>Indices and scores are heuristics, never win probabilities.</em></p>
+<h2>1. Match context</h2>
+<ul>
+<li><span class="label">NOTE</span> Scouted team: Aurora Vale (TM1), the team whose recorded games are analysed in sections 3 to 6 and 11. Comparison team for draft context: Ironfen (TM2), chosen by the briefing rules. No specific upcoming match is in the data.</li>
+<li><span class="label">DESCRIPTIVE</span> Recorded head-to-head games between the two teams: 6. Evidence: <a href="#ev-ev-h2h-TM1-TM2-M0038"><code>ev-h2h-TM1-TM2-M0038</code></a>, <a href="#ev-ev-h2h-TM1-TM2-M0039"><code>ev-h2h-TM1-TM2-M0039</code></a>, <a href="#ev-ev-h2h-TM1-TM2-M0040"><code>ev-h2h-TM1-TM2-M0040</code></a> (+3 more, see appendix).</li>
+</ul>
+<h2>2. Dataset scope</h2>
+<ul>
+<li><span class="label">DESCRIPTIVE</span> Aurora Vale has 21 recorded games across patches S1.1, S1.2, S1.3. Data source type: synthetic. Evidence: <a href="#ev-ev-scope-TM1-M0001"><code>ev-scope-TM1-M0001</code></a>, <a href="#ev-ev-scope-TM1-M0002"><code>ev-scope-TM1-M0002</code></a>, <a href="#ev-ev-scope-TM1-M0003"><code>ev-scope-TM1-M0003</code></a> (+18 more, see appendix).<br><small>Caveat: Small samples: win rates over few games are noisy.</small></li>
+<li><span class="label">NOTE</span> All data is SYNTHETIC and fictional. Nothing here describes real teams or matches.</li>
+</ul>
+<h2>3. Opponent tactical fingerprint</h2>
+<ul>
+<li><span class="label">HEURISTIC</span> early_aggression: heuristic index 0.29 over 21 games (SYNTHETIC data). Not a probability. Evidence: <a href="#ev-first_blood_rate:TM1:M0001:objective:first_blood"><code>first_blood_rate:TM1:M0001:objective:first_blood</code></a>, <a href="#ev-first_blood_rate:TM1:M0002:objective:first_blood"><code>first_blood_rate:TM1:M0002:objective:first_blood</code></a>, <a href="#ev-first_blood_rate:TM1:M0003:objective:first_blood"><code>first_blood_rate:TM1:M0003:objective:first_blood</code></a> (+39 more, see appendix).</li>
+<li><span class="label">HEURISTIC</span> objective_control: heuristic index 0.49 over 21 games (SYNTHETIC data). Not a probability. Evidence: <a href="#ev-objective_share:TM1:M0001:objective:baron"><code>objective_share:TM1:M0001:objective:baron</code></a>, <a href="#ev-objective_share:TM1:M0001:objective:dragon"><code>objective_share:TM1:M0001:objective:dragon</code></a>, <a href="#ev-objective_share:TM1:M0001:objective:first_blood"><code>objective_share:TM1:M0001:objective:first_blood</code></a> (+102 more, see appendix).</li>
+<li><span class="label">HEURISTIC</span> tempo: heuristic index 0.10 over 21 games (SYNTHETIC data). Not a probability. Evidence: <a href="#ev-avg_duration_s:TM1:M0001:duration"><code>avg_duration_s:TM1:M0001:duration</code></a>, <a href="#ev-avg_duration_s:TM1:M0002:duration"><code>avg_duration_s:TM1:M0002:duration</code></a>, <a href="#ev-avg_duration_s:TM1:M0003:duration"><code>avg_duration_s:TM1:M0003:duration</code></a> (+18 more, see appendix).</li>
+<li><span class="label">HEURISTIC</span> side_bias: heuristic index -0.03 over 21 games (SYNTHETIC data). Not a probability. Evidence: <a href="#ev-side_win_rate:TM1:M0001:side:blue"><code>side_win_rate:TM1:M0001:side:blue</code></a>, <a href="#ev-side_win_rate:TM1:M0002:side:red"><code>side_win_rate:TM1:M0002:side:red</code></a>, <a href="#ev-side_win_rate:TM1:M0003:side:blue"><code>side_win_rate:TM1:M0003:side:blue</code></a> (+18 more, see appendix).</li>
+<li><span class="label">HEURISTIC</span> form: heuristic index 0.00 over 21 games (SYNTHETIC data). Not a probability. Evidence: <a href="#ev-win_rate:TM1:M0001:outcome"><code>win_rate:TM1:M0001:outcome</code></a>, <a href="#ev-win_rate:TM1:M0002:outcome"><code>win_rate:TM1:M0002:outcome</code></a>, <a href="#ev-win_rate:TM1:M0003:outcome"><code>win_rate:TM1:M0003:outcome</code></a> (+18 more, see appendix).</li>
+<li><span class="label">HEURISTIC</span> first_move: heuristic index 0.46 over 21 games (SYNTHETIC data). Not a probability. Evidence: <a href="#ev-first_objective_rate:TM1:M0001:objective:baron"><code>first_objective_rate:TM1:M0001:objective:baron</code></a>, <a href="#ev-first_objective_rate:TM1:M0001:objective:dragon"><code>first_objective_rate:TM1:M0001:objective:dragon</code></a>, <a href="#ev-first_objective_rate:TM1:M0001:objective:first_blood"><code>first_objective_rate:TM1:M0001:objective:first_blood</code></a> (+102 more, see appendix).</li>
+<li><span class="label">HEURISTIC</span> conversion: heuristic index 0.34 over 21 games (SYNTHETIC data). Not a probability. Evidence: <a href="#ev-first_objective_rate:TM1:M0001:objective:baron"><code>first_objective_rate:TM1:M0001:objective:baron</code></a>, <a href="#ev-first_objective_rate:TM1:M0001:objective:dragon"><code>first_objective_rate:TM1:M0001:objective:dragon</code></a>, <a href="#ev-first_objective_rate:TM1:M0001:objective:first_blood"><code>first_objective_rate:TM1:M0001:objective:first_blood</code></a> (+262 more, see appendix).</li>
+</ul>
+<h2>4. Key macro tendencies</h2>
+<ul>
+<li><span class="label">DESCRIPTIVE</span> Objective priority by first-take rate: baron, turret, void_grubs, dragon, first_blood, herald. Evidence: <a href="#ev-first_objective_rate:TM1:M0001:objective:baron"><code>first_objective_rate:TM1:M0001:objective:baron</code></a>, <a href="#ev-first_objective_rate:TM1:M0001:objective:dragon"><code>first_objective_rate:TM1:M0001:objective:dragon</code></a>, <a href="#ev-first_objective_rate:TM1:M0001:objective:first_blood"><code>first_objective_rate:TM1:M0001:objective:first_blood</code></a> (+262 more, see appendix).</li>
+<li><span class="label">DESCRIPTIVE</span> Preferred side: red (blue 27.3%, red 30.0%). Evidence: <a href="#ev-first_blood_rate:TM1:M0001:objective:first_blood"><code>first_blood_rate:TM1:M0001:objective:first_blood</code></a>, <a href="#ev-first_blood_rate:TM1:M0002:objective:first_blood"><code>first_blood_rate:TM1:M0002:objective:first_blood</code></a>, <a href="#ev-first_blood_rate:TM1:M0003:objective:first_blood"><code>first_blood_rate:TM1:M0003:objective:first_blood</code></a> (+325 more, see appendix).</li>
+</ul>
+<h2>5. Role-specific observations</h2>
+<ul>
+<li><span class="label">DESCRIPTIVE</span> Aurora_top (top): 21 games, role consistency 100%; most played: C11 (2 g, 0 w), C21 (2 g, 1 w), C56 (2 g, 0 w). Evidence: <a href="#ev-roster_fit:TM1-P1:M0001:C115"><code>roster_fit:TM1-P1:M0001:C115</code></a>, <a href="#ev-roster_fit:TM1-P1:M0002:C95"><code>roster_fit:TM1-P1:M0002:C95</code></a>, <a href="#ev-roster_fit:TM1-P1:M0003:C60"><code>roster_fit:TM1-P1:M0003:C60</code></a> (+3 more, see appendix).<br><small>Caveat: Player appears only in their primary role in this dataset, so role flexibility cannot be assessed.</small></li>
+<li><span class="label">DESCRIPTIVE</span> Aurora_jungle (jungle): 21 games, role consistency 100%; most played: C101 (2 g, 0 w), C106 (2 g, 0 w), C41 (2 g, 0 w). Evidence: <a href="#ev-roster_fit:TM1-P2:M0001:C112"><code>roster_fit:TM1-P2:M0001:C112</code></a>, <a href="#ev-roster_fit:TM1-P2:M0002:C87"><code>roster_fit:TM1-P2:M0002:C87</code></a>, <a href="#ev-roster_fit:TM1-P2:M0003:C106"><code>roster_fit:TM1-P2:M0003:C106</code></a> (+3 more, see appendix).<br><small>Caveat: Player appears only in their primary role in this dataset, so role flexibility cannot be assessed.</small></li>
+<li><span class="label">DESCRIPTIVE</span> Aurora_mid (mid): 21 games, role consistency 100%; most played: C108 (2 g, 0 w), C12 (2 g, 0 w), C82 (2 g, 0 w). Evidence: <a href="#ev-roster_fit:TM1-P3:M0001:C37"><code>roster_fit:TM1-P3:M0001:C37</code></a>, <a href="#ev-roster_fit:TM1-P3:M0002:C67"><code>roster_fit:TM1-P3:M0002:C67</code></a>, <a href="#ev-roster_fit:TM1-P3:M0003:C12"><code>roster_fit:TM1-P3:M0003:C12</code></a> (+3 more, see appendix).<br><small>Caveat: Player appears only in their primary role in this dataset, so role flexibility cannot be assessed.</small></li>
+<li><span class="label">DESCRIPTIVE</span> Aurora_bot (bot): 21 games, role consistency 100%; most played: C109 (2 g, 1 w), C113 (2 g, 0 w), C13 (2 g, 1 w). Evidence: <a href="#ev-roster_fit:TM1-P4:M0001:C18"><code>roster_fit:TM1-P4:M0001:C18</code></a>, <a href="#ev-roster_fit:TM1-P4:M0002:C73"><code>roster_fit:TM1-P4:M0002:C73</code></a>, <a href="#ev-roster_fit:TM1-P4:M0003:C109"><code>roster_fit:TM1-P4:M0003:C109</code></a> (+3 more, see appendix).<br><small>Caveat: Player appears only in their primary role in this dataset, so role flexibility cannot be assessed.</small></li>
+<li><span class="label">DESCRIPTIVE</span> Aurora_support (support): 21 games, role consistency 100%; most played: C04 (1 g, 1 w), C09 (1 g, 0 w), C10 (1 g, 1 w). Evidence: <a href="#ev-roster_fit:TM1-P5:M0001:C24"><code>roster_fit:TM1-P5:M0001:C24</code></a>, <a href="#ev-roster_fit:TM1-P5:M0002:C45"><code>roster_fit:TM1-P5:M0002:C45</code></a>, <a href="#ev-roster_fit:TM1-P5:M0003:C104"><code>roster_fit:TM1-P5:M0003:C104</code></a> (+3 more, see appendix).<br><small>Caveat: Player appears only in their primary role in this dataset, so role flexibility cannot be assessed.</small></li>
+</ul>
+<h2>6. Talent and roster-fit findings</h2>
+<ul>
+<li><span class="label">HEURISTIC</span> Aurora_top: effective champion pool 14.2 (heuristic index, not a probability); top tags pick 57%, poke 38%. Evidence: <a href="#ev-roster_fit:TM1-P1:M0001:C115"><code>roster_fit:TM1-P1:M0001:C115</code></a>, <a href="#ev-roster_fit:TM1-P1:M0002:C95"><code>roster_fit:TM1-P1:M0002:C95</code></a>, <a href="#ev-roster_fit:TM1-P1:M0003:C60"><code>roster_fit:TM1-P1:M0003:C60</code></a> (+3 more, see appendix).<br><small>Caveat: Pool breadth heuristic from recorded games; not a prediction or probability.</small></li>
+<li><span class="label">HEURISTIC</span> Aurora_jungle: effective champion pool 14.2 (heuristic index, not a probability); top tags peel 52%, poke 43%. Evidence: <a href="#ev-roster_fit:TM1-P2:M0001:C112"><code>roster_fit:TM1-P2:M0001:C112</code></a>, <a href="#ev-roster_fit:TM1-P2:M0002:C87"><code>roster_fit:TM1-P2:M0002:C87</code></a>, <a href="#ev-roster_fit:TM1-P2:M0003:C106"><code>roster_fit:TM1-P2:M0003:C106</code></a> (+3 more, see appendix).<br><small>Caveat: Pool breadth heuristic from recorded games; not a prediction or probability.</small></li>
+<li><span class="label">HEURISTIC</span> Aurora_mid: effective champion pool 16.3 (heuristic index, not a probability); top tags engage 43%, peel 43%. Evidence: <a href="#ev-roster_fit:TM1-P3:M0001:C37"><code>roster_fit:TM1-P3:M0001:C37</code></a>, <a href="#ev-roster_fit:TM1-P3:M0002:C67"><code>roster_fit:TM1-P3:M0002:C67</code></a>, <a href="#ev-roster_fit:TM1-P3:M0003:C12"><code>roster_fit:TM1-P3:M0003:C12</code></a> (+3 more, see appendix).<br><small>Caveat: Pool breadth heuristic from recorded games; not a prediction or probability.</small></li>
+<li><span class="label">HEURISTIC</span> Aurora_bot: effective champion pool 16.3 (heuristic index, not a probability); top tags scaling 48%, peel 38%. Evidence: <a href="#ev-roster_fit:TM1-P4:M0001:C18"><code>roster_fit:TM1-P4:M0001:C18</code></a>, <a href="#ev-roster_fit:TM1-P4:M0002:C73"><code>roster_fit:TM1-P4:M0002:C73</code></a>, <a href="#ev-roster_fit:TM1-P4:M0003:C109"><code>roster_fit:TM1-P4:M0003:C109</code></a> (+3 more, see appendix).<br><small>Caveat: Pool breadth heuristic from recorded games; not a prediction or probability.</small></li>
+<li><span class="label">HEURISTIC</span> Aurora_support: effective champion pool 21.0 (heuristic index, not a probability); top tags peel 52%, engage 33%. Evidence: <a href="#ev-roster_fit:TM1-P5:M0001:C24"><code>roster_fit:TM1-P5:M0001:C24</code></a>, <a href="#ev-roster_fit:TM1-P5:M0002:C45"><code>roster_fit:TM1-P5:M0002:C45</code></a>, <a href="#ev-roster_fit:TM1-P5:M0003:C104"><code>roster_fit:TM1-P5:M0003:C104</code></a> (+3 more, see appendix).<br><small>Caveat: Pool breadth heuristic from recorded games; not a prediction or probability.</small></li>
+<li><span class="label">HEURISTIC</span> For C52, highest heuristic fit index on the roster: Aurora_jungle (0.46). Weights 0.4/0.4/0.2 are a heuristic choice, not a probability. Evidence: <a href="#ev-roster_fit:TM1-P2:M0001:C112"><code>roster_fit:TM1-P2:M0001:C112</code></a>, <a href="#ev-roster_fit:TM1-P2:M0002:C87"><code>roster_fit:TM1-P2:M0002:C87</code></a>, <a href="#ev-roster_fit:TM1-P2:M0003:C106"><code>roster_fit:TM1-P2:M0003:C106</code></a> (+3 more, see appendix).<br><small>Caveat: Fit index is a ranking heuristic, not a win probability.</small></li>
+<li><span class="label">HEURISTIC</span> For C17, highest heuristic fit index on the roster: Aurora_mid (0.54). Weights 0.4/0.4/0.2 are a heuristic choice, not a probability. Evidence: <a href="#ev-roster_fit:TM1-P3:M0003:C12"><code>roster_fit:TM1-P3:M0003:C12</code></a>, <a href="#ev-roster_fit:TM1-P3:M0027:C07"><code>roster_fit:TM1-P3:M0027:C07</code></a>, <a href="#ev-roster_fit:TM1-P3:M0030:C108"><code>roster_fit:TM1-P3:M0030:C108</code></a> (+3 more, see appendix).<br><small>Caveat: Fit index is a ranking heuristic, not a win probability.</small></li>
+</ul>
+<h2>7. Draft constraints</h2>
+<ul>
+<li><span class="label">NOTE</span> Fearless rule used by the engine (DraftDNA&#x27;s simplified model, not an official ruleset): a champion picked in an earlier game of a series cannot be picked again by either team. This briefing starts from a state with no champions locked.</li>
+</ul>
+<h2>8. Alternative draft strategies</h2>
+<ul>
+<li><span class="label">NOT_COMPUTABLE</span> No what-if alternatives were generated.</li>
+</ul>
+<h2>9. Evidence-linked recommendations</h2>
+<ul>
+<li><span class="label">HEURISTIC</span> Consider Champion 52 (C52): heuristic score 82.86. Not a probability. Evidence: <a href="#ev-ev-rec-brief-TM1-TM2-C52-0"><code>ev-rec-brief-TM1-TM2-C52-0</code></a>, <a href="#ev-ev-rec-brief-TM1-TM2-C52-1"><code>ev-rec-brief-TM1-TM2-C52-1</code></a>, <a href="#ev-ev-rec-brief-TM1-TM2-C52-2"><code>ev-rec-brief-TM1-TM2-C52-2</code></a>.<br><small>Caveat: Heuristic score on a 0-100 scale; not a win probability and not a model output. Components: role fit, recorded results of this champion across ALL teams in the dataset (win share shrunk toward neutral when few games are recorded; ties broken by games played, then champion id), tag synergy.</small><br><small>Caveat: Signals come from SYNTHETIC fictional data, not real matches.</small></li>
+<li><span class="label">HEURISTIC</span> Consider Champion 17 (C17): heuristic score 81.67. Not a probability. Evidence: <a href="#ev-ev-rec-brief-TM1-TM2-C17-0"><code>ev-rec-brief-TM1-TM2-C17-0</code></a>, <a href="#ev-ev-rec-brief-TM1-TM2-C17-1"><code>ev-rec-brief-TM1-TM2-C17-1</code></a>, <a href="#ev-ev-rec-brief-TM1-TM2-C17-2"><code>ev-rec-brief-TM1-TM2-C17-2</code></a>.<br><small>Caveat: Heuristic score on a 0-100 scale; not a win probability and not a model output. Components: role fit, recorded results of this champion across ALL teams in the dataset (win share shrunk toward neutral when few games are recorded; ties broken by games played, then champion id), tag synergy.</small><br><small>Caveat: Only 4 recorded game(s) on this champion; form signal is weak.</small><br><small>Caveat: Signals come from SYNTHETIC fictional data, not real matches.</small></li>
+<li><span class="label">HEURISTIC</span> Consider Champion 59 (C59): heuristic score 81.67. Not a probability. Evidence: <a href="#ev-ev-rec-brief-TM1-TM2-C59-0"><code>ev-rec-brief-TM1-TM2-C59-0</code></a>, <a href="#ev-ev-rec-brief-TM1-TM2-C59-1"><code>ev-rec-brief-TM1-TM2-C59-1</code></a>, <a href="#ev-ev-rec-brief-TM1-TM2-C59-2"><code>ev-rec-brief-TM1-TM2-C59-2</code></a>.<br><small>Caveat: Heuristic score on a 0-100 scale; not a win probability and not a model output. Components: role fit, recorded results of this champion across ALL teams in the dataset (win share shrunk toward neutral when few games are recorded; ties broken by games played, then champion id), tag synergy.</small><br><small>Caveat: Only 4 recorded game(s) on this champion; form signal is weak.</small><br><small>Caveat: Signals come from SYNTHETIC fictional data, not real matches.</small></li>
+<li><span class="label">HEURISTIC</span> Consider Champion 31 (C31): heuristic score 80.00. Not a probability. Evidence: <a href="#ev-ev-rec-brief-TM1-TM2-C31-0"><code>ev-rec-brief-TM1-TM2-C31-0</code></a>, <a href="#ev-ev-rec-brief-TM1-TM2-C31-1"><code>ev-rec-brief-TM1-TM2-C31-1</code></a>, <a href="#ev-ev-rec-brief-TM1-TM2-C31-2"><code>ev-rec-brief-TM1-TM2-C31-2</code></a>.<br><small>Caveat: Heuristic score on a 0-100 scale; not a win probability and not a model output. Components: role fit, recorded results of this champion across ALL teams in the dataset (win share shrunk toward neutral when few games are recorded; ties broken by games played, then champion id), tag synergy.</small><br><small>Caveat: Only 3 recorded game(s) on this champion; form signal is weak.</small><br><small>Caveat: Signals come from SYNTHETIC fictional data, not real matches.</small></li>
+<li><span class="label">HEURISTIC</span> Consider Champion 102 (C102): heuristic score 78.89. Not a probability. Evidence: <a href="#ev-ev-rec-brief-TM1-TM2-C102-0"><code>ev-rec-brief-TM1-TM2-C102-0</code></a>, <a href="#ev-ev-rec-brief-TM1-TM2-C102-1"><code>ev-rec-brief-TM1-TM2-C102-1</code></a>, <a href="#ev-ev-rec-brief-TM1-TM2-C102-2"><code>ev-rec-brief-TM1-TM2-C102-2</code></a>.<br><small>Caveat: Heuristic score on a 0-100 scale; not a win probability and not a model output. Components: role fit, recorded results of this champion across ALL teams in the dataset (win share shrunk toward neutral when few games are recorded; ties broken by games played, then champion id), tag synergy.</small><br><small>Caveat: Signals come from SYNTHETIC fictional data, not real matches.</small></li>
+<li><span class="label">DESCRIPTIVE</span> Champion 113 (C113) recorded in 3 game(s) for Aurora Vale. Evidence: <a href="#ev-ev-sig-TM1-C113-0"><code>ev-sig-TM1-C113-0</code></a>, <a href="#ev-ev-sig-TM1-C113-1"><code>ev-sig-TM1-C113-1</code></a>, <a href="#ev-ev-sig-TM1-C113-2"><code>ev-sig-TM1-C113-2</code></a>.<br><small>Caveat: Evidence lists up to 3 of 3 games.</small></li>
+<li><span class="label">DESCRIPTIVE</span> Champion 95 (C95) recorded in 3 game(s) for Aurora Vale. Evidence: <a href="#ev-ev-sig-TM1-C95-0"><code>ev-sig-TM1-C95-0</code></a>, <a href="#ev-ev-sig-TM1-C95-1"><code>ev-sig-TM1-C95-1</code></a>, <a href="#ev-ev-sig-TM1-C95-2"><code>ev-sig-TM1-C95-2</code></a>.<br><small>Caveat: Evidence lists up to 3 of 3 games.</small></li>
+<li><span class="label">DESCRIPTIVE</span> Champion 04 (C04) recorded in 2 game(s) for Aurora Vale. Evidence: <a href="#ev-ev-sig-TM1-C04-0"><code>ev-sig-TM1-C04-0</code></a>, <a href="#ev-ev-sig-TM1-C04-1"><code>ev-sig-TM1-C04-1</code></a>.<br><small>Caveat: Evidence lists up to 3 of 2 games.</small></li>
+</ul>
+<h2>10. Important uncertainties</h2>
+<ul>
+<li><span class="label">NOTE</span> SYNTHETIC: all data is fictional demo data, not real matches or teams.</li>
+<li><span class="label">NOTE</span> Indices and scores are heuristics, never win probabilities.</li>
+<li><span class="label">NOTE</span> Evidence lists up to 3 of 3 games.</li>
+<li><span class="label">NOTE</span> Evidence lists up to 3 of 2 games.</li>
+<li><span class="label">NOTE</span> Evidence lists games where the opponent took it first.</li>
+<li><span class="label">NOTE</span> Heuristic flag from a fixed threshold; not a prediction or probability.</li>
+<li><span class="label">NOTE</span> Taking an objective and winning can share a cause; this is a record, not a cause.</li>
+<li><span class="label">NOTE</span> Exploratory: only 9 games.</li>
+<li><span class="label">NOTE</span> Exploratory: only 9 games behind this flag.</li>
+<li><span class="label">NOTE</span> Heuristic score on a 0-100 scale; not a win probability and not a model output. Components: role fit, recorded results of this champion across ALL teams in the dataset (win share shrunk toward neutral when few games are recorded; ties broken by games played, then champion id), tag synergy.</li>
+<li><span class="label">NOTE</span> Signals come from SYNTHETIC fictional data, not real matches.</li>
+<li><span class="label">NOTE</span> Only 4 recorded game(s) on this champion; form signal is weak.</li>
+<li><span class="label">NOTE</span> Only 3 recorded game(s) on this champion; form signal is weak.</li>
+<li><span class="label">NOTE</span> Recommendations and indices are heuristics over a small recorded sample. They describe the recorded games only.</li>
+</ul>
+<h2>11. Practice priorities</h2>
+<ul>
+<li><span class="label">HEURISTIC</span> Review the recorded games behind this flag: Rarely first to herald. Evidence: <a href="#ev-weakness:TM1:M0001:objective_first.herald"><code>weakness:TM1:M0001:objective_first.herald</code></a>, <a href="#ev-weakness:TM1:M0002:objective_first.herald"><code>weakness:TM1:M0002:objective_first.herald</code></a>, <a href="#ev-weakness:TM1:M0027:objective_first.herald"><code>weakness:TM1:M0027:objective_first.herald</code></a> (+7 more, see appendix).<br><small>Caveat: Review suggestion derived from a fixed-threshold flag; not a prediction or probability.</small><br><small>Caveat: Evidence lists games where the opponent took it first.</small><br><small>Caveat: Heuristic flag from a fixed threshold; not a prediction or probability.</small></li>
+<li><span class="label">HEURISTIC</span> Review the recorded games behind this flag: Few wins after taking first_blood. Evidence: <a href="#ev-weakness:TM1:M0003:objective_conversion.first_blood"><code>weakness:TM1:M0003:objective_conversion.first_blood</code></a>, <a href="#ev-weakness:TM1:M0027:objective_conversion.first_blood"><code>weakness:TM1:M0027:objective_conversion.first_blood</code></a>, <a href="#ev-weakness:TM1:M0029:objective_conversion.first_blood"><code>weakness:TM1:M0029:objective_conversion.first_blood</code></a> (+4 more, see appendix).<br><small>Caveat: Review suggestion derived from a fixed-threshold flag; not a prediction or probability.</small><br><small>Caveat: Taking an objective and winning can share a cause; this is a record, not a cause.</small><br><small>Caveat: Exploratory: only 9 games.</small><br><small>Caveat: Heuristic flag from a fixed threshold; not a prediction or probability.</small><br><small>Caveat: Exploratory: only 9 games behind this flag.</small></li>
+<li><span class="label">HEURISTIC</span> Review the recorded games behind this flag: Few wins after taking turret. Evidence: <a href="#ev-weakness:TM1:M0001:objective_conversion.turret"><code>weakness:TM1:M0001:objective_conversion.turret</code></a>, <a href="#ev-weakness:TM1:M0003:objective_conversion.turret"><code>weakness:TM1:M0003:objective_conversion.turret</code></a>, <a href="#ev-weakness:TM1:M0027:objective_conversion.turret"><code>weakness:TM1:M0027:objective_conversion.turret</code></a> (+5 more, see appendix).<br><small>Caveat: Review suggestion derived from a fixed-threshold flag; not a prediction or probability.</small><br><small>Caveat: Taking an objective and winning can share a cause; this is a record, not a cause.</small><br><small>Caveat: Heuristic flag from a fixed threshold; not a prediction or probability.</small></li>
+</ul>
+<h2>12. Source appendix</h2>
+<ul>
+<li><span class="label">NOTE</span> Dataset fingerprint e9bf76ff8a8bc65359819ca9eb1a1e158b97c8d53954112be7dedad6b65349f6; analytics 0.2.0; report 0.1.0; briefing brief-TM1-vs-TM2-e9bf76ff; scouting report scout-TM1-e9bf76ff.</li>
+<li><span class="label">NOTE</span> 502 evidence items are listed in the appendix below.</li>
+</ul>
+<h2>Evidence appendix</h2>
+<table><tr><th>Evidence id</th><th>Match</th><th>Kind</th><th>Note</th></tr>
+<tr id="ev-avg_duration_s:TM1:M0001:duration"><td><code>avg_duration_s:TM1:M0001:duration</code></td><td>M0001</td><td>record</td><td></td></tr>
+<tr id="ev-avg_duration_s:TM1:M0002:duration"><td><code>avg_duration_s:TM1:M0002:duration</code></td><td>M0002</td><td>record</td><td></td></tr>
+<tr id="ev-avg_duration_s:TM1:M0003:duration"><td><code>avg_duration_s:TM1:M0003:duration</code></td><td>M0003</td><td>record</td><td></td></tr>
+<tr id="ev-avg_duration_s:TM1:M0027:duration"><td><code>avg_duration_s:TM1:M0027:duration</code></td><td>M0027</td><td>record</td><td></td></tr>
+<tr id="ev-avg_duration_s:TM1:M0028:duration"><td><code>avg_duration_s:TM1:M0028:duration</code></td><td>M0028</td><td>record</td><td></td></tr>
+<tr id="ev-avg_duration_s:TM1:M0029:duration"><td><code>avg_duration_s:TM1:M0029:duration</code></td><td>M0029</td><td>record</td><td></td></tr>
+<tr id="ev-avg_duration_s:TM1:M0030:duration"><td><code>avg_duration_s:TM1:M0030:duration</code></td><td>M0030</td><td>record</td><td></td></tr>
+<tr id="ev-avg_duration_s:TM1:M0031:duration"><td><code>avg_duration_s:TM1:M0031:duration</code></td><td>M0031</td><td>record</td><td></td></tr>
+<tr id="ev-avg_duration_s:TM1:M0032:duration"><td><code>avg_duration_s:TM1:M0032:duration</code></td><td>M0032</td><td>record</td><td></td></tr>
+<tr id="ev-avg_duration_s:TM1:M0038:duration"><td><code>avg_duration_s:TM1:M0038:duration</code></td><td>M0038</td><td>record</td><td></td></tr>
+<tr id="ev-avg_duration_s:TM1:M0039:duration"><td><code>avg_duration_s:TM1:M0039:duration</code></td><td>M0039</td><td>record</td><td></td></tr>
+<tr id="ev-avg_duration_s:TM1:M0040:duration"><td><code>avg_duration_s:TM1:M0040:duration</code></td><td>M0040</td><td>record</td><td></td></tr>
+<tr id="ev-avg_duration_s:TM1:M0041:duration"><td><code>avg_duration_s:TM1:M0041:duration</code></td><td>M0041</td><td>record</td><td></td></tr>
+<tr id="ev-avg_duration_s:TM1:M0044:duration"><td><code>avg_duration_s:TM1:M0044:duration</code></td><td>M0044</td><td>record</td><td></td></tr>
+<tr id="ev-avg_duration_s:TM1:M0045:duration"><td><code>avg_duration_s:TM1:M0045:duration</code></td><td>M0045</td><td>record</td><td></td></tr>
+<tr id="ev-avg_duration_s:TM1:M0046:duration"><td><code>avg_duration_s:TM1:M0046:duration</code></td><td>M0046</td><td>record</td><td></td></tr>
+<tr id="ev-avg_duration_s:TM1:M0047:duration"><td><code>avg_duration_s:TM1:M0047:duration</code></td><td>M0047</td><td>record</td><td></td></tr>
+<tr id="ev-avg_duration_s:TM1:M0048:duration"><td><code>avg_duration_s:TM1:M0048:duration</code></td><td>M0048</td><td>record</td><td></td></tr>
+<tr id="ev-avg_duration_s:TM1:M0049:duration"><td><code>avg_duration_s:TM1:M0049:duration</code></td><td>M0049</td><td>record</td><td></td></tr>
+<tr id="ev-avg_duration_s:TM1:M0057:duration"><td><code>avg_duration_s:TM1:M0057:duration</code></td><td>M0057</td><td>record</td><td></td></tr>
+<tr id="ev-avg_duration_s:TM1:M0059:duration"><td><code>avg_duration_s:TM1:M0059:duration</code></td><td>M0059</td><td>record</td><td></td></tr>
+<tr id="ev-ev-h2h-TM1-TM2-M0038"><td><code>ev-h2h-TM1-TM2-M0038</code></td><td>M0038</td><td>match</td><td>recorded game TM1 vs TM2</td></tr>
+<tr id="ev-ev-h2h-TM1-TM2-M0039"><td><code>ev-h2h-TM1-TM2-M0039</code></td><td>M0039</td><td>match</td><td>recorded game TM1 vs TM2</td></tr>
+<tr id="ev-ev-h2h-TM1-TM2-M0040"><td><code>ev-h2h-TM1-TM2-M0040</code></td><td>M0040</td><td>match</td><td>recorded game TM1 vs TM2</td></tr>
+<tr id="ev-ev-h2h-TM1-TM2-M0041"><td><code>ev-h2h-TM1-TM2-M0041</code></td><td>M0041</td><td>match</td><td>recorded game TM1 vs TM2</td></tr>
+<tr id="ev-ev-h2h-TM1-TM2-M0048"><td><code>ev-h2h-TM1-TM2-M0048</code></td><td>M0048</td><td>match</td><td>recorded game TM1 vs TM2</td></tr>
+<tr id="ev-ev-h2h-TM1-TM2-M0049"><td><code>ev-h2h-TM1-TM2-M0049</code></td><td>M0049</td><td>match</td><td>recorded game TM1 vs TM2</td></tr>
+<tr id="ev-ev-rec-brief-TM1-TM2-C102-0"><td><code>ev-rec-brief-TM1-TM2-C102-0</code></td><td>M0007</td><td>match</td><td>C102 appeared in this recorded game</td></tr>
+<tr id="ev-ev-rec-brief-TM1-TM2-C102-1"><td><code>ev-rec-brief-TM1-TM2-C102-1</code></td><td>M0015</td><td>match</td><td>C102 appeared in this recorded game</td></tr>
+<tr id="ev-ev-rec-brief-TM1-TM2-C102-2"><td><code>ev-rec-brief-TM1-TM2-C102-2</code></td><td>M0022</td><td>match</td><td>C102 appeared in this recorded game</td></tr>
+<tr id="ev-ev-rec-brief-TM1-TM2-C17-0"><td><code>ev-rec-brief-TM1-TM2-C17-0</code></td><td>M0011</td><td>match</td><td>C17 appeared in this recorded game</td></tr>
+<tr id="ev-ev-rec-brief-TM1-TM2-C17-1"><td><code>ev-rec-brief-TM1-TM2-C17-1</code></td><td>M0023</td><td>match</td><td>C17 appeared in this recorded game</td></tr>
+<tr id="ev-ev-rec-brief-TM1-TM2-C17-2"><td><code>ev-rec-brief-TM1-TM2-C17-2</code></td><td>M0056</td><td>match</td><td>C17 appeared in this recorded game</td></tr>
+<tr id="ev-ev-rec-brief-TM1-TM2-C31-0"><td><code>ev-rec-brief-TM1-TM2-C31-0</code></td><td>M0004</td><td>match</td><td>C31 appeared in this recorded game</td></tr>
+<tr id="ev-ev-rec-brief-TM1-TM2-C31-1"><td><code>ev-rec-brief-TM1-TM2-C31-1</code></td><td>M0029</td><td>match</td><td>C31 appeared in this recorded game</td></tr>
+<tr id="ev-ev-rec-brief-TM1-TM2-C31-2"><td><code>ev-rec-brief-TM1-TM2-C31-2</code></td><td>M0051</td><td>match</td><td>C31 appeared in this recorded game</td></tr>
+<tr id="ev-ev-rec-brief-TM1-TM2-C52-0"><td><code>ev-rec-brief-TM1-TM2-C52-0</code></td><td>M0008</td><td>match</td><td>C52 appeared in this recorded game</td></tr>
+<tr id="ev-ev-rec-brief-TM1-TM2-C52-1"><td><code>ev-rec-brief-TM1-TM2-C52-1</code></td><td>M0034</td><td>match</td><td>C52 appeared in this recorded game</td></tr>
+<tr id="ev-ev-rec-brief-TM1-TM2-C52-2"><td><code>ev-rec-brief-TM1-TM2-C52-2</code></td><td>M0035</td><td>match</td><td>C52 appeared in this recorded game</td></tr>
+<tr id="ev-ev-rec-brief-TM1-TM2-C59-0"><td><code>ev-rec-brief-TM1-TM2-C59-0</code></td><td>M0018</td><td>match</td><td>C59 appeared in this recorded game</td></tr>
+<tr id="ev-ev-rec-brief-TM1-TM2-C59-1"><td><code>ev-rec-brief-TM1-TM2-C59-1</code></td><td>M0038</td><td>match</td><td>C59 appeared in this recorded game</td></tr>
+<tr id="ev-ev-rec-brief-TM1-TM2-C59-2"><td><code>ev-rec-brief-TM1-TM2-C59-2</code></td><td>M0042</td><td>match</td><td>C59 appeared in this recorded game</td></tr>
+<tr id="ev-ev-scope-TM1-M0001"><td><code>ev-scope-TM1-M0001</code></td><td>M0001</td><td>match</td><td>recorded game of TM1</td></tr>
+<tr id="ev-ev-scope-TM1-M0002"><td><code>ev-scope-TM1-M0002</code></td><td>M0002</td><td>match</td><td>recorded game of TM1</td></tr>
+<tr id="ev-ev-scope-TM1-M0003"><td><code>ev-scope-TM1-M0003</code></td><td>M0003</td><td>match</td><td>recorded game of TM1</td></tr>
+<tr id="ev-ev-scope-TM1-M0027"><td><code>ev-scope-TM1-M0027</code></td><td>M0027</td><td>match</td><td>recorded game of TM1</td></tr>
+<tr id="ev-ev-scope-TM1-M0028"><td><code>ev-scope-TM1-M0028</code></td><td>M0028</td><td>match</td><td>recorded game of TM1</td></tr>
+<tr id="ev-ev-scope-TM1-M0029"><td><code>ev-scope-TM1-M0029</code></td><td>M0029</td><td>match</td><td>recorded game of TM1</td></tr>
+<tr id="ev-ev-scope-TM1-M0030"><td><code>ev-scope-TM1-M0030</code></td><td>M0030</td><td>match</td><td>recorded game of TM1</td></tr>
+<tr id="ev-ev-scope-TM1-M0031"><td><code>ev-scope-TM1-M0031</code></td><td>M0031</td><td>match</td><td>recorded game of TM1</td></tr>
+<tr id="ev-ev-scope-TM1-M0032"><td><code>ev-scope-TM1-M0032</code></td><td>M0032</td><td>match</td><td>recorded game of TM1</td></tr>
+<tr id="ev-ev-scope-TM1-M0038"><td><code>ev-scope-TM1-M0038</code></td><td>M0038</td><td>match</td><td>recorded game of TM1</td></tr>
+<tr id="ev-ev-scope-TM1-M0039"><td><code>ev-scope-TM1-M0039</code></td><td>M0039</td><td>match</td><td>recorded game of TM1</td></tr>
+<tr id="ev-ev-scope-TM1-M0040"><td><code>ev-scope-TM1-M0040</code></td><td>M0040</td><td>match</td><td>recorded game of TM1</td></tr>
+<tr id="ev-ev-scope-TM1-M0041"><td><code>ev-scope-TM1-M0041</code></td><td>M0041</td><td>match</td><td>recorded game of TM1</td></tr>
+<tr id="ev-ev-scope-TM1-M0044"><td><code>ev-scope-TM1-M0044</code></td><td>M0044</td><td>match</td><td>recorded game of TM1</td></tr>
+<tr id="ev-ev-scope-TM1-M0045"><td><code>ev-scope-TM1-M0045</code></td><td>M0045</td><td>match</td><td>recorded game of TM1</td></tr>
+<tr id="ev-ev-scope-TM1-M0046"><td><code>ev-scope-TM1-M0046</code></td><td>M0046</td><td>match</td><td>recorded game of TM1</td></tr>
+<tr id="ev-ev-scope-TM1-M0047"><td><code>ev-scope-TM1-M0047</code></td><td>M0047</td><td>match</td><td>recorded game of TM1</td></tr>
+<tr id="ev-ev-scope-TM1-M0048"><td><code>ev-scope-TM1-M0048</code></td><td>M0048</td><td>match</td><td>recorded game of TM1</td></tr>
+<tr id="ev-ev-scope-TM1-M0049"><td><code>ev-scope-TM1-M0049</code></td><td>M0049</td><td>match</td><td>recorded game of TM1</td></tr>
+<tr id="ev-ev-scope-TM1-M0057"><td><code>ev-scope-TM1-M0057</code></td><td>M0057</td><td>match</td><td>recorded game of TM1</td></tr>
+<tr id="ev-ev-scope-TM1-M0059"><td><code>ev-scope-TM1-M0059</code></td><td>M0059</td><td>match</td><td>recorded game of TM1</td></tr>
+<tr id="ev-ev-sig-TM1-C04-0"><td><code>ev-sig-TM1-C04-0</code></td><td>M0027</td><td>match</td><td>C04 played by TM1</td></tr>
+<tr id="ev-ev-sig-TM1-C04-1"><td><code>ev-sig-TM1-C04-1</code></td><td>M0045</td><td>match</td><td>C04 played by TM1</td></tr>
+<tr id="ev-ev-sig-TM1-C113-0"><td><code>ev-sig-TM1-C113-0</code></td><td>M0032</td><td>match</td><td>C113 played by TM1</td></tr>
+<tr id="ev-ev-sig-TM1-C113-1"><td><code>ev-sig-TM1-C113-1</code></td><td>M0041</td><td>match</td><td>C113 played by TM1</td></tr>
+<tr id="ev-ev-sig-TM1-C113-2"><td><code>ev-sig-TM1-C113-2</code></td><td>M0057</td><td>match</td><td>C113 played by TM1</td></tr>
+<tr id="ev-ev-sig-TM1-C95-0"><td><code>ev-sig-TM1-C95-0</code></td><td>M0002</td><td>match</td><td>C95 played by TM1</td></tr>
+<tr id="ev-ev-sig-TM1-C95-1"><td><code>ev-sig-TM1-C95-1</code></td><td>M0039</td><td>match</td><td>C95 played by TM1</td></tr>
+<tr id="ev-ev-sig-TM1-C95-2"><td><code>ev-sig-TM1-C95-2</code></td><td>M0048</td><td>match</td><td>C95 played by TM1</td></tr>
+<tr id="ev-first_blood_rate:TM1:M0001:objective:first_blood"><td><code>first_blood_rate:TM1:M0001:objective:first_blood</code></td><td>M0001</td><td>record</td><td></td></tr>
+<tr id="ev-first_blood_rate:TM1:M0002:objective:first_blood"><td><code>first_blood_rate:TM1:M0002:objective:first_blood</code></td><td>M0002</td><td>record</td><td></td></tr>
+<tr id="ev-first_blood_rate:TM1:M0003:objective:first_blood"><td><code>first_blood_rate:TM1:M0003:objective:first_blood</code></td><td>M0003</td><td>record</td><td></td></tr>
+<tr id="ev-first_blood_rate:TM1:M0027:objective:first_blood"><td><code>first_blood_rate:TM1:M0027:objective:first_blood</code></td><td>M0027</td><td>record</td><td></td></tr>
+<tr id="ev-first_blood_rate:TM1:M0028:objective:first_blood"><td><code>first_blood_rate:TM1:M0028:objective:first_blood</code></td><td>M0028</td><td>record</td><td></td></tr>
+<tr id="ev-first_blood_rate:TM1:M0029:objective:first_blood"><td><code>first_blood_rate:TM1:M0029:objective:first_blood</code></td><td>M0029</td><td>record</td><td></td></tr>
+<tr id="ev-first_blood_rate:TM1:M0030:objective:first_blood"><td><code>first_blood_rate:TM1:M0030:objective:first_blood</code></td><td>M0030</td><td>record</td><td></td></tr>
+<tr id="ev-first_blood_rate:TM1:M0031:objective:first_blood"><td><code>first_blood_rate:TM1:M0031:objective:first_blood</code></td><td>M0031</td><td>record</td><td></td></tr>
+<tr id="ev-first_blood_rate:TM1:M0032:objective:first_blood"><td><code>first_blood_rate:TM1:M0032:objective:first_blood</code></td><td>M0032</td><td>record</td><td></td></tr>
+<tr id="ev-first_blood_rate:TM1:M0038:objective:first_blood"><td><code>first_blood_rate:TM1:M0038:objective:first_blood</code></td><td>M0038</td><td>record</td><td></td></tr>
+<tr id="ev-first_blood_rate:TM1:M0039:objective:first_blood"><td><code>first_blood_rate:TM1:M0039:objective:first_blood</code></td><td>M0039</td><td>record</td><td></td></tr>
+<tr id="ev-first_blood_rate:TM1:M0040:objective:first_blood"><td><code>first_blood_rate:TM1:M0040:objective:first_blood</code></td><td>M0040</td><td>record</td><td></td></tr>
+<tr id="ev-first_blood_rate:TM1:M0041:objective:first_blood"><td><code>first_blood_rate:TM1:M0041:objective:first_blood</code></td><td>M0041</td><td>record</td><td></td></tr>
+<tr id="ev-first_blood_rate:TM1:M0044:objective:first_blood"><td><code>first_blood_rate:TM1:M0044:objective:first_blood</code></td><td>M0044</td><td>record</td><td></td></tr>
+<tr id="ev-first_blood_rate:TM1:M0045:objective:first_blood"><td><code>first_blood_rate:TM1:M0045:objective:first_blood</code></td><td>M0045</td><td>record</td><td></td></tr>
+<tr id="ev-first_blood_rate:TM1:M0046:objective:first_blood"><td><code>first_blood_rate:TM1:M0046:objective:first_blood</code></td><td>M0046</td><td>record</td><td></td></tr>
+<tr id="ev-first_blood_rate:TM1:M0047:objective:first_blood"><td><code>first_blood_rate:TM1:M0047:objective:first_blood</code></td><td>M0047</td><td>record</td><td></td></tr>
+<tr id="ev-first_blood_rate:TM1:M0048:objective:first_blood"><td><code>first_blood_rate:TM1:M0048:objective:first_blood</code></td><td>M0048</td><td>record</td><td></td></tr>
+<tr id="ev-first_blood_rate:TM1:M0049:objective:first_blood"><td><code>first_blood_rate:TM1:M0049:objective:first_blood</code></td><td>M0049</td><td>record</td><td></td></tr>
+<tr id="ev-first_blood_rate:TM1:M0057:objective:first_blood"><td><code>first_blood_rate:TM1:M0057:objective:first_blood</code></td><td>M0057</td><td>record</td><td></td></tr>
+<tr id="ev-first_blood_rate:TM1:M0059:objective:first_blood"><td><code>first_blood_rate:TM1:M0059:objective:first_blood</code></td><td>M0059</td><td>record</td><td></td></tr>
+<tr id="ev-first_objective_rate:TM1:M0001:objective:baron"><td><code>first_objective_rate:TM1:M0001:objective:baron</code></td><td>M0001</td><td>record</td><td></td></tr>
+<tr id="ev-first_objective_rate:TM1:M0001:objective:dragon"><td><code>first_objective_rate:TM1:M0001:objective:dragon</code></td><td>M0001</td><td>record</td><td></td></tr>
+<tr id="ev-first_objective_rate:TM1:M0001:objective:first_blood"><td><code>first_objective_rate:TM1:M0001:objective:first_blood</code></td><td>M0001</td><td>record</td><td></td></tr>
+<tr id="ev-first_objective_rate:TM1:M0001:objective:herald"><td><code>first_objective_rate:TM1:M0001:objective:herald</code></td><td>M0001</td><td>record</td><td></td></tr>
+<tr id="ev-first_objective_rate:TM1:M0001:objective:turret"><td><code>first_objective_rate:TM1:M0001:objective:turret</code></td><td>M0001</td><td>record</td><td></td></tr>
+<tr id="ev-first_objective_rate:TM1:M0002:objective:baron"><td><code>first_objective_rate:TM1:M0002:objective:baron</code></td><td>M0002</td><td>record</td><td></td></tr>
+<tr id="ev-first_objective_rate:TM1:M0002:objective:dragon"><td><code>first_objective_rate:TM1:M0002:objective:dragon</code></td><td>M0002</td><td>record</td><td></td></tr>
+<tr id="ev-first_objective_rate:TM1:M0002:objective:first_blood"><td><code>first_objective_rate:TM1:M0002:objective:first_blood</code></td><td>M0002</td><td>record</td><td></td></tr>
+<tr id="ev-first_objective_rate:TM1:M0002:objective:herald"><td><code>first_objective_rate:TM1:M0002:objective:herald</code></td><td>M0002</td><td>record</td><td></td></tr>
+<tr id="ev-first_objective_rate:TM1:M0002:objective:turret"><td><code>first_objective_rate:TM1:M0002:objective:turret</code></td><td>M0002</td><td>record</td><td></td></tr>
+<tr id="ev-first_objective_rate:TM1:M0003:objective:baron"><td><code>first_objective_rate:TM1:M0003:objective:baron</code></td><td>M0003</td><td>record</td><td></td></tr>
+<tr id="ev-first_objective_rate:TM1:M0003:objective:dragon"><td><code>first_objective_rate:TM1:M0003:objective:dragon</code></td><td>M0003</td><td>record</td><td></td></tr>
+<tr id="ev-first_objective_rate:TM1:M0003:objective:first_blood"><td><code>first_objective_rate:TM1:M0003:objective:first_blood</code></td><td>M0003</td><td>record</td><td></td></tr>
+<tr id="ev-first_objective_rate:TM1:M0003:objective:herald"><td><code>first_objective_rate:TM1:M0003:objective:herald</code></td><td>M0003</td><td>record</td><td></td></tr>
+<tr id="ev-first_objective_rate:TM1:M0003:objective:turret"><td><code>first_objective_rate:TM1:M0003:objective:turret</code></td><td>M0003</td><td>record</td><td></td></tr>
+<tr id="ev-first_objective_rate:TM1:M0027:objective:baron"><td><code>first_objective_rate:TM1:M0027:objective:baron</code></td><td>M0027</td><td>record</td><td></td></tr>
+<tr id="ev-first_objective_rate:TM1:M0027:objective:dragon"><td><code>first_objective_rate:TM1:M0027:objective:dragon</code></td><td>M0027</td><td>record</td><td></td></tr>
+<tr id="ev-first_objective_rate:TM1:M0027:objective:first_blood"><td><code>first_objective_rate:TM1:M0027:objective:first_blood</code></td><td>M0027</td><td>record</td><td></td></tr>
+<tr id="ev-first_objective_rate:TM1:M0027:objective:herald"><td><code>first_objective_rate:TM1:M0027:objective:herald</code></td><td>M0027</td><td>record</td><td></td></tr>
+<tr id="ev-first_objective_rate:TM1:M0027:objective:turret"><td><code>first_objective_rate:TM1:M0027:objective:turret</code></td><td>M0027</td><td>record</td><td></td></tr>
+<tr id="ev-first_objective_rate:TM1:M0028:objective:baron"><td><code>first_objective_rate:TM1:M0028:objective:baron</code></td><td>M0028</td><td>record</td><td></td></tr>
+<tr id="ev-first_objective_rate:TM1:M0028:objective:dragon"><td><code>first_objective_rate:TM1:M0028:objective:dragon</code></td><td>M0028</td><td>record</td><td></td></tr>
+<tr id="ev-first_objective_rate:TM1:M0028:objective:first_blood"><td><code>first_objective_rate:TM1:M0028:objective:first_blood</code></td><td>M0028</td><td>record</td><td></td></tr>
+<tr id="ev-first_objective_rate:TM1:M0028:objective:herald"><td><code>first_objective_rate:TM1:M0028:objective:herald</code></td><td>M0028</td><td>record</td><td></td></tr>
+<tr id="ev-first_objective_rate:TM1:M0028:objective:turret"><td><code>first_objective_rate:TM1:M0028:objective:turret</code></td><td>M0028</td><td>record</td><td></td></tr>
+<tr id="ev-first_objective_rate:TM1:M0029:objective:baron"><td><code>first_objective_rate:TM1:M0029:objective:baron</code></td><td>M0029</td><td>record</td><td></td></tr>
+<tr id="ev-first_objective_rate:TM1:M0029:objective:dragon"><td><code>first_objective_rate:TM1:M0029:objective:dragon</code></td><td>M0029</td><td>record</td><td></td></tr>
+<tr id="ev-first_objective_rate:TM1:M0029:objective:first_blood"><td><code>first_objective_rate:TM1:M0029:objective:first_blood</code></td><td>M0029</td><td>record</td><td></td></tr>
+<tr id="ev-first_objective_rate:TM1:M0029:objective:herald"><td><code>first_objective_rate:TM1:M0029:objective:herald</code></td><td>M0029</td><td>record</td><td></td></tr>
+<tr id="ev-first_objective_rate:TM1:M0029:objective:turret"><td><code>first_objective_rate:TM1:M0029:objective:turret</code></td><td>M0029</td><td>record</td><td></td></tr>
+<tr id="ev-first_objective_rate:TM1:M0030:objective:baron"><td><code>first_objective_rate:TM1:M0030:objective:baron</code></td><td>M0030</td><td>record</td><td></td></tr>
+<tr id="ev-first_objective_rate:TM1:M0030:objective:dragon"><td><code>first_objective_rate:TM1:M0030:objective:dragon</code></td><td>M0030</td><td>record</td><td></td></tr>
+<tr id="ev-first_objective_rate:TM1:M0030:objective:first_blood"><td><code>first_objective_rate:TM1:M0030:objective:first_blood</code></td><td>M0030</td><td>record</td><td></td></tr>
+<tr id="ev-first_objective_rate:TM1:M0030:objective:herald"><td><code>first_objective_rate:TM1:M0030:objective:herald</code></td><td>M0030</td><td>record</td><td></td></tr>
+<tr id="ev-first_objective_rate:TM1:M0030:objective:turret"><td><code>first_objective_rate:TM1:M0030:objective:turret</code></td><td>M0030</td><td>record</td><td></td></tr>
+<tr id="ev-first_objective_rate:TM1:M0031:objective:baron"><td><code>first_objective_rate:TM1:M0031:objective:baron</code></td><td>M0031</td><td>record</td><td></td></tr>
+<tr id="ev-first_objective_rate:TM1:M0031:objective:dragon"><td><code>first_objective_rate:TM1:M0031:objective:dragon</code></td><td>M0031</td><td>record</td><td></td></tr>
+<tr id="ev-first_objective_rate:TM1:M0031:objective:first_blood"><td><code>first_objective_rate:TM1:M0031:objective:first_blood</code></td><td>M0031</td><td>record</td><td></td></tr>
+<tr id="ev-first_objective_rate:TM1:M0031:objective:herald"><td><code>first_objective_rate:TM1:M0031:objective:herald</code></td><td>M0031</td><td>record</td><td></td></tr>
+<tr id="ev-first_objective_rate:TM1:M0031:objective:turret"><td><code>first_objective_rate:TM1:M0031:objective:turret</code></td><td>M0031</td><td>record</td><td></td></tr>
+<tr id="ev-first_objective_rate:TM1:M0032:objective:baron"><td><code>first_objective_rate:TM1:M0032:objective:baron</code></td><td>M0032</td><td>record</td><td></td></tr>
+<tr id="ev-first_objective_rate:TM1:M0032:objective:dragon"><td><code>first_objective_rate:TM1:M0032:objective:dragon</code></td><td>M0032</td><td>record</td><td></td></tr>
+<tr id="ev-first_objective_rate:TM1:M0032:objective:first_blood"><td><code>first_objective_rate:TM1:M0032:objective:first_blood</code></td><td>M0032</td><td>record</td><td></td></tr>
+<tr id="ev-first_objective_rate:TM1:M0032:objective:herald"><td><code>first_objective_rate:TM1:M0032:objective:herald</code></td><td>M0032</td><td>record</td><td></td></tr>
+<tr id="ev-first_objective_rate:TM1:M0032:objective:turret"><td><code>first_objective_rate:TM1:M0032:objective:turret</code></td><td>M0032</td><td>record</td><td></td></tr>
+<tr id="ev-first_objective_rate:TM1:M0038:objective:baron"><td><code>first_objective_rate:TM1:M0038:objective:baron</code></td><td>M0038</td><td>record</td><td></td></tr>
+<tr id="ev-first_objective_rate:TM1:M0038:objective:dragon"><td><code>first_objective_rate:TM1:M0038:objective:dragon</code></td><td>M0038</td><td>record</td><td></td></tr>
+<tr id="ev-first_objective_rate:TM1:M0038:objective:first_blood"><td><code>first_objective_rate:TM1:M0038:objective:first_blood</code></td><td>M0038</td><td>record</td><td></td></tr>
+<tr id="ev-first_objective_rate:TM1:M0038:objective:herald"><td><code>first_objective_rate:TM1:M0038:objective:herald</code></td><td>M0038</td><td>record</td><td></td></tr>
+<tr id="ev-first_objective_rate:TM1:M0038:objective:turret"><td><code>first_objective_rate:TM1:M0038:objective:turret</code></td><td>M0038</td><td>record</td><td></td></tr>
+<tr id="ev-first_objective_rate:TM1:M0039:objective:baron"><td><code>first_objective_rate:TM1:M0039:objective:baron</code></td><td>M0039</td><td>record</td><td></td></tr>
+<tr id="ev-first_objective_rate:TM1:M0039:objective:dragon"><td><code>first_objective_rate:TM1:M0039:objective:dragon</code></td><td>M0039</td><td>record</td><td></td></tr>
+<tr id="ev-first_objective_rate:TM1:M0039:objective:first_blood"><td><code>first_objective_rate:TM1:M0039:objective:first_blood</code></td><td>M0039</td><td>record</td><td></td></tr>
+<tr id="ev-first_objective_rate:TM1:M0039:objective:herald"><td><code>first_objective_rate:TM1:M0039:objective:herald</code></td><td>M0039</td><td>record</td><td></td></tr>
+<tr id="ev-first_objective_rate:TM1:M0039:objective:turret"><td><code>first_objective_rate:TM1:M0039:objective:turret</code></td><td>M0039</td><td>record</td><td></td></tr>
+<tr id="ev-first_objective_rate:TM1:M0040:objective:baron"><td><code>first_objective_rate:TM1:M0040:objective:baron</code></td><td>M0040</td><td>record</td><td></td></tr>
+<tr id="ev-first_objective_rate:TM1:M0040:objective:dragon"><td><code>first_objective_rate:TM1:M0040:objective:dragon</code></td><td>M0040</td><td>record</td><td></td></tr>
+<tr id="ev-first_objective_rate:TM1:M0040:objective:first_blood"><td><code>first_objective_rate:TM1:M0040:objective:first_blood</code></td><td>M0040</td><td>record</td><td></td></tr>
+<tr id="ev-first_objective_rate:TM1:M0040:objective:herald"><td><code>first_objective_rate:TM1:M0040:objective:herald</code></td><td>M0040</td><td>record</td><td></td></tr>
+<tr id="ev-first_objective_rate:TM1:M0040:objective:turret"><td><code>first_objective_rate:TM1:M0040:objective:turret</code></td><td>M0040</td><td>record</td><td></td></tr>
+<tr id="ev-first_objective_rate:TM1:M0041:objective:baron"><td><code>first_objective_rate:TM1:M0041:objective:baron</code></td><td>M0041</td><td>record</td><td></td></tr>
+<tr id="ev-first_objective_rate:TM1:M0041:objective:dragon"><td><code>first_objective_rate:TM1:M0041:objective:dragon</code></td><td>M0041</td><td>record</td><td></td></tr>
+<tr id="ev-first_objective_rate:TM1:M0041:objective:first_blood"><td><code>first_objective_rate:TM1:M0041:objective:first_blood</code></td><td>M0041</td><td>record</td><td></td></tr>
+<tr id="ev-first_objective_rate:TM1:M0041:objective:herald"><td><code>first_objective_rate:TM1:M0041:objective:herald</code></td><td>M0041</td><td>record</td><td></td></tr>
+<tr id="ev-first_objective_rate:TM1:M0041:objective:turret"><td><code>first_objective_rate:TM1:M0041:objective:turret</code></td><td>M0041</td><td>record</td><td></td></tr>
+<tr id="ev-first_objective_rate:TM1:M0044:objective:baron"><td><code>first_objective_rate:TM1:M0044:objective:baron</code></td><td>M0044</td><td>record</td><td></td></tr>
+<tr id="ev-first_objective_rate:TM1:M0044:objective:dragon"><td><code>first_objective_rate:TM1:M0044:objective:dragon</code></td><td>M0044</td><td>record</td><td></td></tr>
+<tr id="ev-first_objective_rate:TM1:M0044:objective:first_blood"><td><code>first_objective_rate:TM1:M0044:objective:first_blood</code></td><td>M0044</td><td>record</td><td></td></tr>
+<tr id="ev-first_objective_rate:TM1:M0044:objective:turret"><td><code>first_objective_rate:TM1:M0044:objective:turret</code></td><td>M0044</td><td>record</td><td></td></tr>
+<tr id="ev-first_objective_rate:TM1:M0044:objective:void_grubs"><td><code>first_objective_rate:TM1:M0044:objective:void_grubs</code></td><td>M0044</td><td>record</td><td></td></tr>
+<tr id="ev-first_objective_rate:TM1:M0045:objective:baron"><td><code>first_objective_rate:TM1:M0045:objective:baron</code></td><td>M0045</td><td>record</td><td></td></tr>
+<tr id="ev-first_objective_rate:TM1:M0045:objective:dragon"><td><code>first_objective_rate:TM1:M0045:objective:dragon</code></td><td>M0045</td><td>record</td><td></td></tr>
+<tr id="ev-first_objective_rate:TM1:M0045:objective:first_blood"><td><code>first_objective_rate:TM1:M0045:objective:first_blood</code></td><td>M0045</td><td>record</td><td></td></tr>
+<tr id="ev-first_objective_rate:TM1:M0045:objective:turret"><td><code>first_objective_rate:TM1:M0045:objective:turret</code></td><td>M0045</td><td>record</td><td></td></tr>
+<tr id="ev-first_objective_rate:TM1:M0045:objective:void_grubs"><td><code>first_objective_rate:TM1:M0045:objective:void_grubs</code></td><td>M0045</td><td>record</td><td></td></tr>
+<tr id="ev-first_objective_rate:TM1:M0046:objective:baron"><td><code>first_objective_rate:TM1:M0046:objective:baron</code></td><td>M0046</td><td>record</td><td></td></tr>
+<tr id="ev-first_objective_rate:TM1:M0046:objective:dragon"><td><code>first_objective_rate:TM1:M0046:objective:dragon</code></td><td>M0046</td><td>record</td><td></td></tr>
+<tr id="ev-first_objective_rate:TM1:M0046:objective:first_blood"><td><code>first_objective_rate:TM1:M0046:objective:first_blood</code></td><td>M0046</td><td>record</td><td></td></tr>
+<tr id="ev-first_objective_rate:TM1:M0046:objective:turret"><td><code>first_objective_rate:TM1:M0046:objective:turret</code></td><td>M0046</td><td>record</td><td></td></tr>
+<tr id="ev-first_objective_rate:TM1:M0046:objective:void_grubs"><td><code>first_objective_rate:TM1:M0046:objective:void_grubs</code></td><td>M0046</td><td>record</td><td></td></tr>
+<tr id="ev-first_objective_rate:TM1:M0047:objective:baron"><td><code>first_objective_rate:TM1:M0047:objective:baron</code></td><td>M0047</td><td>record</td><td></td></tr>
+<tr id="ev-first_objective_rate:TM1:M0047:objective:dragon"><td><code>first_objective_rate:TM1:M0047:objective:dragon</code></td><td>M0047</td><td>record</td><td></td></tr>
+<tr id="ev-first_objective_rate:TM1:M0047:objective:first_blood"><td><code>first_objective_rate:TM1:M0047:objective:first_blood</code></td><td>M0047</td><td>record</td><td></td></tr>
+<tr id="ev-first_objective_rate:TM1:M0047:objective:turret"><td><code>first_objective_rate:TM1:M0047:objective:turret</code></td><td>M0047</td><td>record</td><td></td></tr>
+<tr id="ev-first_objective_rate:TM1:M0047:objective:void_grubs"><td><code>first_objective_rate:TM1:M0047:objective:void_grubs</code></td><td>M0047</td><td>record</td><td></td></tr>
+<tr id="ev-first_objective_rate:TM1:M0048:objective:baron"><td><code>first_objective_rate:TM1:M0048:objective:baron</code></td><td>M0048</td><td>record</td><td></td></tr>
+<tr id="ev-first_objective_rate:TM1:M0048:objective:dragon"><td><code>first_objective_rate:TM1:M0048:objective:dragon</code></td><td>M0048</td><td>record</td><td></td></tr>
+<tr id="ev-first_objective_rate:TM1:M0048:objective:first_blood"><td><code>first_objective_rate:TM1:M0048:objective:first_blood</code></td><td>M0048</td><td>record</td><td></td></tr>
+<tr id="ev-first_objective_rate:TM1:M0048:objective:turret"><td><code>first_objective_rate:TM1:M0048:objective:turret</code></td><td>M0048</td><td>record</td><td></td></tr>
+<tr id="ev-first_objective_rate:TM1:M0048:objective:void_grubs"><td><code>first_objective_rate:TM1:M0048:objective:void_grubs</code></td><td>M0048</td><td>record</td><td></td></tr>
+<tr id="ev-first_objective_rate:TM1:M0049:objective:baron"><td><code>first_objective_rate:TM1:M0049:objective:baron</code></td><td>M0049</td><td>record</td><td></td></tr>
+<tr id="ev-first_objective_rate:TM1:M0049:objective:dragon"><td><code>first_objective_rate:TM1:M0049:objective:dragon</code></td><td>M0049</td><td>record</td><td></td></tr>
+<tr id="ev-first_objective_rate:TM1:M0049:objective:first_blood"><td><code>first_objective_rate:TM1:M0049:objective:first_blood</code></td><td>M0049</td><td>record</td><td></td></tr>
+<tr id="ev-first_objective_rate:TM1:M0049:objective:turret"><td><code>first_objective_rate:TM1:M0049:objective:turret</code></td><td>M0049</td><td>record</td><td></td></tr>
+<tr id="ev-first_objective_rate:TM1:M0049:objective:void_grubs"><td><code>first_objective_rate:TM1:M0049:objective:void_grubs</code></td><td>M0049</td><td>record</td><td></td></tr>
+<tr id="ev-first_objective_rate:TM1:M0057:objective:baron"><td><code>first_objective_rate:TM1:M0057:objective:baron</code></td><td>M0057</td><td>record</td><td></td></tr>
+<tr id="ev-first_objective_rate:TM1:M0057:objective:dragon"><td><code>first_objective_rate:TM1:M0057:objective:dragon</code></td><td>M0057</td><td>record</td><td></td></tr>
+<tr id="ev-first_objective_rate:TM1:M0057:objective:first_blood"><td><code>first_objective_rate:TM1:M0057:objective:first_blood</code></td><td>M0057</td><td>record</td><td></td></tr>
+<tr id="ev-first_objective_rate:TM1:M0057:objective:turret"><td><code>first_objective_rate:TM1:M0057:objective:turret</code></td><td>M0057</td><td>record</td><td></td></tr>
+<tr id="ev-first_objective_rate:TM1:M0057:objective:void_grubs"><td><code>first_objective_rate:TM1:M0057:objective:void_grubs</code></td><td>M0057</td><td>record</td><td></td></tr>
+<tr id="ev-first_objective_rate:TM1:M0059:objective:baron"><td><code>first_objective_rate:TM1:M0059:objective:baron</code></td><td>M0059</td><td>record</td><td></td></tr>
+<tr id="ev-first_objective_rate:TM1:M0059:objective:dragon"><td><code>first_objective_rate:TM1:M0059:objective:dragon</code></td><td>M0059</td><td>record</td><td></td></tr>
+<tr id="ev-first_objective_rate:TM1:M0059:objective:first_blood"><td><code>first_objective_rate:TM1:M0059:objective:first_blood</code></td><td>M0059</td><td>record</td><td></td></tr>
+<tr id="ev-first_objective_rate:TM1:M0059:objective:turret"><td><code>first_objective_rate:TM1:M0059:objective:turret</code></td><td>M0059</td><td>record</td><td></td></tr>
+<tr id="ev-first_objective_rate:TM1:M0059:objective:void_grubs"><td><code>first_objective_rate:TM1:M0059:objective:void_grubs</code></td><td>M0059</td><td>record</td><td></td></tr>
+<tr id="ev-gold_diff_15:TM1:M0001:gold_snapshot:900"><td><code>gold_diff_15:TM1:M0001:gold_snapshot:900</code></td><td>M0001</td><td>record</td><td></td></tr>
+<tr id="ev-gold_diff_15:TM1:M0002:gold_snapshot:900"><td><code>gold_diff_15:TM1:M0002:gold_snapshot:900</code></td><td>M0002</td><td>record</td><td></td></tr>
+<tr id="ev-gold_diff_15:TM1:M0003:gold_snapshot:900"><td><code>gold_diff_15:TM1:M0003:gold_snapshot:900</code></td><td>M0003</td><td>record</td><td></td></tr>
+<tr id="ev-gold_diff_15:TM1:M0027:gold_snapshot:900"><td><code>gold_diff_15:TM1:M0027:gold_snapshot:900</code></td><td>M0027</td><td>record</td><td></td></tr>
+<tr id="ev-gold_diff_15:TM1:M0028:gold_snapshot:900"><td><code>gold_diff_15:TM1:M0028:gold_snapshot:900</code></td><td>M0028</td><td>record</td><td></td></tr>
+<tr id="ev-gold_diff_15:TM1:M0029:gold_snapshot:900"><td><code>gold_diff_15:TM1:M0029:gold_snapshot:900</code></td><td>M0029</td><td>record</td><td></td></tr>
+<tr id="ev-gold_diff_15:TM1:M0030:gold_snapshot:900"><td><code>gold_diff_15:TM1:M0030:gold_snapshot:900</code></td><td>M0030</td><td>record</td><td></td></tr>
+<tr id="ev-gold_diff_15:TM1:M0031:gold_snapshot:900"><td><code>gold_diff_15:TM1:M0031:gold_snapshot:900</code></td><td>M0031</td><td>record</td><td></td></tr>
+<tr id="ev-gold_diff_15:TM1:M0032:gold_snapshot:900"><td><code>gold_diff_15:TM1:M0032:gold_snapshot:900</code></td><td>M0032</td><td>record</td><td></td></tr>
+<tr id="ev-gold_diff_15:TM1:M0038:gold_snapshot:900"><td><code>gold_diff_15:TM1:M0038:gold_snapshot:900</code></td><td>M0038</td><td>record</td><td></td></tr>
+<tr id="ev-gold_diff_15:TM1:M0039:gold_snapshot:900"><td><code>gold_diff_15:TM1:M0039:gold_snapshot:900</code></td><td>M0039</td><td>record</td><td></td></tr>
+<tr id="ev-gold_diff_15:TM1:M0040:gold_snapshot:900"><td><code>gold_diff_15:TM1:M0040:gold_snapshot:900</code></td><td>M0040</td><td>record</td><td></td></tr>
+<tr id="ev-gold_diff_15:TM1:M0041:gold_snapshot:900"><td><code>gold_diff_15:TM1:M0041:gold_snapshot:900</code></td><td>M0041</td><td>record</td><td></td></tr>
+<tr id="ev-gold_diff_15:TM1:M0044:gold_snapshot:900"><td><code>gold_diff_15:TM1:M0044:gold_snapshot:900</code></td><td>M0044</td><td>record</td><td></td></tr>
+<tr id="ev-gold_diff_15:TM1:M0045:gold_snapshot:900"><td><code>gold_diff_15:TM1:M0045:gold_snapshot:900</code></td><td>M0045</td><td>record</td><td></td></tr>
+<tr id="ev-gold_diff_15:TM1:M0046:gold_snapshot:900"><td><code>gold_diff_15:TM1:M0046:gold_snapshot:900</code></td><td>M0046</td><td>record</td><td></td></tr>
+<tr id="ev-gold_diff_15:TM1:M0047:gold_snapshot:900"><td><code>gold_diff_15:TM1:M0047:gold_snapshot:900</code></td><td>M0047</td><td>record</td><td></td></tr>
+<tr id="ev-gold_diff_15:TM1:M0048:gold_snapshot:900"><td><code>gold_diff_15:TM1:M0048:gold_snapshot:900</code></td><td>M0048</td><td>record</td><td></td></tr>
+<tr id="ev-gold_diff_15:TM1:M0049:gold_snapshot:900"><td><code>gold_diff_15:TM1:M0049:gold_snapshot:900</code></td><td>M0049</td><td>record</td><td></td></tr>
+<tr id="ev-gold_diff_15:TM1:M0057:gold_snapshot:900"><td><code>gold_diff_15:TM1:M0057:gold_snapshot:900</code></td><td>M0057</td><td>record</td><td></td></tr>
+<tr id="ev-gold_diff_15:TM1:M0059:gold_snapshot:900"><td><code>gold_diff_15:TM1:M0059:gold_snapshot:900</code></td><td>M0059</td><td>record</td><td></td></tr>
+<tr id="ev-objective_share:TM1:M0001:objective:baron"><td><code>objective_share:TM1:M0001:objective:baron</code></td><td>M0001</td><td>record</td><td></td></tr>
+<tr id="ev-objective_share:TM1:M0001:objective:dragon"><td><code>objective_share:TM1:M0001:objective:dragon</code></td><td>M0001</td><td>record</td><td></td></tr>
+<tr id="ev-objective_share:TM1:M0001:objective:first_blood"><td><code>objective_share:TM1:M0001:objective:first_blood</code></td><td>M0001</td><td>record</td><td></td></tr>
+<tr id="ev-objective_share:TM1:M0001:objective:herald"><td><code>objective_share:TM1:M0001:objective:herald</code></td><td>M0001</td><td>record</td><td></td></tr>
+<tr id="ev-objective_share:TM1:M0001:objective:turret"><td><code>objective_share:TM1:M0001:objective:turret</code></td><td>M0001</td><td>record</td><td></td></tr>
+<tr id="ev-objective_share:TM1:M0002:objective:baron"><td><code>objective_share:TM1:M0002:objective:baron</code></td><td>M0002</td><td>record</td><td></td></tr>
+<tr id="ev-objective_share:TM1:M0002:objective:dragon"><td><code>objective_share:TM1:M0002:objective:dragon</code></td><td>M0002</td><td>record</td><td></td></tr>
+<tr id="ev-objective_share:TM1:M0002:objective:first_blood"><td><code>objective_share:TM1:M0002:objective:first_blood</code></td><td>M0002</td><td>record</td><td></td></tr>
+<tr id="ev-objective_share:TM1:M0002:objective:herald"><td><code>objective_share:TM1:M0002:objective:herald</code></td><td>M0002</td><td>record</td><td></td></tr>
+<tr id="ev-objective_share:TM1:M0002:objective:turret"><td><code>objective_share:TM1:M0002:objective:turret</code></td><td>M0002</td><td>record</td><td></td></tr>
+<tr id="ev-objective_share:TM1:M0003:objective:baron"><td><code>objective_share:TM1:M0003:objective:baron</code></td><td>M0003</td><td>record</td><td></td></tr>
+<tr id="ev-objective_share:TM1:M0003:objective:dragon"><td><code>objective_share:TM1:M0003:objective:dragon</code></td><td>M0003</td><td>record</td><td></td></tr>
+<tr id="ev-objective_share:TM1:M0003:objective:first_blood"><td><code>objective_share:TM1:M0003:objective:first_blood</code></td><td>M0003</td><td>record</td><td></td></tr>
+<tr id="ev-objective_share:TM1:M0003:objective:herald"><td><code>objective_share:TM1:M0003:objective:herald</code></td><td>M0003</td><td>record</td><td></td></tr>
+<tr id="ev-objective_share:TM1:M0003:objective:turret"><td><code>objective_share:TM1:M0003:objective:turret</code></td><td>M0003</td><td>record</td><td></td></tr>
+<tr id="ev-objective_share:TM1:M0027:objective:baron"><td><code>objective_share:TM1:M0027:objective:baron</code></td><td>M0027</td><td>record</td><td></td></tr>
+<tr id="ev-objective_share:TM1:M0027:objective:dragon"><td><code>objective_share:TM1:M0027:objective:dragon</code></td><td>M0027</td><td>record</td><td></td></tr>
+<tr id="ev-objective_share:TM1:M0027:objective:first_blood"><td><code>objective_share:TM1:M0027:objective:first_blood</code></td><td>M0027</td><td>record</td><td></td></tr>
+<tr id="ev-objective_share:TM1:M0027:objective:herald"><td><code>objective_share:TM1:M0027:objective:herald</code></td><td>M0027</td><td>record</td><td></td></tr>
+<tr id="ev-objective_share:TM1:M0027:objective:turret"><td><code>objective_share:TM1:M0027:objective:turret</code></td><td>M0027</td><td>record</td><td></td></tr>
+<tr id="ev-objective_share:TM1:M0028:objective:baron"><td><code>objective_share:TM1:M0028:objective:baron</code></td><td>M0028</td><td>record</td><td></td></tr>
+<tr id="ev-objective_share:TM1:M0028:objective:dragon"><td><code>objective_share:TM1:M0028:objective:dragon</code></td><td>M0028</td><td>record</td><td></td></tr>
+<tr id="ev-objective_share:TM1:M0028:objective:first_blood"><td><code>objective_share:TM1:M0028:objective:first_blood</code></td><td>M0028</td><td>record</td><td></td></tr>
+<tr id="ev-objective_share:TM1:M0028:objective:herald"><td><code>objective_share:TM1:M0028:objective:herald</code></td><td>M0028</td><td>record</td><td></td></tr>
+<tr id="ev-objective_share:TM1:M0028:objective:turret"><td><code>objective_share:TM1:M0028:objective:turret</code></td><td>M0028</td><td>record</td><td></td></tr>
+<tr id="ev-objective_share:TM1:M0029:objective:baron"><td><code>objective_share:TM1:M0029:objective:baron</code></td><td>M0029</td><td>record</td><td></td></tr>
+<tr id="ev-objective_share:TM1:M0029:objective:dragon"><td><code>objective_share:TM1:M0029:objective:dragon</code></td><td>M0029</td><td>record</td><td></td></tr>
+<tr id="ev-objective_share:TM1:M0029:objective:first_blood"><td><code>objective_share:TM1:M0029:objective:first_blood</code></td><td>M0029</td><td>record</td><td></td></tr>
+<tr id="ev-objective_share:TM1:M0029:objective:herald"><td><code>objective_share:TM1:M0029:objective:herald</code></td><td>M0029</td><td>record</td><td></td></tr>
+<tr id="ev-objective_share:TM1:M0029:objective:turret"><td><code>objective_share:TM1:M0029:objective:turret</code></td><td>M0029</td><td>record</td><td></td></tr>
+<tr id="ev-objective_share:TM1:M0030:objective:baron"><td><code>objective_share:TM1:M0030:objective:baron</code></td><td>M0030</td><td>record</td><td></td></tr>
+<tr id="ev-objective_share:TM1:M0030:objective:dragon"><td><code>objective_share:TM1:M0030:objective:dragon</code></td><td>M0030</td><td>record</td><td></td></tr>
+<tr id="ev-objective_share:TM1:M0030:objective:first_blood"><td><code>objective_share:TM1:M0030:objective:first_blood</code></td><td>M0030</td><td>record</td><td></td></tr>
+<tr id="ev-objective_share:TM1:M0030:objective:herald"><td><code>objective_share:TM1:M0030:objective:herald</code></td><td>M0030</td><td>record</td><td></td></tr>
+<tr id="ev-objective_share:TM1:M0030:objective:turret"><td><code>objective_share:TM1:M0030:objective:turret</code></td><td>M0030</td><td>record</td><td></td></tr>
+<tr id="ev-objective_share:TM1:M0031:objective:baron"><td><code>objective_share:TM1:M0031:objective:baron</code></td><td>M0031</td><td>record</td><td></td></tr>
+<tr id="ev-objective_share:TM1:M0031:objective:dragon"><td><code>objective_share:TM1:M0031:objective:dragon</code></td><td>M0031</td><td>record</td><td></td></tr>
+<tr id="ev-objective_share:TM1:M0031:objective:first_blood"><td><code>objective_share:TM1:M0031:objective:first_blood</code></td><td>M0031</td><td>record</td><td></td></tr>
+<tr id="ev-objective_share:TM1:M0031:objective:herald"><td><code>objective_share:TM1:M0031:objective:herald</code></td><td>M0031</td><td>record</td><td></td></tr>
+<tr id="ev-objective_share:TM1:M0031:objective:turret"><td><code>objective_share:TM1:M0031:objective:turret</code></td><td>M0031</td><td>record</td><td></td></tr>
+<tr id="ev-objective_share:TM1:M0032:objective:baron"><td><code>objective_share:TM1:M0032:objective:baron</code></td><td>M0032</td><td>record</td><td></td></tr>
+<tr id="ev-objective_share:TM1:M0032:objective:dragon"><td><code>objective_share:TM1:M0032:objective:dragon</code></td><td>M0032</td><td>record</td><td></td></tr>
+<tr id="ev-objective_share:TM1:M0032:objective:first_blood"><td><code>objective_share:TM1:M0032:objective:first_blood</code></td><td>M0032</td><td>record</td><td></td></tr>
+<tr id="ev-objective_share:TM1:M0032:objective:herald"><td><code>objective_share:TM1:M0032:objective:herald</code></td><td>M0032</td><td>record</td><td></td></tr>
+<tr id="ev-objective_share:TM1:M0032:objective:turret"><td><code>objective_share:TM1:M0032:objective:turret</code></td><td>M0032</td><td>record</td><td></td></tr>
+<tr id="ev-objective_share:TM1:M0038:objective:baron"><td><code>objective_share:TM1:M0038:objective:baron</code></td><td>M0038</td><td>record</td><td></td></tr>
+<tr id="ev-objective_share:TM1:M0038:objective:dragon"><td><code>objective_share:TM1:M0038:objective:dragon</code></td><td>M0038</td><td>record</td><td></td></tr>
+<tr id="ev-objective_share:TM1:M0038:objective:first_blood"><td><code>objective_share:TM1:M0038:objective:first_blood</code></td><td>M0038</td><td>record</td><td></td></tr>
+<tr id="ev-objective_share:TM1:M0038:objective:herald"><td><code>objective_share:TM1:M0038:objective:herald</code></td><td>M0038</td><td>record</td><td></td></tr>
+<tr id="ev-objective_share:TM1:M0038:objective:turret"><td><code>objective_share:TM1:M0038:objective:turret</code></td><td>M0038</td><td>record</td><td></td></tr>
+<tr id="ev-objective_share:TM1:M0039:objective:baron"><td><code>objective_share:TM1:M0039:objective:baron</code></td><td>M0039</td><td>record</td><td></td></tr>
+<tr id="ev-objective_share:TM1:M0039:objective:dragon"><td><code>objective_share:TM1:M0039:objective:dragon</code></td><td>M0039</td><td>record</td><td></td></tr>
+<tr id="ev-objective_share:TM1:M0039:objective:first_blood"><td><code>objective_share:TM1:M0039:objective:first_blood</code></td><td>M0039</td><td>record</td><td></td></tr>
+<tr id="ev-objective_share:TM1:M0039:objective:herald"><td><code>objective_share:TM1:M0039:objective:herald</code></td><td>M0039</td><td>record</td><td></td></tr>
+<tr id="ev-objective_share:TM1:M0039:objective:turret"><td><code>objective_share:TM1:M0039:objective:turret</code></td><td>M0039</td><td>record</td><td></td></tr>
+<tr id="ev-objective_share:TM1:M0040:objective:baron"><td><code>objective_share:TM1:M0040:objective:baron</code></td><td>M0040</td><td>record</td><td></td></tr>
+<tr id="ev-objective_share:TM1:M0040:objective:dragon"><td><code>objective_share:TM1:M0040:objective:dragon</code></td><td>M0040</td><td>record</td><td></td></tr>
+<tr id="ev-objective_share:TM1:M0040:objective:first_blood"><td><code>objective_share:TM1:M0040:objective:first_blood</code></td><td>M0040</td><td>record</td><td></td></tr>
+<tr id="ev-objective_share:TM1:M0040:objective:herald"><td><code>objective_share:TM1:M0040:objective:herald</code></td><td>M0040</td><td>record</td><td></td></tr>
+<tr id="ev-objective_share:TM1:M0040:objective:turret"><td><code>objective_share:TM1:M0040:objective:turret</code></td><td>M0040</td><td>record</td><td></td></tr>
+<tr id="ev-objective_share:TM1:M0041:objective:baron"><td><code>objective_share:TM1:M0041:objective:baron</code></td><td>M0041</td><td>record</td><td></td></tr>
+<tr id="ev-objective_share:TM1:M0041:objective:dragon"><td><code>objective_share:TM1:M0041:objective:dragon</code></td><td>M0041</td><td>record</td><td></td></tr>
+<tr id="ev-objective_share:TM1:M0041:objective:first_blood"><td><code>objective_share:TM1:M0041:objective:first_blood</code></td><td>M0041</td><td>record</td><td></td></tr>
+<tr id="ev-objective_share:TM1:M0041:objective:herald"><td><code>objective_share:TM1:M0041:objective:herald</code></td><td>M0041</td><td>record</td><td></td></tr>
+<tr id="ev-objective_share:TM1:M0041:objective:turret"><td><code>objective_share:TM1:M0041:objective:turret</code></td><td>M0041</td><td>record</td><td></td></tr>
+<tr id="ev-objective_share:TM1:M0044:objective:baron"><td><code>objective_share:TM1:M0044:objective:baron</code></td><td>M0044</td><td>record</td><td></td></tr>
+<tr id="ev-objective_share:TM1:M0044:objective:dragon"><td><code>objective_share:TM1:M0044:objective:dragon</code></td><td>M0044</td><td>record</td><td></td></tr>
+<tr id="ev-objective_share:TM1:M0044:objective:first_blood"><td><code>objective_share:TM1:M0044:objective:first_blood</code></td><td>M0044</td><td>record</td><td></td></tr>
+<tr id="ev-objective_share:TM1:M0044:objective:turret"><td><code>objective_share:TM1:M0044:objective:turret</code></td><td>M0044</td><td>record</td><td></td></tr>
+<tr id="ev-objective_share:TM1:M0044:objective:void_grubs"><td><code>objective_share:TM1:M0044:objective:void_grubs</code></td><td>M0044</td><td>record</td><td></td></tr>
+<tr id="ev-objective_share:TM1:M0045:objective:baron"><td><code>objective_share:TM1:M0045:objective:baron</code></td><td>M0045</td><td>record</td><td></td></tr>
+<tr id="ev-objective_share:TM1:M0045:objective:dragon"><td><code>objective_share:TM1:M0045:objective:dragon</code></td><td>M0045</td><td>record</td><td></td></tr>
+<tr id="ev-objective_share:TM1:M0045:objective:first_blood"><td><code>objective_share:TM1:M0045:objective:first_blood</code></td><td>M0045</td><td>record</td><td></td></tr>
+<tr id="ev-objective_share:TM1:M0045:objective:turret"><td><code>objective_share:TM1:M0045:objective:turret</code></td><td>M0045</td><td>record</td><td></td></tr>
+<tr id="ev-objective_share:TM1:M0045:objective:void_grubs"><td><code>objective_share:TM1:M0045:objective:void_grubs</code></td><td>M0045</td><td>record</td><td></td></tr>
+<tr id="ev-objective_share:TM1:M0046:objective:baron"><td><code>objective_share:TM1:M0046:objective:baron</code></td><td>M0046</td><td>record</td><td></td></tr>
+<tr id="ev-objective_share:TM1:M0046:objective:dragon"><td><code>objective_share:TM1:M0046:objective:dragon</code></td><td>M0046</td><td>record</td><td></td></tr>
+<tr id="ev-objective_share:TM1:M0046:objective:first_blood"><td><code>objective_share:TM1:M0046:objective:first_blood</code></td><td>M0046</td><td>record</td><td></td></tr>
+<tr id="ev-objective_share:TM1:M0046:objective:turret"><td><code>objective_share:TM1:M0046:objective:turret</code></td><td>M0046</td><td>record</td><td></td></tr>
+<tr id="ev-objective_share:TM1:M0046:objective:void_grubs"><td><code>objective_share:TM1:M0046:objective:void_grubs</code></td><td>M0046</td><td>record</td><td></td></tr>
+<tr id="ev-objective_share:TM1:M0047:objective:baron"><td><code>objective_share:TM1:M0047:objective:baron</code></td><td>M0047</td><td>record</td><td></td></tr>
+<tr id="ev-objective_share:TM1:M0047:objective:dragon"><td><code>objective_share:TM1:M0047:objective:dragon</code></td><td>M0047</td><td>record</td><td></td></tr>
+<tr id="ev-objective_share:TM1:M0047:objective:first_blood"><td><code>objective_share:TM1:M0047:objective:first_blood</code></td><td>M0047</td><td>record</td><td></td></tr>
+<tr id="ev-objective_share:TM1:M0047:objective:turret"><td><code>objective_share:TM1:M0047:objective:turret</code></td><td>M0047</td><td>record</td><td></td></tr>
+<tr id="ev-objective_share:TM1:M0047:objective:void_grubs"><td><code>objective_share:TM1:M0047:objective:void_grubs</code></td><td>M0047</td><td>record</td><td></td></tr>
+<tr id="ev-objective_share:TM1:M0048:objective:baron"><td><code>objective_share:TM1:M0048:objective:baron</code></td><td>M0048</td><td>record</td><td></td></tr>
+<tr id="ev-objective_share:TM1:M0048:objective:dragon"><td><code>objective_share:TM1:M0048:objective:dragon</code></td><td>M0048</td><td>record</td><td></td></tr>
+<tr id="ev-objective_share:TM1:M0048:objective:first_blood"><td><code>objective_share:TM1:M0048:objective:first_blood</code></td><td>M0048</td><td>record</td><td></td></tr>
+<tr id="ev-objective_share:TM1:M0048:objective:turret"><td><code>objective_share:TM1:M0048:objective:turret</code></td><td>M0048</td><td>record</td><td></td></tr>
+<tr id="ev-objective_share:TM1:M0048:objective:void_grubs"><td><code>objective_share:TM1:M0048:objective:void_grubs</code></td><td>M0048</td><td>record</td><td></td></tr>
+<tr id="ev-objective_share:TM1:M0049:objective:baron"><td><code>objective_share:TM1:M0049:objective:baron</code></td><td>M0049</td><td>record</td><td></td></tr>
+<tr id="ev-objective_share:TM1:M0049:objective:dragon"><td><code>objective_share:TM1:M0049:objective:dragon</code></td><td>M0049</td><td>record</td><td></td></tr>
+<tr id="ev-objective_share:TM1:M0049:objective:first_blood"><td><code>objective_share:TM1:M0049:objective:first_blood</code></td><td>M0049</td><td>record</td><td></td></tr>
+<tr id="ev-objective_share:TM1:M0049:objective:turret"><td><code>objective_share:TM1:M0049:objective:turret</code></td><td>M0049</td><td>record</td><td></td></tr>
+<tr id="ev-objective_share:TM1:M0049:objective:void_grubs"><td><code>objective_share:TM1:M0049:objective:void_grubs</code></td><td>M0049</td><td>record</td><td></td></tr>
+<tr id="ev-objective_share:TM1:M0057:objective:baron"><td><code>objective_share:TM1:M0057:objective:baron</code></td><td>M0057</td><td>record</td><td></td></tr>
+<tr id="ev-objective_share:TM1:M0057:objective:dragon"><td><code>objective_share:TM1:M0057:objective:dragon</code></td><td>M0057</td><td>record</td><td></td></tr>
+<tr id="ev-objective_share:TM1:M0057:objective:first_blood"><td><code>objective_share:TM1:M0057:objective:first_blood</code></td><td>M0057</td><td>record</td><td></td></tr>
+<tr id="ev-objective_share:TM1:M0057:objective:turret"><td><code>objective_share:TM1:M0057:objective:turret</code></td><td>M0057</td><td>record</td><td></td></tr>
+<tr id="ev-objective_share:TM1:M0057:objective:void_grubs"><td><code>objective_share:TM1:M0057:objective:void_grubs</code></td><td>M0057</td><td>record</td><td></td></tr>
+<tr id="ev-objective_share:TM1:M0059:objective:baron"><td><code>objective_share:TM1:M0059:objective:baron</code></td><td>M0059</td><td>record</td><td></td></tr>
+<tr id="ev-objective_share:TM1:M0059:objective:dragon"><td><code>objective_share:TM1:M0059:objective:dragon</code></td><td>M0059</td><td>record</td><td></td></tr>
+<tr id="ev-objective_share:TM1:M0059:objective:first_blood"><td><code>objective_share:TM1:M0059:objective:first_blood</code></td><td>M0059</td><td>record</td><td></td></tr>
+<tr id="ev-objective_share:TM1:M0059:objective:turret"><td><code>objective_share:TM1:M0059:objective:turret</code></td><td>M0059</td><td>record</td><td></td></tr>
+<tr id="ev-objective_share:TM1:M0059:objective:void_grubs"><td><code>objective_share:TM1:M0059:objective:void_grubs</code></td><td>M0059</td><td>record</td><td></td></tr>
+<tr id="ev-patch_split:TM1:M0001:record"><td><code>patch_split:TM1:M0001:record</code></td><td>M0001</td><td>record</td><td></td></tr>
+<tr id="ev-patch_split:TM1:M0002:record"><td><code>patch_split:TM1:M0002:record</code></td><td>M0002</td><td>record</td><td></td></tr>
+<tr id="ev-patch_split:TM1:M0003:record"><td><code>patch_split:TM1:M0003:record</code></td><td>M0003</td><td>record</td><td></td></tr>
+<tr id="ev-patch_split:TM1:M0027:record"><td><code>patch_split:TM1:M0027:record</code></td><td>M0027</td><td>record</td><td></td></tr>
+<tr id="ev-patch_split:TM1:M0028:record"><td><code>patch_split:TM1:M0028:record</code></td><td>M0028</td><td>record</td><td></td></tr>
+<tr id="ev-patch_split:TM1:M0029:record"><td><code>patch_split:TM1:M0029:record</code></td><td>M0029</td><td>record</td><td></td></tr>
+<tr id="ev-patch_split:TM1:M0030:record"><td><code>patch_split:TM1:M0030:record</code></td><td>M0030</td><td>record</td><td></td></tr>
+<tr id="ev-patch_split:TM1:M0031:record"><td><code>patch_split:TM1:M0031:record</code></td><td>M0031</td><td>record</td><td></td></tr>
+<tr id="ev-patch_split:TM1:M0032:record"><td><code>patch_split:TM1:M0032:record</code></td><td>M0032</td><td>record</td><td></td></tr>
+<tr id="ev-patch_split:TM1:M0038:record"><td><code>patch_split:TM1:M0038:record</code></td><td>M0038</td><td>record</td><td></td></tr>
+<tr id="ev-patch_split:TM1:M0039:record"><td><code>patch_split:TM1:M0039:record</code></td><td>M0039</td><td>record</td><td></td></tr>
+<tr id="ev-patch_split:TM1:M0040:record"><td><code>patch_split:TM1:M0040:record</code></td><td>M0040</td><td>record</td><td></td></tr>
+<tr id="ev-patch_split:TM1:M0041:record"><td><code>patch_split:TM1:M0041:record</code></td><td>M0041</td><td>record</td><td></td></tr>
+<tr id="ev-patch_split:TM1:M0044:record"><td><code>patch_split:TM1:M0044:record</code></td><td>M0044</td><td>record</td><td></td></tr>
+<tr id="ev-patch_split:TM1:M0045:record"><td><code>patch_split:TM1:M0045:record</code></td><td>M0045</td><td>record</td><td></td></tr>
+<tr id="ev-patch_split:TM1:M0046:record"><td><code>patch_split:TM1:M0046:record</code></td><td>M0046</td><td>record</td><td></td></tr>
+<tr id="ev-patch_split:TM1:M0047:record"><td><code>patch_split:TM1:M0047:record</code></td><td>M0047</td><td>record</td><td></td></tr>
+<tr id="ev-patch_split:TM1:M0048:record"><td><code>patch_split:TM1:M0048:record</code></td><td>M0048</td><td>record</td><td></td></tr>
+<tr id="ev-patch_split:TM1:M0049:record"><td><code>patch_split:TM1:M0049:record</code></td><td>M0049</td><td>record</td><td></td></tr>
+<tr id="ev-patch_split:TM1:M0057:record"><td><code>patch_split:TM1:M0057:record</code></td><td>M0057</td><td>record</td><td></td></tr>
+<tr id="ev-patch_split:TM1:M0059:record"><td><code>patch_split:TM1:M0059:record</code></td><td>M0059</td><td>record</td><td></td></tr>
+<tr id="ev-roster_fit:TM1-P1:M0001:C115"><td><code>roster_fit:TM1-P1:M0001:C115</code></td><td>-</td><td>match</td><td>roster fit record</td></tr>
+<tr id="ev-roster_fit:TM1-P1:M0002:C95"><td><code>roster_fit:TM1-P1:M0002:C95</code></td><td>-</td><td>match</td><td>roster fit record</td></tr>
+<tr id="ev-roster_fit:TM1-P1:M0003:C60"><td><code>roster_fit:TM1-P1:M0003:C60</code></td><td>-</td><td>match</td><td>roster fit record</td></tr>
+<tr id="ev-roster_fit:TM1-P1:M0027:C60"><td><code>roster_fit:TM1-P1:M0027:C60</code></td><td>-</td><td>match</td><td>roster fit record</td></tr>
+<tr id="ev-roster_fit:TM1-P1:M0028:C21"><td><code>roster_fit:TM1-P1:M0028:C21</code></td><td>-</td><td>match</td><td>roster fit record</td></tr>
+<tr id="ev-roster_fit:TM1-P1:M0029:C06"><td><code>roster_fit:TM1-P1:M0029:C06</code></td><td>-</td><td>match</td><td>roster fit record</td></tr>
+<tr id="ev-roster_fit:TM1-P2:M0001:C112"><td><code>roster_fit:TM1-P2:M0001:C112</code></td><td>-</td><td>match</td><td>roster fit record</td></tr>
+<tr id="ev-roster_fit:TM1-P2:M0002:C87"><td><code>roster_fit:TM1-P2:M0002:C87</code></td><td>-</td><td>match</td><td>roster fit record</td></tr>
+<tr id="ev-roster_fit:TM1-P2:M0003:C106"><td><code>roster_fit:TM1-P2:M0003:C106</code></td><td>-</td><td>match</td><td>roster fit record</td></tr>
+<tr id="ev-roster_fit:TM1-P2:M0027:C27"><td><code>roster_fit:TM1-P2:M0027:C27</code></td><td>-</td><td>match</td><td>roster fit record</td></tr>
+<tr id="ev-roster_fit:TM1-P2:M0028:C87"><td><code>roster_fit:TM1-P2:M0028:C87</code></td><td>-</td><td>match</td><td>roster fit record</td></tr>
+<tr id="ev-roster_fit:TM1-P2:M0029:C67"><td><code>roster_fit:TM1-P2:M0029:C67</code></td><td>-</td><td>match</td><td>roster fit record</td></tr>
+<tr id="ev-roster_fit:TM1-P2:M0030:C106"><td><code>roster_fit:TM1-P2:M0030:C106</code></td><td>-</td><td>match</td><td>roster fit record</td></tr>
+<tr id="ev-roster_fit:TM1-P2:M0031:C66"><td><code>roster_fit:TM1-P2:M0031:C66</code></td><td>-</td><td>match</td><td>roster fit record</td></tr>
+<tr id="ev-roster_fit:TM1-P3:M0001:C37"><td><code>roster_fit:TM1-P3:M0001:C37</code></td><td>-</td><td>match</td><td>roster fit record</td></tr>
+<tr id="ev-roster_fit:TM1-P3:M0002:C67"><td><code>roster_fit:TM1-P3:M0002:C67</code></td><td>-</td><td>match</td><td>roster fit record</td></tr>
+<tr id="ev-roster_fit:TM1-P3:M0003:C12"><td><code>roster_fit:TM1-P3:M0003:C12</code></td><td>-</td><td>match</td><td>roster fit record</td></tr>
+<tr id="ev-roster_fit:TM1-P3:M0027:C07"><td><code>roster_fit:TM1-P3:M0027:C07</code></td><td>-</td><td>match</td><td>roster fit record</td></tr>
+<tr id="ev-roster_fit:TM1-P3:M0028:C72"><td><code>roster_fit:TM1-P3:M0028:C72</code></td><td>-</td><td>match</td><td>roster fit record</td></tr>
+<tr id="ev-roster_fit:TM1-P3:M0029:C82"><td><code>roster_fit:TM1-P3:M0029:C82</code></td><td>-</td><td>match</td><td>roster fit record</td></tr>
+<tr id="ev-roster_fit:TM1-P3:M0030:C108"><td><code>roster_fit:TM1-P3:M0030:C108</code></td><td>-</td><td>match</td><td>roster fit record</td></tr>
+<tr id="ev-roster_fit:TM1-P3:M0031:C38"><td><code>roster_fit:TM1-P3:M0031:C38</code></td><td>-</td><td>match</td><td>roster fit record</td></tr>
+<tr id="ev-roster_fit:TM1-P3:M0040:C112"><td><code>roster_fit:TM1-P3:M0040:C112</code></td><td>-</td><td>match</td><td>roster fit record</td></tr>
+<tr id="ev-roster_fit:TM1-P3:M0045:C117"><td><code>roster_fit:TM1-P3:M0045:C117</code></td><td>-</td><td>match</td><td>roster fit record</td></tr>
+<tr id="ev-roster_fit:TM1-P4:M0001:C18"><td><code>roster_fit:TM1-P4:M0001:C18</code></td><td>-</td><td>match</td><td>roster fit record</td></tr>
+<tr id="ev-roster_fit:TM1-P4:M0002:C73"><td><code>roster_fit:TM1-P4:M0002:C73</code></td><td>-</td><td>match</td><td>roster fit record</td></tr>
+<tr id="ev-roster_fit:TM1-P4:M0003:C109"><td><code>roster_fit:TM1-P4:M0003:C109</code></td><td>-</td><td>match</td><td>roster fit record</td></tr>
+<tr id="ev-roster_fit:TM1-P4:M0027:C04"><td><code>roster_fit:TM1-P4:M0027:C04</code></td><td>-</td><td>match</td><td>roster fit record</td></tr>
+<tr id="ev-roster_fit:TM1-P4:M0028:C69"><td><code>roster_fit:TM1-P4:M0028:C69</code></td><td>-</td><td>match</td><td>roster fit record</td></tr>
+<tr id="ev-roster_fit:TM1-P4:M0029:C38"><td><code>roster_fit:TM1-P4:M0029:C38</code></td><td>-</td><td>match</td><td>roster fit record</td></tr>
+<tr id="ev-roster_fit:TM1-P5:M0001:C24"><td><code>roster_fit:TM1-P5:M0001:C24</code></td><td>-</td><td>match</td><td>roster fit record</td></tr>
+<tr id="ev-roster_fit:TM1-P5:M0002:C45"><td><code>roster_fit:TM1-P5:M0002:C45</code></td><td>-</td><td>match</td><td>roster fit record</td></tr>
+<tr id="ev-roster_fit:TM1-P5:M0003:C104"><td><code>roster_fit:TM1-P5:M0003:C104</code></td><td>-</td><td>match</td><td>roster fit record</td></tr>
+<tr id="ev-roster_fit:TM1-P5:M0027:C25"><td><code>roster_fit:TM1-P5:M0027:C25</code></td><td>-</td><td>match</td><td>roster fit record</td></tr>
+<tr id="ev-roster_fit:TM1-P5:M0028:C10"><td><code>roster_fit:TM1-P5:M0028:C10</code></td><td>-</td><td>match</td><td>roster fit record</td></tr>
+<tr id="ev-roster_fit:TM1-P5:M0029:C64"><td><code>roster_fit:TM1-P5:M0029:C64</code></td><td>-</td><td>match</td><td>roster fit record</td></tr>
+<tr id="ev-side_win_rate:TM1:M0001:side:blue"><td><code>side_win_rate:TM1:M0001:side:blue</code></td><td>M0001</td><td>record</td><td></td></tr>
+<tr id="ev-side_win_rate:TM1:M0002:side:red"><td><code>side_win_rate:TM1:M0002:side:red</code></td><td>M0002</td><td>record</td><td></td></tr>
+<tr id="ev-side_win_rate:TM1:M0003:side:blue"><td><code>side_win_rate:TM1:M0003:side:blue</code></td><td>M0003</td><td>record</td><td></td></tr>
+<tr id="ev-side_win_rate:TM1:M0027:side:blue"><td><code>side_win_rate:TM1:M0027:side:blue</code></td><td>M0027</td><td>record</td><td></td></tr>
+<tr id="ev-side_win_rate:TM1:M0028:side:red"><td><code>side_win_rate:TM1:M0028:side:red</code></td><td>M0028</td><td>record</td><td></td></tr>
+<tr id="ev-side_win_rate:TM1:M0029:side:blue"><td><code>side_win_rate:TM1:M0029:side:blue</code></td><td>M0029</td><td>record</td><td></td></tr>
+<tr id="ev-side_win_rate:TM1:M0030:side:red"><td><code>side_win_rate:TM1:M0030:side:red</code></td><td>M0030</td><td>record</td><td></td></tr>
+<tr id="ev-side_win_rate:TM1:M0031:side:blue"><td><code>side_win_rate:TM1:M0031:side:blue</code></td><td>M0031</td><td>record</td><td></td></tr>
+<tr id="ev-side_win_rate:TM1:M0032:side:red"><td><code>side_win_rate:TM1:M0032:side:red</code></td><td>M0032</td><td>record</td><td></td></tr>
+<tr id="ev-side_win_rate:TM1:M0038:side:blue"><td><code>side_win_rate:TM1:M0038:side:blue</code></td><td>M0038</td><td>record</td><td></td></tr>
+<tr id="ev-side_win_rate:TM1:M0039:side:red"><td><code>side_win_rate:TM1:M0039:side:red</code></td><td>M0039</td><td>record</td><td></td></tr>
+<tr id="ev-side_win_rate:TM1:M0040:side:blue"><td><code>side_win_rate:TM1:M0040:side:blue</code></td><td>M0040</td><td>record</td><td></td></tr>
+<tr id="ev-side_win_rate:TM1:M0041:side:red"><td><code>side_win_rate:TM1:M0041:side:red</code></td><td>M0041</td><td>record</td><td></td></tr>
+<tr id="ev-side_win_rate:TM1:M0044:side:blue"><td><code>side_win_rate:TM1:M0044:side:blue</code></td><td>M0044</td><td>record</td><td></td></tr>
+<tr id="ev-side_win_rate:TM1:M0045:side:red"><td><code>side_win_rate:TM1:M0045:side:red</code></td><td>M0045</td><td>record</td><td></td></tr>
+<tr id="ev-side_win_rate:TM1:M0046:side:blue"><td><code>side_win_rate:TM1:M0046:side:blue</code></td><td>M0046</td><td>record</td><td></td></tr>
+<tr id="ev-side_win_rate:TM1:M0047:side:red"><td><code>side_win_rate:TM1:M0047:side:red</code></td><td>M0047</td><td>record</td><td></td></tr>
+<tr id="ev-side_win_rate:TM1:M0048:side:blue"><td><code>side_win_rate:TM1:M0048:side:blue</code></td><td>M0048</td><td>record</td><td></td></tr>
+<tr id="ev-side_win_rate:TM1:M0049:side:red"><td><code>side_win_rate:TM1:M0049:side:red</code></td><td>M0049</td><td>record</td><td></td></tr>
+<tr id="ev-side_win_rate:TM1:M0057:side:red"><td><code>side_win_rate:TM1:M0057:side:red</code></td><td>M0057</td><td>record</td><td></td></tr>
+<tr id="ev-side_win_rate:TM1:M0059:side:blue"><td><code>side_win_rate:TM1:M0059:side:blue</code></td><td>M0059</td><td>record</td><td></td></tr>
+<tr id="ev-weakness:TM1:M0001:objective_conversion.turret"><td><code>weakness:TM1:M0001:objective_conversion.turret</code></td><td>M0001</td><td>match</td><td>objective_conversion: Few wins after taking turret</td></tr>
+<tr id="ev-weakness:TM1:M0001:objective_first.herald"><td><code>weakness:TM1:M0001:objective_first.herald</code></td><td>M0001</td><td>match</td><td>objective_first: Rarely first to herald</td></tr>
+<tr id="ev-weakness:TM1:M0002:objective_first.herald"><td><code>weakness:TM1:M0002:objective_first.herald</code></td><td>M0002</td><td>match</td><td>objective_first: Rarely first to herald</td></tr>
+<tr id="ev-weakness:TM1:M0003:objective_conversion.first_blood"><td><code>weakness:TM1:M0003:objective_conversion.first_blood</code></td><td>M0003</td><td>match</td><td>objective_conversion: Few wins after taking first_blood</td></tr>
+<tr id="ev-weakness:TM1:M0003:objective_conversion.turret"><td><code>weakness:TM1:M0003:objective_conversion.turret</code></td><td>M0003</td><td>match</td><td>objective_conversion: Few wins after taking turret</td></tr>
+<tr id="ev-weakness:TM1:M0027:objective_conversion.first_blood"><td><code>weakness:TM1:M0027:objective_conversion.first_blood</code></td><td>M0027</td><td>match</td><td>objective_conversion: Few wins after taking first_blood</td></tr>
+<tr id="ev-weakness:TM1:M0027:objective_conversion.turret"><td><code>weakness:TM1:M0027:objective_conversion.turret</code></td><td>M0027</td><td>match</td><td>objective_conversion: Few wins after taking turret</td></tr>
+<tr id="ev-weakness:TM1:M0027:objective_first.herald"><td><code>weakness:TM1:M0027:objective_first.herald</code></td><td>M0027</td><td>match</td><td>objective_first: Rarely first to herald</td></tr>
+<tr id="ev-weakness:TM1:M0028:objective_first.herald"><td><code>weakness:TM1:M0028:objective_first.herald</code></td><td>M0028</td><td>match</td><td>objective_first: Rarely first to herald</td></tr>
+<tr id="ev-weakness:TM1:M0029:objective_conversion.first_blood"><td><code>weakness:TM1:M0029:objective_conversion.first_blood</code></td><td>M0029</td><td>match</td><td>objective_conversion: Few wins after taking first_blood</td></tr>
+<tr id="ev-weakness:TM1:M0029:objective_conversion.turret"><td><code>weakness:TM1:M0029:objective_conversion.turret</code></td><td>M0029</td><td>match</td><td>objective_conversion: Few wins after taking turret</td></tr>
+<tr id="ev-weakness:TM1:M0029:objective_first.herald"><td><code>weakness:TM1:M0029:objective_first.herald</code></td><td>M0029</td><td>match</td><td>objective_first: Rarely first to herald</td></tr>
+<tr id="ev-weakness:TM1:M0030:objective_first.herald"><td><code>weakness:TM1:M0030:objective_first.herald</code></td><td>M0030</td><td>match</td><td>objective_first: Rarely first to herald</td></tr>
+<tr id="ev-weakness:TM1:M0031:objective_conversion.turret"><td><code>weakness:TM1:M0031:objective_conversion.turret</code></td><td>M0031</td><td>match</td><td>objective_conversion: Few wins after taking turret</td></tr>
+<tr id="ev-weakness:TM1:M0031:objective_first.herald"><td><code>weakness:TM1:M0031:objective_first.herald</code></td><td>M0031</td><td>match</td><td>objective_first: Rarely first to herald</td></tr>
+<tr id="ev-weakness:TM1:M0032:objective_conversion.first_blood"><td><code>weakness:TM1:M0032:objective_conversion.first_blood</code></td><td>M0032</td><td>match</td><td>objective_conversion: Few wins after taking first_blood</td></tr>
+<tr id="ev-weakness:TM1:M0032:objective_first.herald"><td><code>weakness:TM1:M0032:objective_first.herald</code></td><td>M0032</td><td>match</td><td>objective_first: Rarely first to herald</td></tr>
+<tr id="ev-weakness:TM1:M0038:objective_first.herald"><td><code>weakness:TM1:M0038:objective_first.herald</code></td><td>M0038</td><td>match</td><td>objective_first: Rarely first to herald</td></tr>
+<tr id="ev-weakness:TM1:M0039:objective_conversion.turret"><td><code>weakness:TM1:M0039:objective_conversion.turret</code></td><td>M0039</td><td>match</td><td>objective_conversion: Few wins after taking turret</td></tr>
+<tr id="ev-weakness:TM1:M0039:objective_first.herald"><td><code>weakness:TM1:M0039:objective_first.herald</code></td><td>M0039</td><td>match</td><td>objective_first: Rarely first to herald</td></tr>
+<tr id="ev-weakness:TM1:M0041:objective_conversion.first_blood"><td><code>weakness:TM1:M0041:objective_conversion.first_blood</code></td><td>M0041</td><td>match</td><td>objective_conversion: Few wins after taking first_blood</td></tr>
+<tr id="ev-weakness:TM1:M0041:objective_conversion.turret"><td><code>weakness:TM1:M0041:objective_conversion.turret</code></td><td>M0041</td><td>match</td><td>objective_conversion: Few wins after taking turret</td></tr>
+<tr id="ev-weakness:TM1:M0046:objective_conversion.first_blood"><td><code>weakness:TM1:M0046:objective_conversion.first_blood</code></td><td>M0046</td><td>match</td><td>objective_conversion: Few wins after taking first_blood</td></tr>
+<tr id="ev-weakness:TM1:M0046:objective_conversion.turret"><td><code>weakness:TM1:M0046:objective_conversion.turret</code></td><td>M0046</td><td>match</td><td>objective_conversion: Few wins after taking turret</td></tr>
+<tr id="ev-weakness:TM1:M0057:objective_conversion.first_blood"><td><code>weakness:TM1:M0057:objective_conversion.first_blood</code></td><td>M0057</td><td>match</td><td>objective_conversion: Few wins after taking first_blood</td></tr>
+<tr id="ev-win_conversion:TM1:M0001:baron"><td><code>win_conversion:TM1:M0001:baron</code></td><td>M0001</td><td>record</td><td></td></tr>
+<tr id="ev-win_conversion:TM1:M0001:dragon"><td><code>win_conversion:TM1:M0001:dragon</code></td><td>M0001</td><td>record</td><td></td></tr>
+<tr id="ev-win_conversion:TM1:M0001:turret"><td><code>win_conversion:TM1:M0001:turret</code></td><td>M0001</td><td>record</td><td></td></tr>
+<tr id="ev-win_conversion:TM1:M0002:dragon"><td><code>win_conversion:TM1:M0002:dragon</code></td><td>M0002</td><td>record</td><td></td></tr>
+<tr id="ev-win_conversion:TM1:M0003:first_blood"><td><code>win_conversion:TM1:M0003:first_blood</code></td><td>M0003</td><td>record</td><td></td></tr>
+<tr id="ev-win_conversion:TM1:M0003:herald"><td><code>win_conversion:TM1:M0003:herald</code></td><td>M0003</td><td>record</td><td></td></tr>
+<tr id="ev-win_conversion:TM1:M0003:turret"><td><code>win_conversion:TM1:M0003:turret</code></td><td>M0003</td><td>record</td><td></td></tr>
+<tr id="ev-win_conversion:TM1:M0027:dragon"><td><code>win_conversion:TM1:M0027:dragon</code></td><td>M0027</td><td>record</td><td></td></tr>
+<tr id="ev-win_conversion:TM1:M0027:first_blood"><td><code>win_conversion:TM1:M0027:first_blood</code></td><td>M0027</td><td>record</td><td></td></tr>
+<tr id="ev-win_conversion:TM1:M0027:turret"><td><code>win_conversion:TM1:M0027:turret</code></td><td>M0027</td><td>record</td><td></td></tr>
+<tr id="ev-win_conversion:TM1:M0028:baron"><td><code>win_conversion:TM1:M0028:baron</code></td><td>M0028</td><td>record</td><td></td></tr>
+<tr id="ev-win_conversion:TM1:M0028:dragon"><td><code>win_conversion:TM1:M0028:dragon</code></td><td>M0028</td><td>record</td><td></td></tr>
+<tr id="ev-win_conversion:TM1:M0028:first_blood"><td><code>win_conversion:TM1:M0028:first_blood</code></td><td>M0028</td><td>record</td><td></td></tr>
+<tr id="ev-win_conversion:TM1:M0028:turret"><td><code>win_conversion:TM1:M0028:turret</code></td><td>M0028</td><td>record</td><td></td></tr>
+<tr id="ev-win_conversion:TM1:M0029:baron"><td><code>win_conversion:TM1:M0029:baron</code></td><td>M0029</td><td>record</td><td></td></tr>
+<tr id="ev-win_conversion:TM1:M0029:dragon"><td><code>win_conversion:TM1:M0029:dragon</code></td><td>M0029</td><td>record</td><td></td></tr>
+<tr id="ev-win_conversion:TM1:M0029:first_blood"><td><code>win_conversion:TM1:M0029:first_blood</code></td><td>M0029</td><td>record</td><td></td></tr>
+<tr id="ev-win_conversion:TM1:M0029:turret"><td><code>win_conversion:TM1:M0029:turret</code></td><td>M0029</td><td>record</td><td></td></tr>
+<tr id="ev-win_conversion:TM1:M0030:baron"><td><code>win_conversion:TM1:M0030:baron</code></td><td>M0030</td><td>record</td><td></td></tr>
+<tr id="ev-win_conversion:TM1:M0031:turret"><td><code>win_conversion:TM1:M0031:turret</code></td><td>M0031</td><td>record</td><td></td></tr>
+<tr id="ev-win_conversion:TM1:M0032:dragon"><td><code>win_conversion:TM1:M0032:dragon</code></td><td>M0032</td><td>record</td><td></td></tr>
+<tr id="ev-win_conversion:TM1:M0032:first_blood"><td><code>win_conversion:TM1:M0032:first_blood</code></td><td>M0032</td><td>record</td><td></td></tr>
+<tr id="ev-win_conversion:TM1:M0039:baron"><td><code>win_conversion:TM1:M0039:baron</code></td><td>M0039</td><td>record</td><td></td></tr>
+<tr id="ev-win_conversion:TM1:M0039:turret"><td><code>win_conversion:TM1:M0039:turret</code></td><td>M0039</td><td>record</td><td></td></tr>
+<tr id="ev-win_conversion:TM1:M0040:dragon"><td><code>win_conversion:TM1:M0040:dragon</code></td><td>M0040</td><td>record</td><td></td></tr>
+<tr id="ev-win_conversion:TM1:M0040:herald"><td><code>win_conversion:TM1:M0040:herald</code></td><td>M0040</td><td>record</td><td></td></tr>
+<tr id="ev-win_conversion:TM1:M0040:turret"><td><code>win_conversion:TM1:M0040:turret</code></td><td>M0040</td><td>record</td><td></td></tr>
+<tr id="ev-win_conversion:TM1:M0041:baron"><td><code>win_conversion:TM1:M0041:baron</code></td><td>M0041</td><td>record</td><td></td></tr>
+<tr id="ev-win_conversion:TM1:M0041:dragon"><td><code>win_conversion:TM1:M0041:dragon</code></td><td>M0041</td><td>record</td><td></td></tr>
+<tr id="ev-win_conversion:TM1:M0041:first_blood"><td><code>win_conversion:TM1:M0041:first_blood</code></td><td>M0041</td><td>record</td><td></td></tr>
+<tr id="ev-win_conversion:TM1:M0041:herald"><td><code>win_conversion:TM1:M0041:herald</code></td><td>M0041</td><td>record</td><td></td></tr>
+<tr id="ev-win_conversion:TM1:M0041:turret"><td><code>win_conversion:TM1:M0041:turret</code></td><td>M0041</td><td>record</td><td></td></tr>
+<tr id="ev-win_conversion:TM1:M0044:baron"><td><code>win_conversion:TM1:M0044:baron</code></td><td>M0044</td><td>record</td><td></td></tr>
+<tr id="ev-win_conversion:TM1:M0044:dragon"><td><code>win_conversion:TM1:M0044:dragon</code></td><td>M0044</td><td>record</td><td></td></tr>
+<tr id="ev-win_conversion:TM1:M0045:baron"><td><code>win_conversion:TM1:M0045:baron</code></td><td>M0045</td><td>record</td><td></td></tr>
+<tr id="ev-win_conversion:TM1:M0045:first_blood"><td><code>win_conversion:TM1:M0045:first_blood</code></td><td>M0045</td><td>record</td><td></td></tr>
+<tr id="ev-win_conversion:TM1:M0046:baron"><td><code>win_conversion:TM1:M0046:baron</code></td><td>M0046</td><td>record</td><td></td></tr>
+<tr id="ev-win_conversion:TM1:M0046:dragon"><td><code>win_conversion:TM1:M0046:dragon</code></td><td>M0046</td><td>record</td><td></td></tr>
+<tr id="ev-win_conversion:TM1:M0046:first_blood"><td><code>win_conversion:TM1:M0046:first_blood</code></td><td>M0046</td><td>record</td><td></td></tr>
+<tr id="ev-win_conversion:TM1:M0046:turret"><td><code>win_conversion:TM1:M0046:turret</code></td><td>M0046</td><td>record</td><td></td></tr>
+<tr id="ev-win_conversion:TM1:M0046:void_grubs"><td><code>win_conversion:TM1:M0046:void_grubs</code></td><td>M0046</td><td>record</td><td></td></tr>
+<tr id="ev-win_conversion:TM1:M0047:baron"><td><code>win_conversion:TM1:M0047:baron</code></td><td>M0047</td><td>record</td><td></td></tr>
+<tr id="ev-win_conversion:TM1:M0047:dragon"><td><code>win_conversion:TM1:M0047:dragon</code></td><td>M0047</td><td>record</td><td></td></tr>
+<tr id="ev-win_conversion:TM1:M0047:turret"><td><code>win_conversion:TM1:M0047:turret</code></td><td>M0047</td><td>record</td><td></td></tr>
+<tr id="ev-win_conversion:TM1:M0047:void_grubs"><td><code>win_conversion:TM1:M0047:void_grubs</code></td><td>M0047</td><td>record</td><td></td></tr>
+<tr id="ev-win_conversion:TM1:M0048:baron"><td><code>win_conversion:TM1:M0048:baron</code></td><td>M0048</td><td>record</td><td></td></tr>
+<tr id="ev-win_conversion:TM1:M0048:dragon"><td><code>win_conversion:TM1:M0048:dragon</code></td><td>M0048</td><td>record</td><td></td></tr>
+<tr id="ev-win_conversion:TM1:M0048:void_grubs"><td><code>win_conversion:TM1:M0048:void_grubs</code></td><td>M0048</td><td>record</td><td></td></tr>
+<tr id="ev-win_conversion:TM1:M0049:baron"><td><code>win_conversion:TM1:M0049:baron</code></td><td>M0049</td><td>record</td><td></td></tr>
+<tr id="ev-win_conversion:TM1:M0057:baron"><td><code>win_conversion:TM1:M0057:baron</code></td><td>M0057</td><td>record</td><td></td></tr>
+<tr id="ev-win_conversion:TM1:M0057:dragon"><td><code>win_conversion:TM1:M0057:dragon</code></td><td>M0057</td><td>record</td><td></td></tr>
+<tr id="ev-win_conversion:TM1:M0057:first_blood"><td><code>win_conversion:TM1:M0057:first_blood</code></td><td>M0057</td><td>record</td><td></td></tr>
+<tr id="ev-win_conversion:TM1:M0059:baron"><td><code>win_conversion:TM1:M0059:baron</code></td><td>M0059</td><td>record</td><td></td></tr>
+<tr id="ev-win_conversion:TM1:M0059:dragon"><td><code>win_conversion:TM1:M0059:dragon</code></td><td>M0059</td><td>record</td><td></td></tr>
+<tr id="ev-win_conversion:TM1:M0059:void_grubs"><td><code>win_conversion:TM1:M0059:void_grubs</code></td><td>M0059</td><td>record</td><td></td></tr>
+<tr id="ev-win_rate:TM1:M0001:outcome"><td><code>win_rate:TM1:M0001:outcome</code></td><td>M0001</td><td>record</td><td></td></tr>
+<tr id="ev-win_rate:TM1:M0002:outcome"><td><code>win_rate:TM1:M0002:outcome</code></td><td>M0002</td><td>record</td><td></td></tr>
+<tr id="ev-win_rate:TM1:M0003:outcome"><td><code>win_rate:TM1:M0003:outcome</code></td><td>M0003</td><td>record</td><td></td></tr>
+<tr id="ev-win_rate:TM1:M0027:outcome"><td><code>win_rate:TM1:M0027:outcome</code></td><td>M0027</td><td>record</td><td></td></tr>
+<tr id="ev-win_rate:TM1:M0028:outcome"><td><code>win_rate:TM1:M0028:outcome</code></td><td>M0028</td><td>record</td><td></td></tr>
+<tr id="ev-win_rate:TM1:M0029:outcome"><td><code>win_rate:TM1:M0029:outcome</code></td><td>M0029</td><td>record</td><td></td></tr>
+<tr id="ev-win_rate:TM1:M0030:outcome"><td><code>win_rate:TM1:M0030:outcome</code></td><td>M0030</td><td>record</td><td></td></tr>
+<tr id="ev-win_rate:TM1:M0031:outcome"><td><code>win_rate:TM1:M0031:outcome</code></td><td>M0031</td><td>record</td><td></td></tr>
+<tr id="ev-win_rate:TM1:M0032:outcome"><td><code>win_rate:TM1:M0032:outcome</code></td><td>M0032</td><td>record</td><td></td></tr>
+<tr id="ev-win_rate:TM1:M0038:outcome"><td><code>win_rate:TM1:M0038:outcome</code></td><td>M0038</td><td>record</td><td></td></tr>
+<tr id="ev-win_rate:TM1:M0039:outcome"><td><code>win_rate:TM1:M0039:outcome</code></td><td>M0039</td><td>record</td><td></td></tr>
+<tr id="ev-win_rate:TM1:M0040:outcome"><td><code>win_rate:TM1:M0040:outcome</code></td><td>M0040</td><td>record</td><td></td></tr>
+<tr id="ev-win_rate:TM1:M0041:outcome"><td><code>win_rate:TM1:M0041:outcome</code></td><td>M0041</td><td>record</td><td></td></tr>
+<tr id="ev-win_rate:TM1:M0044:outcome"><td><code>win_rate:TM1:M0044:outcome</code></td><td>M0044</td><td>record</td><td></td></tr>
+<tr id="ev-win_rate:TM1:M0045:outcome"><td><code>win_rate:TM1:M0045:outcome</code></td><td>M0045</td><td>record</td><td></td></tr>
+<tr id="ev-win_rate:TM1:M0046:outcome"><td><code>win_rate:TM1:M0046:outcome</code></td><td>M0046</td><td>record</td><td></td></tr>
+<tr id="ev-win_rate:TM1:M0047:outcome"><td><code>win_rate:TM1:M0047:outcome</code></td><td>M0047</td><td>record</td><td></td></tr>
+<tr id="ev-win_rate:TM1:M0048:outcome"><td><code>win_rate:TM1:M0048:outcome</code></td><td>M0048</td><td>record</td><td></td></tr>
+<tr id="ev-win_rate:TM1:M0049:outcome"><td><code>win_rate:TM1:M0049:outcome</code></td><td>M0049</td><td>record</td><td></td></tr>
+<tr id="ev-win_rate:TM1:M0057:outcome"><td><code>win_rate:TM1:M0057:outcome</code></td><td>M0057</td><td>record</td><td></td></tr>
+<tr id="ev-win_rate:TM1:M0059:outcome"><td><code>win_rate:TM1:M0059:outcome</code></td><td>M0059</td><td>record</td><td></td></tr>
+</table>
+<p><span class="badge">SYNTHETIC DATA</span></p>
+</main></body></html>

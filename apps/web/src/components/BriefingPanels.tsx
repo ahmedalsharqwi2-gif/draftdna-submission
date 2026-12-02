@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { useAppData } from "../api/AppDataContext";
-import { endpoints, type AnalystResponse, type Briefing } from "../api/client";
+import { API_BASE, endpoints, type AnalystResponse, type Briefing } from "../api/client";
 import { matchIdFromEvidence } from "../api/bundle";
 import { offlineAnalyst, offlineBriefing } from "../api/engine";
 import { DataTag, Empty, Notice, Panel, Spinner } from "./ui";
@@ -97,6 +97,21 @@ export function BriefingPanels({ teamId, label }: { teamId: string; label: strin
           <Notice kind="danger">{error}</Notice>
         ) : briefing ? (
           <div className="space-y-4">
+            <p className="text-sm text-ink-mute">
+              {live ? (
+                <>
+                  12-section report:{" "}
+                  {([["html", "printable (Print, Save as PDF)"], ["md", "Markdown"], ["csv", "CSV"], ["evidence-csv", "evidence CSV"]] as const).map(([f, t], i) => (
+                    <span key={f}>
+                      {i > 0 && " · "}
+                      <a className="text-cyan-dim underline underline-offset-2 hover:text-cyan" href={`${API_BASE}/teams/${encodeURIComponent(teamId)}/report?format=${f}`} target="_blank" rel="noreferrer">{t}</a>
+                    </span>
+                  ))}
+                </>
+              ) : (
+                "The 12-section printable report and CSV exports need the live API (this offline brief has 5 sections)."
+              )}
+            </p>
             {sections.map(([section, claims]) => (
               <div key={section}>
                 <h3 className="mb-2 text-xs font-semibold uppercase tracking-wide text-ink-mute">

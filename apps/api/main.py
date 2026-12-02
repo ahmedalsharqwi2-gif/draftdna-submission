@@ -211,6 +211,29 @@ def briefing(team_id: str, opponent_id: Optional[str] = None, format: str = Quer
     return b
 
 
+from analytics.briefing.report import (Report, build_report, report_to_markdown, report_to_html,
+                                       report_claims_csv, report_evidence_csv)
+
+
+@app.get("/teams/{team_id}/report", response_model=Report)
+def report(team_id: str, opponent_id: Optional[str] = None,
+           format: str = Query("json", pattern="^(json|html|md|csv|evidence-csv)$")):
+    """Twelve-section match-preparation report. html is print-ready (browser Print > Save as PDF); csv exports every item."""
+    try:
+        r = build_report(_dataset(), team_id, opponent_id)
+    except BriefingError as e:
+        raise HTTPException(404, str(e))
+    if format == "html":
+        return HTMLResponse(report_to_html(r))
+    if format == "md":
+        return PlainTextResponse(report_to_markdown(r), media_type="text/markdown")
+    if format == "csv":
+        return PlainTextResponse(report_claims_csv(r), media_type="text/csv")
+    if format == "evidence-csv":
+        return PlainTextResponse(report_evidence_csv(r), media_type="text/csv")
+    return r
+
+
 @app.get("/teams/{team_id}/analyst", response_model=Explanation)
 def analyst(team_id: str):
     if team_id not in {t.team_id for t in _dataset().teams}:
