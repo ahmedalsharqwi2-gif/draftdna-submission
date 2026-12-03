@@ -9,7 +9,7 @@ Evidence base: see git log, 183 tests passed (pytest -q, 2026-12-02).
 | 4 | Provider interface + synthetic fallback | Unit-tested | analytics/providers, tests/test_phase1.py |
 | 4 | Data rights (GRID/Riot) | Partly done | DATA_LICENSES.md. GRID access terms unverified. No Riot or GRID data used. |
 | 4 | DATA_LICENSES.md, DATA_PROVENANCE.md | Implemented | root |
-| 5 | Monorepo layout + Docker | Implemented; Docker build NOT run (no Docker in the build sandbox) | Dockerfile, docker-compose.yml, DEPLOY.md. Substitute check: clean `git archive` checkout, fresh venv `pip install -r requirements.txt`, uvicorn /health OK; web `npm ci && npm run build` from only packages/contracts + apps/web OK |
+| 5 | Monorepo layout + Docker | Implemented; Docker build NOT run (no Docker in the build sandbox) | Dockerfile, docker-compose.yml, DEPLOY.md. Substitute check RE-VERIFIED 2026-12-03 at 4998386: clean `git archive` checkout, fresh venv `pip install -r requirements.txt`, 183 passed, uvicorn /health OK; web `npm ci && npm run build` OK (dist 7.9M) |
 | 5 | Runs without external AI | Integration-tested | tests/test_full_flow.py |
 | 4 | Disclosed planted demo patterns (recurring opponent, 5 contradictory records via /quality?demo=planted) | Unit-tested | tests/test_planted_patterns.py, docs/DATA_PROVENANCE.md |
 | 6 | Ingestion CSV/JSON, validation, originals kept, quality report | Integration-tested | analytics/ingest, apps/api tests |
