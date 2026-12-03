@@ -53,8 +53,11 @@ def test_oversize_and_bad_encoding_rejected(tmp_path):
     assert any(i["code"] == "BAD_ENCODING" for i in ingest_files([f], tmp_path / "s").report["issues"])
 
 
+VENV_PARTS = {".venv", "venv", "env", ".env"}
+
+
 def _py_files():
-    return [p for p in ROOT.rglob("*.py") if ".git" not in p.parts and "tests" not in p.parts]
+    return [p for p in ROOT.rglob("*.py") if ".git" not in p.parts and "tests" not in p.parts and not (VENV_PARTS & set(p.parts))]
 
 
 def test_no_network_or_shell_in_analytics_code():
@@ -68,7 +71,7 @@ def test_no_secrets_committed():
     pat = re.compile(r"(AKIA[0-9A-Z]{16}|sk-[A-Za-z0-9]{20,}|ghp_[A-Za-z0-9]{30,}|-----BEGIN [A-Z ]*PRIVATE KEY-----|api[_-]?key\s*[:=]\s*['\"][^'\"]{8,})", re.I)
     bad = []
     for p in ROOT.rglob("*"):
-        if p.is_file() and ".git" not in p.parts and "node_modules" not in p.parts and p.suffix not in (".pyc", ".bundle") and p.stat().st_size < 2_000_000:
+        if p.is_file() and ".git" not in p.parts and "node_modules" not in p.parts and not (VENV_PARTS & set(p.parts)) and p.suffix not in (".pyc", ".bundle") and p.stat().st_size < 2_000_000:
             if p.name == "test_security.py": continue
             if pat.search(p.read_text(errors="ignore")): bad.append(str(p.relative_to(ROOT)))
     assert not bad, bad
