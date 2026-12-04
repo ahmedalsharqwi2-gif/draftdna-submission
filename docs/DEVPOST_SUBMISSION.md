@@ -49,13 +49,13 @@ Tactical map and match explorer, series branching in Draft Lab, the remaining 3 
 
 ## Links
 - Code repository: [PENDING: public GitHub URL. Repo goes public only with Ahmed's approval; currently private.]
-- License: MIT (LICENSE in repo; copyright line flagged for Ahmed to confirm his legal name).
+- License: MIT (LICENSE in repo; copyright holder is the owner's confirmed legal name).
 - Demo URL: [PENDING: none yet; the app runs locally per README and in the video. Optional GitHub Pages/Render deploy only if Ahmed approves.]
-- Video: [PENDING: YouTube URL once recorded and public. Script in docs/DEMO_VIDEO_SCRIPT.md; silent capture of the real UI already exists as assembly material.]
+- Video: [PENDING: YouTube URL once Ahmed approves the cut and uploads it as Public from his account. Review candidate v3 exists (84.8 s, English, real screen captures of the app, generated voiceover, no music). Not uploaded.]
 - AI workflow story (bonus): docs/AI_SHOWCASE.md documents the genuine PyCharm usage. JetBrains AI/Junie has NOT been used yet; if a real session happens before submission this entry is updated, otherwise the bonus category is not claimed.
 
 ## Testing instructions for judges
 pip install -r requirements.txt; python3 scripts/generate_demo.py; python3 -m pytest -q (183 pass); python3 -m uvicorn apps.api.main:app --port 8000; cd apps/web && npm ci && npm run build && npx vite preview --port 4173. The offline build works without the API. Full instructions in README.md.
 
 ## Disclosures
-All data synthetic and fictional. No Riot Games champion names, art or data. No GRID data. Not affiliated with or endorsed by Cloud9, JetBrains or Riot Games. No language model is used in the product; the analyst is rule-based.
+All data synthetic and fictional. No Riot Games champion names, art or data. No GRID data. Not affiliated with or endorsed by Cloud9, JetBrains or Riot Games. No language model is used in the product; the analyst is rule-based. The demo video's narration is a synthetic (text-to-speech generated) voice, not a human recording; the screen footage is real captures of the running app. The video contains no music.
