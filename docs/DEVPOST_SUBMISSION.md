@@ -16,7 +16,7 @@ Category 2 (LoL): Macro Scouting & Draft Management System. (GRID data optional 
 
 ## What it does
 - Loads a match dataset (CSV/JSON) and validates it first: duplicates, unknown references, impossible event times, patch-inconsistent objectives, Fearless re-picks. Unsupported metrics are shown disabled with reasons, never faked.
-- Team Radar: opponent scouting with a tactical fingerprint (7 of 10 planned axes; the other 3 are shown disabled with the data they would need), patch-aware macro tendencies, pick style, and per-player role and champion-pool profiles. Every claim shows its sample size and links to the matches behind it.
+- Team Radar: opponent scouting with a tactical fingerprint (7 of 10 planned axes; the 3 remaining dimensions are future work, and 2 unsupported metrics are shown disabled with reasons on the dashboard quality report), patch-aware macro tendencies, pick style, and per-player role and champion-pool profiles. Every claim shows its sample size and links to the matches behind it.
 - Weakness detector: fixed-threshold flags over recorded games, each linked to its matches, labelled heuristic.
 - Draft Lab: plans a Fearless series (DraftDNA's own simplified model, not an official ruleset). Used champions lock for the series; "Try a pick" returns the rejection reason and legal alternatives; recommendations are a heuristic 0-100 index with caveats and evidence links; undo/redo for the used-champion list; a coach rationale is required to record a decision.
 - Coaching briefing and a 12-section printable report (HTML/Markdown/CSV) plus a rule-based analyst that explains each tendency with citations. No language model is used.

@@ -14,7 +14,7 @@ Honesty rules for every frame:
 - Fictional names only: Aurora Vale, Quillstone, Ironfen..., "Champion NN".
 - Say "heuristic index", never "win probability" or "prediction".
 - Say "rule-based analyst", never "AI-powered" or "LLM".
-- Say the fingerprint has "7 of 10 axes" (3 axes are disabled with reasons shown).
+- Say the fingerprint has "7 of 10 planned axes". Do not claim the other 3 are shown disabled: the app only lists 2 unsupported metrics (position heatmaps, ward clears), which are not fingerprint axes.
 - The JetBrains scene (7) is recorded only from Ahmed's real PyCharm session. If it does not exist by recording day, cut scene 7; the video is still compliant, because the requirement is to show the project functioning, and the JetBrains evidence then lives in the repository (.idea, write-up).
 
 ## Scenes
@@ -23,7 +23,7 @@ Honesty rules for every frame:
 |---|------|------------------------|------------------------|
 | 1 | 0:00-0:12 | Original title card (no logos): scattered spreadsheet rows dissolving into the DraftDNA wordmark | "Pre-match prep for a draft series still lives in spreadsheets. DraftDNA replaces them." |
 | 2 | 0:12-0:30 | Dashboard: quality gate PASS, 59 games / 24 series / 6 teams / 120 champions, SYNTHETIC badge | "DraftDNA loads a labelled match dataset and validates it before anything else. Quality gate: pass. This demo runs on synthetic, clearly-labelled data. Fifty-nine games, twenty-four series." |
-| 3 | 0:30-1:00 | Team Radar for Aurora Vale: fingerprint radar, pick-style bars, macro table | "Team Radar turns recorded matches into an opponent profile: a tactical fingerprint on seven axes, pick style, and macro tendencies, all computed from the record, not predicted." |
+| 3 | 0:30-1:00 | Team Radar for Aurora Vale: fingerprint radar, pick-style bars, macro table | "Team Radar turns recorded matches into an opponent profile: a tactical fingerprint on seven of ten planned axes, plus pick style and macro tendencies. All computed from the record, not predicted." |
 | 4 | 1:00-1:20 | Click an evidence id; Evidence page for M0001: objective timeline, gold curve, draft sequence, player stats | "Every number carries its sample size and its source matches. One click drills into any match: objectives, the gold curve, the draft sequence, player stat lines." |
 | 5 | 1:20-1:55 | Draft Lab: create a Fearless session, mark two champions used; "Try a pick" on a locked champion shows the rejection reason and legal alternatives; undo | "Draft Lab plans a Fearless series. Used champions lock for the rest of the series. Try a locked pick and the engine tells you why it is illegal, and what you can play instead. Recommendations are heuristic indices with caveats and evidence links, never a win probability." |
 | 6 | 1:55-2:15 | Team Radar scrolled: Analyst (rule-based) panel, then the 12-section report opened from the live API, CSV link | "A rule-based analyst explains each tendency in plain language with citations. No language model, no black box. The full pre-match briefing exports as a printable report and CSV." |

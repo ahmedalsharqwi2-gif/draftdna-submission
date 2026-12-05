@@ -464,7 +464,7 @@ export function DraftLab() {
                             aria-valuemin={0}
                             aria-valuemax={100}
                             aria-valuenow={scorePct(r.score)}
-                            aria-label={`Heuristic score ${r.score.toFixed(2)}`}
+                            aria-label={`Heuristic score ${r.score.toFixed(1)}`}
                           >
                             <div
                               className="h-2 rounded-full bg-cyan"
@@ -473,7 +473,7 @@ export function DraftLab() {
                           </div>
                         </div>
                         <span className="font-mono text-sm tabular-nums text-cyan-dim">
-                          {r.score.toFixed(2)}
+                          {r.score.toFixed(1)}
                         </span>
                         {r.is_heuristic_not_probability !== false && (
                           <span className="rounded border border-violet/50 bg-violet/10 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-violet-dim">
