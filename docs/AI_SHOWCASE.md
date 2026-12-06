@@ -4,7 +4,7 @@ This file records the genuine JetBrains usage on DraftDNA for the Cloud9 x JetBr
 
 ## Setup (real)
 
-- PyCharm Professional 2026.3.0.2 on Windows, licensed through the hackathon promo codes: All Products Pack (License ID J95E..., valid to Feb 1, 2027) and JetBrains AI Ultimate (License ID JD4D...), both redeemed on the owner's JetBrains account. Full license IDs are in the private audit package, not in the public repo.
+- PyCharm Professional 2026.3.0.2 on Windows, licensed through the hackathon promo codes: All Products Pack and JetBrains AI Ultimate, both redeemed on the owner's JetBrains account and valid to Feb 1, 2027. License IDs are kept private (not published).
 - The project was opened from the distributed source zip, with a fresh virtualenv interpreter (Python 3.14.4) created by PyCharm, then `pip install -r requirements.txt` in PyCharm's terminal.
 
 ## What was done in PyCharm

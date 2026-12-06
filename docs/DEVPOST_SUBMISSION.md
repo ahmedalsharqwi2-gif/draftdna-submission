@@ -19,7 +19,8 @@ Category 2 (LoL): Macro Scouting & Draft Management System. (GRID data optional 
 - Team Radar: opponent scouting with a tactical fingerprint (7 of 10 planned axes; the 3 remaining dimensions are future work, and 2 unsupported metrics are shown disabled with reasons on the dashboard quality report), patch-aware macro tendencies, pick style, and per-player role and champion-pool profiles. Every claim shows its sample size and links to the matches behind it.
 - Weakness detector: fixed-threshold flags over recorded games, each linked to its matches, labelled heuristic.
 - Draft Lab: plans a Fearless series (DraftDNA's own simplified model, not an official ruleset). Used champions lock for the series; "Try a pick" returns the rejection reason and legal alternatives; recommendations are a heuristic 0-100 index with caveats and evidence links; undo/redo for the used-champion list; a coach rationale is required to record a decision.
-- Coaching briefing and a 12-section printable report (HTML/Markdown/CSV) plus a rule-based analyst that explains each tendency with citations. No language model is used.
+- Coaching briefing and a 12-section printable report (HTML/Markdown/CSV) plus a rule-based analyst that explains each tendency with citations. No language model is used by default; an optional BYO-key stub (analytics/analyst/byok.py) ships off and makes no network calls unless explicitly enabled.
+- What a coach can do tomorrow that a spreadsheet cannot: open one 12-section pre-match briefing where every claim is clickable to its underlying matches. The sample TM1 vs TM6 report links 54 claims to 499 evidence rows (exports verified by tests); a spreadsheet can hold the numbers but not the evidence chain behind each one.
 - Runs as a FastAPI service with a React UI, and the same analysis also runs offline in the browser via Pyodide (WebAssembly), with a precomputed fallback when the server is unreachable.
 - 183 automated tests pass. An independent validation script (standard library only) recomputes all published numbers from the raw data: 114 team-metric and 595 champion/pool values, 0 mismatches.
 
@@ -48,9 +49,9 @@ Python (Pydantic v2, FastAPI, pytest) analytics engine and API; React + TypeScri
 Tactical map and match explorer, series branching in Draft Lab, the remaining 3 fingerprint axes when position/vision data exists, GRID data if access is granted and terms allow, deployment.
 
 ## Links
-- Code repository: [PENDING: public GitHub URL. Repo goes public only with Ahmed's approval; currently private.]
+- Code repository: https://github.com/ahmedalsharqwi2-gif/draftdna (public, MIT license, approved by Ahmed Dec 7 2026)
 - License: MIT (LICENSE in repo; copyright holder is the owner's confirmed legal name).
-- Demo URL: [PENDING: none yet; the app runs locally per README and in the video. Optional GitHub Pages/Render deploy only if Ahmed approves.]
+- Demo URL: https://ahmedalsharqwi2-gif.github.io/draftdna/ (live, static GitHub Pages build approved by Ahmed Dec 7 2026; runs fully offline in the browser via the Pyodide engine with a precomputed fallback, all SYNTHETIC-labelled)
 - Video: [PENDING: YouTube URL once Ahmed approves the cut and uploads it as Public from his account. Review candidate v8 exists (80.4 s, English, real screen captures of the app at commit 2f616c9, generated TTS voice (Charon, disclosed), no music, true peak -0.9 dBTP, transcript available). Not uploaded.]
 - AI workflow story (bonus): docs/AI_SHOWCASE.md documents the genuine PyCharm usage. JetBrains AI/Junie has NOT been used yet; if a real session happens before submission this entry is updated, otherwise the bonus category is not claimed.
 

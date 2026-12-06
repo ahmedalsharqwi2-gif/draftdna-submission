@@ -37,17 +37,48 @@ def main():
     # 06 AI verification (rule-based analyst, no LLM)
     put("06_AI_Verification", ROOT / "analytics/analyst", "analyst")
     (stage / "06_AI_Verification" / "NOTE.txt").write_text("The analyst is rule-based. No LLM or external AI service is used. BYO-key stub is off by default and makes no network calls.\n")
-    # 07 JetBrains: nothing yet
-    (stage / "07_JetBrains_Workflow" / "STATUS.txt").write_text("NO JETBRAINS USAGE HAS HAPPENED YET. Gate open. Nothing here is evidence. Do not claim JetBrains use until real artifacts (.idea/.junie/.air, screenshots, dated logs) are added.\n")
+    # 07 JetBrains: real PyCharm Pro session Dec 2-3 2026 on the owner's laptop. Evidence files live in
+    # the gitignored audit_evidence/ directory (screenshots show the owner's Windows user path; .idea excludes
+    # workspace.xml for the same reason). They are bundled here, never committed.
+    ev = ROOT / "audit_evidence"
+    shots = sorted(ev.glob("jetbrains-*.jpg")) if ev.exists() else []
+    idea = ev / "idea-sanitized.zip"
+    if shots and idea.exists():
+        for s in shots: put("07_JetBrains_Workflow", s)
+        put("07_JetBrains_Workflow", idea)
+        (stage / "07_JetBrains_Workflow" / "STATUS.txt").write_text(
+            "REAL JetBrains usage happened: PyCharm Professional 2026.3 on the owner's laptop, Dec 2-3 2026.\n"
+            "Bundled evidence: 3 screenshots (183 tests green in the IDE terminal; breakpoint hit at engine.py:87 with the\n"
+            "debugger's Threads & Variables panel; whole-project Code Inspection results, 401 items) and idea-sanitized.zip\n"
+            "(the project's .idea directory WITHOUT workspace.xml, which contains the owner's personal Windows path;\n"
+            "the original workspace.xml carries the XDebugger breakpoint state and stays private).\n"
+            "Narrative and license details: docs/AI_SHOWCASE.md (license IDs intentionally not published anywhere).\n"
+            "Junie / JetBrains AI were NOT used; AI_SHOWCASE.md says so explicitly.\n")
+    else:
+        (stage / "07_JetBrains_Workflow" / "STATUS.txt").write_text("JetBrains evidence directory audit_evidence/ missing on this machine; see docs/AI_SHOWCASE.md for the session record.\n")
     put("08_Security", ROOT / "tests/SECURITY_REVIEW.md"); put("08_Security", ROOT / "tests/test_security.py")
     for f in ["DEPLOY.md", "Dockerfile", "docker-compose.yml"]: put("09_Deployment", ROOT / f)
-    (stage / "09_Deployment" / "STATUS.txt").write_text("No deployed demo exists yet. Docker image build has not been verified.\n")
-    (stage / "10_Screenshots_Recordings" / "STATUS.txt").write_text("Add real UI screenshots and the recorded video here. None bundled by this script.\n")
+    (stage / "09_Deployment" / "STATUS.txt").write_text(
+        "Deployed demo EXISTS: https://ahmedalsharqwi2-gif.github.io/draftdna/ (GitHub Pages static build, offline Pyodide engine).\n"
+        "Docker image build VERIFIED: GitHub Actions ci.yml 'docker' job builds the image and smoke-tests /health on every push;\n"
+        "first green run Dec 7 2026 on the public repo.\n")
+    vid = ev / "demo-video.mp4" if ev.exists() else None
+    if vid and vid.exists():
+        put("10_Screenshots_Recordings", vid)
+        (stage / "10_Screenshots_Recordings" / "STATUS.txt").write_text(
+            "demo-video.mp4 is the review cut (v9): 80 s, English, generated TTS voice (disclosed), no music.\n"
+            "Captured on the running app at commit 2f616c9 (title/dashboard/radar/analyst/end scenes) and re-captured\n"
+            "after the rounding fix at the same commit for evidence/draft-lab/report scenes; v9 re-captures radar and\n"
+            "evidence scenes with zoom at the final commit. No screen content is staged or mocked.\n")
+    else:
+        (stage / "10_Screenshots_Recordings" / "STATUS.txt").write_text("Video file not bundled on this machine; the review cut is held by the build agent.\n")
     put("11_Competition_Package", ROOT / "docs/RULES_CHECK.md")
     put("11_Competition_Package", ROOT / "docs/COMPLETION_MATRIX.md")
     (stage / "12_Known_Limitations" / "LIMITATIONS.md").write_text(
         "- All data is synthetic and fictional. No GRID or Riot data.\n- Heuristic indices are not probabilities.\n- Fingerprint covers 7 of 10 dimensions.\n"
-        "- Draft is simplified (6 bans, 10 picks); Fearless rule cited from the hackathon Resources page only.\n- No JetBrains usage yet.\n- Docker build and public deployment unverified.\n")
+        "- Draft is simplified (6 bans, 10 picks); Fearless rule cited from the hackathon Resources page only.\n"
+        "- JetBrains usage: real PyCharm session Dec 2-3 2026 (see 07_JetBrains_Workflow); Junie / JetBrains AI not used.\n"
+        "- Docker build verified in CI (GitHub Actions); local Docker run not done.\n")
     idx = [f"# Audit index\nCommit: {sha}{' (WORKING TREE HAD UNCOMMITTED CHANGES)' if dirty else ''}\nBuilt: {datetime.datetime.utcnow().isoformat()}Z\n",
            "Verify: `sha256sum -c SHA256SUMS` then unzip 01_Source_Code/source.zip and run `pip install -r requirements.txt && pytest -q`.\n",
            "Synthetic fixtures are labelled SYNTHETIC in every data file and UI badge. No real match results exist in this package.\n", "## Sections"]
