@@ -6,7 +6,7 @@ Hard limits (official rules, cloud9.devpost.com/rules, checked 2026-12-02):
 - Public on YouTube; link goes on the submission form. Check the link while logged out.
 - Shows the project functioning on the device it was built for (the web app, in a browser).
 - No third-party trademarks (no Riot, Cloud9 or JetBrains logos, art or champion names) and no copyrighted music. **Decision: no music at all.**
-- The video must match what the project really does ("must function as depicted in the video"). Every scene below is a built, tested feature at the recording commit. Recorded and assembled at commit 2f616c9 (v8). Scenes 4-6 (Evidence, Draft Lab, report) re-captured at 2f616c9 after the Draft Lab rounding fix; title, dashboard, radar, analyst and end-card captures are from the pre-fix build and are visually unaffected by that change (no Draft Lab scores on them).
+- The video must match what the project really does ("must function as depicted in the video"). Every scene below is a built, tested feature at the recording commit. Recorded and assembled at commit 2f616c9 (v8); v9 (Dec 7 2026) re-captures the radar and evidence scenes with 1.35x/1.5x CSS zoom at commit a61235e for 720p readability after the room review scored 7.8/10 (item 8); all other scenes unchanged, narration and timings identical, true peak -0.7 dBTP. Scenes 4-6 (Evidence, Draft Lab, report) re-captured at 2f616c9 after the Draft Lab rounding fix; title, dashboard, radar, analyst and end-card captures are from the pre-fix build and are visually unaffected by that change (no Draft Lab scores on them).
 
 Honesty rules for every frame:
 

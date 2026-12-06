@@ -52,7 +52,7 @@ Tactical map and match explorer, series branching in Draft Lab, the remaining 3 
 - Code repository: https://github.com/ahmedalsharqwi2-gif/draftdna (public, MIT license, approved by Ahmed Dec 7 2026)
 - License: MIT (LICENSE in repo; copyright holder is the owner's confirmed legal name).
 - Demo URL: https://ahmedalsharqwi2-gif.github.io/draftdna/ (live, static GitHub Pages build approved by Ahmed Dec 7 2026; runs fully offline in the browser via the Pyodide engine with a precomputed fallback, all SYNTHETIC-labelled)
-- Video: [PENDING: YouTube URL once Ahmed approves the cut and uploads it as Public from his account. Review candidate v8 exists (80.4 s, English, real screen captures of the app at commit 2f616c9, generated TTS voice (Charon, disclosed), no music, true peak -0.9 dBTP, transcript available). Not uploaded.]
+- Video: [PENDING: YouTube URL once Ahmed approves the cut and uploads it as Public from his account. Review candidate v9 exists (80.4 s, English, real screen captures of the app; radar and evidence scenes re-captured with zoom at commit a61235e after the 7.8/10 review, other scenes from the 2f616c9 captures, unchanged visually). Generated TTS voice (Charon, disclosed), no music, true peak -0.7 dBTP, transcript available. Not uploaded.]
 - AI workflow story (bonus): docs/AI_SHOWCASE.md documents the genuine PyCharm usage. JetBrains AI/Junie has NOT been used yet; if a real session happens before submission this entry is updated, otherwise the bonus category is not claimed.
 
 ## Testing instructions for judges
