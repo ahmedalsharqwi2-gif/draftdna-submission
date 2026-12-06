@@ -5,7 +5,7 @@ import { Chart, baseGrid, chartText } from "../components/Chart";
 import { DataTag, Empty, Notice, Panel, Spinner, StatCard, formatPct } from "../components/ui";
 
 export function Dashboard() {
-  const { status, bundle, dataset, health, quality, apiError, refresh } = useAppData();
+  const { status, bundle, dataset, health, quality, refresh } = useAppData();
 
   const label =
     status === "live" && dataset ? dataset.label.toUpperCase() : (bundle?.meta.label ?? "SYNTHETIC").toUpperCase();
@@ -100,7 +100,7 @@ export function Dashboard() {
       {status === "fallback" && (
         <Notice kind="info">
           Static demo build: running on the bundled in-browser engine, no server needed.
-          All data is SYNTHETIC demo data{apiError ? ` (API note: ${apiError})` : ""}.{" "}
+          All data is SYNTHETIC demo data.{" "}
           <button onClick={refresh} className="underline underline-offset-2 hover:text-ink">
             Retry
           </button>
