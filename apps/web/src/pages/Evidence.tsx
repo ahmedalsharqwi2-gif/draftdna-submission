@@ -237,8 +237,8 @@ export function Evidence() {
           </div>
           {!live ? (
             <Empty>
-              API offline - the scouting endpoint is unavailable. Match evidence below remains
-              fully browsable from the engine bundle.
+              Static demo build - the scouting report needs the optional API server. Match evidence
+              below remains fully browsable from the engine bundle.
             </Empty>
           ) : loadingReport ? (
             <Spinner label="Building scouting report" />
