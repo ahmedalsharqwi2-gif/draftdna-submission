@@ -33,6 +33,6 @@ Evidence base: see git log, 183 tests passed (pytest -q, 2026-12-02).
 | 32 | Security review | Partly | tests/SECURITY_REVIEW.md |
 | 33 | Accessibility/performance | Partly | axe (WCAG 2A/AA/2.1AA) 0 violations on 4 pages via apps/web/scripts/a11y_axe.mjs; no formal keyboard-only or screen-reader walkthrough; performance only spot-checked |
 | 36 | AI_SHOWCASE.md | Implemented | docs/AI_SHOWCASE.md, written only from the real session; Junie section is an explicit negative statement until used |
-| 37-38 | Video | Planned (Phase 6) | draft script held outside repo |
-| 39 | Devpost package | Drafts held outside the repo (being re-tagged against current code). Nothing submitted | not in repo |
+| 37-38 | Video | Implemented, owner approval pending | v8 (80.4 s) per docs/DEMO_VIDEO_SCRIPT.md; room-reviewed 8 rounds (rounding, report opponent, evidence scroll, clipping, peak level, zoom crop, title length all fixed); transcript + frame checks held outside repo. Not uploaded - needs Ahmed's approval + his YouTube account |
+| 39 | Devpost package | Draft in repo (docs/DEVPOST_SUBMISSION.md), personal slots open (Inspiration, Challenges, What we learned need Ahmed's own words). Nothing submitted | docs/DEVPOST_SUBMISSION.md |
 | 44 | Audit package | Implemented | scripts/build_audit_package.py (sha256 manifest, real test output); rerun at the final commit |

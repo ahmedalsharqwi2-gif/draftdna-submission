@@ -6,7 +6,7 @@ Hard limits (official rules, cloud9.devpost.com/rules, checked 2026-12-02):
 - Public on YouTube; link goes on the submission form. Check the link while logged out.
 - Shows the project functioning on the device it was built for (the web app, in a browser).
 - No third-party trademarks (no Riot, Cloud9 or JetBrains logos, art or champion names) and no copyrighted music. **Decision: no music at all.**
-- The video must match what the project really does ("must function as depicted in the video"). Every scene below is a built, tested feature at the recording commit. Record at commit __________ (fill in the SHA on recording day).
+- The video must match what the project really does ("must function as depicted in the video"). Every scene below is a built, tested feature at the recording commit. Recorded and assembled at commit 2f616c9 (v8). Scenes 4-6 (Evidence, Draft Lab, report) re-captured at 2f616c9 after the Draft Lab rounding fix; title, dashboard, radar, analyst and end-card captures are from the pre-fix build and are visually unaffected by that change (no Draft Lab scores on them).
 
 Honesty rules for every frame:
 
@@ -34,7 +34,7 @@ Optional if time allows (max +5 s, scene 4): "The same analysis also runs offlin
 
 ## Recording checklist
 
-- [ ] Record the app at the final commit; write the SHA at the top of this file and in the submission text.
+- [x] Record the app at the final commit; SHA at the top of this file and in the submission text (2f616c9, mixed captures as noted).
 - [ ] 1080p, 16:9, full-screen browser, no personal tabs or bookmarks bar.
 - [ ] SYNTHETIC badge visible in every data shot.
 - [ ] No Riot/Cloud9/JetBrains marks; fictional names only.
