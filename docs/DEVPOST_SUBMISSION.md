@@ -51,7 +51,7 @@ Tactical map and match explorer, series branching in Draft Lab, the remaining 3 
 - Code repository: [PENDING: public GitHub URL. Repo goes public only with Ahmed's approval; currently private.]
 - License: MIT (LICENSE in repo; copyright holder is the owner's confirmed legal name).
 - Demo URL: [PENDING: none yet; the app runs locally per README and in the video. Optional GitHub Pages/Render deploy only if Ahmed approves.]
-- Video: [PENDING: YouTube URL once Ahmed approves the cut and uploads it as Public from his account. Review candidate v3 exists (84.8 s, English, real screen captures of the app, generated voiceover, no music). Not uploaded.]
+- Video: [PENDING: YouTube URL once Ahmed approves the cut and uploads it as Public from his account. Review candidate v8 exists (80.4 s, English, real screen captures of the app at commit 2f616c9, generated TTS voice (Charon, disclosed), no music, true peak -0.9 dBTP, transcript available). Not uploaded.]
 - AI workflow story (bonus): docs/AI_SHOWCASE.md documents the genuine PyCharm usage. JetBrains AI/Junie has NOT been used yet; if a real session happens before submission this entry is updated, otherwise the bonus category is not claimed.
 
 ## Testing instructions for judges
