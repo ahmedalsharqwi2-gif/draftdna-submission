@@ -92,7 +92,8 @@ export function TeamRadar() {
         splitLine: { lineStyle: { color: "#1F2C46" } },
         splitArea: { areaStyle: { color: ["transparent", "rgba(31,44,70,0.25)"] } },
         axisLine: { lineStyle: { color: "#1F2C46" } },
-        radius: "70%",
+        radius: "62%",
+        center: ["50%", "50%"],
       },
       series: [
         {
