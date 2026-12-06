@@ -243,7 +243,7 @@ export function DraftLab() {
             probabilities.
           </p>
         </div>
-        <DataTag label={label} extra={live ? "live API" : "offline fallback"} />
+        <DataTag label={label} extra={live ? "live API" : "static demo"} />
       </div>
 
       {!live && (

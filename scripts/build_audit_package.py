@@ -38,8 +38,8 @@ def main():
     put("06_AI_Verification", ROOT / "analytics/analyst", "analyst")
     (stage / "06_AI_Verification" / "NOTE.txt").write_text("The analyst is rule-based. No LLM or external AI service is used. BYO-key stub is off by default and makes no network calls.\n")
     # 07 JetBrains: real PyCharm Pro session Dec 2-3 2026 on the owner's laptop. Evidence files live in
-    # the gitignored audit_evidence/ directory (screenshots show the owner's Windows user path; .idea excludes
-    # workspace.xml for the same reason). They are bundled here, never committed.
+    # the gitignored audit_evidence/ directory (the owner's Windows username is black-barred in the screenshots;
+    # .idea excludes workspace.xml for the same reason). They are bundled here, never committed.
     ev = ROOT / "audit_evidence"
     shots = sorted(ev.glob("jetbrains-*.jpg")) if ev.exists() else []
     idea = ev / "idea-sanitized.zip"
@@ -52,6 +52,8 @@ def main():
             "debugger's Threads & Variables panel; whole-project Code Inspection results, 401 items) and idea-sanitized.zip\n"
             "(the project's .idea directory WITHOUT workspace.xml, which contains the owner's personal Windows path;\n"
             "the original workspace.xml carries the XDebugger breakpoint state and stays private).\n"
+            "Redactions: black bars in the screenshots cover the owner's Windows username in the project-tree header\n"
+            "and terminal paths (privacy only; no content relevant to the session was altered).\n"
             "Narrative and license details: docs/AI_SHOWCASE.md (license IDs intentionally not published anywhere).\n"
             "Junie / JetBrains AI were NOT used; AI_SHOWCASE.md says so explicitly.\n")
     else:

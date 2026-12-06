@@ -94,13 +94,13 @@ export function Dashboard() {
             Data Center: dataset health, quality report and team overview.
           </p>
         </div>
-        <DataTag label={label} extra={status === "live" ? "live API" : "offline fallback"} />
+        <DataTag label={label} extra={status === "live" ? "live API" : "static demo"} />
       </div>
 
       {status === "fallback" && (
-        <Notice kind="warn">
-          Live API unreachable{apiError ? ` (${apiError})` : ""}. Showing the bundled
-          engine-computed {label} dataset as a labelled fallback.{" "}
+        <Notice kind="info">
+          Static demo build: running on the bundled in-browser engine, no server needed.
+          All data is SYNTHETIC demo data{apiError ? ` (API note: ${apiError})` : ""}.{" "}
           <button onClick={refresh} className="underline underline-offset-2 hover:text-ink">
             Retry
           </button>
@@ -191,7 +191,7 @@ export function Dashboard() {
           subtitle={
             status === "live"
               ? "From GET /quality on the live API."
-              : "From the bundled dataset report (offline fallback)."
+              : "From the bundled dataset report (static demo build)."
           }
           actions={<DataTag label={label} />}
         >
@@ -223,7 +223,7 @@ export function Dashboard() {
           <Empty>
             {status === "connecting"
               ? "Checking API health..."
-              : "API offline. Health endpoint unavailable; the bundled data above is unaffected."}
+              : "Static demo build (no server). The bundled data above is unaffected."}
           </Empty>
         )}
       </Panel>

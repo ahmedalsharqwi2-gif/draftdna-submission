@@ -24,7 +24,7 @@ export function DataSourceBadge() {
       title={
         status === "live"
           ? `Live API dataset label: ${label}`
-          : `API offline - showing bundled ${label} engine data`
+          : `Static demo build - bundled ${label} engine data`
       }
     >
       <span aria-hidden="true">{synthetic ? "\u25B2" : "\u25CF"}</span>
@@ -36,14 +36,14 @@ export function DataSourceBadge() {
         }`}
       />
       <span className="font-medium normal-case text-ink-mute">
-        {status === "live" ? "live API" : status === "connecting" ? "connecting" : "offline fallback"}
+        {status === "live" ? "live API" : status === "connecting" ? "connecting" : "static demo"}
       </span>
       <span className="sr-only">
         {status === "live"
           ? `Connected to live API. Dataset label ${label}.`
           : status === "connecting"
             ? "Connecting to API."
-            : `API offline. Showing bundled engine data labelled ${label}.`}
+            : `Static demo build. Showing bundled engine data labelled ${label}.`}
       </span>
     </span>
   );
