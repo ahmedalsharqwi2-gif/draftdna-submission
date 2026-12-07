@@ -7,3 +7,12 @@ dist
 dist_audit/
 audit_evidence/
 !audit_evidence/junie/
+
+# GRID hackathon data (proprietary, licensed for the hackathon only).
+# NEVER commit GRID data or anything derived from it - see
+# docs/GRID_DATA.md. Redistribution is prohibited by LICENSE.md of
+# cloud9esports/stl-hackathon-2026-grid-starter.
+stl-hackathon-2026-grid-starter/
+data/local/
+*.jsonl
+*.jsonl.zst

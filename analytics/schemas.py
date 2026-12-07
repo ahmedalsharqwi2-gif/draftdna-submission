@@ -15,7 +15,7 @@ class DataSourceType(str, Enum):
 
 
 class Role(str, Enum):
-    TOP = "top"; JUNGLE = "jungle"; MID = "mid"; BOT = "bot"; SUPPORT = "support"
+    TOP = "top"; JUNGLE = "jungle"; MID = "mid"; BOT = "bot"; SUPPORT = "support"; UNKNOWN = "unknown"  # sources without role data (e.g. GRID meta has no roles)
 
 
 class Side(str, Enum):

@@ -12,7 +12,7 @@ import random
 from analytics.schemas import *
 from analytics.providers.base import DataProvider, Dataset
 
-ROLES = list(Role)
+ROLES = [r for r in Role if r != Role.UNKNOWN]
 TAGS = ["engage", "scaling", "split_push", "poke", "pick", "peel"]
 TEAM_NAMES = ["Aurora Vale", "Ironfen", "Skyhollow", "Redmarsh", "Tidebreak", "Quillstone"]
 
