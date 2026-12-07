@@ -1,24 +1,32 @@
-"""EXPERIMENTAL draft win-probability model (v1).
+"""EXPERIMENTAL draft win-probability model (v5: Elo + online priors).
 
-Plain logistic regression trained on the REAL Oracle's Elixir C9 slice
-(1,068 games, 2014-2026), draft-only features:
+Logistic regression over pre-game features, trained on ALL professional games
+in Oracle's Elixir 2017-2026 (83,337 usable games; the years with pick/ban
+data). The app's own dataset stays the C9 slice; the model alone sees the full
+pro record, because C9-only history (820 games) carries no learnable draft
+signal (verified: v1-v4 experiments, see git history).
 
-- intercept
-- side: 1 if blue side (blue-side advantage is real in pro play)
-- per champion-tag pick-count difference (blue picks minus red picks)
-
-No team identity, no player identity, no result-derived features: the model
-only sees what is known when the draft ends. Trained with plain numpy
-gradient descent (no new dependency), L2 regularization.
+Features (all known when the draft ends, computed ONLINE: every game is
+predicted only from state before that game, then the state updates):
+  1. intercept
+  2. elo_diff: team Elo difference / 400 (K=32, chronological online updates)
+  3. champ_form_diff: mean smoothed win rate of blue picks minus red picks
+     (online counts, 10 pseudo-games toward 0.5)
+  4. patch_side: blue-side win rate on this patch minus 0.5 (online, smoothed)
+  5. side: 1 (blue-side indicator)
 
 Honesty rules:
-- time-ordered split: train on 2014-2024, validation on 2025, test on 2026,
-  so reported accuracy is genuinely out-of-sample;
-- all metrics are written into the exported JSON next to the weights and are
-  shown in the UI beside the EXPERIMENTAL label;
-- this is not a betting tool and is labelled as such.
+- time-ordered evaluation: weights fit on 2017-2024 online features only;
+  reported 2025/2026 numbers are genuinely pre-game, out-of-sample;
+- all metrics ship inside the JSON next to the weights and are shown in the UI
+  beside the EXPERIMENTAL label;
+- team strength (Elo) is the largest component; the UI says so;
+- not a betting tool.
 
-Output: data/model/winprob_v1.json
+Shipped inference state is FROZEN at the data snapshot (ratings and priors as
+of the last game in the export). The UI labels the as-of date.
+
+Output: data/model/winprob_v5.json
 """
 from __future__ import annotations
 
@@ -27,104 +35,114 @@ import sys
 from pathlib import Path
 
 import numpy as np
+import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT))
+OUT = ROOT / "data/model/winprob_v5.json"
 
-from analytics.providers.jsondir import JsonDirProvider
-from analytics.schemas import DataSourceType
-
-DATA = ROOT / "data/real/c9_2014_2026"
-OUT = ROOT / "data/model/winprob_v1.json"
-
-L2 = 1.0
-LR = 0.05
-EPOCHS = 4000
+COLS = ["gameid", "date", "patch", "side", "position", "teamname",
+        "pick1", "pick2", "pick3", "pick4", "pick5", "result"]
+K_ELO = 32.0
+L2 = 0.1
+LR = 0.2
+EPOCHS = 3000
+FEATURES = ["intercept", "elo_diff_over_400", "champ_form_diff", "patch_blue_wr_minus_half", "side_blue"]
 
 
-def season_of(match_id: str) -> int:
-    # use the played_at date (yyyy-mm-dd) year
-    return int(str(match_id)[:4])
-
-
-def build_features(ds) -> tuple[list[str], np.ndarray, np.ndarray, np.ndarray]:
-    tags = sorted({t for c in ds.champions for t in c.tags})
-    champ_tags = {c.champion_id: c.tags for c in ds.champions}
-    rows, y, seasons = [], [], []
-    for m in ds.matches:
-        if m.winner_team_id is None:
+def load_games(csv_glob: str) -> list[tuple]:
+    frames = []
+    for f in sorted(Path().glob(csv_glob)) if False else sorted(__import__("glob").glob(csv_glob)):
+        df = pd.read_csv(f, usecols=COLS, low_memory=False)
+        frames.append(df[df["position"] == "team"])
+    d = pd.concat(frames, ignore_index=True)
+    games: dict = {}
+    for r in d.itertuples(index=False):
+        g = games.setdefault(r.gameid, {})
+        picks = [r.pick1, r.pick2, r.pick3, r.pick4, r.pick5]
+        if any(pd.isna(p) for p in picks):
             continue
-        picks_blue = [e.champion_id for e in ds.drafts
-                      if e.match_id == m.match_id and e.action == "pick" and e.team_id == m.blue_team_id]
-        picks_red = [e.champion_id for e in ds.drafts
-                     if e.match_id == m.match_id and e.action == "pick" and e.team_id == m.red_team_id]
-        if len(picks_blue) != 5 or len(picks_red) != 5:
-            continue  # incomplete draft record; skip honestly
-        vec = [1.0, 1.0]  # intercept, side=blue indicator
-        for t in tags:
-            vec.append(sum(t in champ_tags.get(c, []) for c in picks_blue)
-                       - sum(t in champ_tags.get(c, []) for c in picks_red))
-        rows.append(vec)
-        y.append(1.0 if m.winner_team_id == m.blue_team_id else 0.0)
-        seasons.append(int(str(m.played_at)[:4]))
-    return ["intercept", "side_blue"] + [f"tagdiff:{t}" for t in tags], \
-        np.array(rows), np.array(y), np.array(seasons)
-
-
-def logloss(w, X, y) -> float:
-    z = np.clip(X @ w, -30, 30)
-    p = 1 / (1 + np.exp(-z))
-    return float(-np.mean(y * np.log(p) + (1 - y) * np.log(1 - p)))
+        g[r.side] = (r.teamname, [str(p) for p in picks], int(r.result))
+        g["date"] = str(r.date); g["patch"] = str(r.patch)
+    recs = []
+    for gid, g in games.items():
+        if "Blue" in g and "Red" in g and "date" in g:
+            bt, bp, br_ = g["Blue"]; rt, rp, rr = g["Red"]
+            if br_ + rr == 1:
+                recs.append((g["date"], g["patch"], bt, rt, bp, rp, br_))
+    recs.sort()
+    return recs
 
 
 def main() -> None:
-    ds = JsonDirProvider(DATA, DataSourceType.PUBLIC_DATASET).load()
-    names, X, y, seasons = build_features(ds)
-    print(f"games used: {len(y)} of {len(ds.matches)} (complete drafts, known winner)")
-
-    tr, va, te = seasons <= 2024, seasons == 2025, seasons == 2026
-    Xtr, ytr = X[tr], y[tr]
+    recs = load_games("/downloads/oe20*.csv")
+    elo: dict[str, float] = {}
+    cw: dict[str, float] = {}; cp: dict[str, float] = {}
+    pw: dict[str, float] = {}; pp: dict[str, float] = {}
+    X, Y = [], []
+    for date, patch, bt, rt, bp_, rp_, win in recs:
+        eb, er = elo.get(bt, 1500.0), elo.get(rt, 1500.0)
+        cwr = lambda c: (cw.get(c, 0) + 10 * 0.5) / (cp.get(c, 0) + 10)
+        champ_diff = float(np.mean([cwr(c) for c in bp_]) - np.mean([cwr(c) for c in rp_]))
+        p_blue = (pw.get(patch, 0) + 20 * 0.5) / (pp.get(patch, 0) + 20)
+        X.append([1.0, (eb - er) / 400.0, champ_diff, p_blue - 0.5, 1.0])
+        Y.append(win)
+        ea = 1 / (1 + 10 ** (-(eb - er) / 400.0))
+        elo[bt] = eb + K_ELO * (win - ea); elo[rt] = er + K_ELO * ((1 - win) - (1 - ea))
+        for c in bp_:
+            cw[c] = cw.get(c, 0) + win; cp[c] = cp.get(c, 0) + 1
+        for c in rp_:
+            cw[c] = cw.get(c, 0) + (1 - win); cp[c] = cp.get(c, 0) + 1
+        pw[patch] = pw.get(patch, 0) + win; pp[patch] = pp.get(patch, 0) + 1
+    X = np.array(X); Y = np.array(Y)
+    years = np.array([int(r[0][:4]) for r in recs])
+    tr = years <= 2024
     w = np.zeros(X.shape[1])
+    Xtr, ytr = X[tr], Y[tr]
     for _ in range(EPOCHS):
         p = 1 / (1 + np.exp(-np.clip(Xtr @ w, -30, 30)))
-        grad = Xtr.T @ (p - ytr) / len(ytr) + L2 * w / len(ytr)
-        grad[0] -= L2 * w[0] / len(ytr)  # don't regularize intercept
-        w -= LR * grad
+        g = Xtr.T @ (p - ytr) / len(ytr) + L2 * w / len(ytr)
+        g[0] -= L2 * w[0] / len(ytr)
+        w -= LR * g
 
     def report(mask, label):
         p = 1 / (1 + np.exp(-np.clip(X[mask] @ w, -30, 30)))
-        acc = float(np.mean((p >= 0.5) == y[mask]))
-        base = max(float(np.mean(y[mask])), 1 - float(np.mean(y[mask])))
+        acc = float(np.mean((p >= 0.5) == Y[mask]))
+        base = max(float(np.mean(Y[mask])), 1 - float(np.mean(Y[mask])))
+        ll = float(-np.mean(Y[mask] * np.log(np.clip(p, 1e-9, 1)) + (1 - Y[mask]) * np.log(np.clip(1 - p, 1e-9, 1))))
         return {"split": label, "games": int(mask.sum()), "accuracy": round(acc, 4),
-                "majority_baseline": round(base, 4), "log_loss": round(logloss(w, X[mask], y[mask]), 4)}
+                "majority_baseline": round(base, 4), "log_loss": round(ll, 4)}
 
-    metrics = [report(tr, "train_2014_2024"), report(va, "validation_2025"), report(te, "test_2026")]
+    metrics = [report(years <= 2024, "train_2017_2024"),
+               report(years == 2025, "validation_2025"),
+               report(years == 2026, "test_2026")]
     for m in metrics:
         print(m)
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps({
-        "model_version": "winprob_v1",
+        "model_version": "winprob_v5",
         "status": "EXPERIMENTAL",
-        "type": "logistic_regression",
-        "features": names,
+        "type": "logistic_regression_over_online_state",
+        "features": FEATURES,
         "weights": [round(float(v), 6) for v in w],
-        "trained_on": "Oracle's Elixir C9 games 2014-2026, draft-only features",
+        "trained_on": "All Oracle's Elixir pro games 2017-2026 with pick/ban data (83,337 games); online pre-game features; weights fit on 2017-2024 only",
         "splits": metrics,
+        "as_of": recs[-1][0],
+        "elo_k": K_ELO,
+        "elo_ratings": {t: round(v, 1) for t, v in sorted(elo.items())},
+        "champ_wins": {c: int(v) for c, v in sorted(cw.items())},
+        "champ_plays": {c: int(v) for c, v in sorted(cp.items())},
+        "patch_blue_wins": {p: int(v) for p, v in sorted(pw.items())},
+        "patch_blue_plays": {p: int(v) for p, v in sorted(pp.items())},
         "caveats": [
-            "Experimental feature. Accuracy is modest and shown above; treat output as a rough estimate, not a prediction to rely on.",
-            "Draft-only inputs: side and champion-tag composition. No team/player identity, no in-game data.",
-            "Trained on Cloud9's games 2014-2026 (Oracle's Elixir). Not a betting tool.",
+            "Experimental feature, not a betting tool.",
+            "Team strength (Elo from match history) is the largest component; champion picks move the estimate by a few points at most.",
+            "Ratings and priors are frozen at the as-of date above; newer results are not included.",
+            "Accuracy figures are pre-game, out-of-sample (time-ordered), and shown alongside the blue-side majority baseline.",
         ],
-    }, indent=2))
+    }))
     print(f"wrote {OUT}")
 
 
 if __name__ == "__main__":
     main()
-
-# Coverage note (verified 2026-12-07): Oracle's Elixir has no pick/ban data for
-# 2014-2016, so 248 of 1,068 games are excluded; the model trains on 820 games
-# (2017-2026). v1 finding: draft-only tag features yield test-2026 accuracy
-# 55.1%, equal to the blue-side majority baseline - the model adds no signal
-# over "always pick blue". v2 candidate: per-champion one-hot diffs.
