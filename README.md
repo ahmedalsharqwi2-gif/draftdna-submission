@@ -28,7 +28,7 @@ python3 scripts/generate_demo.py
 python3 -m uvicorn apps.api.main:app --port 8000
 cd apps/web && npm ci && npm run build && npx vite preview --port 4173
 ```
-Docker files exist (DEPLOY.md) but the image build has not been verified.
+Docker files exist (DEPLOY.md); the image build is verified in CI (GitHub Actions 'docker' job, first green run 2026-12-07).
 
 Docs: docs/COMPLETION_MATRIX.md (requirement status), docs/DEMO_VIDEO_SCRIPT.md (recording plan), docs/UX_REVIEW.md, docs/DEVPOST_SUBMISSION.md (draft, unsubmitted), docs/INDEPENDENT_VALIDATION.md.
 
