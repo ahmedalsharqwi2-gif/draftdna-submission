@@ -12,6 +12,11 @@ export function DatasetSwitch() {
     ["real", "REAL · OE 2014-2026", "Real Oracle's Elixir pro games involving Cloud9, 2014-2026"],
     ["synthetic", "SYNTHETIC demo", "Synthetic demo dataset (fictional teams)"],
   ];
+  // Local demo builds only (VITE_GRID_DEMO=1): adds the local GRID slice.
+  // Public builds never set this flag, so GRID data can never ship publicly.
+  if (import.meta.env.VITE_GRID_DEMO === "1") {
+    options.push(["grid", "REAL · GRID local", "Local GRID hackathon slice (licensed, local demo only - never deployed)"]);
+  }
   return (
     <span
       role="group"

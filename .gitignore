@@ -16,3 +16,6 @@ stl-hackathon-2026-grid-starter/
 data/local/
 *.jsonl
 *.jsonl.zst
+
+# local-only GRID demo build (contains GRID-derived bundle)
+apps/web/dist-grid/

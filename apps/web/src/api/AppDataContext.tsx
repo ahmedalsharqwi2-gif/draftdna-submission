@@ -32,7 +32,7 @@ export interface AppData {
 const Ctx = createContext<AppData | null>(null);
 
 export function AppDataProvider({ children }: { children: ReactNode }) {
-  const [datasetKind, setDatasetKind] = useState<DatasetKind>("real");
+  const [datasetKind, setDatasetKind] = useState<DatasetKind>(import.meta.env.VITE_GRID_DEMO === "1" ? "grid" : "real");
   const [bundles, setBundles] = useState<Partial<Record<DatasetKind, WebBundle>>>({});
   const [dataset, setDataset] = useState<DatasetInfo | null>(null);
   const [health, setHealth] = useState<Health | null>(null);
@@ -44,7 +44,9 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const ctrl = new AbortController();
-    (Object.keys({ real: 1, synthetic: 1 }) as DatasetKind[]).forEach((kind) => {
+    ((import.meta.env.VITE_GRID_DEMO === "1"
+        ? ["real", "synthetic", "grid"]
+        : ["real", "synthetic"]) as DatasetKind[]).forEach((kind) => {
       loadBundle(ctrl.signal, kind)
         .then((b) => setBundles((prev) => ({ ...prev, [kind]: b })))
         .catch(() => undefined);

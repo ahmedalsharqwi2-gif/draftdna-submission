@@ -166,11 +166,14 @@ export interface WebBundle {
   matches: Record<string, MatchBundle>;
 }
 
-export type DatasetKind = "real" | "synthetic";
+export type DatasetKind = "real" | "synthetic" | "grid";
 
 export const BUNDLE_PATHS: Record<DatasetKind, string> = {
   real: "data/web-bundle-c9.json",
   synthetic: "data/web-bundle.json",
+  // LOCAL DEMO ONLY: served from a local overlay in VITE_GRID_DEMO=1 builds;
+  // the file is git-ignored GRID-derived data and is never deployed publicly.
+  grid: "data/web-bundle-grid.json",
 };
 
 export async function loadBundle(signal?: AbortSignal, kind: DatasetKind = "synthetic"): Promise<WebBundle> {

@@ -102,7 +102,9 @@ export function Dashboard() {
           Static demo build: running on the bundled in-browser engine, no server needed.{" "}
           {datasetKind === "real"
             ? "Showing the REAL Oracle's Elixir slice: 1,068 pro games involving Cloud9 across 13 seasons, 2014-2026 (source in repo). Switch datasets in the header."
-            : "All data is SYNTHETIC demo data."}{" "}
+            : datasetKind === "grid"
+              ? "LOCAL DEMO: showing the licensed GRID hackathon slice (728 series). Never deployed publicly."
+              : "All data is SYNTHETIC demo data."}{" "}
           <button onClick={refresh} className="underline underline-offset-2 hover:text-ink">
             Retry
           </button>
@@ -140,7 +142,7 @@ export function Dashboard() {
         <StatCard
           label="Champions"
           value={counts?.champions ?? "n/a"}
-          hint={datasetKind === "real" ? "Real champion names from pro play" : "Named 'Champion NN' - fictional demo set"}
+          hint={datasetKind === "synthetic" ? "Named 'Champion NN' - fictional demo set" : "Real champion names from pro play"}
         />
       </div>
 
