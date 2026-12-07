@@ -286,6 +286,14 @@ def main() -> None:
     for cid, c in chars.items():
         entity["champions"].append({"champion_id": f"GRID-C-{cid}", "name": c["name"],
                                     "roles": [], "tags": []})
+    # Champions referenced by drafts/stats but missing from meta/characters.csv
+    # (rare meta gaps) get an honestly-labelled placeholder, never a guessed name.
+    known = set(chars)
+    referenced = {d["champion_id"] for d in entity["drafts"]} | \
+        {st["champion_id"].removeprefix("GRID-C-") for st in entity["stats"]}
+    for cid in sorted(referenced - known):
+        entity["champions"].append({"champion_id": f"GRID-C-{cid}",
+                                    "name": f"Unknown champion ({cid[:8]})", "roles": [], "tags": []})
     # drafts reference champion ids without prefix so far; normalize them
     for d in entity["drafts"]:
         d.pop("game", None)
