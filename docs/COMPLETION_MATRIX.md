@@ -5,7 +5,7 @@ Evidence base: see git log, 183 tests passed (pytest -q, 2026-12-02).
 
 | # | Requirement | Status | Evidence |
 |---|---|---|---|
-| 2 | Genuine JetBrains usage (Air/Junie/IDE) | Implemented (IDE verified; Junie/AI deferred) | Real PyCharm Pro 2026.3 session on the owner's laptop Dec 2-3 2026: 183 tests green, breakpoint debug of the draft engine, whole-project Code Inspection; a Windows path bug found and fixed. See docs/AI_SHOWCASE.md |
+| 2 | Genuine JetBrains usage (Air/Junie/IDE) | Implemented (IDE + Junie verified) | Real PyCharm Pro 2026.3 session on the owner's laptop Dec 2-3 2026: 183 tests green, breakpoint debug of the draft engine, whole-project Code Inspection; a Windows path bug found and fixed. Plus a real Junie CLI 26.11.4 session Dec 7 2026 (junie-lite free tier): Junie wrote tests/test_validation_junie.py (36 cases), suite 183 -> 219 green, human-reviewed incl. a mutation check. See docs/AI_SHOWCASE.md and audit_evidence/junie/ |
 | 4 | Provider interface + synthetic fallback | Unit-tested | analytics/providers, tests/test_phase1.py |
 | 4 | Data rights (GRID/Riot) | Partly done | DATA_LICENSES.md. GRID access terms unverified. No Riot or GRID data used. |
 | 4 | DATA_LICENSES.md, DATA_PROVENANCE.md | Implemented | root |
@@ -32,7 +32,7 @@ Evidence base: see git log, 183 tests passed (pytest -q, 2026-12-02).
 | 30-31 | Automated tests, analytical validation | Unit-tested. Headline metrics independently recomputed from raw data (114 + 595 values, 0 mismatches; same author, see docs/INDEPENDENT_VALIDATION.md). Heuristic scores not independently recomputed | 183 passing (see Evidence base) |
 | 32 | Security review | Partly | tests/SECURITY_REVIEW.md |
 | 33 | Accessibility/performance | Partly | axe (WCAG 2A/AA/2.1AA) 0 violations on 4 pages via apps/web/scripts/a11y_axe.mjs; no formal keyboard-only or screen-reader walkthrough; performance only spot-checked |
-| 36 | AI_SHOWCASE.md | Implemented | docs/AI_SHOWCASE.md, written only from the real session; Junie section is an explicit negative statement until used |
+| 36 | AI_SHOWCASE.md | Implemented | docs/AI_SHOWCASE.md, written only from the real sessions; documents both the PyCharm session and the Junie Lite session, with evidence committed in audit_evidence/junie/ |
 | 37-38 | Video | Implemented, owner approval pending | v8 (80.4 s) per docs/DEMO_VIDEO_SCRIPT.md; room-reviewed 8 rounds (rounding, report opponent, evidence scroll, clipping, peak level, zoom crop, title length all fixed); transcript + frame checks held outside repo. Not uploaded - needs Ahmed's approval + his YouTube account |
 | 39 | Devpost package | Draft in repo (docs/DEVPOST_SUBMISSION.md), personal slots open (Inspiration, Challenges, What we learned need Ahmed's own words). Nothing submitted | docs/DEVPOST_SUBMISSION.md |
 | 44 | Audit package | Implemented | scripts/build_audit_package.py (sha256 manifest, real test output, real JetBrains evidence bundled Dec 7 2026 after review found the stale STATUS text); rerun at the final commit |

@@ -60,6 +60,8 @@ export function TeamRadar() {
   }, [bundle]);
 
   const axes = Object.keys(AXIS_LABELS);
+  const isReal = (bundle?.meta.source_type ?? "") === "public_dataset";
+  const missingAxes = fp ? axes.filter((a) => (fp.axes[a]?.value ?? null) === null) : [];
 
   const radarOption: EChartsOption = useMemo(() => {
     const teamVals = axes.map((a) => displayValue(a, fp?.axes[a]?.value ?? null) ?? 0);
@@ -250,6 +252,14 @@ export function TeamRadar() {
                   </tbody>
                 </table>
               </details>
+              {missingAxes.length > 0 && (
+                <p className="mt-2 rounded border border-edge/60 bg-panel px-2 py-1.5 text-xs text-ink-mute">
+                  No data for {missingAxes.map((a) => AXIS_LABELS[a]).join(", ")}:{" "}
+                  {isReal
+                    ? "not in Oracle's Elixir - this public dataset carries no objective/gold timeline events. Nothing was estimated to fill them."
+                    : "not present in this dataset. Nothing was estimated to fill them."}
+                </p>
+              )}
             </>
           ) : (
             <Empty>No fingerprint computed for this team.</Empty>

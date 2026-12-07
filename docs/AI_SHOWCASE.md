@@ -1,6 +1,6 @@
 # JetBrains usage - what we actually did (AI_SHOWCASE)
 
-This file records the genuine JetBrains usage on DraftDNA for the Cloud9 x JetBrains hackathon. Everything below happened in a real PyCharm session on the project owner's laptop on Dec 2-3, 2026 (Cairo). Nothing here is simulated, and no JetBrains AI feature is claimed: Junie / JetBrains AI was not used in this session (deferred; see bottom).
+This file records the genuine JetBrains usage on DraftDNA for the Cloud9 x JetBrains hackathon. Two real sessions are documented: a PyCharm session on the project owner's laptop on Dec 2-3, 2026 (Cairo), and a Junie CLI session on Dec 7, 2026. Nothing here is simulated.
 
 ## Setup (real)
 
@@ -24,7 +24,17 @@ Running the suite on Windows for the first time exposed a real cross-platform de
 - The three screenshots (terminal test run, debugger, inspection results) are the public evidence.
 - The session's `.idea` folder was zipped and reviewed: no credentials or secrets; one Windows username appears in a local path inside `workspace.xml`. It is archived privately as verification backup and is **not** committed to the repository (PyCharm's default `.gitignore` already excludes `workspace.xml`). It can be shared privately with judges on the owner's approval.
 
+## Junie (JetBrains AI) - used, for real (Dec 7, 2026)
+
+- Tool: Junie CLI 26.11.4 (JetBrains' coding agent), model `junie-lite` (Junie Lite, JetBrains' free tier; no paid plan, no card), authenticated with the owner's JetBrains account through the official OAuth flow.
+- Exactly what Junie was asked (full prompt in `audit_evidence/junie/task-prompt.txt`): read `analytics/validation.py`, `analytics/schemas.py` and `tests/conftest.py`, then write a pytest suite for `analytics/validation.py` as a new file `tests/test_validation_junie.py` covering every public function - typical cases, edge cases (empty input, missing fields, malformed rows, boundary values) and error handling - without modifying any existing file, and make the full suite pass.
+- Exactly what Junie produced: `tests/test_validation_junie.py` (351 lines, 18 test functions, 36 cases). No other file was created or modified (verified with git status). Session id `junie://sessions/session-261207-023829-uaat`.
+- Result: the full suite went from 183 to 219 tests, all passing.
+- Human review before merging: (1) full suite green; (2) the new tests were read by hand - real assertions (determinism, sha256 of the empty dataset, parametrized rejection cases), not trivial passes; (3) mutation check: deliberately breaking `analytics/validation.py`'s `fingerprint()` made 12 of the 36 new tests fail; the break was reverted and everything passed again.
+- Honesty note: the first attempts hit Junie Lite's free-tier capacity ceiling ("model provider is not available right now: overloaded") and were retried; the successful run started 02:38 EET. Junie Lite is a free tier JetBrains lists as available until December 31, 2026.
+- Verifiable evidence (committed in this repo): `audit_evidence/junie/` - the verbatim task prompt, the session output log, Junie's internal log and a README summarizing the run.
+
 ## Not claimed
 
-- No Junie, JetBrains AI Assistant, or AI Ultimate feature has been used on this project yet. The AI Ultimate license is active; a genuine session may happen before submission and, if it does, this file will be updated with exactly what was asked and what resulted. Until then this section stands as a negative statement.
-- No endorsement by JetBrains is implied; the licenses are hackathon promo licenses.
+- Junie was used for the test-suite task above, and only for that. It did not design or write the product's features, and nothing else in the repo is attributed to it.
+- No endorsement by JetBrains is implied; the IDE licenses are hackathon promo licenses and Junie Lite is JetBrains' free tier.

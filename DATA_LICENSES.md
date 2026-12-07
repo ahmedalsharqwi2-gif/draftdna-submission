@@ -2,6 +2,7 @@
 | Source | Status | Notes |
 |---|---|---|
 | Synthetic generator (analytics/providers/synthetic.py) | Bundled, MIT | Fictional teams, players, champions. Not real results. |
+| Oracle's Elixir 2026 match data (oracleselixir.com) | Bundled slice, REAL (107 pro games involving Cloud9) | Free public download for analysts and fans under Riot's fan content policy; non-commercial use only; no endorsement by Oracle's Elixir, Riot Games or Cloud9 implied. Source and terms: https://oracleselixir.com/tools/downloads (read 2026-12-07). Imported unmodified; provenance and assumptions in DATA_PROVENANCE.md and data/real/REAL_DATA_NOTICE.txt. |
 | GRID official esports data | NOT USED yet | Hackathon Resources page lists "Official Esports Data GRID Hackathon Data Access" as optional. Access terms unverified. Raw GRID data must never be committed or redistributed. |
 | Riot Games API | NOT USED | Riot policy requires the product to be registered and audited on the Developer Portal, to use supported services for ingestion, and to carry the non-endorsement notice. No scraping, no rate-limit bypass. |
 | User-provided files | Supported by design (Phase 2) | User must hold rights. Originals preserved, never redistributed. |

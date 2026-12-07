@@ -1,0 +1,87 @@
+2026-12-07 02:40:25.720 [main] INFO  JunieRunner - Startup: Junie 26.11.4 (4231.3) (pid=2423); log file: /home/sandbox/.junie/logs/log-2026-12-07_024025-pid-2423.log
+2026-12-07 02:40:25.727 [main] INFO  JunieRunner - 
+
+
+
+
+================================================================================
+Started Junie 26.11.4 (4231.3)
+2026-12-07 02:40:25.771 [main] INFO  JunieRunner - user.dir: /home/sandbox/draftdna
+2026-12-07 02:40:26.187 [main] INFO  c.i.m.l.m.e.a.c.s.cli.JunieCli - Startup: JunieCli.run begins at JVM uptime 953 ms
+2026-12-07 02:40:26.330 [main] INFO  c.i.m.l.m.e.a.c.s.cli.JunieCli - Startup: appInstance (terminal) ready at JVM uptime 1098 ms
+2026-12-07 02:40:26.330 [main] INFO  c.i.m.l.m.e.a.c.s.cli.JunieCli - Project directory is not specified, using /home/sandbox/draftdna as a project directory
+2026-12-07 02:40:26.338 [DefaultDispatcher-worker-1] INFO  c.i.m.l.m.u.s.SecureStorage - Secure storage native check started
+2026-12-07 02:40:26.515 [DefaultDispatcher-worker-1] INFO  c.i.m.l.m.u.s.SecureStorage - Secure storage native check completed: result=unavailable
+2026-12-07 02:40:26.522 [DefaultDispatcher-worker-1] INFO  c.i.m.l.m.u.s.FallbackFileStorage - Secure storage fallback selected
+2026-12-07 02:40:26.530 [main] INFO  c.i.m.l.m.e.a.c.s.cli.JunieCli - Using the project directory recorded for session session-261207-023829-uaat: /home/sandbox/draftdna
+2026-12-07 02:40:26.540 [main] INFO  c.i.m.l.m.e.a.c.s.cli.JunieCli - Caching directory is not specified, using /home/sandbox/.junie as a working directory
+2026-12-07 02:40:26.545 [main] INFO  c.i.m.l.m.e.a.c.s.cli.JunieCli - Folders to be used: Folders(workDir=/home/sandbox/.junie, matterhornCaches=/home/sandbox/.junie, junieHome=/home/sandbox/.junie)
+2026-12-07 02:40:26.604 [main] INFO  c.i.m.l.m.e.a.c.s.cli.JunieCli - Startup: runSetup ready at JVM uptime 1372 ms
+2026-12-07 02:40:26.665 [main] INFO  c.i.m.l.m.e.a.c.s.s.JunieSettings - Settings refreshed from disk
+2026-12-07 02:40:26.769 [DefaultDispatcher-worker-1] INFO  c.i.m.l.m.c.a.i.AnalyticsClientImpl - [ANALYTICS:EVENT] type=environment properties=ci_environment=null, junie_product=CLI, execution_mode=Interactive, agent_mode=Unspecified, install_tag=null, device=Linux, device_os_version=7.3.4, device_arch=amd64
+2026-12-07 02:40:27.434 [main] INFO  ACP - ACP[auth-init]: secureStorage=FallbackFileStorage secureStorageAvailable=true startupCreds=OAuthToken
+2026-12-07 02:40:27.667 [JunieMain] INFO  c.i.m.l.m.e.a.c.s.l.LocalModelState - Local-model availability: Unsupported
+2026-12-07 02:40:27.683 [main] INFO  c.i.m.l.m.e.a.c.s.cli.JunieCli - Startup: application ready at JVM uptime 2451 ms
+2026-12-07 02:40:27.700 [JunieMain] INFO  c.i.m.l.m.e.a.c.s.h.i.JunieHostInteractive - Startup: host execute begins at JVM uptime 2469 ms
+2026-12-07 02:40:27.834 [DefaultDispatcher-worker-2] INFO  JunieProject - Startup: createJunieProject/effectiveConfig at +50 ms
+2026-12-07 02:40:27.871 [DefaultDispatcher-worker-5] INFO  JunieProject - Trace: creating discoveryService
+2026-12-07 02:40:27.895 [DefaultDispatcher-worker-2] INFO  JunieProject - Trace: creating profilesService
+2026-12-07 02:40:27.910 [DefaultDispatcher-worker-7] INFO  c.i.m.l.m.utils.DirectoryWatchHub - Directory watch service: sun.nio.fs.LinuxWatchService
+2026-12-07 02:40:27.928 [DefaultDispatcher-worker-2] INFO  JunieProject - Startup: createJunieProject/profilesService at +144 ms
+2026-12-07 02:40:27.980 [DefaultDispatcher-worker-4] INFO  c.i.m.l.m.c.analytics.fus.FusConfig - FUS config loaded successfully
+2026-12-07 02:40:28.318 [DefaultDispatcher-worker-4] INFO  c.i.m.l.m.c.analytics.fus.FusConfig - FUS config updated
+2026-12-07 02:40:28.373 [DefaultDispatcher-worker-8] INFO  c.i.m.l.m.c.a.fus.FusMetadata - FUS metadata storage initialized
+2026-12-07 02:40:28.437 [JunieMain] INFO  TerminalCapabilities - [tui-env] terminal=dumb legacyJediTerm=false da1=null grid=0x0 sync2026=false hyperlinks=true kitty=false shiftEnter=false notifications=None
+2026-12-07 02:40:28.461 [DefaultDispatcher-worker-8] INFO  TerminalCapabilities - [tui-env] terminal=dumb legacyJediTerm=false da1=null grid=0x0 sync2026=false hyperlinks=true kitty=false shiftEnter=false notifications=None
+2026-12-07 02:40:28.936 [DefaultDispatcher-worker-4] INFO  c.i.m.l.m.c.a.fus.FusMetadata - FUS metadata updated
+2026-12-07 02:40:29.492 [JunieMain] INFO  MatterhornHttpClientService - <<< Response Header: x-ingrazzio-trace-id: 6b16007d4379f02f2d2316b6eb850009
+2026-12-07 02:40:29.636 [DefaultDispatcher-worker-11] INFO  JunieProject - Startup: createJunieProject/featureFlags at +1859 ms
+2026-12-07 02:40:29.647 [DefaultDispatcher-worker-11] INFO  JunieProject - Trace: creating settingsState
+2026-12-07 02:40:29.688 [DefaultDispatcher-worker-11] INFO  JunieProject - Trace: creating sandboxService
+2026-12-07 02:40:29.732 [DefaultDispatcher-worker-11] INFO  JunieProject - Trace: creating ingrazzioAuthService
+2026-12-07 02:40:29.843 [JunieMain] INFO  MatterhornHttpClientService - <<< Response Header: x-ingrazzio-trace-id: 6b16007d9220ad70c3f8f7f3eeb9446a
+2026-12-07 02:40:29.849 [JunieMain] INFO  c.jetbrains.refreshIngrazzioAuthInfo - Ingrazzio access reset: 
+2026-12-07 02:40:29.900 [JunieMain] INFO  c.i.m.l.m.c.a.i.AnalyticsClientImpl - [ANALYTICS:EVENT] type=brave_mode_switched properties=value=AUTO, initial=true
+2026-12-07 02:40:29.926 [JunieMain] INFO  c.i.m.l.m.c.a.i.AnalyticsClientImpl - [ANALYTICS:EVENT] type=ide_integration_switched properties=value=true, initial=true
+2026-12-07 02:40:29.940 [JunieMain] INFO  c.i.m.l.m.c.a.i.AnalyticsClientImpl - [ANALYTICS:EVENT] type=tui_rendering_mode_switched properties=value=FULLSCREEN, initial=true
+2026-12-07 02:40:30.128 [DefaultDispatcher-worker-9] INFO  c.i.m.l.m.e.a.c.s.m.CliMcpConfigService - McpConfigService initialized with projectRoot=/home/sandbox/draftdna, junieHome=/home/sandbox/.junie
+2026-12-07 02:40:30.154 [DefaultDispatcher-worker-9] INFO  JunieProject - Startup: createJunieProject/projectConfigContext at +2377 ms
+2026-12-07 02:40:30.154 [JunieMain] INFO  c.i.m.l.m.c.a.i.AnalyticsClientImpl - [ANALYTICS:EVENT] type=ide_first_connection properties=outcome=NO_INSTANCE, auth=NONE
+2026-12-07 02:40:30.158 [JunieMain] INFO  c.i.m.l.m.e.a.c.s.i.r.IdeConnectionManager - No matching alive IDE found for directory: /home/sandbox/draftdna
+2026-12-07 02:40:30.168 [JunieMain] INFO  com.jetbrains.junieActivationStream - activation - selectedModelProvider not ready yet, emitting ProxyState.Progressing
+2026-12-07 02:40:30.188 [DefaultDispatcher-worker-2] INFO  CliMcpClientService - reloadConfigs: configs=[], removing=[]
+2026-12-07 02:40:30.214 [DefaultDispatcher-worker-9] INFO  JunieProject - Startup: createJunieProject/allServicesBuilt at +2437 ms
+2026-12-07 02:40:30.516 [DefaultDispatcher-worker-13] INFO  MatterhornHttpClientService - <<< Response Header: x-ingrazzio-trace-id: 6b16007e71c8e677d0b1bf76ba87385f
+2026-12-07 02:40:30.692 [DefaultDispatcher-worker-13] INFO  CliMcpClientService - reloadConfigs: configs=[], removing=[]
+2026-12-07 02:40:30.924 [JunieMain] INFO  c.i.m.l.m.u.s.SecureStorage - Secure storage native check started
+2026-12-07 02:40:30.933 [JunieMain] INFO  c.i.m.l.m.u.s.SecureStorage - Secure storage native check completed: result=unavailable
+2026-12-07 02:40:30.933 [JunieMain] INFO  c.i.m.l.m.u.s.FallbackFileStorage - Secure storage fallback selected
+2026-12-07 02:40:32.036 [JunieMain] INFO  JunieProject - Startup: createJunieProject/sessionState at +4259 ms
+2026-12-07 02:40:32.217 [JunieMain] INFO  c.i.m.l.m.c.a.i.AnalyticsClientImpl - [ANALYTICS:EVENT] type=license_updated properties=license_type=AIPU
+2026-12-07 02:40:32.364 [JunieMain] INFO  ReleaseNotesService - Version hasn't changed, skipping release notes
+2026-12-07 02:40:32.405 [DefaultDispatcher-worker-5] INFO  c.i.m.l.m.e.a.c.s.p.SessionLatchWriter - Registered session latch for session-261207-023829-uaat at /home/sandbox/.junie/processes/2423-session-261207-023829-uaat-74e0d8d091d9.json
+2026-12-07 02:40:32.925 [DefaultDispatcher-worker-14] INFO  AutoUpdateService - Junie is up to date
+2026-12-07 02:40:32.995 [JunieMain] INFO  c.i.m.l.m.e.a.c.s.utils.FileIndex - FileIndex starting for project
+2026-12-07 02:40:33.260 [DefaultDispatcher-worker-11] INFO  c.i.m.l.m.e.a.c.s.s.JunieSettings - Settings saved to disk
+2026-12-07 02:40:33.277 [FileIndexThread] INFO  c.i.m.l.m.e.a.c.s.utils.FileIndex - Index build completed in 265ms, indexed 257 paths
+2026-12-07 02:40:33.278 [JunieMain] INFO  OnboardingNavigationServiceImpl - checkModelsAndNavigate called, fromAppStartup=true, skipOnboarding=false, afterLogin=false
+2026-12-07 02:40:33.358 [JunieMain] INFO  c.i.m.l.m.e.a.c.s.i.v.IdeConnectionMonitor - Rendering IDE connection state: com.intellij.ml.llm.matterhorn.ej.app.cli.standalone.ide.rpc.IdeConnectionUiState$NoIde@6b40f280
+2026-12-07 02:40:33.422 [JunieMain] INFO  c.i.m.l.m.e.a.c.s.t.a.s.ModelsState - ACP[model-select]: requested=RequestedModelSelection(settingId=junie-lite, providerCode=null) providerParameter=null modelInSettings=gpt-6.1-terra providerInSettings=null selected=null/junie-lite available=null/junie-lite,null/claude-fable-5-2,null/claude-fable-5-1,null/claude-opus-5-5,null/claude-opus-5,null/claude-sonnet-5-5,null/claude-sonnet-5,null/claude-haiku-5-5,null/gpt-6.2-astra,null/gpt-6-astra,null/gpt-6.2-sol,null/gpt-6.1-sol,null/gpt-6-sol,null/gpt-5.6-sol,null/gpt-6.1-terra,null/gpt-5.6-terra,null/gpt-6-luna,null/gpt-5.6-luna,null/gemini-4-neon,null/gemini-4-carbon,null/gemini-4-argon,null/gemini-4-hydrogen,null/gemini-3.8-flash,null/gemini-3.7-flash,null/grok-4.7,null/grok-4.6,null/claude-fable-5,null/claude-opus-4-6,null/claude-opus-4-7,null/claude-opus-4-8,null/claude-sonnet-4-6,null/gemini-3-flash-preview,null/gemini-3.1-flash-lite,null/gemini-3.1-pro-preview,null/gemini-3.5-flash-lite,null/gpt-5.2-2025-12-11,null/gpt-5.3-codex,null/gpt-5.4,null/gpt-5.5,null/grok-4.3,null/grok-4.5
+2026-12-07 02:40:33.588 [DefaultDispatcher-worker-7] INFO  c.i.m.l.m.e.a.c.s.u.MermaidRenderService - Mermaid-ascii warm-up completed in 343 ms
+2026-12-07 02:40:34.367 [JunieMain] INFO  OnboardingNavigationServiceImpl - checkModelsAndNavigate called, fromAppStartup=false, skipOnboarding=true, afterLogin=false
+2026-12-07 02:40:34.775 [ComposeMain] INFO  c.i.m.l.m.e.a.c.s.f.ComposeTerminalRunner - Startup: first frame rendered at JVM uptime 9544 ms
+2026-12-07 02:40:35.130 [DefaultDispatcher-worker-10] INFO  AutoUpdateService - UpdateEnv changed, re-checking for updates
+2026-12-07 02:40:35.138 [JunieMain] INFO  c.i.m.l.m.c.a.i.AnalyticsClientImpl - [ANALYTICS:EVENT] type=eco_mode_switched properties=value=false, initial=true
+2026-12-07 02:40:35.165 [JunieMain] INFO  com.jetbrains.junieActivationStream - activation - AuthData
+2026-12-07 02:40:35.179 [JunieMain] INFO  com.jetbrains.junieActivationStream - activation - Progressing
+2026-12-07 02:40:35.202 [JunieMain] INFO  com.jetbrains.junieActivationStream - activation - JetBrains provider: useAcpCredentials=false (isProxyAuthorised=false, hasEAPLicenseAgreement=false, clientJbAiInfo=com.jetbrains.junie.activation.api.ClientJbAiInfo$NotAvailable@6bd99a09) → JUNP (Ingrazzio or Enterprise)
+2026-12-07 02:40:35.204 [JunieMain] INFO  com.jetbrains.junieActivationStream - activation - resolving JetBrains proxy: credentials=OAuthToken
+2026-12-07 02:40:35.204 [JunieMain] INFO  com.jetbrains.junieActivationStream - activation - using Ingrazzio proxy
+2026-12-07 02:40:35.204 [JunieMain] INFO  com.jetbrains.junieActivationStream - activation - Ingrazzio access interactive
+2026-12-07 02:40:35.205 [JunieMain] INFO  c.jetbrains.emitIngrazzioInteractive - Progressing with saved credentials
+2026-12-07 02:40:35.208 [JunieMain] INFO  c.j.emitIngrazzioLoggedInState - Logged in
+2026-12-07 02:40:35.237 [JunieMain] INFO  c.i.m.l.m.c.mcp.BaseMcpClientService - Shutting down all MCP clients: []
+2026-12-07 02:40:35.240 [JunieMain] INFO  c.i.m.l.m.c.mcp.BaseMcpClientService - Shutting down all MCP clients: []
+2026-12-07 02:40:35.242 [DefaultDispatcher-worker-15] INFO  c.i.m.l.m.c.a.i.AnalyticsClientImpl - [ANALYTICS:EVENT] type=login
+2026-12-07 02:40:35.256 [main] INFO  c.i.m.l.m.c.a.i.AnalyticsClientImpl - [ANALYTICS:EVENT] type=app_finished properties=status=Success, reason=null, traceback=null
+2026-12-07 02:40:35.272 [DefaultDispatcher-worker-8] INFO  c.i.m.l.m.e.a.c.s.p.SessionLatchWriter - Removed session latch for session-261207-023829-uaat

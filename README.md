@@ -4,16 +4,17 @@ Read the opponent. Rewrite the game.
 Evidence-linked League of Legends macro scouting and Fearless Draft planning for coaches.
 Independent project. Not affiliated with or endorsed by Cloud9, JetBrains or Riot Games.
 
-All bundled data is SYNTHETIC and fictional (fictional teams, "Champion NN"). Nothing here is real match data. See DATA_LICENSES.md, DATA_PROVENANCE.md and docs/DATA_PROVENANCE.md.
+Two labelled datasets are bundled: a SYNTHETIC fictional demo set (fictional teams, "Champion NN") and a REAL slice of Oracle's Elixir 2026 (107 pro games involving Cloud9, free public data, non-commercial use, no endorsement). Every screen says which dataset it shows. See DATA_LICENSES.md, DATA_PROVENANCE.md and docs/DATA_PROVENANCE.md.
 
 ## What works today
 - Data model (18 Pydantic entities), CSV/JSON ingestion with a data-quality report, original files preserved.
-- Opponent scouting: metrics with definitions and evidence ids, tactical fingerprint (7 of 10 planned dimensions), patch-aware macro tendencies.
+- Opponent scouting: metrics with definitions and evidence ids, tactical fingerprint (7 of 10 planned dimensions), patch-aware macro tendencies. On the real Oracle's Elixir slice, axes that need timeline events OE does not publish show an explicit "not in Oracle's Elixir" reason instead of a number.
 - Player and role fit: per-player role, champion pool and tag profile, and a champion-to-player fit ranking (a heuristic index with fixed 0.4/0.4/0.2 weights, not a win probability). Synthetic players play one role only.
 - Weakness detector: fixed-threshold flags over recorded games, each linked to its matches (heuristic, not a prediction). Two rules fire on no synthetic team and are covered by hand-built tests only.
-- Draft Lab: Fearless constraint engine (DraftDNA's own simplified model, not an official ruleset), a heuristic recommender (0-100 index, not a win probability; its win signal is each champion's results across all teams in the dataset), a "Try a pick" legality check that returns the rejection reason and legal alternatives, and undo/redo of the used-champion list. No series branching.
+- Draft Lab (synthetic dataset only in the demo - it needs the full engine event schema the real slice does not carry): Fearless constraint engine (DraftDNA's own simplified model, not an official ruleset), a heuristic recommender (0-100 index, not a win probability; its win signal is each champion's results across all teams in the dataset), a "Try a pick" legality check that returns the rejection reason and legal alternatives, and undo/redo of the used-champion list. No series branching.
 - Coaching briefing (5 sections offline; live API also serves a 12-section printable report with CSV exports at /teams/{id}/report; sections: scouting, signature champions, possible weaknesses, draft suggestions, what-if) and a rule-based explainer. No language model is used.
 - Independent validation: scripts/independent_validation.py recomputes every published number from the raw demo data with the standard library only (114 team-metric and 595 champion/pool values, 0 mismatches). See docs/INDEPENDENT_VALIDATION.md.
+- Genuine JetBrains usage, documented with evidence: a real PyCharm Pro session (tests, debugger, code inspection; a Windows path bug found and fixed) and a real Junie CLI session (junie-lite free tier) in which Junie wrote tests/test_validation_junie.py (36 cases), taking the suite from 183 to 219 green - reviewed by hand and mutation-checked. See docs/AI_SHOWCASE.md and audit_evidence/junie/.
 - FastAPI service and a React UI (Dashboard, Team Radar, Draft Lab, Evidence). With the API offline, the UI runs the same Python in the browser via Pyodide (loads from the jsdelivr CDN), with precomputed output as a labelled backup. Weaknesses and roster profiles come from the bundled engine output offline.
 
 ## Not done yet
