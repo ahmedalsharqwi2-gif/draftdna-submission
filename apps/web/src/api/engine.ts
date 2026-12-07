@@ -18,8 +18,17 @@ function call(msg: Record<string, unknown>): Promise<unknown> {
   });
 }
 
-export function initEngine(): Promise<void> {
-  if (initPromise) return initPromise;
+let currentKind: string | null = null;
+
+export function initEngine(kind: string = "synthetic"): Promise<void> {
+  if (initPromise && currentKind === kind) return initPromise;
+  if (worker) {
+    worker.terminate();
+    worker = null;
+    initPromise = null;
+    pending.clear();
+  }
+  currentKind = kind;
   const base = import.meta.env.BASE_URL;
   initPromise = new Promise<void>((resolve, reject) => {
     try {
@@ -36,7 +45,7 @@ export function initEngine(): Promise<void> {
       ok ? p.res(result) : p.rej(new Error(error));
     };
     worker.onerror = (e) => reject(new Error(e.message || "engine worker failed"));
-    call({ type: "init", base }).then(() => resolve(), reject);
+    call({ type: "init", base, kind }).then(() => resolve(), reject);
   });
   initPromise.catch(() => {
     initPromise = null;
@@ -51,8 +60,9 @@ export async function engineRecommend(args: {
   used: string[];
   action: string;
   k: number;
+  kind?: string;
 }): Promise<DraftRecommendation[]> {
-  await initEngine();
+  await initEngine(args.kind ?? "synthetic");
   return (await call({
     type: "recommend",
     session_id: args.sessionId,
@@ -119,7 +129,7 @@ export interface PickCheck {
   champion_id: string; allowed: boolean; reason: string | null; rule: string; caveats: string[];
   alternatives: { champion_id: string; score: number; evidence_ids: string[] }[];
 }
-export async function engineCheckPick(a: { sessionId: string; seriesId: string; fearless: boolean; used: string[]; championId: string }) {
-  await initEngine();
+export async function engineCheckPick(a: { sessionId: string; seriesId: string; fearless: boolean; used: string[]; championId: string; kind?: string }) {
+  await initEngine(a.kind ?? "synthetic");
   return (await call({ type: "checkpick", session_id: a.sessionId, series_id: a.seriesId, fearless: a.fearless, used: a.used, champion_id: a.championId })) as PickCheck;
 }

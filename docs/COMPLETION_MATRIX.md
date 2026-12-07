@@ -1,6 +1,6 @@
 # Completion matrix
 Statuses: Planned, Implemented, Unit-tested, Integration-tested, Live-verified, Blocked, Deferred.
-"Live-verified" means run against the deployed demo. Nothing is Live-verified yet. All data is synthetic.
+"Live-verified" means run against the deployed demo. The app bundles two labelled datasets: a SYNTHETIC fictional demo set and a REAL Oracle's Elixir 2014-2026 slice (1,068 C9 pro games); every screen labels which one it shows.
 Evidence base: see git log, 183 tests passed (pytest -q, 2026-12-02).
 
 | # | Requirement | Status | Evidence |

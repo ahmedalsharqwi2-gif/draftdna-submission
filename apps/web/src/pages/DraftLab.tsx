@@ -94,7 +94,7 @@ export function DraftLab() {
     setCheckErr(null);
     try {
       const r = localOnly
-        ? await engineCheckPick({ sessionId: session.session_id, seriesId: session.series_id, fearless, used, championId: tryId })
+        ? await engineCheckPick({ sessionId: session.session_id, seriesId: session.series_id, fearless, used, championId: tryId, kind: datasetKind })
         : await endpoints.checkPick(session.session_id, tryId, used);
       setCheck(r);
     } catch (e) {
@@ -136,13 +136,14 @@ export function DraftLab() {
           setEngineState("loading");
           const r = await engineRecommend({
             sessionId: sid, seriesId: session?.series_id ?? selectedSeries?.series_id ?? "",
-            fearless, used: usedList, action, k,
+            fearless, used: usedList, action, k, kind: datasetKind,
           });
           setEngineState("in-browser");
           setRecs(r);
           return;
         } catch {
           try {
+            if (datasetKind === "real") throw new Error("precomputed states cover the synthetic dataset only");
             const r = await precomputedRecommend(session?.series_id ?? selectedSeries?.series_id ?? "", fearless, usedList, k);
             setEngineState("precomputed");
             setRecs(r as DraftRecommendation[]);
@@ -172,7 +173,7 @@ export function DraftLab() {
       const r = await endpoints.recommendations(sid, action, k);
       setRecs(r);
     },
-    [action, champions, fearless, k, session, selectedSeries],
+    [action, champions, fearless, k, session, selectedSeries, datasetKind],
   );
 
   useEffect(() => {
@@ -233,29 +234,17 @@ export function DraftLab() {
 
   if (!bundle) return <Spinner label="Loading engine data" />;
 
-  if (datasetKind === "real") {
-    return (
-      <div className="space-y-6">
-        <div>
-          <h1 className="text-xl font-bold">Draft Lab</h1>
-          <p className="mt-1 text-sm text-ink-mute">
-            Fearless draft planning with evidence-linked recommendations. Heuristics, not
-            probabilities.
-          </p>
-        </div>
-        <Notice kind="info">
-          Draft Lab is a synthetic-dataset feature in this static build: the in-browser draft
-          engine is bundled with the synthetic demo teams and champions only, and we do not show
-          mock or mismatched recommendations for real champions. The real Oracle's Elixir Cloud9
-          2026 slice powers the Dashboard, Team Radar and Evidence views. Switch datasets in the
-          header to use Draft Lab.
-        </Notice>
-      </div>
-    );
-  }
-
   return (
     <div className="space-y-6">
+      {datasetKind === "real" && (
+        <Notice kind="info">
+          Draft Lab on the REAL Oracle&apos;s Elixir 2014-2026 slice. Honest limits of this data:
+          Oracle&apos;s Elixir does not publish per-event draft order, so the standard competitive
+          sequence is assumed; real champions carry role data but no style tags, so the tag-synergy
+          component stays neutral. Scores remain evidence-linked heuristics on recorded history,
+          never win probabilities.
+        </Notice>
+      )}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-xl font-bold">Draft Lab</h1>

@@ -1,24 +1,50 @@
-// In-browser engine: runs the repo's real Python analytics (analytics/) under Pyodide. Synthetic data only.
+// In-browser engine: runs the repo's real Python analytics (analytics/) under Pyodide.
+// Two data paths: the bundled SYNTHETIC dataset (default) or, when the page asks with
+// kind "real", the REAL Oracle's Elixir C9 slice fetched from data/draft-engine-real.json.
 // Pinned Pyodide version, loaded from the jsdelivr CDN.
 importScripts("https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js");
 let ready = null;
-async function init(base) {
+async function init(base, kind) {
   const py = await loadPyodide();
   await py.loadPackage("pydantic");
   const buf = await (await fetch(base + "engine/analytics.zip")).arrayBuffer();
   py.unpackArchive(buf, "zip");
+  let dsCode;
+  if (kind === "real") {
+    const txt = await (await fetch(base + "data/draft-engine-real.json")).text();
+    py.globals.set("_payload", txt);
+    dsCode = `
+import json as _json
+from analytics.providers.base import Dataset
+from analytics.schemas import (DataSourceType, Team, Player, Champion, PatchMetadata,
+                               Series, Match, DraftEvent)
+_p = _json.loads(_payload)
+_ds = Dataset(source_type=DataSourceType.PUBLIC_DATASET,
+              teams=[Team(**x) for x in _p["teams"]],
+              players=[Player(**x) for x in _p["players"]],
+              champions=[Champion(**x) for x in _p["champions"]],
+              patches=[PatchMetadata(**x) for x in _p["patches"]],
+              series=[Series(**x) for x in _p["series"]],
+              matches=[Match(**x) for x in _p["matches"]],
+              drafts=[DraftEvent(**x) for x in _p["drafts"]])
+`;
+  } else {
+    dsCode = `
+from analytics.providers.synthetic import SyntheticProvider
+_ds = SyntheticProvider().load()
+`;
+  }
   await py.runPythonAsync(`
 import json
-from analytics.providers.synthetic import SyntheticProvider
 from analytics.service import recommend_for_session
-_ds = SyntheticProvider().load()
-def rec(session_id, series_id, fearless, used, action, k):
-    r = recommend_for_session(_ds, session_id, series_id, bool(fearless), list(used), action, int(k))
-    return json.dumps([x.model_dump(mode="json") for x in r])
 from analytics.service import check_pick
 from analytics.briefing import build_briefing
 from analytics.analyst import explainer as _explainer
 from analytics.rosterfit import rank_players_for_champion
+` + dsCode + `
+def rec(session_id, series_id, fearless, used, action, k):
+    r = recommend_for_session(_ds, session_id, series_id, bool(fearless), list(used), action, int(k))
+    return json.dumps([x.model_dump(mode="json") for x in r])
 def checkpick(session_id, series_id, fearless, used, champion_id):
     return json.dumps(check_pick(_ds, session_id, series_id, bool(fearless), list(used), champion_id))
 def brief(team_id):
@@ -34,7 +60,7 @@ self.onmessage = async (e) => {
   const m = e.data;
   try {
     if (m.type === "init") {
-      ready = ready || init(m.base);
+      ready = ready || init(m.base, m.kind);
       await ready;
       self.postMessage({ id: m.id, ok: true });
     } else if (m.type === "recommend") {
