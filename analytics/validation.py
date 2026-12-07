@@ -9,7 +9,7 @@ from analytics.schemas import PatchMetadata
 
 def fingerprint(ds: Dataset) -> str:
     h = hashlib.sha256()
-    for name in ("teams", "players", "champions", "patches", "series", "matches", "stats", "drafts", "objectives", "golds"):
+    for name in ("teams", "players", "champions", "patches", "series", "matches", "stats", "teamstats", "drafts", "objectives", "golds"):
         for row in getattr(ds, name):
             h.update(json.dumps(row.model_dump(mode="json"), sort_keys=True).encode())
     return h.hexdigest()

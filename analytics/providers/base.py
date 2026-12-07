@@ -16,6 +16,7 @@ class Dataset:
     series: list = field(default_factory=list)
     matches: list = field(default_factory=list)
     stats: list = field(default_factory=list)
+    teamstats: list = field(default_factory=list)
     drafts: list = field(default_factory=list)
     objectives: list = field(default_factory=list)
     golds: list = field(default_factory=list)

@@ -18,6 +18,17 @@ from analytics.providers.base import Dataset
 
 MACRO_VERSION = "0.1.0"
 
+_TEAM_STATS_OBJECTIVES = {
+    "dragon": ("dragons", "opp_dragons", "first_dragon"),
+    "herald": ("heralds", "opp_heralds", "first_herald"),
+    "baron": ("barons", "opp_barons", "first_baron"),
+    "tower": ("towers", "opp_towers", "first_tower"),
+}
+
+
+def _patch_defines(objectives: set[str], objective: str) -> bool:
+    return objective in objectives or (objective == "tower" and "turret" in objectives)
+
 
 class ObjectiveTendency(BaseModel):
     model_config = ConfigDict(extra="forbid")
@@ -68,27 +79,44 @@ def macro_tendencies(ds: Dataset, team_id: str) -> MacroTendencies:
     objs_by_match: dict[str, list] = {}
     for e in ds.objectives:
         objs_by_match.setdefault(e.match_id, []).append(e)
+    teamstats = {(s.match_id, s.team_id): s for s in ds.teamstats}
     games = [m for m in ds.matches if team_id in (m.blue_team_id, m.red_team_id)]
     completed = {m.match_id: m for m in games if m.winner_team_id is not None}
 
     all_ev: list[str] = []
     tendencies: list[ObjectiveTendency] = []
-    obj_types = sorted({e.objective for e in ds.objectives})
-    for obj in obj_types:
+    obj_types = {e.objective for e in ds.objectives}
+    for stats in ds.teamstats:
+        for obj, fields in _TEAM_STATS_OBJECTIVES.items():
+            if any(getattr(stats, field) is not None for field in fields):
+                obj_types.add(obj)
+    for obj in sorted(obj_types):
         share_r = idx.get(f"objective_share|all:{obj}")
         first_r = idx.get(f"first_objective_rate|all:{obj}")
-        patches = sorted(p for p, objs in patch_objs.items() if obj in objs)
+        patches = sorted(p for p, objs in patch_objs.items() if _patch_defines(objs, obj))
         # win conversion: completed matches where the team took at least one
         conv_den, conv_num, conv_ev, conv_mids = 0, 0, [], []
         for m in games:
-            if obj not in patch_objs.get(m.patch, set()) or m.winner_team_id is None:
+            if not _patch_defines(patch_objs.get(m.patch, set()), obj) or m.winner_team_id is None:
                 continue
-            if any(e.objective == obj and e.team_id == team_id for e in objs_by_match.get(m.match_id, [])):
+            obj_events = [e for e in objs_by_match.get(m.match_id, []) if e.objective == obj]
+            if obj_events:
+                if not any(e.team_id == team_id for e in obj_events):
+                    continue
                 conv_den += 1
                 conv_mids.append(m.match_id)
                 if m.winner_team_id == team_id:
                     conv_num += 1
                 conv_ev.append(f"win_conversion:{team_id}:{m.match_id}:{obj}")
+                continue
+            fields = _TEAM_STATS_OBJECTIVES.get(obj)
+            stats = teamstats.get((m.match_id, team_id))
+            if fields is not None and stats is not None and getattr(stats, fields[2]) is True:
+                conv_den += 1
+                conv_mids.append(m.match_id)
+                if m.winner_team_id == team_id:
+                    conv_num += 1
+                conv_ev.append(f"win_conversion:{team_id}:{m.match_id}:team_stats:first_{obj}")
         caveats = [] if conv_den else ["never_secured_on_defined_patches"]
         used = [r for r in (share_r, first_r) if r is not None]
         ev = [e for r in used for e in r.evidence_ids] + conv_ev

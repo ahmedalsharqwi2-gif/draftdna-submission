@@ -1,7 +1,8 @@
 """Tactical fingerprint computation.
 
 Axes (each 0-1 unless noted):
-- early_aggression: 0.5 * first_blood_rate + 0.5 * min-max-normalized gold_diff_15.
+- early_aggression: 0.5 * first_blood_rate + 0.5 * min-max-normalized gold_diff_15,
+  falling back to team-level gold_diff_10 when no 15-minute data is available.
   If one component is missing the other carries the axis and a caveat says so.
 - objective_control: mean of the team's patch-aware objective_share values.
 - tempo: 1 - min-max-normalized avg_duration_s (shorter games, higher tempo).
@@ -89,20 +90,25 @@ def build_fingerprints(ds: Dataset) -> dict[str, TacticalFingerprint]:
     dfp = dataset_fingerprint(ds)
     syn = ds.source_type.value == "synthetic"
 
-    gold_norm = _minmax({tid: metrics[tid]["gold_diff_15|all"].value for tid in team_ids})
+    use_gold_15 = any(metrics[tid]["gold_diff_15|all"].value is not None for tid in team_ids)
+    gold_metric = "gold_diff_15" if use_gold_15 else "gold_diff_10"
+    gold_component = f"{gold_metric}_norm"
+    gold_norm = _minmax({tid: metrics[tid][f"{gold_metric}|all"].value for tid in team_ids})
     dur_norm = _minmax({tid: metrics[tid]["avg_duration_s|all"].value for tid in team_ids})
     win_norm = _minmax({tid: metrics[tid]["win_rate|all"].value for tid in team_ids})
 
     out: dict[str, TacticalFingerprint] = {}
     for tid in team_ids:
         m = metrics[tid]
-        fb, gd = m["first_blood_rate|all"], m["gold_diff_15|all"]
+        fb, gd = m["first_blood_rate|all"], m[f"{gold_metric}|all"]
         dur = m["avg_duration_s|all"]
 
         # early_aggression
         comps: dict[str, Optional[float]] = {"first_blood_rate": fb.value,
-                                             "gold_diff_15_norm": gold_norm[tid]}
+                                             gold_component: gold_norm[tid]}
         caveats = [c for c, v in (("no_first_blood_data", fb.value), ("no_gold_data", gold_norm[tid])) if v is None]
+        if not use_gold_15 and gold_norm[tid] is not None:
+            caveats.append("gold_diff_at_10")
         present = [v for v in comps.values() if v is not None]
         early = (sum(present) / len(present)) if present else None
         axes = {"early_aggression": _axis("early_aggression", early, comps, [fb, gd], caveats)}

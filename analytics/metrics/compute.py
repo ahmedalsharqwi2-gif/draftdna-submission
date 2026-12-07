@@ -17,6 +17,14 @@ from analytics.providers.base import Dataset
 from analytics.schemas import EvidenceReference, Side
 
 
+_TEAM_STATS_OBJECTIVES = {
+    "dragon": ("dragons", "opp_dragons", "first_dragon"),
+    "herald": ("heralds", "opp_heralds", "first_herald"),
+    "baron": ("barons", "opp_barons", "first_baron"),
+    "tower": ("towers", "opp_towers", "first_tower"),
+}
+
+
 class MetricResult(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
@@ -56,6 +64,11 @@ def _patch_objectives(ds: Dataset) -> dict[str, set[str]]:
     return {p.patch: set(p.objectives) for p in ds.patches}
 
 
+def _patch_defines(patch_objs: dict[str, set[str]], patch: str, objective: str) -> bool:
+    defined = patch_objs.get(patch, set())
+    return objective in defined or (objective == "tower" and "turret" in defined)
+
+
 def _objectives_by_match(ds: Dataset) -> dict[str, list]:
     out: dict[str, list] = {}
     for e in ds.objectives:
@@ -63,6 +76,10 @@ def _objectives_by_match(ds: Dataset) -> dict[str, list]:
     for evs in out.values():
         evs.sort(key=lambda e: e.t_s)
     return out
+
+
+def _teamstats_by_match(ds: Dataset) -> dict[tuple[str, str], object]:
+    return {(stats.match_id, stats.team_id): stats for stats in ds.teamstats}
 
 
 def _result(metric_id: str, subject_type: str, subject_id: str, scope: str,
@@ -78,6 +95,7 @@ def compute_team_metrics(ds: Dataset, team_id: str, patch: Optional[str] = None)
     scope = patch or "all"
     games = _team_games(ds, team_id, patch)
     objs_by_match = _objectives_by_match(ds)
+    teamstats = _teamstats_by_match(ds)
     patch_objs = _patch_objectives(ds)
     out: list[MetricResult] = []
 
@@ -97,19 +115,27 @@ def compute_team_metrics(ds: Dataset, team_id: str, patch: Optional[str] = None)
 
     # first_blood_rate (patch-aware on "first_blood")
     fb_games, fb_won = [], []
+    fb_ev = []
     for m in games:
-        if "first_blood" not in patch_objs.get(m.patch, set()):
+        if not _patch_defines(patch_objs, m.patch, "first_blood"):
             continue
         fbs = [e for e in objs_by_match.get(m.match_id, []) if e.objective == "first_blood"]
-        if not fbs:
-            continue
+        if fbs:
+            secured = any(e.team_id == team_id for e in fbs)
+            fb_ev.append(_ev("first_blood_rate", team_id, m.match_id, "objective:first_blood",
+                             "secured" if secured else "conceded"))
+        else:
+            stats = teamstats.get((m.match_id, team_id))
+            if stats is None or stats.first_blood is None:
+                continue
+            secured = stats.first_blood
+            fb_ev.append(_ev("first_blood_rate", team_id, m.match_id, "team_stats:first_blood",
+                             "secured" if secured else "conceded"))
         fb_games.append(m)
-        if any(e.team_id == team_id for e in fbs):
+        if secured:
             fb_won.append(m)
-    ev = [_ev("first_blood_rate", team_id, m.match_id, "objective:first_blood",
-              "secured" if m in fb_won else "conceded") for m in fb_games]
     caveats = [] if fb_games else ["no_first_blood_events"]
-    out.append(_result("first_blood_rate", "team", team_id, scope, len(fb_won), len(fb_games), ev, caveats,
+    out.append(_result("first_blood_rate", "team", team_id, scope, len(fb_won), len(fb_games), fb_ev, caveats,
                        (len(fb_won) / len(fb_games)) if fb_games else None, len(fb_games)))
 
     # gold_diff_15
@@ -130,35 +156,74 @@ def compute_team_metrics(ds: Dataset, team_id: str, patch: Optional[str] = None)
                        sum(diffs) if diffs else None, len(diffs) or None, ev, caveats,
                        (sum(diffs) / len(diffs)) if diffs else None, len(diffs)))
 
+    # gold_diff_10 (team-level per-game statistic)
+    gold_diffs_10, ev = [], []
+    for m in games:
+        stats = teamstats.get((m.match_id, team_id))
+        if stats is not None and stats.gold_diff_10 is not None:
+            gold_diffs_10.append(stats.gold_diff_10)
+            ev.append(_ev("gold_diff_10", team_id, m.match_id, "team_stats:gold_diff_10",
+                          f"diff={stats.gold_diff_10}"))
+    caveats = [] if gold_diffs_10 else ["no_team_stats_gold_diff_at_10"]
+    out.append(_result("gold_diff_10", "team", team_id, scope,
+                       sum(gold_diffs_10) if gold_diffs_10 else None,
+                       len(gold_diffs_10) or None, ev, caveats,
+                       (sum(gold_diffs_10) / len(gold_diffs_10)) if gold_diffs_10 else None,
+                       len(gold_diffs_10)))
+
     # objective_share + first_objective_rate per objective type (patch-aware)
-    obj_types = sorted({e.objective for e in ds.objectives})
-    for obj in obj_types:
-        elig = [m for m in games if obj in patch_objs.get(m.patch, set())]
-        team_n, total_n, first_n, with_ev = 0, 0, 0, 0
+    obj_types = {e.objective for e in ds.objectives}
+    for stats in ds.teamstats:
+        for obj, (mine_field, opp_field, first_field) in _TEAM_STATS_OBJECTIVES.items():
+            if any(getattr(stats, field) is not None for field in (mine_field, opp_field, first_field)):
+                obj_types.add(obj)
+    for obj in sorted(obj_types):
+        elig = [m for m in games if _patch_defines(patch_objs, m.patch, obj)]
+        team_n, total_n, first_n, share_games, first_games = 0, 0, 0, 0, 0
         ev_share, ev_first = [], []
         for m in elig:
             evs = [e for e in objs_by_match.get(m.match_id, []) if e.objective == obj]
-            if not evs:
+            if evs:
+                share_games += 1
+                first_games += 1
+                mine = [e for e in evs if e.team_id == team_id]
+                team_n += len(mine)
+                total_n += len(evs)
+                ev_share.append(_ev("objective_share", team_id, m.match_id, f"objective:{obj}",
+                                    f"{len(mine)}/{len(evs)}"))
+                my_first = min((e.t_s for e in mine), default=None)
+                opp_first = min((e.t_s for e in evs if e.team_id != team_id), default=None)
+                if my_first is not None and (opp_first is None or my_first < opp_first):
+                    first_n += 1
+                ev_first.append(_ev("first_objective_rate", team_id, m.match_id, f"objective:{obj}",
+                                    f"team_first_t={my_first},opp_first_t={opp_first}"))
                 continue
-            with_ev += 1
-            mine = [e for e in evs if e.team_id == team_id]
-            team_n += len(mine)
-            total_n += len(evs)
-            ev_share.append(_ev("objective_share", team_id, m.match_id, f"objective:{obj}",
-                                f"{len(mine)}/{len(evs)}"))
-            my_first = min((e.t_s for e in mine), default=None)
-            opp_first = min((e.t_s for e in evs if e.team_id != team_id), default=None)
-            if my_first is not None and (opp_first is None or my_first < opp_first):
-                first_n += 1
-            ev_first.append(_ev("first_objective_rate", team_id, m.match_id, f"objective:{obj}",
-                                f"team_first_t={my_first},opp_first_t={opp_first}"))
-        caveats = [] if total_n else ["no_events_for_objective"]
+            stats = teamstats.get((m.match_id, team_id))
+            fields = _TEAM_STATS_OBJECTIVES.get(obj)
+            if stats is None or fields is None:
+                continue
+            mine_count, opp_count = (getattr(stats, fields[0]), getattr(stats, fields[1]))
+            if mine_count is not None and opp_count is not None and mine_count + opp_count > 0:
+                share_games += 1
+                team_n += mine_count
+                total_n += mine_count + opp_count
+                ev_share.append(_ev("objective_share", team_id, m.match_id,
+                                    f"team_stats:{obj}_counts", f"{mine_count}/{mine_count + opp_count}"))
+            first_value = getattr(stats, fields[2])
+            if first_value is not None:
+                first_games += 1
+                if first_value:
+                    first_n += 1
+                ev_first.append(_ev("first_objective_rate", team_id, m.match_id,
+                                    f"team_stats:first_{obj}", f"team_first={first_value}"))
+        share_caveats = [] if total_n else ["no_events_for_objective"]
+        first_caveats = [] if first_games else ["no_events_for_objective"]
         out.append(_result("objective_share", "team", team_id, f"{scope}:{obj}",
-                           team_n, total_n or None, ev_share, caveats,
-                           (team_n / total_n) if total_n else None, with_ev))
+                           team_n, total_n or None, ev_share, share_caveats,
+                           (team_n / total_n) if total_n else None, share_games))
         out.append(_result("first_objective_rate", "team", team_id, f"{scope}:{obj}",
-                           first_n, with_ev or None, ev_first, caveats,
-                           (first_n / with_ev) if with_ev else None, with_ev))
+                           first_n, first_games or None, ev_first, first_caveats,
+                           (first_n / first_games) if first_games else None, first_games))
 
     # avg_duration_s
     durs = [(m.match_id, m.duration_s) for m in games if m.duration_s is not None]

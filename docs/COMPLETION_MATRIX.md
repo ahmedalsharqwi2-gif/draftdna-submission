@@ -5,7 +5,7 @@ Evidence base: see git log, 183 tests passed (pytest -q, 2026-12-02).
 
 | # | Requirement | Status | Evidence |
 |---|---|---|---|
-| 2 | Genuine JetBrains usage (Air/Junie/IDE) | Implemented (IDE + Junie verified) | Real PyCharm Pro 2026.3 session on the owner's laptop Dec 2-3 2026: 183 tests green, breakpoint debug of the draft engine, whole-project Code Inspection; a Windows path bug found and fixed. Plus a real Junie CLI 26.11.4 session Dec 7 2026 (junie-lite free tier): Junie wrote tests/test_validation_junie.py (36 cases), suite 183 -> 219 green, human-reviewed incl. a mutation check. See docs/AI_SHOWCASE.md and audit_evidence/junie/ |
+| 2 | Genuine JetBrains usage (Air/Junie/IDE) | Implemented (IDE + Junie verified) | Real PyCharm Pro 2026.3 session on the owner's laptop Dec 2-3 2026: 183 tests green, breakpoint debug of the draft engine, whole-project Code Inspection; a Windows path bug found and fixed. Plus two real Junie CLI 26.11.4 sessions Dec 7 2026 (junie-lite free tier): (1) Junie wrote tests/test_validation_junie.py (36 cases), suite 183 -> 219 green; (2) Junie implemented the TeamMatchStats feature end to end (schema, importer, metrics/macro fallbacks, tests, docs), suite 219 -> 225 green. Both human-reviewed with diff reads, mutation checks and raw-CSV spot-checks. See docs/AI_SHOWCASE.md, audit_evidence/junie/ and audit_evidence/junie2/ |
 | 4 | Provider interface + synthetic fallback | Unit-tested | analytics/providers, tests/test_phase1.py |
 | 4 | Data rights (GRID/Riot) | Partly done | DATA_LICENSES.md. GRID access terms unverified. No Riot or GRID data used. |
 | 4 | DATA_LICENSES.md, DATA_PROVENANCE.md | Implemented | root |

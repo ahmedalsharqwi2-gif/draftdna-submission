@@ -15,3 +15,5 @@
 - data/real/c9_2026/*.json: 107 real pro games involving Cloud9 in 2026, imported by scripts/import_oracles_elixir.py from the public Oracle's Elixir 2026 CSV (source details in data/real/c9_2026/REAL_DATA_NOTICE.txt).
 - source_type "public_dataset"; these teams/players are real (is_synthetic=false) - real names, real results, unlike the synthetic demo set.
 - Modeling choices and absences (draft order assumption, no timeline events) are documented in REAL_DATA_NOTICE.txt. Nothing was invented to fill gaps.
+
+The new `teamstats.json` preserves per-game `first_blood`, `first_dragon`, `first_herald`, `first_baron`, `first_tower`, `gold_diff_10`, `dragons`, `opp_dragons`, `heralds`, `opp_heralds`, `barons`, `opp_barons`, `towers`, and `opp_towers` from Oracle's Elixir columns `firstblood`, `firstdragon`, `firstherald`, `firstbaron`, `firsttower`, `golddiffat10`, `dragons`, `opp_dragons`, `heralds`, `opp_heralds`, `barons`, `opp_barons`, `towers`, and `opp_towers`. These are team-level per-game aggregates, not timeline events.

@@ -1,0 +1,3 @@
+gameid,teamname,firstblood,firstdragon,firstherald,firstbaron,firsttower,golddiffat10,dragons,opp_dragons,heralds,opp_heralds,barons,opp_barons,towers,opp_towers
+GAME-1,Team Alpha,1,1,0,0,1,125,2,1,0,0,0,1,3,2
+GAME-1,Team Beta,0,0,1,1,0,not-a-number,1,2,,1,1,0,2,3

@@ -94,6 +94,25 @@ class PlayerMatchStats(_M):
     vision_score: Optional[int] = Field(default=None, ge=0)
 
 
+class TeamMatchStats(_M):
+    match_id: str
+    team_id: str
+    first_blood: Optional[bool] = Field(default=None)
+    first_dragon: Optional[bool] = Field(default=None)
+    first_herald: Optional[bool] = Field(default=None)
+    first_baron: Optional[bool] = Field(default=None)
+    first_tower: Optional[bool] = Field(default=None)
+    gold_diff_10: Optional[int] = Field(default=None)
+    dragons: Optional[int] = Field(default=None, ge=0)
+    opp_dragons: Optional[int] = Field(default=None, ge=0)
+    heralds: Optional[int] = Field(default=None, ge=0)
+    opp_heralds: Optional[int] = Field(default=None, ge=0)
+    barons: Optional[int] = Field(default=None, ge=0)
+    opp_barons: Optional[int] = Field(default=None, ge=0)
+    towers: Optional[int] = Field(default=None, ge=0)
+    opp_towers: Optional[int] = Field(default=None, ge=0)
+
+
 class DraftEvent(_M):
     match_id: str
     order: int = Field(ge=1, le=20)

@@ -46,6 +46,12 @@ _DEFS: list[MetricDefinition] = [
         denominator="matches where both teams have a 900s GoldSnapshot; other matches are excluded",
         unit="gold", subject="team", zero_denominator="value None, caveat no_gold_snapshots_at_900"),
     MetricDefinition(
+        metric_id="gold_diff_10", name="Mean gold difference at 10:00",
+        definition="Mean of the team's Oracle's Elixir team-level gold difference at 10:00.",
+        numerator="sum of per-match TeamMatchStats.gold_diff_10 values",
+        denominator="matches with a gold_diff_10 team statistic; missing matches are excluded",
+        unit="gold", subject="team", zero_denominator="value None, caveat no_team_stats_gold_diff_at_10"),
+    MetricDefinition(
         metric_id="objective_share", name="Objective share (patch-aware)",
         definition="Share of all events of one objective type secured by the team, counted only in matches whose patch defines that objective.",
         numerator="ObjectiveEvents of that type by the team",

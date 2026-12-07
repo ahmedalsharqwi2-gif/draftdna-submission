@@ -34,7 +34,14 @@ Running the suite on Windows for the first time exposed a real cross-platform de
 - Honesty note: the first attempts hit Junie Lite's free-tier capacity ceiling ("model provider is not available right now: overloaded") and were retried; the successful run started 02:38 EET. Junie Lite is a free tier JetBrains lists as available until December 31, 2026.
 - Verifiable evidence (committed in this repo): `audit_evidence/junie/` - the verbatim task prompt, the session output log, Junie's internal log and a README summarizing the run.
 
+### Second Junie session (same day): a real feature, not just tests
+
+- Task (verbatim in `audit_evidence/junie2/task-prompt.txt`): implement team-level per-match statistics (`TeamMatchStats`) end to end - schema, Dataset/provider plumbing, Oracle's Elixir importer mapping, metrics and macro fallbacks used only when timeline events are absent, the fingerprint `gold_diff_10` fallback with honest component naming and a `gold_diff_at_10` caveat, tests, and provenance docs. Session id `junie://sessions/session-261207-030558-9md8`.
+- Exactly what Junie produced: 11 changed files plus new tests (`tests/test_teamstats_fallback.py`, a 2-row OE fixture) and the regenerated `data/real/c9_2026/teamstats.json` (214 rows). Suite 219 -> 225, all passing.
+- Human review before merging: the full diff was read (per-game fallbacks, event data takes precedence, every fallback evidence id labelled `team_stats:*`, no invented values); 3 random `teamstats` rows were independently re-derived from the raw Oracle's Elixir CSV (9/9 values matched); a mutation check (inverting the `first_blood` fallback) made the new tests fail; reverted, all pass. The review also found one gap Junie left: the dataset fingerprint did not hash the new entity. That one-line fix (`analytics/validation.py`) was made by the reviewer, not by Junie, and is disclosed in `audit_evidence/junie2/README.md`.
+- Effect: on the real Oracle's Elixir slice, the four previously empty fingerprint axes now compute from real team-level aggregates.
+
 ## Not claimed
 
-- Junie was used for the test-suite task above, and only for that. It did not design or write the product's features, and nothing else in the repo is attributed to it.
+- Junie was used for exactly the two documented tasks above (the validation test suite and the TeamMatchStats feature), each behind a human review gate. It did not design the product, and nothing else in the repo is attributed to it.
 - No endorsement by JetBrains is implied; the IDE licenses are hackathon promo licenses and Junie Lite is JetBrains' free tier.

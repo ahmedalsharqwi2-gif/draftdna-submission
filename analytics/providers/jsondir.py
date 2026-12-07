@@ -5,12 +5,13 @@ import json
 from pathlib import Path
 from analytics.providers.base import Dataset
 from analytics.schemas import (Tournament, Series, Team, Player, Champion, PatchMetadata,
-                               Match, PlayerMatchStats, DraftEvent, ObjectiveEvent,
+                               Match, PlayerMatchStats, TeamMatchStats, DraftEvent, ObjectiveEvent,
                                GoldSnapshot, PositionEvent, VisionEvent, DataSourceType)
 
 _MODELS = {"tournaments": Tournament, "series": Series, "teams": Team, "players": Player,
            "champions": Champion, "patches": PatchMetadata, "matches": Match,
-           "stats": PlayerMatchStats, "drafts": DraftEvent, "objectives": ObjectiveEvent,
+           "stats": PlayerMatchStats, "teamstats": TeamMatchStats,
+           "drafts": DraftEvent, "objectives": ObjectiveEvent,
            "golds": GoldSnapshot, "positions": PositionEvent, "visions": VisionEvent}
 
 
