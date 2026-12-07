@@ -1,0 +1,60 @@
+# GRID data integration plan
+
+Scope: how DraftDNA uses the official Cloud9 x GRID starter data
+(github.com/cloud9esports/stl-hackathon-2026-grid-starter) within its license
+(LICENSE.md in that repo; verified verbatim Dec 7, 2026).
+
+## What the license allows and forbids (clause references)
+
+- Grant (S2): access, download, store, decompress, copy, analyze, transform and
+  create works based on the Data, during the Hackathon Period only, solely to
+  build, test, demonstrate, submit and have judged the Project.
+- S3(a): no redistribution of the Data "or any part or derivative of it" to any
+  third party - includes committing to any public or shared repository, dataset
+  hub, file-sharing service, package registry or website.
+- S3(b): no commercial use. S3(c): no use after the Hackathon Period (judging
+  ends Feb 3, 2027). S3(d): no ML model trained on it may be made available
+  outside the Project or used after the Hackathon Period.
+- S4(b): derived outputs (results, statistics, charts) may be shown to judges
+  and organizers and in Hackathon demos/events; the submission may include only
+  the small excerpts of the Data reasonably necessary to demonstrate the
+  Project; projects should load the Data from the source repo, not bundle it.
+- S4(c): AI tools allowed for project work, no redistribution, providers must
+  not gain rights to publish/train on the Data.
+- S9: license controls over the Official Rules on data questions unless the
+  rules expressly say otherwise; other uses need prior written permission from
+  Cloud9 via the Hackathon's official organizer channels.
+
+## Design decisions (consequences)
+
+1. LOCAL-ONLY DATA FLOW. The GRID repo is cloned outside this repository
+   (STL_DATA_DIR). scripts/import_grid.py converts it into DraftDNA entity
+   JSONs written to data/local/ which is git-ignored. Nothing from GRID -
+   raw or derived - is ever committed, pushed, or deployed. The pre-commit
+   guard scripts/check_no_grid_data.sh blocks known shapes; we never
+   git add -A blindly when data files are around.
+2. PUBLIC ARTIFACTS STAY GRID-FREE. The public GitHub repo, the GitHub Pages
+   demo and the public winprob model (trained on Oracle's Elixir 2017-2026
+   only) contain no GRID data or GRID-derived datasets. No public URL serves
+   a GRID-derived bundle.
+3. JUDGES SEE GRID OUTPUTS THE PERMITTED WAY. GRID-powered screens (real
+   draft order, objective timelines, counter-strategy counts) appear in the
+   demo video and submission screenshots as derived statistics/charts (S4(b)).
+   Raw data excerpts in the submission stay minimal and only what is
+   reasonably necessary to demonstrate the Project (S4(b) second sentence).
+   Residual question (public video audience vs the "judges and organizers"
+   wording) is being confirmed in writing through the official organizer
+   channel before the video is published.
+4. NO PERSISTENT ML ON GRID. The winprob model trains on OE only. Any
+   GRID-derived features used during the hackathon are discarded/unused after
+   the Hackathon Period (S3(c), S3(d), S6).
+5. ENGINE UNCHANGED. GRID is a third labelled dataset through the existing
+   JsonDirProvider path; analytics, tests and UI carry a DATA label
+   ("GRID official hackathon data, local demo") wherever they show it.
+
+## Status
+
+- Converter done (53 C9 series verified; full 728/745-series slice built).
+- All 7 fingerprint axes compute on GRID without OE-style fallbacks.
+- Remaining: local-only demo bundle + UI run for the video; gold-diff-at-10
+  enrichment; written confirmation on public-video scope (S4(b)).
