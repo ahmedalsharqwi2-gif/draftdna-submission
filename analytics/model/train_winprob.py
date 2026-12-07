@@ -74,8 +74,9 @@ def load_games(csv_glob: str) -> list[tuple]:
     return recs
 
 
-def main() -> None:
-    recs = load_games("/downloads/oe20*.csv")
+def build_features(recs: list[tuple]):
+    """ONLINE features: game i is described only from games before i (the state
+    updates after the features are read). Returns (X, Y, final_state)."""
     elo: dict[str, float] = {}
     cw: dict[str, float] = {}; cp: dict[str, float] = {}
     pw: dict[str, float] = {}; pp: dict[str, float] = {}
@@ -94,7 +95,12 @@ def main() -> None:
         for c in rp_:
             cw[c] = cw.get(c, 0) + (1 - win); cp[c] = cp.get(c, 0) + 1
         pw[patch] = pw.get(patch, 0) + win; pp[patch] = pp.get(patch, 0) + 1
-    X = np.array(X); Y = np.array(Y)
+    return np.array(X), np.array(Y), (elo, cw, cp, pw, pp)
+
+
+def main() -> None:
+    recs = load_games("/downloads/oe20*.csv")
+    X, Y, (elo, cw, cp, pw, pp) = build_features(recs)
     years = np.array([int(r[0][:4]) for r in recs])
     tr = years <= 2024
     Xtr, ytr = X[tr], Y[tr]
