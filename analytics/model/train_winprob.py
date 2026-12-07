@@ -136,6 +136,50 @@ def main() -> None:
         return {"split": label, "games": int(mask.sum()), "accuracy": round(acc, 4),
                 "majority_baseline": round(base, 4), "log_loss": round(ll, 4)}
 
+    # Reviewer ask (ChatGPT #1284): same-split Brier / log loss / calibration for
+    # Elo-only vs full, plus a Cloud9 subset with its sample size.
+    def probs(cols, wv, mask):
+        return 1 / (1 + np.exp(-np.clip(X[mask][:, cols] @ wv, -30, 30)))
+
+    def brier(pv, yv):
+        return float(np.mean((pv - yv) ** 2))
+
+    def logloss(pv, yv):
+        return float(-np.mean(yv * np.log(np.clip(pv, 1e-9, 1)) + (1 - yv) * np.log(np.clip(1 - pv, 1e-9, 1))))
+
+    w_elo = fit([0, 1])
+    evaluation = {"same_split": {}, "calibration_full_test_2026": [], "cloud9_test_2026": {}}
+    for label, mask in (("validation_2025", years == 2025), ("test_2026", years == 2026)):
+        yv = Y[mask]
+        evaluation["same_split"][label] = {
+            "games": int(mask.sum()),
+            "constant_0.5": {"brier": 0.25, "log_loss": round(float(np.log(2)), 4)},
+            "elo_only": {"brier": round(brier(probs([0, 1], w_elo, mask), yv), 4),
+                         "log_loss": round(logloss(probs([0, 1], w_elo, mask), yv), 4)},
+            "full": {"brier": round(brier(probs([0, 1, 2, 3], w, mask), yv), 4),
+                     "log_loss": round(logloss(probs([0, 1, 2, 3], w, mask), yv), 4)}}
+    m26 = years == 2026
+    p26, y26 = probs([0, 1, 2, 3], w, m26), Y[m26]
+    edges = np.linspace(0.0, 1.0, 11)
+    for lo, hi in zip(edges[:-1], edges[1:]):
+        sel = (p26 >= lo) & ((p26 < hi) if hi < 1.0 else (p26 <= hi))
+        if sel.sum():
+            evaluation["calibration_full_test_2026"].append(
+                {"bin": f"{lo:.1f}-{hi:.1f}", "games": int(sel.sum()),
+                 "mean_predicted": round(float(p26[sel].mean()), 4),
+                 "observed_blue_win_rate": round(float(y26[sel].mean()), 4)})
+    c9_idx = np.array([("Cloud9" == r[2] or "Cloud9" == r[3]) for r in recs])
+    c9m = m26 & c9_idx
+    if c9m.sum():
+        pc = probs([0, 1, 2, 3], w, c9m); yc = Y[c9m]
+        evaluation["cloud9_test_2026"] = {
+            "games": int(c9m.sum()),
+            "accuracy": round(float(np.mean((pc >= 0.5) == yc)), 4),
+            "brier": round(brier(pc, yc), 4),
+            "note": "small sample; wide uncertainty, not evidence of draft value"}
+    for k, v in evaluation.items():
+        print("EVAL", k, v)
+
     metrics = [report(years <= 2024, "train_2017_2024"),
                report(years == 2025, "validation_2025"),
                report(years == 2026, "test_2026")]
@@ -152,6 +196,7 @@ def main() -> None:
         "ablation": ablation,
         "trained_on": "All Oracle's Elixir pro games 2017-2026 with pick/ban data (83,337 games); online pre-game features; weights fit on 2017-2024 only",
         "splits": metrics,
+        "evaluation": evaluation,
         "as_of": recs[-1][0],
         "elo_k": K_ELO,
         "elo_ratings": {t: round(v, 1) for t, v in sorted(elo.items())},

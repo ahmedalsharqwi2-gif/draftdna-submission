@@ -9,6 +9,10 @@ type Model = {
   trained_on: string;
   splits: { split: string; games: number; accuracy: number; majority_baseline: number; log_loss: number }[];
   ablation: { features: string; train_2017_2024: number; validation_2025: number; test_2026: number }[];
+  evaluation?: {
+    same_split: Record<string, { games: number; elo_only: { brier: number; log_loss: number }; full: { brier: number; log_loss: number } }>;
+    cloud9_test_2026?: { games: number; accuracy: number; brier: number; note: string };
+  };
   as_of: string;
   elo_k: number;
   elo_ratings: Record<string, number>;
@@ -139,6 +143,20 @@ export function WinprobPanel({
                 adding champion-form and patch side balance {(full!.test_2026 * 100).toFixed(1)}%
                 ({draftDelta >= 0 ? "+" : ""}{(draftDelta * 100).toFixed(1)}pp). Team strength
                 drives nearly all of this signal - this is not a draft-impact claim.
+              </p>
+            )}
+            {model.evaluation?.same_split.test_2026 && (
+              <p className="tabular-nums">
+                Test 2026 Brier / log loss: Elo-only {model.evaluation.same_split.test_2026.elo_only.brier.toFixed(4)} /{" "}
+                {model.evaluation.same_split.test_2026.elo_only.log_loss.toFixed(4)}; full{" "}
+                {model.evaluation.same_split.test_2026.full.brier.toFixed(4)} /{" "}
+                {model.evaluation.same_split.test_2026.full.log_loss.toFixed(4)}; coin flip 0.2500 / 0.6931.
+                Predicted probabilities track observed blue-side win rates across ten bins (calibration table in
+                winprob-v6.json).
+                {model.evaluation.cloud9_test_2026 && (
+                  <> Cloud9 only, 2026: {(model.evaluation.cloud9_test_2026.accuracy * 100).toFixed(1)}% over{" "}
+                  {model.evaluation.cloud9_test_2026.games} games, a small sample with wide uncertainty.</>
+                )}
               </p>
             )}
             <p>
