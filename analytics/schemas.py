@@ -38,7 +38,9 @@ class Series(_M):
     team_a_id: str
     team_b_id: str
     best_of: int = Field(ge=1, le=7)
-    fearless: bool = False
+    # None = unknown. Sources without series-format metadata (GRID publishes none)
+    # must not guess: no repeated picks does not prove Fearless, especially Bo1.
+    fearless: bool | None = None
 
 
 class Team(_M):

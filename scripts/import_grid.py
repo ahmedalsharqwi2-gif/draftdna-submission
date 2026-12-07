@@ -53,6 +53,7 @@ def convert_series(path: Path, player_team: dict | None = None) -> dict | None:
     event stream, timed against each game's startedAt."""
     sessions: list[dict] = []
     obj_events: list[dict] = []
+    seen_obj: set[tuple] = set()  # feed rollback replays events; dedupe on identity
     game_start: dict[str, str] = {}  # game id -> startedAt (from started-game events)
     current_game = ""
     first_blood_done: set[str] = set()
@@ -86,6 +87,10 @@ def convert_series(path: Path, player_team: dict | None = None) -> dict | None:
                     obj = OBJ_MAP.get(key, "dragon" if "Drake" in key else key)
                     if obj in ("baron", "herald", "turret", "dragon", "first_blood"):
                         pid = str((e.get("actor") or {}).get("id", ""))
+                        ident = (current_game, env.get("occurredAt", ""), pid, obj)
+                        if ident in seen_obj:
+                            continue
+                        seen_obj.add(ident)
                         obj_events.append({"game_id": current_game, "t": env.get("occurredAt", ""),
                                            "team_id": (player_team or {}).get(pid, ""),
                                            "objective": obj})
@@ -190,7 +195,11 @@ def main() -> None:
                               "matches", "drafts", "teamstats", "stats", "objectives")}
     rosters = [r for r in _rows(src / "meta" / "rosters.csv")
                if r["title"] == "lol" and r["series_id"] in wanted]
-    player_team = {r["player_id"]: r["team_id"] for r in rosters}
+    # Roster membership is PER SERIES: a transferred player must resolve to the
+    # team they played for in that series, never a global last-seen team.
+    player_team_by_series: dict[str, dict] = {}
+    for r in rosters:
+        player_team_by_series.setdefault(r["series_id"], {})[r["player_id"]] = r["team_id"]
     seen_teams, seen_players = set(), set()
 
     n_ok = 0
@@ -200,7 +209,7 @@ def main() -> None:
         if not f.exists():
             print(f"SKIP (file not checked out): {sid}", file=sys.stderr)
             continue
-        conv = convert_series(f, player_team)
+        conv = convert_series(f, player_team_by_series.get(sid))
         if conv is None:
             print(f"SKIP (no full state): {sid}", file=sys.stderr)
             continue
@@ -211,17 +220,13 @@ def main() -> None:
         tid = t_by_event_stage.get((srow["event"], srow["stage"]))
         gnums = [int(g["game_number"]) for g in sgames]
         t1, t2 = sgames[0]["team1_id"], sgames[0]["team2_id"]
-        # Fearless is inferred from the data itself: under Fearless rules a
-        # champion cannot be picked twice in a series. If any champion is
-        # picked in two different games, the series was not Fearless.
-        picks_by_champ: dict[str, set] = {}
-        for d in conv["drafts"]:
-            if d["action"] == "pick":
-                picks_by_champ.setdefault(d["champion_id"], set()).add(d["game"])
-        fearless = all(len(gs) == 1 for gs in picks_by_champ.values()) and bool(picks_by_champ)
+        # GRID publishes no series-format metadata: best_of here is GAMES PLAYED
+        # (a lower bound on the format, e.g. a 2-0 Bo3 shows 2), and Fearless is
+        # unknown - no repeated picks does not prove Fearless, especially in Bo1.
+        # Documented in docs/GRID_DATA.md; never claim format from these values.
         entity["series"].append({"series_id": f"GRID-{sid}", "tournament_id": f"GRID-T-{tid or 'X'}",
                                  "team_a_id": f"GRID-{t1}", "team_b_id": f"GRID-{t2}",
-                                 "best_of": max(gnums), "fearless": fearless})
+                                 "best_of": max(gnums), "fearless": None})
         if tid and not any(t["tournament_id"] == f"GRID-T-{tid}" for t in entity["tournaments"]):
             entity["tournaments"].append({"tournament_id": f"GRID-T-{tid}",
                                           "name": tournaments[tid]["tournament_name"],
@@ -262,7 +267,10 @@ def main() -> None:
                     "heralds": ts["heralds"], "opp_heralds": opps.get("heralds"),
                     "barons": ts["barons"], "opp_barons": opps.get("barons"),
                     "towers": ts["towers"], "opp_towers": opps.get("towers")})
+        valid_gids = {g["game_id"] for g in sgames}
         for oe in conv["objectives"]:
+            if oe["game_id"] not in valid_gids:  # only valid finished games (games.csv)
+                continue
             entity["objectives"].append({
                 "match_id": f"GRID-G-{oe['game_id']}", "t_s": oe["t_s"],
                 "team_id": f"GRID-{oe['team_id']}", "objective": oe["objective"]})
@@ -302,9 +310,23 @@ def main() -> None:
     # Patch metadata: the engine's patch-aware metrics only count matches whose
     # patch defines the objective. One row per distinct patch in the slice.
     patch_set = sorted({m["patch"] for m in entity["matches"]})
+
+    def _patch_objectives(p: str) -> list[str]:
+        # Atakhan exists only from season 2025 (patch 15.1) onward; listing it
+        # on older patches would let patch-aware metrics credit an objective
+        # that did not exist. Season start dates per patch are not in GRID, so
+        # the major-version gate is the documented approximation (GRID_DATA.md).
+        objs = ["first_blood", "turret", "dragon", "herald", "baron"]
+        try:
+            major = int(str(p).split(".")[0])
+        except (ValueError, IndexError):
+            major = 0
+        if major >= 15:
+            objs.insert(4, "atakhan")
+        return objs
+
     (out / "patches.json").write_text(json.dumps([
-        {"patch": p, "objectives": ["first_blood", "turret", "dragon", "herald", "atakhan", "baron"],
-         "released": None} for p in patch_set]))
+        {"patch": p, "objectives": _patch_objectives(p), "released": None} for p in patch_set]))
     for k, rows in entity.items():
         (out / f"{k}.json").write_text(json.dumps(rows))
     print(f"converted {n_ok}/{len(lol_series)} series -> {out}")

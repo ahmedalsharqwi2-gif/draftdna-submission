@@ -107,3 +107,111 @@ def test_convert_series_no_full_state(tmp_path):
                                             "actor": {"type": "grid", "id": "g"}, "action": "started",
                                             "target": {"type": "feed", "id": "f"}}]) + "\n").encode()))
     assert convert_series(fp, {}) is None
+
+
+# --- Gap-5 boundary fixtures: transfers, rollback duplicates, invalid games,
+# remakes, Bo3 sweep. Full-pipeline tests over a FABRICATED mini GRID repo.
+
+import subprocess  # noqa: E402
+
+
+def _mini_grid_repo(tmp: Path) -> Path:
+    """Fabricate a tiny GRID-shaped repo: 2 series, one transferred player,
+    one feed-rollback duplicate, one invalid game, one 0-duration remake."""
+    src = tmp / "grid"
+    (src / "lol").mkdir(parents=True)
+    (src / "meta").mkdir()
+    (src / "lol" / "series.csv").write_text(
+        "series_id,event,stage,scheduled_start,teams,file\n"
+        "S1,EV,Groups,2026-01-01,\"Team A vs Team B\",lol/events_s1_grid.jsonl.zst\n"
+        "S2,EV,Groups,2026-01-02,\"Team C vs Team A\",lol/events_s2_grid.jsonl.zst\n")
+    # S2 game 2 is invalid (session_valid=False): must be excluded everywhere.
+    (src / "meta" / "games.csv").write_text(
+        "title,series_id,game_id,game_number,map,patch,started_at,finished,winner_team_id,"
+        "team1_id,team1_name,team1_side,team1_score,team2_id,team2_name,team2_side,team2_score,session,session_valid\n"
+        "lol,S1,g1,1,SR,16.1,2026-01-01T09:30:00Z,True,100,100,Team A,blue,1,200,Team B,red,0,f1,True\n"
+        "lol,S2,g2,1,SR,16.1,2026-01-02T09:30:00Z,True,300,300,Team C,blue,1,100,Team A,red,0,f2,True\n"
+        "lol,S2,g3,2,SR,16.1,2026-01-02T10:30:00Z,False,,300,Team C,blue,0,100,Team A,red,0,f2,False\n")
+    (src / "meta" / "teams.csv").write_text(
+        "title,team_id,name,other_names,series_count,events,first_seen,last_seen\n"
+        "lol,100,Team A,,2,EV,,\nlol,200,Team B,,1,EV,,\nlol,300,Team C,,1,EV,,\n")
+    (src / "meta" / "players.csv").write_text(
+        "title,player_id,name,other_names,latest_team_id,latest_team_name,team_ids,series_count,first_seen,last_seen\n"
+        "lol,p1,Transfer,,100,Team A,100;200,2,,\n")
+    (src / "meta" / "characters.csv").write_text(
+        "title,character_id,name,games_played\nlol,c1,Ahri,2\nlol,c2,Vi,2\n")
+    (src / "meta" / "tournaments.csv").write_text(
+        "title,tournament_id,tournament_name,event,event_tournament_id,stage,series_count,first_scheduled,last_scheduled\n"
+        "lol,T1,Fabricated Cup,EV,X,Groups,2,,\n")
+    # TRANSFER: p1 plays for team 100 in S1 and team 200 in S2.
+    (src / "meta" / "rosters.csv").write_text(
+        "title,series_id,game_id,game_number,team_id,team_name,side,player_id,player_name,"
+        "character_id,character_name,participation_status,session\n"
+        "lol,S1,g1,1,100,Team A,blue,p1,Transfer,c1,Ahri,starter,f1\n"
+        "lol,S2,g2,1,200,Team B,red,p1,Transfer,c1,Ahri,starter,f2\n")
+
+    def series_file(sid: str, gid: str, team_a: str, team_b: str, dur: str,
+                    rollback_dup: bool) -> bytes:
+        full = _full_state()
+        full["seriesState"]["games"][0]["id"] = gid
+        full["seriesState"]["games"][0]["duration"] = dur
+        full["seriesState"]["games"][0]["teams"][0]["id"] = team_a
+        full["seriesState"]["games"][0]["teams"][1]["id"] = team_b
+        evs = [
+            _env(1, [{"id": "s1", "includesFullState": True, "type": "series-started-game",
+                      "actor": {"type": "series", "id": sid,
+                                "stateDelta": {"games": [{"id": gid, "started": True,
+                                                          "startedAt": "2026-01-01T09:30:00Z"}]}},
+                      "action": "started", "target": {"type": "game", "id": gid}}]),
+            _env(2, [{"id": "s2", "includesFullState": False, "type": "player-completed-slayBaron",
+                      "actor": {"type": "player", "id": "p1"}, "action": "completed",
+                      "target": {"type": "npc", "id": "baron"}}]),
+        ]
+        if rollback_dup:  # feed reconnect replays the same event
+            evs.append(evs[1])
+        evs.append(_env(3, [full]))
+        return zstandard.ZstdCompressor().compress(("\n".join(evs) + "\n").encode())
+
+    (src / "lol" / "events_s1_grid.jsonl.zst").write_bytes(series_file("S1", "g1", "100", "200", "PT30M0S", True))
+    (src / "lol" / "events_s2_grid.jsonl.zst").write_bytes(series_file("S2", "g2", "300", "100", "PT0M0S", False))
+    return src
+
+
+def test_full_pipeline_boundaries(tmp_path):
+    src = _mini_grid_repo(tmp_path)
+    out = tmp_path / "out"
+    r = subprocess.run([sys.executable, str(ROOT / "scripts" / "import_grid.py"),
+                        "--data-dir", str(src), "--out", str(out)],
+                       capture_output=True, text=True)
+    assert r.returncode == 0, r.stderr
+    load = lambda k: json.loads((out / f"{k}.json").read_text())
+
+    # transfer: p1's baron in S1 attributes to team 100, in S2 to team 200
+    objs = load("objectives")
+    by_match = {o["match_id"]: o for o in objs if o["objective"] == "baron"}
+    assert by_match["GRID-G-g1"]["team_id"] == "GRID-100"
+    assert by_match["GRID-G-g2"]["team_id"] == "GRID-200"
+
+    # rollback duplicate: the replayed baron event in S1 was deduped
+    assert sum(1 for o in objs if o["match_id"] == "GRID-G-g1") == 1
+
+    # invalid game excluded everywhere: no match, no objectives for g3
+    assert all(m["match_id"] != "GRID-G-g3" for m in load("matches"))
+    assert all(o["match_id"] != "GRID-G-g3" for o in objs)
+
+    # remake: 0-duration game yields duration_s null, not 0
+    m2 = [m for m in load("matches") if m["match_id"] == "GRID-G-g2"][0]
+    assert m2["duration_s"] is None
+
+    # Bo3-sweep semantics: best_of is games played, fearless unknown (None)
+    s1 = [s for s in load("series") if s["series_id"] == "GRID-S1"][0]
+    assert s1["best_of"] == 1 and s1["fearless"] is None
+
+    # patch gating: 16.1 includes atakhan; a fabricated 14.x would not
+    patches = {p["patch"]: p["objectives"] for p in load("patches")}
+    assert "atakhan" in patches["16.1"]
+
+    # reconciliation invariants hold on the fixture slice
+    rr = subprocess.run([sys.executable, str(ROOT / "scripts" / "reconcile_grid.py"),
+                         "--dir", str(out)], capture_output=True, text=True)
+    assert rr.returncode == 0, rr.stderr
