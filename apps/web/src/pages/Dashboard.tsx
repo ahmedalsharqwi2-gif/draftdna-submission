@@ -101,7 +101,7 @@ export function Dashboard() {
         <Notice kind="info">
           Static demo build: running on the bundled in-browser engine, no server needed.{" "}
           {datasetKind === "real"
-            ? "Showing the REAL Oracle's Elixir 2026 slice: 107 pro games involving Cloud9 (source in repo). Switch datasets in the header."
+            ? "Showing the REAL Oracle's Elixir slice: 1,068 pro games involving Cloud9 across 13 seasons, 2014-2026 (source in repo). Switch datasets in the header."
             : "All data is SYNTHETIC demo data."}{" "}
           <button onClick={refresh} className="underline underline-offset-2 hover:text-ink">
             Retry

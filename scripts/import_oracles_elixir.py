@@ -75,12 +75,28 @@ def team_match_stats_from_row(match_id: str, team_id: str, row: dict) -> TeamMat
         opp_towers=_optional_int(row.get("opp_towers")))
 
 
+# Manual team-code map. Covers current LTA teams and every disambiguation needed
+# for the 2014-2026 slice (codes must be unique per real-world team; OE name
+# variants of one org share a code, e.g. the SK Telecom T1 -> T1 rename).
+TEAM_CODES = {
+    "cloud9": "C9", "team liquid": "TL", "flyquest": "FLY", "sentinels": "SEN",
+    "furia": "FUR", "dignitas": "DIG", "shopify rebellion": "SR", "lyon": "LYON",
+    "red canids": "RED", "disguised": "DSG", "karmine corp": "KC",
+    "100 thieves": "100T", "paineiras": "PNG",
+    # 2014-2026 disambiguations (auto-initials would collide):
+    "beyond gaming": "BYG", "bilibili gaming": "BLG",
+    "clutch gaming": "CG", "complexity gaming": "COL",
+    "edward gaming": "EDG", "evil geniuses": "EG",
+    "g2 esports": "G2", "galatasaray esports": "GS", "gambit esports": "GMB",
+    "gen.g": "GEN", "golden guardians": "GG",
+    "team coast": "CST", "team curse": "CRS",
+    # recorded-name aliases of the same organization (documented in DATA_PROVENANCE.md):
+    "sk telecom t1": "T1", "t1": "T1",
+}
+
 def code(name: str) -> str:
-    manual = {"cloud9":"C9","team liquid":"TL","flyquest":"FLY","sentinels":"SEN","furia":"FUR",
-              "dignitas":"DIG","shopify rebellion":"SR","lyon":"LYON","red canids":"RED",
-              "disguised":"DSG","karmine corp":"KC","100 thieves":"100T","paineiras":"PNG"}
     key = name.strip().lower()
-    if key in manual: return manual[key]
+    if key in TEAM_CODES: return TEAM_CODES[key]
     words = re.findall(r"[A-Za-z0-9]+", name)
     base = "".join(w[0] for w in words) if len(words) > 1 else words[0][:4]
     return base.upper()[:5]
@@ -94,7 +110,7 @@ def main() -> None:
     for r in rows:
         games[r["gameid"]].append(r)
 
-    teams: dict[str, Team] = {}
+    team_name_dates: dict[str, tuple[str, str]] = {}  # code -> (latest date, recorded name)
     players: dict[str, dict] = {}
     champions: dict[str, dict] = {}
     tournaments: dict[str, Tournament] = {}
@@ -113,10 +129,13 @@ def main() -> None:
             continue
         for tr in team_rows:
             cid = code(tr["teamname"])
-            teams.setdefault(cid, Team(team_id=cid, name=tr["teamname"], is_synthetic=False))
+            # display name = the name recorded in this code's most recent game
+            prev = team_name_dates.get(cid)
+            if prev is None or tr["date"] >= prev[0]:
+                team_name_dates[cid] = (tr["date"], tr["teamname"])
         bid, rid = code(blue["teamname"]), code(red["teamname"])
 
-        tname = f'{blue["league"]} {blue["split"] or "Season"}{" Playoffs" if blue["playoffs"] == "1" else ""} 2026'
+        tname = f'{blue["league"]} {blue["split"] or "Season"}{" Playoffs" if blue["playoffs"] == "1" else ""} {blue["year"]}'
         tid = re.sub(r"[^A-Z0-9]", "", (blue["league"] + blue["split"] + ("P" if blue["playoffs"]=="1" else "")).upper())
         tournaments.setdefault(tid, Tournament(tournament_id=tid, name=tname, source_type="public_dataset"))
 
@@ -194,7 +213,8 @@ def main() -> None:
             json.dump([i.model_dump(mode="json") for i in items], f, indent=1)
     dump("tournaments.json", tournaments.values())
     dump("series.json", series.values())
-    dump("teams.json", teams.values())
+    dump("teams.json", [Team(team_id=cid, name=name, is_synthetic=False)
+                        for cid, (_, name) in sorted(team_name_dates.items())])
     dump("players.json", final_players)
     dump("champions.json", final_champs)
     dump("patches.json", patches.values())
@@ -202,7 +222,7 @@ def main() -> None:
     dump("stats.json", stats)
     dump("teamstats.json", teamstats)
     dump("drafts.json", drafts)
-    print(f"games={len(matches)} series={len(series)} teams={len(teams)} "
+    print(f"games={len(matches)} series={len(series)} teams={len(team_name_dates)} "
           f"players={len(final_players)} champions={len(final_champs)} "
           f"stats={len(stats)} drafts={len(drafts)} -> {OUT}")
 

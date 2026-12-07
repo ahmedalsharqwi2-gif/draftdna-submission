@@ -4,7 +4,7 @@ Read the opponent. Rewrite the game.
 Evidence-linked League of Legends macro scouting and Fearless Draft planning for coaches.
 Independent project. Not affiliated with or endorsed by Cloud9, JetBrains or Riot Games.
 
-Two labelled datasets are bundled: a SYNTHETIC fictional demo set (fictional teams, "Champion NN") and a REAL slice of Oracle's Elixir 2026 (107 pro games involving Cloud9, free public data, non-commercial use, no endorsement). Every screen says which dataset it shows. See DATA_LICENSES.md, DATA_PROVENANCE.md and docs/DATA_PROVENANCE.md.
+Two labelled datasets are bundled: a SYNTHETIC fictional demo set (fictional teams, "Champion NN") and a REAL slice of Oracle's Elixir 2014-2026 (1,068 pro games involving Cloud9 across 13 seasons, free public data, non-commercial use, no endorsement). Every screen says which dataset it shows. See DATA_LICENSES.md, DATA_PROVENANCE.md and docs/DATA_PROVENANCE.md.
 
 ## What works today
 - Data model (18 Pydantic entities), CSV/JSON ingestion with a data-quality report, original files preserved.

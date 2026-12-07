@@ -141,17 +141,23 @@ def macro_tendencies(ds: Dataset, team_id: str) -> MacroTendencies:
         p_wins = [m for m in p_done if m.winner_team_id == team_id]
         shares: dict[str, Optional[float]] = {}
         ev: list[str] = [f"patch_split:{team_id}:{m.match_id}:record" for m in p_games]
-        for obj in sorted(patch_objs.get(patch, set())):
+        objs_here = sorted(patch_objs.get(patch, set()))
+        # per-patch shares: one scoped metrics pass per patch (was one per objective);
+        # a patch where the team played no games yields value None, same as before
+        sub_idx: dict = {}
+        if p_games:
+            sub = compute_team_metrics(ds, team_id, patch=patch)
+            sub_idx = {x.metric_id + "|" + x.scope: x for x in sub}
+        for obj in objs_here:
             r = idx.get(f"objective_share|all:{obj}")
             if r is None:
                 continue
-            # per-patch share: recompute on this patch only
-            sub = compute_team_metrics(ds, team_id, patch=patch)
-            s_idx = {x.metric_id + "|" + x.scope: x for x in sub}
-            sr = s_idx.get(f"objective_share|{patch}:{obj}")
+            sr = sub_idx.get(f"objective_share|{patch}:{obj}") if p_games else None
             if sr is not None:
                 shares[obj] = sr.value
                 ev.extend(sr.evidence_ids)
+            elif not p_games:
+                shares[obj] = None
         splits.append(PatchSplit(
             patch=patch, games=len(p_games), wins=len(p_wins),
             win_rate=(len(p_wins) / len(p_done)) if p_done else None,

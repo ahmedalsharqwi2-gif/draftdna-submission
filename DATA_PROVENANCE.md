@@ -12,7 +12,8 @@
 - Fearless here means: a champion picked in an earlier game of the series cannot be picked again by either team. The hackathon Resources page names 'Fearless Draft restrictions across a series' as a planning concept but does not define the rule. This is DraftDNA's simplified Fearless model, not an official ruleset. Rulesets differ between leagues, so the engine's rule is configurable only where the code says so.
 
 ## Real data: Cloud9 2026 (Oracle's Elixir)
-- data/real/c9_2026/*.json: 107 real pro games involving Cloud9 in 2026, imported by scripts/import_oracles_elixir.py from the public Oracle's Elixir 2026 CSV (source details in data/real/c9_2026/REAL_DATA_NOTICE.txt).
+- data/real/c9_2014_2026/*.json: 1,068 real pro games involving Cloud9 across 13 seasons (2014-2026), imported by scripts/import_oracles_elixir.py from the public Oracle's Elixir yearly CSVs (source details in data/real/c9_2014_2026/REAL_DATA_NOTICE.txt).
+- data/real/c9_2026/*.json: earlier 2026-only slice (107 games), superseded by data/real/c9_2014_2026 and kept for reference.
 - source_type "public_dataset"; these teams/players are real (is_synthetic=false) - real names, real results, unlike the synthetic demo set.
 - Modeling choices and absences (draft order assumption, no timeline events) are documented in REAL_DATA_NOTICE.txt. Nothing was invented to fill gaps.
 

@@ -21,7 +21,7 @@ sys.path.insert(0, str(ROOT))
 from analytics import ANALYTICS_VERSION  # noqa: E402
 from analytics.metrics.compute import compute_team_metrics  # noqa: E402
 from analytics.metrics.definitions import METRICS_VERSION  # noqa: E402
-from analytics.fingerprint.fingerprint import FINGERPRINT_VERSION, build_fingerprint  # noqa: E402
+from analytics.fingerprint.fingerprint import FINGERPRINT_VERSION, build_fingerprints  # noqa: E402
 from analytics.macro.tendencies import MACRO_VERSION, macro_tendencies  # noqa: E402
 from analytics.rosterfit import ROSTERFIT_VERSION, build_roster_fit  # noqa: E402
 from analytics.weakness import detect_weaknesses  # noqa: E402
@@ -82,8 +82,9 @@ def build_bundle(ds, label: str, notice: str) -> dict:
         "team_metrics": {t.team_id: [json.loads(r.model_dump_json())
                                      for r in compute_team_metrics(ds, t.team_id)]
                          for t in ds.teams},
-        "fingerprints": {t.team_id: json.loads(build_fingerprint(ds, t.team_id).model_dump_json())
-                         for t in ds.teams},
+        # one dataset-wide pass (was: build_fingerprint per team, each recomputing all teams)
+        "fingerprints": {tid: json.loads(f.model_dump_json())
+                         for tid, f in build_fingerprints(ds).items()},
         "macro": {t.team_id: json.loads(macro_tendencies(ds, t.team_id).model_dump_json())
                   for t in ds.teams},
         "roster_fit": {t.team_id: json.loads(build_roster_fit(ds, t.team_id).model_dump_json())
@@ -111,16 +112,16 @@ def main() -> None:
         "demonstration dataset. Fictional teams and champions; not real results.",
         OUT,
     )
-    oe_dir = ROOT / "data" / "real" / "c9_2026"
+    oe_dir = ROOT / "data" / "real" / "c9_2014_2026"
     if oe_dir.exists():
         write_bundle(
             JsonDirProvider(oe_dir, DataSourceType.PUBLIC_DATASET).load(),
-            "REAL \u00b7 ORACLE'S ELIXIR 2026",
+            "REAL \u00b7 ORACLE'S ELIXIR 2014-2026",
             "All values computed by the analytics engine over the bundled REAL Oracle's Elixir "
-            "2026 slice: 107 professional games involving Cloud9 (source and license: "
-            "data/real/c9_2026/REAL_DATA_NOTICE.txt). Real teams, real results. Metrics that "
-            "need objective/gold timeline events are unavailable in this public data and show "
-            "as no-data by design; nothing was invented to fill them.",
+            "2014-2026 slice: 1,068 professional games played by Cloud9 across 13 seasons "
+            "(source and license: data/real/c9_2014_2026/REAL_DATA_NOTICE.txt). Real teams, "
+            "real results. Metrics that need objective/gold timeline events are unavailable in "
+            "this public data and show as no-data by design; nothing was invented to fill them.",
             OUT_REAL,
         )
 
