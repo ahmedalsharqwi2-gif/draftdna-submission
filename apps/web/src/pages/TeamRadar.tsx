@@ -35,7 +35,7 @@ export function TeamRadar() {
   const teams = bundle?.teams ?? [];
   const [teamId, setTeamId] = useState<string>("");
 
-  const selected = teamId || teams[0]?.team_id || "";
+  const selected = teamId || teams.find((t) => t.team_id === "C9")?.team_id || teams[0]?.team_id || "";
   const fp = bundle?.fingerprints[selected];
   const macro = bundle?.macro[selected];
   const team = teams.find((t) => t.team_id === selected);
@@ -278,7 +278,11 @@ export function TeamRadar() {
               ariaLabel={`Bar chart of pick style for ${team?.name}.`}
             />
           ) : (
-            <Empty>No pick style data.</Empty>
+            <Empty>
+              Pick style needs champion tags (role/archetype labels). The real Oracle&apos;s Elixir
+              data carries no tags, so this panel has no honest data to show here. Open the
+              SYNTHETIC demo dataset to see how the panel works with tagged champions.
+            </Empty>
           )}
           {fp?.summary && <p className="mt-3 text-sm text-ink-mute">{fp.summary}</p>}
         </Panel>
@@ -326,7 +330,10 @@ export function TeamRadar() {
                       <td className="py-2 pr-4 tabular-nums">{formatPct(t.first_rate)}</td>
                       <td className="py-2 pr-4 tabular-nums">{formatPct(t.win_conversion)}</td>
                       <td className="py-2 pr-4 tabular-nums">{t.matches_with_events}</td>
-                      <td className="py-2 text-ink-mute">{t.patches.join(", ")}</td>
+                      <td className="py-2 text-ink-mute">
+                        {t.patches.slice(-8).join(", ")}
+                        {t.patches.length > 8 ? ` (+${t.patches.length - 8} earlier)` : ""}
+                      </td>
                     </tr>
                   ))}
                 </tbody>

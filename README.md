@@ -4,6 +4,8 @@ Read the opponent. Rewrite the game.
 Evidence-linked League of Legends macro scouting and Fearless Draft planning for coaches.
 Independent project. Not affiliated with or endorsed by Cloud9, JetBrains or Riot Games.
 
+JetBrains tools used: PyCharm Pro (tests, debugger, code inspection) and Junie CLI (junie-lite free tier) were genuinely used to build this project - Junie wrote tests/test_validation_junie.py and implemented the team-level per-match statistics feature end to end. Evidence: docs/AI_SHOWCASE.md, audit_evidence/junie/, audit_evidence/junie2/.
+
 Two labelled datasets are bundled: a SYNTHETIC fictional demo set (fictional teams, "Champion NN") and a REAL slice of Oracle's Elixir 2014-2026 (1,068 pro games involving Cloud9 across 13 seasons, free public data, non-commercial use, no endorsement). Every screen says which dataset it shows. See DATA_LICENSES.md, DATA_PROVENANCE.md and docs/DATA_PROVENANCE.md.
 
 ## What works today
