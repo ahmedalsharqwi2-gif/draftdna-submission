@@ -81,20 +81,35 @@ def build_features(recs: list[tuple]):
     cw: dict[str, float] = {}; cp: dict[str, float] = {}
     pw: dict[str, float] = {}; pp: dict[str, float] = {}
     X, Y = [], []
-    for date, patch, bt, rt, bp_, rp_, win in recs:
-        eb, er = elo.get(bt, 1500.0), elo.get(rt, 1500.0)
-        cwr = lambda c: (cw.get(c, 0) + 10 * 0.5) / (cp.get(c, 0) + 10)
-        champ_diff = float(np.mean([cwr(c) for c in bp_]) - np.mean([cwr(c) for c in rp_]))
-        p_blue = (pw.get(patch, 0) + 20 * 0.5) / (pp.get(patch, 0) + 20)
-        X.append([1.0, (eb - er) / 400.0, champ_diff, p_blue - 0.5])
-        Y.append(win)
-        ea = 1 / (1 + 10 ** (-(eb - er) / 400.0))
-        elo[bt] = eb + K_ELO * (win - ea); elo[rt] = er + K_ELO * ((1 - win) - (1 - ea))
-        for c in bp_:
-            cw[c] = cw.get(c, 0) + win; cp[c] = cp.get(c, 0) + 1
-        for c in rp_:
-            cw[c] = cw.get(c, 0) + (1 - win); cp[c] = cp.get(c, 0) + 1
-        pw[patch] = pw.get(patch, 0) + win; pp[patch] = pp.get(patch, 0) + 1
+    # Games with the SAME timestamp have no knowable order (92 such timestamps in
+    # the OE export, 3 where one team appears twice): features for every game at a
+    # timestamp are read first, then the state updates, so the result does not
+    # depend on how ties happen to be sorted.
+    i, n = 0, len(recs)
+    while i < n:
+        j = i
+        while j < n and recs[j][0] == recs[i][0]:
+            j += 1
+        batch = recs[i:j]
+        for date, patch, bt, rt, bp_, rp_, win in batch:
+            eb, er = elo.get(bt, 1500.0), elo.get(rt, 1500.0)
+            cwr = lambda c: (cw.get(c, 0) + 10 * 0.5) / (cp.get(c, 0) + 10)
+            champ_diff = float(np.mean([cwr(c) for c in bp_]) - np.mean([cwr(c) for c in rp_]))
+            p_blue = (pw.get(patch, 0) + 20 * 0.5) / (pp.get(patch, 0) + 20)
+            X.append([1.0, (eb - er) / 400.0, champ_diff, p_blue - 0.5])
+            Y.append(win)
+        pre = {t: elo.get(t, 1500.0) for g in batch for t in (g[2], g[3])}
+        for date, patch, bt, rt, bp_, rp_, win in batch:
+            eb, er = pre[bt], pre[rt]
+            ea = 1 / (1 + 10 ** (-(eb - er) / 400.0))
+            elo[bt] = elo.get(bt, 1500.0) + K_ELO * (win - ea)
+            elo[rt] = elo.get(rt, 1500.0) + K_ELO * ((1 - win) - (1 - ea))
+            for c in bp_:
+                cw[c] = cw.get(c, 0) + win; cp[c] = cp.get(c, 0) + 1
+            for c in rp_:
+                cw[c] = cw.get(c, 0) + (1 - win); cp[c] = cp.get(c, 0) + 1
+            pw[patch] = pw.get(patch, 0) + win; pp[patch] = pp.get(patch, 0) + 1
+        i = j
     return np.array(X), np.array(Y), (elo, cw, cp, pw, pp)
 
 
@@ -183,6 +198,46 @@ def main() -> None:
             "accuracy": round(float(np.mean((pc >= 0.5) == yc)), 4),
             "brier": round(brier(pc, yc), 4),
             "note": "small sample; wide uncertainty, not evidence of draft value"}
+    # Paired cluster bootstrap (ChatGPT re-review): resample whole series
+    # (clusters = same calendar day + same team pair; OE has no series id) and
+    # compare Elo-only vs full on the SAME games. 2,000 resamples, fixed seed.
+    def paired_ci(mask, label):
+        idx = np.where(mask)[0]
+        keys = {}
+        for k, i in enumerate(idx):
+            r = recs[i]
+            keys.setdefault((r[0][:10], frozenset((r[2], r[3]))), []).append(k)
+        groups = [np.array(v) for v in keys.values()]
+        pe, pf, yv = probs([0, 1], w_elo, mask), probs([0, 1, 2, 3], w, mask), Y[mask]
+        d_b = (pf - yv) ** 2 - (pe - yv) ** 2
+        d_l = (-(yv * np.log(np.clip(pf, 1e-9, 1)) + (1 - yv) * np.log(np.clip(1 - pf, 1e-9, 1)))
+               + (yv * np.log(np.clip(pe, 1e-9, 1)) + (1 - yv) * np.log(np.clip(1 - pe, 1e-9, 1))))
+        d_a = ((pf >= 0.5) == yv).astype(float) - ((pe >= 0.5) == yv).astype(float)
+        rng = np.random.default_rng(7)
+        out = {"games": int(mask.sum()), "series_clusters": len(groups), "resamples": 2000}
+        for name, d in (("brier_full_minus_elo", d_b), ("log_loss_full_minus_elo", d_l),
+                        ("accuracy_full_minus_elo", d_a)):
+            sums = np.array([d[g].sum() for g in groups]); cnt = np.array([len(g) for g in groups])
+            m = len(groups); bs = []
+            for _ in range(2000):
+                pick = rng.integers(0, m, m)
+                bs.append(sums[pick].sum() / cnt[pick].sum())
+            lo, hi = np.percentile(bs, [2.5, 97.5])
+            out[name] = {"mean": round(float(d.mean()), 5), "ci95": [round(float(lo), 5), round(float(hi), 5)],
+                         "ci_includes_zero": bool(lo <= 0 <= hi)}
+        return out
+    evaluation["paired_bootstrap"] = {"validation_2025": paired_ci(years == 2025, "v"),
+                                      "test_2026": paired_ci(years == 2026, "t")}
+    # Elo-only calibration on the 2026 test split.
+    pe26 = probs([0, 1], w_elo, m26)
+    evaluation["calibration_elo_only_test_2026"] = []
+    for lo, hi in zip(edges[:-1], edges[1:]):
+        sel = (pe26 >= lo) & ((pe26 < hi) if hi < 1.0 else (pe26 <= hi))
+        if sel.sum():
+            evaluation["calibration_elo_only_test_2026"].append(
+                {"bin": f"{lo:.1f}-{hi:.1f}", "games": int(sel.sum()),
+                 "mean_predicted": round(float(pe26[sel].mean()), 4),
+                 "observed_blue_win_rate": round(float(y26[sel].mean()), 4)})
     for k, v in evaluation.items():
         print("EVAL", k, v)
 

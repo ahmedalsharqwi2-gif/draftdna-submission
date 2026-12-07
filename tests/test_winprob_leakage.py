@@ -59,3 +59,23 @@ def test_own_result_changes_later_features_so_the_test_has_power():
     flipped = list(recs); flipped[5] = d[:6] + (1 - d[6],)
     X1, _, _ = build_features(flipped)
     assert not np.array_equal(X0[6:], X1[6:])
+
+
+def test_simultaneous_games_do_not_depend_on_tie_order():
+    """Games with an identical timestamp have no knowable order: features must
+    not change when they are shuffled (batch read, then update)."""
+    import itertools
+    recs = _recs(30)
+    t = recs[10][0]
+    tied = [r[:0] + (t,) + r[1:] for r in recs[10:14]]
+    base = recs[:10] + tied + [r for r in recs[14:] if r[0] > t]
+    X0, _, st0 = build_features(base)
+    X1, _, st1 = build_features(base[:10] + list(reversed(tied)) + base[14:])
+    n = 10
+    assert np.allclose(sorted(map(tuple, X0[n:n + 4])), sorted(map(tuple, X1[n:n + 4])))
+    assert st0[0] == st1[0] and st0[1] == st1[1]
+    # tied games never see each other: features equal those from state before t
+    Xb, _, _ = build_features(base[:10] + tied[:1] + [])
+    assert np.allclose(Xb[10], X0[10])
+    Xc, _, _ = build_features(base[:10] + tied[1:2])
+    assert np.allclose(Xc[10], X0[11])

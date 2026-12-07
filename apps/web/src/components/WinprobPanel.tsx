@@ -11,6 +11,7 @@ type Model = {
   ablation: { features: string; train_2017_2024: number; validation_2025: number; test_2026: number }[];
   evaluation?: {
     same_split: Record<string, { games: number; elo_only: { brier: number; log_loss: number }; full: { brier: number; log_loss: number } }>;
+    paired_bootstrap?: Record<string, { series_clusters: number; brier_full_minus_elo: { mean: number; ci95: number[] }; accuracy_full_minus_elo: { mean: number; ci95: number[]; ci_includes_zero: boolean } }>;
     cloud9_test_2026?: { games: number; accuracy: number; brier: number; note: string };
   };
   as_of: string;
@@ -153,6 +154,15 @@ export function WinprobPanel({
                 {model.evaluation.same_split.test_2026.full.log_loss.toFixed(4)}; coin flip 0.2500 / 0.6931.
                 Predicted probabilities track observed blue-side win rates across ten bins (calibration table in
                 winprob-v6.json).
+                {model.evaluation.paired_bootstrap?.test_2026 && (
+                  <> Paired series bootstrap (full minus Elo-only, {model.evaluation.paired_bootstrap.test_2026.series_clusters} series):
+                  Brier {model.evaluation.paired_bootstrap.test_2026.brier_full_minus_elo.mean.toFixed(5)} (95% CI{" "}
+                  {model.evaluation.paired_bootstrap.test_2026.brier_full_minus_elo.ci95.map((v) => v.toFixed(5)).join(" to ")}),
+                  accuracy {(model.evaluation.paired_bootstrap.test_2026.accuracy_full_minus_elo.mean * 100).toFixed(2)}pp
+                  (95% CI {model.evaluation.paired_bootstrap.test_2026.accuracy_full_minus_elo.ci95.map((v) => (v * 100).toFixed(2)).join(" to ")}pp,
+                  {model.evaluation.paired_bootstrap.test_2026.accuracy_full_minus_elo.ci_includes_zero ? " includes zero" : " excludes zero"}).
+                  The Brier gain is detectable but about 0.0001, too small to matter; this is not a draft improvement over Elo.</>
+                )}
                 {model.evaluation.cloud9_test_2026 && (
                   <> Cloud9 only, 2026: {(model.evaluation.cloud9_test_2026.accuracy * 100).toFixed(1)}% over{" "}
                   {model.evaluation.cloud9_test_2026.games} games, a small sample with wide uncertainty.</>

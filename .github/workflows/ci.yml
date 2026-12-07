@@ -13,7 +13,17 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt
-      - run: python -m pytest -q
+      - run: python -m pytest -q -rs
+  training:
+    # Training-time tests (leakage, tie order) must RUN, never skip.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt -r requirements-train.txt
+      - run: python -m pytest -q -rs tests/test_winprob_leakage.py --require-no-skips
   web:
     runs-on: ubuntu-latest
     steps:

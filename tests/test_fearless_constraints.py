@@ -101,3 +101,26 @@ def test_real_grid_series_replays_without_illegal_events():
                 (e.ban if d.action == "ban" else e.pick)(d.team_id, d.champion_id)
             n += 1
     assert n >= 40
+
+
+def test_full_bo5_five_games_lock_fifty_distinct_champions():
+    e = DraftEngine(champions={f"C{i:03d}": Champion(champion_id=f"C{i:03d}", name=str(i), roles=[Role.MID], tags=[])
+                               for i in range(1, 121)},
+                    series_id="S", session_id="D", team_ids=("A", "B"), fearless=True)
+    locked = []
+    for g in range(5):
+        base = g * 20
+        for i in range(5):
+            e.ban("A" if i % 2 == 0 else "B", f"C{base + 1 + i:03d}")
+        for i in range(10):
+            c = f"C{base + 6 + i:03d}"
+            e.pick("A" if i % 2 == 0 else "B", c)
+            locked.append(c)
+        if g < 4:
+            e.new_game()
+    # game 5 in progress: all 40 earlier picks locked, current game's picks block repeats too
+    assert len(set(e.to_session().used_champions)) == 40  # locks carried into game 5
+    for c in locked:  # 40 locked + 10 picked this game
+        assert not e.is_available(c)
+    # game-5 bans from games 1-4 are free again (bans never carry)
+    assert e.is_available("C001") and e.is_available("C021")
