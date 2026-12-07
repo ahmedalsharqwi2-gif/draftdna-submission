@@ -3,6 +3,7 @@ import type { EChartsOption } from "../components/Chart";
 import { Link } from "react-router-dom";
 import { useAppData } from "../api/AppDataContext";
 import { RosterFitPanel } from "../components/RosterFitPanel";
+import { CounterStrategyPanel } from "../components/CounterStrategyPanel";
 import { BriefingPanels } from "../components/BriefingPanels";
 import { WeaknessPanel } from "../components/WeaknessPanel";
 import { Chart, baseGrid, chartText } from "../components/Chart";
@@ -364,6 +365,8 @@ export function TeamRadar() {
       </Panel>
 
       <RosterFitPanel teamId={selected} label={label} />
+
+      <CounterStrategyPanel teamId={selected} teamName={team?.name ?? selected} label={label} />
 
       <BriefingPanels teamId={selected} label={label} />
       <WeaknessPanel teamId={selected} label={label} />

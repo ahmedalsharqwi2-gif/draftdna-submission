@@ -5,6 +5,7 @@ import { ApiError, endpoints } from "../api/client";
 import type { CoachDecision, DraftRecommendation, DraftSession } from "@draftdna/contracts";
 import { commit, emptyHistory, redo as redoH, undo as undoH, type History } from "../lib/history";
 import { DataTag, Empty, Notice, Panel, Spinner, btnGhost, btnPrimary } from "../components/ui";
+import { WinprobPanel } from "../components/WinprobPanel";
 
 const DECISION_LABELS = { accepted: "Accept", rejected: "Reject", modified: "Modify" } as const;
 
@@ -316,6 +317,12 @@ export function DraftLab() {
           )}
         </div>
       </Panel>
+
+      <WinprobPanel
+        teamAName={teamName(selectedSeries?.team_a_id ?? "")}
+        teamBName={teamName(selectedSeries?.team_b_id ?? "")}
+        label={label}
+      />
 
       {session && (
         <>
