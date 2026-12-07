@@ -1,0 +1,691 @@
+Junie 26.11.4 (4231.3) (pid=1038): log file: /home/sandbox/.junie/logs/log-2026-12-07_030556-pid-1038.log
+Authenticated successfully
+[38;5;78m?[0m [1mFound "tests/**" [0m
+[38;5;247mtests/SECURITY_REVIEW.md[0m
+[38;5;247mtests/a11y_check.py[0m
+[38;5;247mtests/conftest.py[0m
+[38;5;247mtests/test_accessibility.py[0m
+[38;5;247mtests/test_briefing_weaknesses.py[0m
+[38;5;247m...[0m
+[38;5;247m13 files more[0m
+[38;5;78m?[0m [1mFound "class (ObjectiveEvent|GoldSnapshot)|class Dataset|_MODELS|first_blood_rate|gold_diff_15|objective_share|first_objective_rate" [0m
+[38;5;247manalytics/fingerprint/fingerprint.py [2?8][0m
+[38;5;247manalytics/fingerprint/fingerprint.py [11?15][0m
+[38;5;247manalytics/fingerprint/fingerprint.py [90?94][0m
+[38;5;247manalytics/fingerprint/fingerprint.py [97?106][0m
+[38;5;247manalytics/fingerprint/fingerprint.py [109?113][0m
+[38;5;247m...[0m
+[38;5;247m43 files more[0m
+[38;5;78m?[0m [1mFound "win_conversion|gold_diff_15_norm|DATA_PROVENANCE|REAL_DATA_NOTICE" [0m
+[38;5;247mDATA_LICENSES.md [3?7][0m
+[38;5;247mDATA_PROVENANCE.md [9?17][0m
+[38;5;247mREADME.md [5?9][0m
+[38;5;247manalytics/fingerprint/fingerprint.py [102?106][0m
+[38;5;247manalytics/fingerprint/fingerprint.py [144?152][0m
+[38;5;247m...[0m
+[38;5;247m26 files more[0m
+[38;5;78m?[0m [1mOpened file[0m
+[38;5;247manalytics/providers/base.py[0m
+[38;5;247mThe provider interface file was opened; no changes were made.[0m
+[38;5;78m?[0m [1mOpened file[0m
+[38;5;247mscripts/import_oracles_elixir.py[0m
+[38;5;247mThe Oracle?s Elixir import script was opened for review; no changes were made.[0m
+[38;5;78m?[0m [1mOpened file[0m
+[38;5;247manalytics/providers/jsondir.py[0m
+[38;5;247mThe JSON directory provider was opened for inspection; no changes or outcomes were reported.[0m
+[38;5;78m?[0m [1mOpened file[0m
+[38;5;247manalytics/schemas.py[0m
+[38;5;247mThe analytics schema file was opened for inspection.[0m
+[38;5;78m?[0m [1mFound "data/real/c9_2026/*" [0m
+[38;5;247mdata/real/c9_2026/REAL_DATA_NOTICE.txt[0m
+[38;5;247mdata/real/c9_2026/champions.json[0m
+[38;5;247mdata/real/c9_2026/drafts.json[0m
+[38;5;247mdata/real/c9_2026/matches.json[0m
+[38;5;247mdata/real/c9_2026/patches.json[0m
+[38;5;247m...[0m
+[38;5;247m5 files more[0m
+[38;5;78m?[0m [1mOpened file[0m
+[38;5;247mDATA_PROVENANCE.md[0m
+[38;5;247mThe data provenance file was opened; no changes were made.[0m
+[38;5;78m?[0m [1mOpened file[0m
+[38;5;247mtests/conftest.py[0m
+[38;5;247mThe test configuration file was opened; no changes were made.[0m
+[38;5;78m?[0m [1mOpened file[0m
+[38;5;247manalytics/macro/test_macro.py[0m
+[38;5;247mThe macro tendency tests were opened for inspection; no test execution or changes were reported.[0m
+[38;5;78m?[0m [1mOpened file[0m
+[38;5;247manalytics/metrics/test_metrics.py[0m
+[38;5;247mThe metrics test file was opened for review; no tests were run.[0m
+[38;5;78m?[0m [1mOpened file[0m
+[38;5;247manalytics/fingerprint/fingerprint.py[0m
+[38;5;247mThe fingerprint computation file was opened for review; no changes or execution results were reported.[0m
+[38;5;78m?[0m [1mOpened file[0m
+[38;5;247manalytics/macro/tendencies.py[0m
+[38;5;247mThe macro tendency file was opened for review; no changes or execution results were reported.[0m
+[38;5;78m?[0m [1mOpened file[0m
+[38;5;247manalytics/metrics/definitions.py[0m
+[38;5;247mThe metric definitions file was opened for inspection; no changes were made.[0m
+[38;5;78m?[0m [1mOpened file[0m
+[38;5;247manalytics/metrics/compute.py [1 - 111][0m
+[38;5;247mThe metrics computation file was opened for review; no changes or outcomes were reported.[0m
+[38;5;78m?[0m [1mOpened file[0m
+[38;5;247mtests/test_web_engine_bundle.py[0m
+[38;5;247mThe test file was opened; no tests were run.[0m
+[38;5;78m?[0m [1mOpened file[0m
+[38;5;247manalytics/fingerprint/test_fingerprint.py[0m
+[38;5;247mThe fingerprint test file was opened; no changes or test results were reported.[0m
+[38;5;78m?[0m [1mFound "ObjectiveEvent\(|GoldSnapshot\(|Match\(" [0m
+[38;5;247manalytics/draft/tests/test_draft_engine.py [208?212][0m
+[38;5;247manalytics/metrics/compute.py [57?61][0m
+[38;5;247manalytics/metrics/compute.py [78?82][0m
+[38;5;247manalytics/metrics/testing.py [97?107][0m
+[38;5;247manalytics/providers/synthetic.py [78?82][0m
+[38;5;247m...[0m
+[38;5;247m19 files more[0m
+[38;5;78m?[0m [1mFound "firstblood|golddiffat10|opp_dragons|opp_heralds|opp_barons|opp_towers" in data[0m
+[38;5;247mdata/real/originals/oe2026_c9_games.csv [1?3][0m
+[38;5;78m?[0m [1mOpened file[0m
+[38;5;247manalytics/metrics/compute.py [88 - 208][0m
+[38;5;247mThe metrics computation file was opened for review.[0m
+[38;5;78m?[0m [1mOpened file[0m
+[38;5;247manalytics/metrics/testing.py[0m
+[38;5;247mThe testing fixture file was opened.[0m
+[38;5;78m?[0m [1mOpened file[0m
+[38;5;247mdata/real/c9_2026/REAL_DATA_NOTICE.txt[0m
+[38;5;247mOpened the notice documenting the source, scope, and modeling caveats for the 2026 Cloud9 match data.[0m
+[38;5;247m! Running: [39;1mpython3 -c 'import csv; p="data/real/originals/oe2026_c9_games.csv"; rows=csv.DictReader(open(p)); print([k for k in rows.fieldnames if any(x in k.lower() for x in ("firstblood", "firstdragon", "firstherald", "firstbaron", "firsttower", "golddiffat10", "dragons", "heralds", "barons", "towers"))]); rows=csv.DictReader(open(p)); team=next(r for r in rows if r["position"]=="team"); print({k:team.get(k) for k in rows.fieldnames if any(x in k.lower() for x in ("firstblood", "firstdragon", "firstherald", "firstbaron", "firsttower", "golddiffat10", "dragons", "heralds", "barons", "towers"))})'[0m
+[38;5;78m?[0m [1mpython3 -c 'import csv; p="data/real/originals/oe2026_c9_games.csv"; rows=csv.DictReader(open(p)); print([k for k in rows.fieldnames if any(x in k.lower() for x in ("firstblood", "firstdragon", "firstherald", "firstbaron", "firsttower", "golddiffat10", "dragons", "heralds", "barons", "towers"))]); rows=csv.DictReader(open(p)); team=next(r for r in rows if r["position"]=="team"); print({k:team.get(k) for k in rows.fieldnames if any(x in k.lower() for x in ("firstblood", "firstdragon", "firstherald", "firstbaron", "firsttower", "golddiffat10", "dragons", "heralds", "barons", "towers"))})'[0m
+[38;5;241m| ['firstblood', 'firstbloodkill', 'firstbloodassist', 'firstbloodvictim', 'firstdragon', 'dragons', 'opp_dragons', 'dragons (type unknown)', 'firstherald', 'heralds', 'opp_heralds', 'firstbaron', 'barons', 'opp_barons', 'firsttower', 'towers', 'opp_towers', 'firsttothreetowers', 'damagetotowers', 'golddiffat10'][0m
+[38;5;241m| {'firstblood': '1', 'firstbloodkill': '', 'firstbloodassist': '', 'firstbloodvictim': '', 'firstdragon': '1', 'dragons': '3', 'opp_dragons': '2', 'dragons (type unknown)': '', 'firstherald': '1', 'heralds': '1', 'opp_heralds': '0', 'firstbaron': '0', 'barons': '0', 'opp_barons': '1', 'firsttower': '1', 'towers': '4', 'opp_towers': '8', 'firsttothreetowers': '1', 'damagetotowers': '20739', 'golddiffat10': '884'}[0m
+[38;5;247mThe data includes first-objective indicators and team objective totals, along with a 10-minute gold difference field.[0m
+[38;5;78m?[0m [1mEdited files[0m
+[38;5;247mCreated tests/fixtures/oe_teamstats_fixture.csv[0m
+[38;5;247mCreated tests/test_teamstats_fallback.py[0m
+[38;5;247mAdded a two-row Oracle?s Elixir team-stats fixture and focused tests covering field mapping, fallback metrics, event precedence, fingerprinting, and macro win conversion.[0m
+[38;5;247m! Running: [39;1mpython3 -m pytest -q tests/test_teamstats_fallback.py[0m
+[38;5;203m?[0m [1mpython3 -m pytest -q tests/test_teamstats_fallback.py[0m
+[38;5;241m| ==================================== ERRORS ====================================[0m
+[38;5;241m| ...[0m
+[38;5;241m| !!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!![0m
+[38;5;241m| 1 error in 0.39s[0m
+Junie 26.11.4 (4231.3) (pid=1526): log file: /home/sandbox/.junie/logs/log-2026-12-07_030750-pid-1526.log
+Starting?[?u[?996n]11;?\]7501;?\[c[>4;2m[?1004h[?2004h]0;Junie\]0;Add Team-Level Match Statistics Fallbacks\[2K[?1003h[?1006h[>4;2m[?1004h[?2004h]0;\]22;default\[?1003l[?1006l[>4m[?1004l[?2004l[?25h
+Resume this session with:
+  junie junie://sessions/session-261207-030558-9md8
+Or paste this link into any other Junie chat to continue with this session's context.
+
+Junie 26.11.4 (4231.3) (pid=1613): log file: /home/sandbox/.junie/logs/log-2026-12-07_030802-pid-1613.log
+Starting?[?u[?996n]11;?\]7501;?\[c[>4;2m[?1004h[?2004h]0;Junie\]0;Add Team-Level Match Statistics Fallbacks\[2K[?1003h[?1006h[>4;2m[?1004h[?2004h]0;\]22;default\[?1003l[?1006l[>4m[?1004l[?2004l[?25h
+Resume this session with:
+  junie junie://sessions/session-261207-030558-9md8
+Or paste this link into any other Junie chat to continue with this session's context.
+
+Junie 26.11.4 (4231.3) (pid=1752): log file: /home/sandbox/.junie/logs/log-2026-12-07_030823-pid-1752.log
+Authenticated successfully
+[38;5;78m?[0m [1mFound "tests/**" [0m
+[38;5;247mtests/SECURITY_REVIEW.md[0m
+[38;5;247mtests/a11y_check.py[0m
+[38;5;247mtests/conftest.py[0m
+[38;5;247mtests/test_accessibility.py[0m
+[38;5;247mtests/test_briefing_weaknesses.py[0m
+[38;5;247m...[0m
+[38;5;247m13 files more[0m
+[38;5;78m?[0m [1mFound "class (ObjectiveEvent|GoldSnapshot)|class Dataset|_MODELS|first_blood_rate|gold_diff_15|objective_share|first_objective_rate" [0m
+[38;5;247manalytics/fingerprint/fingerprint.py [2?8][0m
+[38;5;247manalytics/fingerprint/fingerprint.py [11?15][0m
+[38;5;247manalytics/fingerprint/fingerprint.py [90?94][0m
+[38;5;247manalytics/fingerprint/fingerprint.py [97?106][0m
+[38;5;247manalytics/fingerprint/fingerprint.py [109?113][0m
+[38;5;247m...[0m
+[38;5;247m43 files more[0m
+[38;5;78m?[0m [1mFound "win_conversion|gold_diff_15_norm|DATA_PROVENANCE|REAL_DATA_NOTICE" [0m
+[38;5;247mDATA_LICENSES.md [3?7][0m
+[38;5;247mDATA_PROVENANCE.md [9?17][0m
+[38;5;247mREADME.md [5?9][0m
+[38;5;247manalytics/fingerprint/fingerprint.py [102?106][0m
+[38;5;247manalytics/fingerprint/fingerprint.py [144?152][0m
+[38;5;247m...[0m
+[38;5;247m26 files more[0m
+[38;5;78m?[0m [1mOpened file[0m
+[38;5;247manalytics/providers/base.py[0m
+[38;5;247mThe provider interface file was opened; no changes were made.[0m
+[38;5;78m?[0m [1mOpened file[0m
+[38;5;247mscripts/import_oracles_elixir.py[0m
+[38;5;247mThe Oracle?s Elixir import script was opened for review; no changes were made.[0m
+[38;5;78m?[0m [1mOpened file[0m
+[38;5;247manalytics/providers/jsondir.py[0m
+[38;5;247mThe JSON directory provider was opened for inspection; no changes or outcomes were reported.[0m
+[38;5;78m?[0m [1mOpened file[0m
+[38;5;247manalytics/schemas.py[0m
+[38;5;247mThe analytics schema file was opened for inspection.[0m
+[38;5;78m?[0m [1mFound "data/real/c9_2026/*" [0m
+[38;5;247mdata/real/c9_2026/REAL_DATA_NOTICE.txt[0m
+[38;5;247mdata/real/c9_2026/champions.json[0m
+[38;5;247mdata/real/c9_2026/drafts.json[0m
+[38;5;247mdata/real/c9_2026/matches.json[0m
+[38;5;247mdata/real/c9_2026/patches.json[0m
+[38;5;247m...[0m
+[38;5;247m5 files more[0m
+[38;5;78m?[0m [1mOpened file[0m
+[38;5;247mDATA_PROVENANCE.md[0m
+[38;5;247mThe data provenance file was opened; no changes were made.[0m
+[38;5;78m?[0m [1mOpened file[0m
+[38;5;247mtests/conftest.py[0m
+[38;5;247mThe test configuration file was opened; no changes were made.[0m
+[38;5;78m?[0m [1mOpened file[0m
+[38;5;247manalytics/macro/test_macro.py[0m
+[38;5;247mThe macro tendency tests were opened for inspection; no test execution or changes were reported.[0m
+[38;5;78m?[0m [1mOpened file[0m
+[38;5;247manalytics/metrics/test_metrics.py[0m
+[38;5;247mThe metrics test file was opened for review; no tests were run.[0m
+[38;5;78m?[0m [1mOpened file[0m
+[38;5;247manalytics/fingerprint/fingerprint.py[0m
+[38;5;247mThe fingerprint computation file was opened for review; no changes or execution results were reported.[0m
+[38;5;78m?[0m [1mOpened file[0m
+[38;5;247manalytics/macro/tendencies.py[0m
+[38;5;247mThe macro tendency file was opened for review; no changes or execution results were reported.[0m
+[38;5;78m?[0m [1mOpened file[0m
+[38;5;247manalytics/metrics/definitions.py[0m
+[38;5;247mThe metric definitions file was opened for inspection; no changes were made.[0m
+[38;5;78m?[0m [1mOpened file[0m
+[38;5;247manalytics/metrics/compute.py [1 - 111][0m
+[38;5;247mThe metrics computation file was opened for review; no changes or outcomes were reported.[0m
+[38;5;78m?[0m [1mOpened file[0m
+[38;5;247mtests/test_web_engine_bundle.py[0m
+[38;5;247mThe test file was opened; no tests were run.[0m
+[38;5;78m?[0m [1mOpened file[0m
+[38;5;247manalytics/fingerprint/test_fingerprint.py[0m
+[38;5;247mThe fingerprint test file was opened; no changes or test results were reported.[0m
+[38;5;78m?[0m [1mFound "ObjectiveEvent\(|GoldSnapshot\(|Match\(" [0m
+[38;5;247manalytics/draft/tests/test_draft_engine.py [208?212][0m
+[38;5;247manalytics/metrics/compute.py [57?61][0m
+[38;5;247manalytics/metrics/compute.py [78?82][0m
+[38;5;247manalytics/metrics/testing.py [97?107][0m
+[38;5;247manalytics/providers/synthetic.py [78?82][0m
+[38;5;247m...[0m
+[38;5;247m19 files more[0m
+[38;5;78m?[0m [1mFound "firstblood|golddiffat10|opp_dragons|opp_heralds|opp_barons|opp_towers" in data[0m
+[38;5;247mdata/real/originals/oe2026_c9_games.csv [1?3][0m
+[38;5;78m?[0m [1mOpened file[0m
+[38;5;247manalytics/metrics/compute.py [88 - 208][0m
+[38;5;247mThe metrics computation file was opened for review.[0m
+[38;5;78m?[0m [1mOpened file[0m
+[38;5;247manalytics/metrics/testing.py[0m
+[38;5;247mThe testing fixture file was opened.[0m
+[38;5;78m?[0m [1mOpened file[0m
+[38;5;247mdata/real/c9_2026/REAL_DATA_NOTICE.txt[0m
+[38;5;247mOpened the notice documenting the source, scope, and modeling caveats for the 2026 Cloud9 match data.[0m
+[38;5;78m?[0m [1mpython3 -c 'import csv; p="data/real/originals/oe2026_c9_games.csv"; rows=csv.DictReader(open(p)); print([k for k in rows.fieldnames if any(x in k.lower() for x in ("firstblood", "firstdragon", "firstherald", "firstbaron", "firsttower", "golddiffat10", "dragons", "heralds", "barons", "towers"))]); rows=csv.DictReader(open(p)); team=next(r for r in rows if r["position"]=="team"); print({k:team.get(k) for k in rows.fieldnames if any(x in k.lower() for x in ("firstblood", "firstdragon", "firstherald", "firstbaron", "firsttower", "golddiffat10", "dragons", "heralds", "barons", "towers"))})'[0m
+[38;5;241m| ['firstblood', 'firstbloodkill', 'firstbloodassist', 'firstbloodvictim', 'firstdragon', 'dragons', 'opp_dragons', 'dragons (type unknown)', 'firstherald', 'heralds', 'opp_heralds', 'firstbaron', 'barons', 'opp_barons', 'firsttower', 'towers', 'opp_towers', 'firsttothreetowers', 'damagetotowers', 'golddiffat10'][0m
+[38;5;241m| {'firstblood': '1', 'firstbloodkill': '', 'firstbloodassist': '', 'firstbloodvictim': '', 'firstdragon': '1', 'dragons': '3', 'opp_dragons': '2', 'dragons (type unknown)': '', 'firstherald': '1', 'heralds': '1', 'opp_heralds': '0', 'firstbaron': '0', 'barons': '0', 'opp_barons': '1', 'firsttower': '1', 'towers': '4', 'opp_towers': '8', 'firsttothreetowers': '1', 'damagetotowers': '20739', 'golddiffat10': '884'}[0m
+[38;5;247mThe data includes first-objective indicators and team objective totals, along with a 10-minute gold difference field.[0m
+[38;5;78m?[0m [1mEdited files[0m
+[38;5;247mCreated tests/fixtures/oe_teamstats_fixture.csv[0m
+[38;5;247mCreated tests/test_teamstats_fallback.py[0m
+[38;5;247mAdded a two-row Oracle?s Elixir team-stats fixture and focused tests covering field mapping, fallback metrics, event precedence, fingerprinting, and macro win conversion.[0m
+[38;5;203m?[0m [1mpython3 -m pytest -q tests/test_teamstats_fallback.py[0m
+[38;5;241m| ==================================== ERRORS ====================================[0m
+[38;5;241m| ...[0m
+[38;5;241m| !!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!![0m
+[38;5;241m| 1 error in 0.39s[0m
+[38;5;247mThe tests could not run because collection failed when `TeamMatchStats` could not be imported.[0m
+[38;5;203m? Task was interrupted[0m
+[38;5;78m?[0m [1mEdited files[0m
+[38;5;247mUpdated analytics/schemas.py[0m
+[38;5;247mUpdated analytics/providers/base.py[0m
+[38;5;247mUpdated analytics/providers/jsondir.py[0m
+[38;5;247mUpdated scripts/import_oracles_elixir.py[0m
+[38;5;247mUpdated analytics/metrics/definitions.py[0m
+[38;5;247mAdded team-level match statistics support, imported Oracle?s Elixir team aggregates, and defined a metric for mean gold difference at 10 minutes.[0m
+[38;5;78m?[0m [1mEdited files[0m
+[38;5;247mUpdated analytics/metrics/compute.py[0m
+[38;5;247mMetric computation was updated to use per-game team statistics as a fallback for first blood and objective metrics, and to include gold difference at 10 minutes. Tower objectives also recognize the turret alias.[0m
+[38;5;78m?[0m [1mEdited files[0m
+[38;5;247mUpdated analytics/metrics/compute.py[0m
+[38;5;247mThe metrics computation was updated to use the patch-definition helper and retain zero-valued event counts in objective results.[0m
+[38;5;78m?[0m [1mEdited files[0m
+[38;5;247mUpdated analytics/fingerprint/fingerprint.py[0m
+[38;5;247mUpdated early aggression scoring to use normalized 10-minute gold difference when 15-minute data is unavailable, and record a caveat for the fallback.[0m
+[38;5;78m?[0m [1mEdited files[0m
+[38;5;247mUpdated analytics/macro/tendencies.py[0m
+[38;5;247mUpdated macro objective tendencies to include objectives from team statistics and use first-objective team-stat data as a fallback for win-conversion calculations when objective events are unavailable.[0m
+[38;5;247m! Running: [39;1mpython3 -m pytest -q tests/test_teamstats_fallback.py[0m
+[38;5;78m?[0m [1mpython3 -m pytest -q tests/test_teamstats_fallback.py[0m
+[38;5;241m| ......                                                                   [100%][0m
+[38;5;241m| 6 passed in 0.28s[0m
+[38;5;247mAll 6 team-stat fallback tests passed.[0m
+[38;5;78m?[0m [1mOpened file[0m
+[38;5;247manalytics/metrics/compute.py [85 - 205][0m
+[38;5;247mThe metrics computation file was opened for inspection.[0m
+[38;5;78m?[0m [1mOpened file[0m
+[38;5;247manalytics/metrics/compute.py [160 - 280][0m
+[38;5;247mThe metrics computation file was opened for inspection.[0m
+[38;5;78m?[0m [1mOpened file[0m
+[38;5;247manalytics/macro/tendencies.py[0m
+[38;5;247mThe macro tendency computation file was opened for inspection.[0m
+[38;5;78m?[0m [1mOpened file[0m
+[38;5;247mscripts/import_oracles_elixir.py [20 - 140][0m
+[38;5;247mThe importer script was opened for inspection.[0m
+[38;5;78m?[0m [1mOpened file[0m
+[38;5;247manalytics/fingerprint/fingerprint.py[0m
+[38;5;247mThe tactical fingerprint module was opened for inspection.[0m
+[38;5;78m?[0m [1mEdited files[0m
+[38;5;247mUpdated analytics/schemas.py[0m
+[38;5;247mUpdated scripts/import_oracles_elixir.py[0m
+[38;5;247mUpdated DATA_PROVENANCE.md[0m
+[38;5;247mUpdated data/real/c9_2026/REAL_DATA_NOTICE.txt[0m
+[38;5;247mThe schema, importer, and provenance notes were updated to support optional team statistics and document the per-game data preserved from Oracle?s Elixir.[0m
+Junie 26.11.4 (4231.3) (pid=2246): log file: /home/sandbox/.junie/logs/log-2026-12-07_031021-pid-2246.log
+Authenticated successfully
+[38;5;78m?[0m [1mFound "tests/**" [0m
+[38;5;247mtests/SECURITY_REVIEW.md[0m
+[38;5;247mtests/a11y_check.py[0m
+[38;5;247mtests/conftest.py[0m
+[38;5;247mtests/test_accessibility.py[0m
+[38;5;247mtests/test_briefing_weaknesses.py[0m
+[38;5;247m...[0m
+[38;5;247m13 files more[0m
+[38;5;78m?[0m [1mFound "class (ObjectiveEvent|GoldSnapshot)|class Dataset|_MODELS|first_blood_rate|gold_diff_15|objective_share|first_objective_rate" [0m
+[38;5;247manalytics/fingerprint/fingerprint.py [2?8][0m
+[38;5;247manalytics/fingerprint/fingerprint.py [11?15][0m
+[38;5;247manalytics/fingerprint/fingerprint.py [90?94][0m
+[38;5;247manalytics/fingerprint/fingerprint.py [97?106][0m
+[38;5;247manalytics/fingerprint/fingerprint.py [109?113][0m
+[38;5;247m...[0m
+[38;5;247m43 files more[0m
+[38;5;78m?[0m [1mFound "win_conversion|gold_diff_15_norm|DATA_PROVENANCE|REAL_DATA_NOTICE" [0m
+[38;5;247mDATA_LICENSES.md [3?7][0m
+[38;5;247mDATA_PROVENANCE.md [9?17][0m
+[38;5;247mREADME.md [5?9][0m
+[38;5;247manalytics/fingerprint/fingerprint.py [102?106][0m
+[38;5;247manalytics/fingerprint/fingerprint.py [144?152][0m
+[38;5;247m...[0m
+[38;5;247m26 files more[0m
+[38;5;78m?[0m [1mOpened file[0m
+[38;5;247manalytics/providers/base.py[0m
+[38;5;247mThe provider interface file was opened; no changes were made.[0m
+[38;5;78m?[0m [1mOpened file[0m
+[38;5;247mscripts/import_oracles_elixir.py[0m
+[38;5;247mThe Oracle?s Elixir import script was opened for review; no changes were made.[0m
+[38;5;78m?[0m [1mOpened file[0m
+[38;5;247manalytics/providers/jsondir.py[0m
+[38;5;247mThe JSON directory provider was opened for inspection; no changes or outcomes were reported.[0m
+[38;5;78m?[0m [1mOpened file[0m
+[38;5;247manalytics/schemas.py[0m
+[38;5;247mThe analytics schema file was opened for inspection.[0m
+[38;5;78m?[0m [1mFound "data/real/c9_2026/*" [0m
+[38;5;247mdata/real/c9_2026/REAL_DATA_NOTICE.txt[0m
+[38;5;247mdata/real/c9_2026/champions.json[0m
+[38;5;247mdata/real/c9_2026/drafts.json[0m
+[38;5;247mdata/real/c9_2026/matches.json[0m
+[38;5;247mdata/real/c9_2026/patches.json[0m
+[38;5;247m...[0m
+[38;5;247m5 files more[0m
+[38;5;78m?[0m [1mOpened file[0m
+[38;5;247mDATA_PROVENANCE.md[0m
+[38;5;247mThe data provenance file was opened; no changes were made.[0m
+[38;5;78m?[0m [1mOpened file[0m
+[38;5;247mtests/conftest.py[0m
+[38;5;247mThe test configuration file was opened; no changes were made.[0m
+[38;5;78m?[0m [1mOpened file[0m
+[38;5;247manalytics/macro/test_macro.py[0m
+[38;5;247mThe macro tendency tests were opened for inspection; no test execution or changes were reported.[0m
+[38;5;78m?[0m [1mOpened file[0m
+[38;5;247manalytics/metrics/test_metrics.py[0m
+[38;5;247mThe metrics test file was opened for review; no tests were run.[0m
+[38;5;78m?[0m [1mOpened file[0m
+[38;5;247manalytics/fingerprint/fingerprint.py[0m
+[38;5;247mThe fingerprint computation file was opened for review; no changes or execution results were reported.[0m
+[38;5;78m?[0m [1mOpened file[0m
+[38;5;247manalytics/macro/tendencies.py[0m
+[38;5;247mThe macro tendency file was opened for review; no changes or execution results were reported.[0m
+[38;5;78m?[0m [1mOpened file[0m
+[38;5;247manalytics/metrics/definitions.py[0m
+[38;5;247mThe metric definitions file was opened for inspection; no changes were made.[0m
+[38;5;78m?[0m [1mOpened file[0m
+[38;5;247manalytics/metrics/compute.py [1 - 111][0m
+[38;5;247mThe metrics computation file was opened for review; no changes or outcomes were reported.[0m
+[38;5;78m?[0m [1mOpened file[0m
+[38;5;247mtests/test_web_engine_bundle.py[0m
+[38;5;247mThe test file was opened; no tests were run.[0m
+[38;5;78m?[0m [1mOpened file[0m
+[38;5;247manalytics/fingerprint/test_fingerprint.py[0m
+[38;5;247mThe fingerprint test file was opened; no changes or test results were reported.[0m
+[38;5;78m?[0m [1mFound "ObjectiveEvent\(|GoldSnapshot\(|Match\(" [0m
+[38;5;247manalytics/draft/tests/test_draft_engine.py [208?212][0m
+[38;5;247manalytics/metrics/compute.py [57?61][0m
+[38;5;247manalytics/metrics/compute.py [78?82][0m
+[38;5;247manalytics/metrics/testing.py [97?107][0m
+[38;5;247manalytics/providers/synthetic.py [78?82][0m
+[38;5;247m...[0m
+[38;5;247m19 files more[0m
+[38;5;78m?[0m [1mFound "firstblood|golddiffat10|opp_dragons|opp_heralds|opp_barons|opp_towers" in data[0m
+[38;5;247mdata/real/originals/oe2026_c9_games.csv [1?3][0m
+[38;5;78m?[0m [1mOpened file[0m
+[38;5;247manalytics/metrics/compute.py [88 - 208][0m
+[38;5;247mThe metrics computation file was opened for review.[0m
+[38;5;78m?[0m [1mOpened file[0m
+[38;5;247manalytics/metrics/testing.py[0m
+[38;5;247mThe testing fixture file was opened.[0m
+[38;5;78m?[0m [1mOpened file[0m
+[38;5;247mdata/real/c9_2026/REAL_DATA_NOTICE.txt[0m
+[38;5;247mOpened the notice documenting the source, scope, and modeling caveats for the 2026 Cloud9 match data.[0m
+[38;5;78m?[0m [1mpython3 -c 'import csv; p="data/real/originals/oe2026_c9_games.csv"; rows=csv.DictReader(open(p)); print([k for k in rows.fieldnames if any(x in k.lower() for x in ("firstblood", "firstdragon", "firstherald", "firstbaron", "firsttower", "golddiffat10", "dragons", "heralds", "barons", "towers"))]); rows=csv.DictReader(open(p)); team=next(r for r in rows if r["position"]=="team"); print({k:team.get(k) for k in rows.fieldnames if any(x in k.lower() for x in ("firstblood", "firstdragon", "firstherald", "firstbaron", "firsttower", "golddiffat10", "dragons", "heralds", "barons", "towers"))})'[0m
+[38;5;241m| ['firstblood', 'firstbloodkill', 'firstbloodassist', 'firstbloodvictim', 'firstdragon', 'dragons', 'opp_dragons', 'dragons (type unknown)', 'firstherald', 'heralds', 'opp_heralds', 'firstbaron', 'barons', 'opp_barons', 'firsttower', 'towers', 'opp_towers', 'firsttothreetowers', 'damagetotowers', 'golddiffat10'][0m
+[38;5;241m| {'firstblood': '1', 'firstbloodkill': '', 'firstbloodassist': '', 'firstbloodvictim': '', 'firstdragon': '1', 'dragons': '3', 'opp_dragons': '2', 'dragons (type unknown)': '', 'firstherald': '1', 'heralds': '1', 'opp_heralds': '0', 'firstbaron': '0', 'barons': '0', 'opp_barons': '1', 'firsttower': '1', 'towers': '4', 'opp_towers': '8', 'firsttothreetowers': '1', 'damagetotowers': '20739', 'golddiffat10': '884'}[0m
+[38;5;247mThe data includes first-objective indicators and team objective totals, along with a 10-minute gold difference field.[0m
+[38;5;78m?[0m [1mEdited files[0m
+[38;5;247mCreated tests/fixtures/oe_teamstats_fixture.csv[0m
+[38;5;247mCreated tests/test_teamstats_fallback.py[0m
+[38;5;247mAdded a two-row Oracle?s Elixir team-stats fixture and focused tests covering field mapping, fallback metrics, event precedence, fingerprinting, and macro win conversion.[0m
+[38;5;203m?[0m [1mpython3 -m pytest -q tests/test_teamstats_fallback.py[0m
+[38;5;241m| ==================================== ERRORS ====================================[0m
+[38;5;241m| ...[0m
+[38;5;241m| !!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!![0m
+[38;5;241m| 1 error in 0.39s[0m
+[38;5;247mThe tests could not run because collection failed when `TeamMatchStats` could not be imported.[0m
+[38;5;203m? Task was interrupted[0m
+[38;5;78m?[0m [1mEdited files[0m
+[38;5;247mUpdated analytics/schemas.py[0m
+[38;5;247mUpdated analytics/providers/base.py[0m
+[38;5;247mUpdated analytics/providers/jsondir.py[0m
+[38;5;247mUpdated scripts/import_oracles_elixir.py[0m
+[38;5;247mUpdated analytics/metrics/definitions.py[0m
+[38;5;247mAdded team-level match statistics support, imported Oracle?s Elixir team aggregates, and defined a metric for mean gold difference at 10 minutes.[0m
+[38;5;78m?[0m [1mEdited files[0m
+[38;5;247mUpdated analytics/metrics/compute.py[0m
+[38;5;247mMetric computation was updated to use per-game team statistics as a fallback for first blood and objective metrics, and to include gold difference at 10 minutes. Tower objectives also recognize the turret alias.[0m
+[38;5;78m?[0m [1mEdited files[0m
+[38;5;247mUpdated analytics/metrics/compute.py[0m
+[38;5;247mThe metrics computation was updated to use the patch-definition helper and retain zero-valued event counts in objective results.[0m
+[38;5;78m?[0m [1mEdited files[0m
+[38;5;247mUpdated analytics/fingerprint/fingerprint.py[0m
+[38;5;247mUpdated early aggression scoring to use normalized 10-minute gold difference when 15-minute data is unavailable, and record a caveat for the fallback.[0m
+[38;5;78m?[0m [1mEdited files[0m
+[38;5;247mUpdated analytics/macro/tendencies.py[0m
+[38;5;247mUpdated macro objective tendencies to include objectives from team statistics and use first-objective team-stat data as a fallback for win-conversion calculations when objective events are unavailable.[0m
+[38;5;78m?[0m [1mpython3 -m pytest -q tests/test_teamstats_fallback.py[0m
+[38;5;241m| ......                                                                   [100%][0m
+[38;5;241m| 6 passed in 0.28s[0m
+[38;5;247mAll 6 team-stat fallback tests passed.[0m
+[38;5;78m?[0m [1mOpened file[0m
+[38;5;247manalytics/metrics/compute.py [85 - 205][0m
+[38;5;247mThe metrics computation file was opened for inspection.[0m
+[38;5;78m?[0m [1mOpened file[0m
+[38;5;247manalytics/metrics/compute.py [160 - 280][0m
+[38;5;247mThe metrics computation file was opened for inspection.[0m
+[38;5;78m?[0m [1mOpened file[0m
+[38;5;247manalytics/macro/tendencies.py[0m
+[38;5;247mThe macro tendency computation file was opened for inspection.[0m
+[38;5;78m?[0m [1mOpened file[0m
+[38;5;247mscripts/import_oracles_elixir.py [20 - 140][0m
+[38;5;247mThe importer script was opened for inspection.[0m
+[38;5;78m?[0m [1mOpened file[0m
+[38;5;247manalytics/fingerprint/fingerprint.py[0m
+[38;5;247mThe tactical fingerprint module was opened for inspection.[0m
+[38;5;78m?[0m [1mEdited files[0m
+[38;5;247mUpdated analytics/schemas.py[0m
+[38;5;247mUpdated scripts/import_oracles_elixir.py[0m
+[38;5;247mUpdated DATA_PROVENANCE.md[0m
+[38;5;247mUpdated data/real/c9_2026/REAL_DATA_NOTICE.txt[0m
+[38;5;247mThe schema, importer, and provenance notes were updated to support optional team statistics and document the per-game data preserved from Oracle?s Elixir.[0m
+[38;5;203m? Task was interrupted[0m
+[38;5;247m! Running: [39;1mpython3 -m pytest -q[0m
+[38;5;203m?[0m [1mpython3 -m pytest -q[0m
+[38;5;241m| ........................................................................ [ 32%][0m
+[38;5;241m| ...[0m
+[38;5;241m| FAILED tests/test_web_engine_bundle.py::test_engine_zip_matches_sources - Ass...[0m
+[38;5;241m| 1 failed, 224 passed, 1 warning in 19.13s[0m
+[38;5;247m! Running: [39;1mpython3 apps/web/scripts/build_engine_bundle.py[0m
+[38;5;78m?[0m [1mpython3 apps/web/scripts/build_engine_bundle.py[0m
+[38;5;241m| /home/sandbox/draftdna/apps/web/public/engine/analytics.zip 38 files[0m
+[38;5;247mThe engine bundle was rebuilt successfully, producing an archive containing 38 files.[0m
+[38;5;247m! Running: [39;1mpython3 -m pytest -q[0m
+[38;5;78m?[0m [1mpython3 -m pytest -q[0m
+[38;5;241m| ........................................................................ [ 32%][0m
+[38;5;241m| ...[0m
+[38;5;241m| -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html[0m
+[38;5;241m| 225 passed, 1 warning in 19.27s[0m
+[38;5;247mAll 225 tests passed, with one deprecation warning.[0m
+[38;5;247m! Running: [39;1mpython3 scripts/import_oracles_elixir.py[0m
+[38;5;78m?[0m [1mpython3 scripts/import_oracles_elixir.py[0m
+[38;5;241m| games=107 series=39 teams=11 players=60 champions=115 stats=1070 drafts=2140 -> data/real/c9_2026[0m
+[38;5;247mThe Oracle?s Elixir importer completed successfully, regenerating the C9 2026 data with 107 games and related series, team, player, champion, stat, and draft records.[0m
+[38;5;78m?[0m [1mEdited files[0m
+[38;5;247mUpdated data/real/c9_2026/REAL_DATA_NOTICE.txt[0m
+[38;5;247mThe real-data notice now clarifies that timeline-dependent metrics remain unavailable, while team-level aggregates support only documented fallbacks.[0m
+[38;5;247m! Running: [39;1mpython3 -m pytest -q[0m
+[38;5;247m! Running: [39;1mpython3 -c 'from analytics.providers.jsondir import JsonDirProvider; from analytics.metrics import compute_team_metrics; from analytics.macro import macro_tendencies; ds=JsonDirProvider("data/real/c9_2026").load(); assert len(ds.teamstats)==214, len(ds.teamstats); m={r.metric_id+"|"+r.scope:r for r in compute_team_metrics(ds,"C9")}; assert m["first_blood_rate|all"].value is not None; assert m["gold_diff_10|all"].value is not None; assert all(m[f"objective_share|all:{o}"].value is not None for o in ("dragon","herald","baron","tower")); mt={t.objective:t for t in macro_tendencies(ds,"C9").objective_tendencies}; assert all(mt[o].win_conversion is not None for o in ("dragon","herald","baron","tower")); print(f"teamstats={len(ds.teamstats)} C9_first_blood={m[\"first_blood_rate|all\"].value:.3f} gold_diff_10={m[\"gold_diff_10|all\"].value:.1f} objective_shares="+str({o:m[f\"objective_share|all:{o}\"].value for o in ("dragon","herald","baron","tower")}))'[0m
+[38;5;203m?[0m [1mpython3 -c 'from analytics.providers.jsondir import JsonDirProvider; from analytics.metrics import compute_team_metrics; from analytics.macro import macro_tendencies; ds=JsonDirProvider("data/real/c9_2026").load(); assert len(ds.teamstats)==214, len(ds.teamstats); m={r.metric_id+"|"+r.scope:r for r in compute_team_metrics(ds,"C9")}; assert m["first_blood_rate|all"].value is not None; assert m["gold_diff_10|all"].value is not None; assert all(m[f"objective_share|all:{o}"].value is not None for o in ("dragon","herald","baron","tower")); mt={t.objective:t for t in macro_tendencies(ds,"C9").objective_tendencies}; assert all(mt[o].win_conversion is not None for o in ("dragon","herald","baron","tower")); print(f"teamstats={len(ds.teamstats)} C9_first_blood={m[\"first_blood_rate|all\"].value:.3f} gold_diff_10={m[\"gold_diff_10|all\"].value:.1f} objective_shares="+str({o:m[f\"objective_share|all:{o}\"].value for o in ("dragon","herald","baron","tower")}))'[0m
+[38;5;241m| File "<string>", line 1[0m
+[38;5;241m| ...[0m
+[38;5;241m| ^[0m
+[38;5;241m| SyntaxError: f-string expression part cannot include a backslash[0m
+[38;5;78m?[0m [1mpython3 -m pytest -q[0m
+[38;5;241m| ........................................................................ [ 32%][0m
+[38;5;241m| ...[0m
+[38;5;241m| -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html[0m
+[38;5;241m| 225 passed, 1 warning in 19.73s[0m
+[38;5;247mAll 225 tests passed; one deprecation warning was reported.[0m
+Junie 26.11.4 (4231.3) (pid=3033): log file: /home/sandbox/.junie/logs/log-2026-12-07_031223-pid-3033.log
+Authenticated successfully
+[38;5;78m?[0m [1mFound "tests/**" [0m
+[38;5;247mtests/SECURITY_REVIEW.md[0m
+[38;5;247mtests/a11y_check.py[0m
+[38;5;247mtests/conftest.py[0m
+[38;5;247mtests/test_accessibility.py[0m
+[38;5;247mtests/test_briefing_weaknesses.py[0m
+[38;5;247m...[0m
+[38;5;247m13 files more[0m
+[38;5;78m?[0m [1mFound "class (ObjectiveEvent|GoldSnapshot)|class Dataset|_MODELS|first_blood_rate|gold_diff_15|objective_share|first_objective_rate" [0m
+[38;5;247manalytics/fingerprint/fingerprint.py [2?8][0m
+[38;5;247manalytics/fingerprint/fingerprint.py [11?15][0m
+[38;5;247manalytics/fingerprint/fingerprint.py [90?94][0m
+[38;5;247manalytics/fingerprint/fingerprint.py [97?106][0m
+[38;5;247manalytics/fingerprint/fingerprint.py [109?113][0m
+[38;5;247m...[0m
+[38;5;247m43 files more[0m
+[38;5;78m?[0m [1mFound "win_conversion|gold_diff_15_norm|DATA_PROVENANCE|REAL_DATA_NOTICE" [0m
+[38;5;247mDATA_LICENSES.md [3?7][0m
+[38;5;247mDATA_PROVENANCE.md [9?17][0m
+[38;5;247mREADME.md [5?9][0m
+[38;5;247manalytics/fingerprint/fingerprint.py [102?106][0m
+[38;5;247manalytics/fingerprint/fingerprint.py [144?152][0m
+[38;5;247m...[0m
+[38;5;247m26 files more[0m
+[38;5;78m?[0m [1mOpened file[0m
+[38;5;247manalytics/providers/base.py[0m
+[38;5;247mThe provider interface file was opened; no changes were made.[0m
+[38;5;78m?[0m [1mOpened file[0m
+[38;5;247mscripts/import_oracles_elixir.py[0m
+[38;5;247mThe Oracle?s Elixir import script was opened for review; no changes were made.[0m
+[38;5;78m?[0m [1mOpened file[0m
+[38;5;247manalytics/providers/jsondir.py[0m
+[38;5;247mThe JSON directory provider was opened for inspection; no changes or outcomes were reported.[0m
+[38;5;78m?[0m [1mOpened file[0m
+[38;5;247manalytics/schemas.py[0m
+[38;5;247mThe analytics schema file was opened for inspection.[0m
+[38;5;78m?[0m [1mFound "data/real/c9_2026/*" [0m
+[38;5;247mdata/real/c9_2026/REAL_DATA_NOTICE.txt[0m
+[38;5;247mdata/real/c9_2026/champions.json[0m
+[38;5;247mdata/real/c9_2026/drafts.json[0m
+[38;5;247mdata/real/c9_2026/matches.json[0m
+[38;5;247mdata/real/c9_2026/patches.json[0m
+[38;5;247m...[0m
+[38;5;247m5 files more[0m
+[38;5;78m?[0m [1mOpened file[0m
+[38;5;247mDATA_PROVENANCE.md[0m
+[38;5;247mThe data provenance file was opened; no changes were made.[0m
+[38;5;78m?[0m [1mOpened file[0m
+[38;5;247mtests/conftest.py[0m
+[38;5;247mThe test configuration file was opened; no changes were made.[0m
+[38;5;78m?[0m [1mOpened file[0m
+[38;5;247manalytics/macro/test_macro.py[0m
+[38;5;247mThe macro tendency tests were opened for inspection; no test execution or changes were reported.[0m
+[38;5;78m?[0m [1mOpened file[0m
+[38;5;247manalytics/metrics/test_metrics.py[0m
+[38;5;247mThe metrics test file was opened for review; no tests were run.[0m
+[38;5;78m?[0m [1mOpened file[0m
+[38;5;247manalytics/fingerprint/fingerprint.py[0m
+[38;5;247mThe fingerprint computation file was opened for review; no changes or execution results were reported.[0m
+[38;5;78m?[0m [1mOpened file[0m
+[38;5;247manalytics/macro/tendencies.py[0m
+[38;5;247mThe macro tendency file was opened for review; no changes or execution results were reported.[0m
+[38;5;78m?[0m [1mOpened file[0m
+[38;5;247manalytics/metrics/definitions.py[0m
+[38;5;247mThe metric definitions file was opened for inspection; no changes were made.[0m
+[38;5;78m?[0m [1mOpened file[0m
+[38;5;247manalytics/metrics/compute.py [1 - 111][0m
+[38;5;247mThe metrics computation file was opened for review; no changes or outcomes were reported.[0m
+[38;5;78m?[0m [1mOpened file[0m
+[38;5;247mtests/test_web_engine_bundle.py[0m
+[38;5;247mThe test file was opened; no tests were run.[0m
+[38;5;78m?[0m [1mOpened file[0m
+[38;5;247manalytics/fingerprint/test_fingerprint.py[0m
+[38;5;247mThe fingerprint test file was opened; no changes or test results were reported.[0m
+[38;5;78m?[0m [1mFound "ObjectiveEvent\(|GoldSnapshot\(|Match\(" [0m
+[38;5;247manalytics/draft/tests/test_draft_engine.py [208?212][0m
+[38;5;247manalytics/metrics/compute.py [57?61][0m
+[38;5;247manalytics/metrics/compute.py [78?82][0m
+[38;5;247manalytics/metrics/testing.py [97?107][0m
+[38;5;247manalytics/providers/synthetic.py [78?82][0m
+[38;5;247m...[0m
+[38;5;247m19 files more[0m
+[38;5;78m?[0m [1mFound "firstblood|golddiffat10|opp_dragons|opp_heralds|opp_barons|opp_towers" in data[0m
+[38;5;247mdata/real/originals/oe2026_c9_games.csv [1?3][0m
+[38;5;78m?[0m [1mOpened file[0m
+[38;5;247manalytics/metrics/compute.py [88 - 208][0m
+[38;5;247mThe metrics computation file was opened for review.[0m
+[38;5;78m?[0m [1mOpened file[0m
+[38;5;247manalytics/metrics/testing.py[0m
+[38;5;247mThe testing fixture file was opened.[0m
+[38;5;78m?[0m [1mOpened file[0m
+[38;5;247mdata/real/c9_2026/REAL_DATA_NOTICE.txt[0m
+[38;5;247mOpened the notice documenting the source, scope, and modeling caveats for the 2026 Cloud9 match data.[0m
+[38;5;78m?[0m [1mpython3 -c 'import csv; p="data/real/originals/oe2026_c9_games.csv"; rows=csv.DictReader(open(p)); print([k for k in rows.fieldnames if any(x in k.lower() for x in ("firstblood", "firstdragon", "firstherald", "firstbaron", "firsttower", "golddiffat10", "dragons", "heralds", "barons", "towers"))]); rows=csv.DictReader(open(p)); team=next(r for r in rows if r["position"]=="team"); print({k:team.get(k) for k in rows.fieldnames if any(x in k.lower() for x in ("firstblood", "firstdragon", "firstherald", "firstbaron", "firsttower", "golddiffat10", "dragons", "heralds", "barons", "towers"))})'[0m
+[38;5;241m| ['firstblood', 'firstbloodkill', 'firstbloodassist', 'firstbloodvictim', 'firstdragon', 'dragons', 'opp_dragons', 'dragons (type unknown)', 'firstherald', 'heralds', 'opp_heralds', 'firstbaron', 'barons', 'opp_barons', 'firsttower', 'towers', 'opp_towers', 'firsttothreetowers', 'damagetotowers', 'golddiffat10'][0m
+[38;5;241m| {'firstblood': '1', 'firstbloodkill': '', 'firstbloodassist': '', 'firstbloodvictim': '', 'firstdragon': '1', 'dragons': '3', 'opp_dragons': '2', 'dragons (type unknown)': '', 'firstherald': '1', 'heralds': '1', 'opp_heralds': '0', 'firstbaron': '0', 'barons': '0', 'opp_barons': '1', 'firsttower': '1', 'towers': '4', 'opp_towers': '8', 'firsttothreetowers': '1', 'damagetotowers': '20739', 'golddiffat10': '884'}[0m
+[38;5;247mThe data includes first-objective indicators and team objective totals, along with a 10-minute gold difference field.[0m
+[38;5;78m?[0m [1mEdited files[0m
+[38;5;247mCreated tests/fixtures/oe_teamstats_fixture.csv[0m
+[38;5;247mCreated tests/test_teamstats_fallback.py[0m
+[38;5;247mAdded a two-row Oracle?s Elixir team-stats fixture and focused tests covering field mapping, fallback metrics, event precedence, fingerprinting, and macro win conversion.[0m
+[38;5;203m?[0m [1mpython3 -m pytest -q tests/test_teamstats_fallback.py[0m
+[38;5;241m| ==================================== ERRORS ====================================[0m
+[38;5;241m| ...[0m
+[38;5;241m| !!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!![0m
+[38;5;241m| 1 error in 0.39s[0m
+[38;5;247mThe tests could not run because collection failed when `TeamMatchStats` could not be imported.[0m
+[38;5;203m? Task was interrupted[0m
+[38;5;78m?[0m [1mEdited files[0m
+[38;5;247mUpdated analytics/schemas.py[0m
+[38;5;247mUpdated analytics/providers/base.py[0m
+[38;5;247mUpdated analytics/providers/jsondir.py[0m
+[38;5;247mUpdated scripts/import_oracles_elixir.py[0m
+[38;5;247mUpdated analytics/metrics/definitions.py[0m
+[38;5;247mAdded team-level match statistics support, imported Oracle?s Elixir team aggregates, and defined a metric for mean gold difference at 10 minutes.[0m
+[38;5;78m?[0m [1mEdited files[0m
+[38;5;247mUpdated analytics/metrics/compute.py[0m
+[38;5;247mMetric computation was updated to use per-game team statistics as a fallback for first blood and objective metrics, and to include gold difference at 10 minutes. Tower objectives also recognize the turret alias.[0m
+[38;5;78m?[0m [1mEdited files[0m
+[38;5;247mUpdated analytics/metrics/compute.py[0m
+[38;5;247mThe metrics computation was updated to use the patch-definition helper and retain zero-valued event counts in objective results.[0m
+[38;5;78m?[0m [1mEdited files[0m
+[38;5;247mUpdated analytics/fingerprint/fingerprint.py[0m
+[38;5;247mUpdated early aggression scoring to use normalized 10-minute gold difference when 15-minute data is unavailable, and record a caveat for the fallback.[0m
+[38;5;78m?[0m [1mEdited files[0m
+[38;5;247mUpdated analytics/macro/tendencies.py[0m
+[38;5;247mUpdated macro objective tendencies to include objectives from team statistics and use first-objective team-stat data as a fallback for win-conversion calculations when objective events are unavailable.[0m
+[38;5;78m?[0m [1mpython3 -m pytest -q tests/test_teamstats_fallback.py[0m
+[38;5;241m| ......                                                                   [100%][0m
+[38;5;241m| 6 passed in 0.28s[0m
+[38;5;247mAll 6 team-stat fallback tests passed.[0m
+[38;5;78m?[0m [1mOpened file[0m
+[38;5;247manalytics/metrics/compute.py [85 - 205][0m
+[38;5;247mThe metrics computation file was opened for inspection.[0m
+[38;5;78m?[0m [1mOpened file[0m
+[38;5;247manalytics/metrics/compute.py [160 - 280][0m
+[38;5;247mThe metrics computation file was opened for inspection.[0m
+[38;5;78m?[0m [1mOpened file[0m
+[38;5;247manalytics/macro/tendencies.py[0m
+[38;5;247mThe macro tendency computation file was opened for inspection.[0m
+[38;5;78m?[0m [1mOpened file[0m
+[38;5;247mscripts/import_oracles_elixir.py [20 - 140][0m
+[38;5;247mThe importer script was opened for inspection.[0m
+[38;5;78m?[0m [1mOpened file[0m
+[38;5;247manalytics/fingerprint/fingerprint.py[0m
+[38;5;247mThe tactical fingerprint module was opened for inspection.[0m
+[38;5;78m?[0m [1mEdited files[0m
+[38;5;247mUpdated analytics/schemas.py[0m
+[38;5;247mUpdated scripts/import_oracles_elixir.py[0m
+[38;5;247mUpdated DATA_PROVENANCE.md[0m
+[38;5;247mUpdated data/real/c9_2026/REAL_DATA_NOTICE.txt[0m
+[38;5;247mThe schema, importer, and provenance notes were updated to support optional team statistics and document the per-game data preserved from Oracle?s Elixir.[0m
+[38;5;203m? Task was interrupted[0m
+[38;5;203m?[0m [1mpython3 -m pytest -q[0m
+[38;5;241m| ........................................................................ [ 32%][0m
+[38;5;241m| ...[0m
+[38;5;241m| FAILED tests/test_web_engine_bundle.py::test_engine_zip_matches_sources - Ass...[0m
+[38;5;241m| 1 failed, 224 passed, 1 warning in 19.13s[0m
+[38;5;247mThe full test suite had 224 passing tests and one failure: the engine bundle did not match its sources.[0m
+[38;5;78m?[0m [1mpython3 apps/web/scripts/build_engine_bundle.py[0m
+[38;5;241m| /home/sandbox/draftdna/apps/web/public/engine/analytics.zip 38 files[0m
+[38;5;247mThe engine bundle was rebuilt successfully, producing an archive containing 38 files.[0m
+[38;5;78m?[0m [1mpython3 -m pytest -q[0m
+[38;5;241m| ........................................................................ [ 32%][0m
+[38;5;241m| ...[0m
+[38;5;241m| -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html[0m
+[38;5;241m| 225 passed, 1 warning in 19.27s[0m
+[38;5;247mAll 225 tests passed, with one deprecation warning.[0m
+[38;5;78m?[0m [1mpython3 scripts/import_oracles_elixir.py[0m
+[38;5;241m| games=107 series=39 teams=11 players=60 champions=115 stats=1070 drafts=2140 -> data/real/c9_2026[0m
+[38;5;247mThe Oracle?s Elixir importer completed successfully, regenerating the C9 2026 data with 107 games and related series, team, player, champion, stat, and draft records.[0m
+[38;5;78m?[0m [1mEdited files[0m
+[38;5;247mUpdated data/real/c9_2026/REAL_DATA_NOTICE.txt[0m
+[38;5;247mThe real-data notice now clarifies that timeline-dependent metrics remain unavailable, while team-level aggregates support only documented fallbacks.[0m
+[38;5;203m?[0m [1mpython3 -c 'from analytics.providers.jsondir import JsonDirProvider; from analytics.metrics import compute_team_metrics; from analytics.macro import macro_tendencies; ds=JsonDirProvider("data/real/c9_2026").load(); assert len(ds.teamstats)==214, len(ds.teamstats); m={r.metric_id+"|"+r.scope:r for r in compute_team_metrics(ds,"C9")}; assert m["first_blood_rate|all"].value is not None; assert m["gold_diff_10|all"].value is not None; assert all(m[f"objective_share|all:{o}"].value is not None for o in ("dragon","herald","baron","tower")); mt={t.objective:t for t in macro_tendencies(ds,"C9").objective_tendencies}; assert all(mt[o].win_conversion is not None for o in ("dragon","herald","baron","tower")); print(f"teamstats={len(ds.teamstats)} C9_first_blood={m[\"first_blood_rate|all\"].value:.3f} gold_diff_10={m[\"gold_diff_10|all\"].value:.1f} objective_shares="+str({o:m[f\"objective_share|all:{o}\"].value for o in ("dragon","herald","baron","tower")}))'[0m
+[38;5;241m| File "<string>", line 1[0m
+[38;5;241m| ...[0m
+[38;5;241m| ^[0m
+[38;5;241m| SyntaxError: f-string expression part cannot include a backslash[0m
+[38;5;247mThe validation command failed with a Python syntax error in the f-string before any checks could run.[0m
+[38;5;78m?[0m [1mpython3 -m pytest -q[0m
+[38;5;241m| ........................................................................ [ 32%][0m
+[38;5;241m| ...[0m
+[38;5;241m| -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html[0m
+[38;5;241m| 225 passed, 1 warning in 19.73s[0m
+[38;5;247mAll 225 tests passed; one deprecation warning was reported.[0m
+[38;5;203m? Task was interrupted[0m
+[38;5;247m! Running: [39;1mpython3 scripts/import_oracles_elixir.py[0m
+[38;5;78m?[0m [1mpython3 scripts/import_oracles_elixir.py[0m
+[38;5;241m| games=107 series=39 teams=11 players=60 champions=115 stats=1070 drafts=2140 -> data/real/c9_2026[0m
+[38;5;247mThe importer completed successfully, reporting 107 games, 39 series, 11 teams, 60 players, 115 champions, 1,070 stats, and 2,140 drafts.[0m
+[38;5;247m! Running: [39;1mpython3 -m pytest -q[0m
+[38;5;78m?[0m [1mpython3 -m pytest -q[0m
+[38;5;241m| ........................................................................ [ 32%][0m
+[38;5;241m| ...[0m
+[38;5;241m| -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html[0m
+[38;5;241m| 225 passed, 1 warning in 19.57s[0m
+[38;5;247mAll 225 tests passed, with one deprecation warning.[0m
+[38;5;247m! Running: [39;1mgit status --short[0m
+[38;5;247m! Running: [39;1mpython3 -c 'import json; rows=json.load(open("data/real/c9_2026/teamstats.json")); assert len(rows)==214, len(rows); print("teamstats rows:", len(rows))'[0m
+[38;5;78m?[0m [1mpython3 -c 'import json; rows=json.load(open("data/real/c9_2026/teamstats.json")); assert len(rows)==214, len(rows); print("teamstats rows:", len(rows))'[0m
+[38;5;241m| teamstats rows: 214[0m
+[38;5;247mThe generated team-stat data contains 214 rows.[0m
+[38;5;78m?[0m [1mgit status --short[0m
+[38;5;241m| M DATA_PROVENANCE.md[0m
+[38;5;241m| ...[0m
+[38;5;241m| ?? tests/fixtures/[0m
+[38;5;241m| ?? tests/test_teamstats_fallback.py[0m
+[38;5;247mThe working tree contains modified analytics, importer, and provenance files, along with new team-stat data and tests. The prior full test run passed with 225 tests.[0m
+[38;5;78m?[0m [1mTASK RESULT[0m
+[38;5;247mImplemented honest team-level per-game fallbacks for datasets without timeline events and regenerated the Oracle?s Elixir dataset with 214 team-stat rows.[0m
+[38;5;247m### Changes[0m
+[38;5;247m- `analytics/schemas.py`, `analytics/providers/base.py`, and `analytics/providers/jsondir.py`: added and load `TeamMatchStats`.[0m
+[38;5;247m- `scripts/import_oracles_elixir.py` and `data/real/c9_2026/teamstats.json`: map OE aggregates and emit two rows per game; generated file contains 214 rows.[0m
+[38;5;247m- `analytics/metrics/compute.py` and `analytics/metrics/definitions.py`: add gold-at-10, first-blood, and objective fallbacks with source-specific evidence.[0m
+[38;5;247m- `analytics/fingerprint/fingerprint.py`, `analytics/macro/tendencies.py`, and `apps/web/public/engine/analytics.zip`: add gold-at-10 fingerprint fallback, macro conversion fallback, and refreshed bundle.[0m
+[38;5;247m- `tests/test_teamstats_fallback.py`, `tests/fixtures/oe_teamstats_fixture.csv`, `DATA_PROVENANCE.md`, and `data/real/c9_2026/REAL_DATA_NOTICE.txt`: cover behavior and document sources and aggregate semantics.[0m
+[38;5;247m### Verification[0m
+[38;5;247m- `python3 -m pytest -q`: **225 passed**; one existing Starlette/httpx deprecation warning.[0m
+[38;5;247m- `python3 scripts/import_oracles_elixir.py`: completed for 107 games; verified `teamstats.json` has 214 rows.[0m

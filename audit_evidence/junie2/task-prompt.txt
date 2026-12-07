@@ -1,0 +1,32 @@
+Implement team-level per-match statistics so real datasets without timeline events still populate the tactical fingerprint honestly. Work only in this repository. Never invent values: absent source data stays None.
+
+Background: analytics/metrics/compute.py computes first_blood_rate, gold_diff_15, objective_share and first_objective_rate only from ObjectiveEvent/GoldSnapshot rows. The real Oracle's Elixir slice (data/real/c9_2026) has no such rows; Oracle's Elixir instead provides team-level per-game fields, which scripts/import_oracles_elixir.py currently drops.
+
+Do exactly this:
+
+1. analytics/schemas.py: add a new model TeamMatchStats(_M) with fields: match_id: str, team_id: str, and optional fields (default None): first_blood: bool, first_dragon: bool, first_herald: bool, first_baron: bool, first_tower: bool, gold_diff_10: int, dragons: int (ge=0), opp_dragons: int (ge=0), heralds: int (ge=0), opp_heralds: int (ge=0), barons: int (ge=0), opp_barons: int (ge=0), towers: int (ge=0), opp_towers: int (ge=0). Follow the codebase's Optional[...] = Field(default=None, ...) style.
+
+2. analytics/providers/base.py: add `teamstats: list = field(default_factory=list)` to the Dataset dataclass. analytics/providers/jsondir.py: add "teamstats": TeamMatchStats to _MODELS.
+
+3. scripts/import_oracles_elixir.py: also emit teamstats.json (one row per team per game) mapping these OE CSV columns: firstblood, firstdragon, firstherald, firstbaron, firsttower ("1"/"0" or 1/0 -> bool), golddiffat10, dragons, opp_dragons, heralds, opp_heralds, barons, opp_barons, towers, opp_towers. Empty or unparseable cells stay None. Do not change anything else the importer emits.
+
+4. analytics/metrics/compute.py: per-game fallbacks, used ONLY for games where the event-based source is absent:
+   - first_blood_rate: a game with no first_blood ObjectiveEvent but a TeamMatchStats.first_blood value still counts, using that boolean; evidence detail "team_stats:first_blood".
+   - new metric gold_diff_10 (same shape as gold_diff_15): mean of TeamMatchStats.gold_diff_10; evidence detail "team_stats:gold_diff_10".
+   - objective_share for dragon, herald, baron, tower: when a game has no ObjectiveEvent rows for that objective but teamstat counts exist, that game's share is mine/(mine+opp) (skip when both are zero); evidence detail "team_stats:<obj>_counts".
+   - first_objective_rate for dragon, herald, baron, tower: from the first_<obj> boolean; evidence detail "team_stats:first_<obj>".
+   Do not remove or change the event-based paths; mix per game (a game with events uses events).
+
+5. analytics/fingerprint/fingerprint.py: early_aggression uses gold_diff_15 when available, else gold_diff_10; name the component "gold_diff_15_norm" or "gold_diff_10_norm" according to the source actually used, and add the caveat "gold_diff_at_10" when the 10-minute variant is used.
+
+6. analytics/macro/tendencies.py: win_conversion fallback per objective (dragon, herald, baron, tower): when no ObjectiveEvent rows exist for that objective but teamstats first flags exist, win_conversion = wins / completed games where the team's first_<obj> flag is true (only when that denominator is > 0); evidence ids use "team_stats:first_<obj>".
+
+7. Tests: add tests/test_teamstats_fallback.py covering: schema defaults, JsonDirProvider loading of teamstats.json, importer mapping on a tiny 2-row CSV fixture written under tests/ (do NOT re-run the real import in the test), each metrics fallback on a tiny hand-built dataset, the fingerprint component naming + "gold_diff_at_10" caveat, and the macro win_conversion fallback. Follow tests/conftest.py conventions.
+
+8. If tests/test_web_engine_bundle.py fails because analytics code changed, regenerate the engine bundle with: python3 apps/web/scripts/build_engine_bundle.py
+
+9. Run the full suite with python3 -m pytest -q and make everything pass (current count: 219). Then run: python3 scripts/import_oracles_elixir.py to regenerate data/real/c9_2026 including teamstats.json.
+
+10. Append one short paragraph to DATA_PROVENANCE.md and one to data/real/c9_2026/REAL_DATA_NOTICE.txt: the new teamstats fields, their exact Oracle's Elixir source columns, and the explicit note that they are team-level per-game aggregates, not timeline events.
+
+Do NOT touch: the synthetic generator (analytics/providers/synthetic.py), the web app (apps/web/src), or data/demo. At the end, print a file-by-file summary of every change and the final pytest count.
