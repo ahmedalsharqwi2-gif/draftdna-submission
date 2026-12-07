@@ -12,7 +12,7 @@ Evidence-linked League of Legends macro scouting and Fearless Draft planning for
 Category 2 (LoL): Macro Scouting & Draft Management System. (GRID data optional and not used.)
 
 ## Inspiration
-[PENDING: Ahmed's own sentence. Factual framing he can use or replace: pre-match prep for a draft series means tracking opponent pick/ban history, objective habits and Fearless availability by hand in spreadsheets, which is the problem the category brief names.]
+Pre-match prep for a draft series still lives in spreadsheets: pick and ban history, objective habits, and Fearless availability tracked by hand, across tabs, the night before a match. The hackathon brief named exactly that problem, and I wanted to build the tool I kept wishing existed: one pre-match briefing where every number links back to the matches behind it, so a coach can check a claim instead of trusting it. If the evidence chain is one click away, the analysis can be argued with, and that is what makes it useful.
 
 ## What it does
 - Loads a match dataset (CSV/JSON) and validates it first: duplicates, unknown references, impossible event times, patch-inconsistent objectives, Fearless re-picks. Unsupported metrics are shown disabled with reasons, never faked.
@@ -37,13 +37,13 @@ Python (Pydantic v2, FastAPI, pytest) analytics engine and API; React + TypeScri
 5. Honesty about the demo itself: both bundled datasets are labelled REAL or SYNTHETIC on every screen; planted patterns in the synthetic set are disclosed in DATA_PROVENANCE.md; the real slice is imported unmodified from Oracle's Elixir with its own provenance file.
 
 ## Challenges
-[PENDING: confirm with Ahmed. True candidates: making synthetic data realistic enough to exercise the analytics without ever presenting it as real; keeping every score interpretable (fixed weights, shown denominators) instead of chasing accuracy; running the same Python in the browser so the demo works offline.]
+Data was the first one. I could not touch real match data at the start, so I built a deterministic synthetic generator with disclosed planted patterns and labelled it SYNTHETIC on every screen. Later I imported a real slice of Oracle's Elixir 2026 (107 pro games involving Cloud9), and where that public data has no timeline events, the app says so with the reason instead of estimating a number. The second was interpretability: every score is a documented heuristic with fixed weights and a shown denominator, never a probability, which meant cutting any metric I could not explain. The third was verification: the same Python engine runs in the browser via Pyodide so the demo works offline, and the first Windows run in PyCharm caught a real cross-platform path bug that Linux development had missed. Writing the validation test suite with Junie (JetBrains' coding agent, free tier) added one more: free-tier capacity limits meant retries, and generated tests only earned my trust after I read them by hand and ran a mutation check against the module under test.
 
 ## Accomplishments
 219 passing tests; the independent recomputation of all 709 published values matches the engine exactly; the full flow (data quality gate, scouting, weakness flags, Fearless planning with legality checks, briefing export) works end to end, offline included. No coach time-saving is claimed; none was measured.
 
 ## What we learned
-[PENDING: Ahmed's voice. Offered draft: coaches do not need another black-box score; they need to see why a number exists and how much data backs it, so the product is built around evidence drill-down.]
+Coaches do not need another black-box score. They need to see why a number exists and how much data backs it, so the whole product ended up built around evidence drill-down. I also learned that honesty scales better than polish: labelling the synthetic data, showing unsupported metrics disabled with their reasons, and publishing the real session logs (PyCharm and Junie) did more for the project than any extra feature would have. On the engineering side, an AI coding agent works best on a tightly scoped task behind a human review gate: Junie wrote 36 real test cases for the validation module, and the mutation check is what made merging them a decision instead of a hope.
 
 ## What's next
 Tactical map and match explorer, series branching in Draft Lab, mapping Oracle's Elixir timeline fields (first blood, gold at 10) onto the fingerprint axes that currently show no data on the real slice, the remaining 3 fingerprint axes when position/vision data exists, GRID data if access is granted and terms allow, deployment.
