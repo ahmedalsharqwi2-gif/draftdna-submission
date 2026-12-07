@@ -17,7 +17,7 @@ async function init(base, kind) {
 import json as _json
 from analytics.providers.base import Dataset
 from analytics.schemas import (DataSourceType, Team, Player, Champion, PatchMetadata,
-                               Series, Match, DraftEvent)
+                               Series, Match, DraftEvent, PlayerMatchStats)
 _p = _json.loads(_payload)
 _ds = Dataset(source_type=DataSourceType.PUBLIC_DATASET,
               teams=[Team(**x) for x in _p["teams"]],
@@ -26,7 +26,8 @@ _ds = Dataset(source_type=DataSourceType.PUBLIC_DATASET,
               patches=[PatchMetadata(**x) for x in _p["patches"]],
               series=[Series(**x) for x in _p["series"]],
               matches=[Match(**x) for x in _p["matches"]],
-              drafts=[DraftEvent(**x) for x in _p["drafts"]])
+              drafts=[DraftEvent(**x) for x in _p["drafts"]],
+              stats=[PlayerMatchStats(**x) for x in _p["stats"]])
 `;
   } else {
     dsCode = `

@@ -34,12 +34,14 @@ def main() -> None:
         "series": [json.loads(s.model_dump_json()) for s in ds.series],
         "matches": [json.loads(m.model_dump_json()) for m in ds.matches],
         "drafts": [json.loads(d.model_dump_json()) for d in ds.drafts],
+        "stats": [json.loads(st.model_dump_json()) for st in ds.stats],
     }
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(payload))
     print(f"wrote {OUT} ({OUT.stat().st_size} bytes): "
           f"{len(payload['matches'])} matches, {len(payload['drafts'])} draft rows, "
-          f"{len(payload['champions'])} champions, {len(payload['series'])} series")
+          f"{len(payload['champions'])} champions, {len(payload['series'])} series, "
+          f"{len(payload['stats'])} player stat rows")
 
 
 if __name__ == "__main__":

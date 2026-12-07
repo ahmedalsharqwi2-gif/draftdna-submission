@@ -17,7 +17,7 @@ export interface AppData {
   status: ApiStatus;
   /** Engine-computed bundle (radar metrics, macro, match evidence) for the active dataset. */
   bundle: WebBundle | null;
-  /** Which bundled dataset is active: the real Oracle's Elixir C9 2026 slice or the synthetic demo. */
+  /** Which bundled dataset is active: the real Oracle's Elixir C9 2014-2026 slice or the synthetic demo. */
   datasetKind: DatasetKind;
   setDatasetKind: (kind: DatasetKind) => void;
   dataset: DatasetInfo | null;

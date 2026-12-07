@@ -259,11 +259,11 @@ export function DraftLab() {
       {!live && (
         <Notice kind={engineState === "precomputed" || engineState === "mock" ? "warn" : "info"}>
           {engineState === "in-browser"
-            ? "Static demo build: recommendations come from the real Python draft engine running in your browser (Pyodide) on SYNTHETIC data. Sessions are local."
+            ? `Static demo build: recommendations come from the real Python draft engine running in your browser (Pyodide) on ${datasetKind === "real" ? "the REAL Oracle's Elixir 2014-2026 slice" : "SYNTHETIC data"}. Sessions are local.`
             : engineState === "precomputed"
               ? "Static demo build: the in-browser engine could not load. Showing PRECOMPUTED output of the real engine for recorded game states (not live)."
             : engineState === "loading"
-              ? "Static demo build: loading the in-browser draft engine (about 7 MB, a few seconds)..."
+              ? `Static demo build: loading the in-browser draft engine (${datasetKind === "real" ? "about 15 MB on first load" : "about 7 MB"}, a few seconds)...`
               : engineState === "mock"
                 ? "Static demo build: the in-browser engine could not load. Recommendations are a labelled MOCK fallback, not draft analysis."
                 : "Static demo build: sessions are local; recommendations will use the in-browser draft engine."}

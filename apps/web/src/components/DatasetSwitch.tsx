@@ -9,7 +9,7 @@ import type { DatasetKind } from "../api/bundle";
 export function DatasetSwitch() {
   const { datasetKind, setDatasetKind } = useAppData();
   const options: Array<[DatasetKind, string, string]> = [
-    ["real", "REAL · C9 2026", "Real Oracle's Elixir 2026 pro games involving Cloud9"],
+    ["real", "REAL · OE 2014-2026", "Real Oracle's Elixir pro games involving Cloud9, 2014-2026"],
     ["synthetic", "SYNTHETIC demo", "Synthetic demo dataset (fictional teams)"],
   ];
   return (
