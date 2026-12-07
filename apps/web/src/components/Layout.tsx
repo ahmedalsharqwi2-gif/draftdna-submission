@@ -100,6 +100,12 @@ export function Layout() {
           DraftDNA is an independent hackathon project. Not affiliated with or endorsed by
           Cloud9, JetBrains or Riot Games. Recommendations are heuristics, not probabilities.
         </p>
+        <p className="mx-auto mt-1 max-w-7xl px-4 text-xs text-ink-faint">
+          DraftDNA isn't endorsed by Riot Games and doesn't reflect the views or opinions of
+          Riot Games or anyone officially involved in producing or managing Riot Games
+          properties. Riot Games and all associated properties are trademarks or registered
+          trademarks of Riot Games, Inc.
+        </p>
       </footer>
     </div>
   );
