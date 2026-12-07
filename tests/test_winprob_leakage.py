@@ -79,3 +79,8 @@ def test_simultaneous_games_do_not_depend_on_tie_order():
     assert np.allclose(Xb[10], X0[10])
     Xc, _, _ = build_features(base[:10] + tied[1:2])
     assert np.allclose(Xc[10], X0[11])
+
+
+def test_public_winprob_copy_matches_trained_artifact():
+    root = Path(__file__).resolve().parents[1]
+    assert (root / "data/model/winprob_v6.json").read_bytes() == (root / "apps/web/public/data/winprob-v6.json").read_bytes()
