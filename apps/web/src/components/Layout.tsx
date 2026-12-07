@@ -1,5 +1,6 @@
 import { NavLink, Outlet } from "react-router-dom";
 import { DataSourceBadge } from "./DataSourceBadge";
+import { DatasetSwitch } from "./DatasetSwitch";
 import { useAppData } from "../api/AppDataContext";
 
 const NAV = [
@@ -10,7 +11,7 @@ const NAV = [
 ];
 
 export function Layout() {
-  const { dataset, bundle, quality, health, status } = useAppData();
+  const { dataset, bundle, quality, health, status, datasetKind } = useAppData();
   const fp =
     status === "live" && dataset
       ? dataset.fingerprint
@@ -86,12 +87,13 @@ export function Layout() {
               </span>
             )}
             {version && <span title="Analytics version">v{version}</span>}
+            <DatasetSwitch />
             <DataSourceBadge />
           </div>
         </div>
       </header>
       <main id="main" className="mx-auto w-full max-w-7xl flex-1 px-4 py-6">
-        <Outlet />
+        <Outlet key={datasetKind} />
       </main>
       <footer className="border-t border-edge py-4">
         <p className="mx-auto max-w-7xl px-4 text-xs text-ink-faint">

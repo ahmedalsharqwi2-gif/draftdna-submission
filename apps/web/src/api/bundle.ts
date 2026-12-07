@@ -158,9 +158,16 @@ export interface WebBundle {
   matches: Record<string, MatchBundle>;
 }
 
-export async function loadBundle(signal?: AbortSignal): Promise<WebBundle> {
-  const res = await fetch(`${import.meta.env.BASE_URL}data/web-bundle.json`, { signal });
-  if (!res.ok) throw new Error(`web-bundle.json HTTP ${res.status}`);
+export type DatasetKind = "real" | "synthetic";
+
+export const BUNDLE_PATHS: Record<DatasetKind, string> = {
+  real: "data/web-bundle-c9.json",
+  synthetic: "data/web-bundle.json",
+};
+
+export async function loadBundle(signal?: AbortSignal, kind: DatasetKind = "synthetic"): Promise<WebBundle> {
+  const res = await fetch(`${import.meta.env.BASE_URL}${BUNDLE_PATHS[kind]}`, { signal });
+  if (!res.ok) throw new Error(`${BUNDLE_PATHS[kind]} HTTP ${res.status}`);
   return (await res.json()) as WebBundle;
 }
 
@@ -170,7 +177,10 @@ export function matchIdFromEvidence(evidenceId: string): string | null {
   const parts = evidenceId.split(":");
   for (const p of parts) {
     if (/^M\d{3,}$/.test(p)) return p;
+    if (/^OE-[A-Z0-9_]+$/.test(p)) return p;
   }
   const m = /M\d{3,}/.exec(evidenceId);
-  return m ? m[0] : null;
+  if (m) return m[0];
+  const oe = /OE-[A-Z0-9_]+/.exec(evidenceId);
+  return oe ? oe[0] : null;
 }

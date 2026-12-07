@@ -9,14 +9,17 @@ import {
 } from "react";
 import type { DatasetInfo, Health, Team } from "@draftdna/contracts";
 import { endpoints, type QualityReport } from "./client";
-import { loadBundle, type WebBundle } from "./bundle";
+import { loadBundle, type DatasetKind, type WebBundle } from "./bundle";
 
 export type ApiStatus = "connecting" | "live" | "fallback";
 
 export interface AppData {
   status: ApiStatus;
-  /** Engine-computed bundle (radar metrics, macro, match evidence). Always loaded. */
+  /** Engine-computed bundle (radar metrics, macro, match evidence) for the active dataset. */
   bundle: WebBundle | null;
+  /** Which bundled dataset is active: the real Oracle's Elixir C9 2026 slice or the synthetic demo. */
+  datasetKind: DatasetKind;
+  setDatasetKind: (kind: DatasetKind) => void;
   dataset: DatasetInfo | null;
   health: Health | null;
   quality: QualityReport | null;
@@ -29,7 +32,8 @@ export interface AppData {
 const Ctx = createContext<AppData | null>(null);
 
 export function AppDataProvider({ children }: { children: ReactNode }) {
-  const [bundle, setBundle] = useState<WebBundle | null>(null);
+  const [datasetKind, setDatasetKind] = useState<DatasetKind>("real");
+  const [bundles, setBundles] = useState<Partial<Record<DatasetKind, WebBundle>>>({});
   const [dataset, setDataset] = useState<DatasetInfo | null>(null);
   const [health, setHealth] = useState<Health | null>(null);
   const [quality, setQuality] = useState<QualityReport | null>(null);
@@ -40,11 +44,15 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const ctrl = new AbortController();
-    loadBundle(ctrl.signal)
-      .then(setBundle)
-      .catch(() => setBundle(null));
+    (Object.keys({ real: 1, synthetic: 1 }) as DatasetKind[]).forEach((kind) => {
+      loadBundle(ctrl.signal, kind)
+        .then((b) => setBundles((prev) => ({ ...prev, [kind]: b })))
+        .catch(() => undefined);
+    });
     return () => ctrl.abort();
   }, []);
+
+  const bundle = bundles[datasetKind] ?? null;
 
   useEffect(() => {
     let cancelled = false;
@@ -81,8 +89,8 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
   const refresh = useCallback(() => setTick((t) => t + 1), []);
 
   const value = useMemo<AppData>(
-    () => ({ status, bundle, dataset, health, quality, teams, apiError, refresh }),
-    [status, bundle, dataset, health, quality, teams, apiError, refresh],
+    () => ({ status, bundle, datasetKind, setDatasetKind, dataset, health, quality, teams, apiError, refresh }),
+    [status, bundle, datasetKind, setDatasetKind, dataset, health, quality, teams, apiError, refresh],
   );
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

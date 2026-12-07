@@ -27,13 +27,15 @@ from analytics.rosterfit import ROSTERFIT_VERSION, build_roster_fit  # noqa: E40
 from analytics.weakness import detect_weaknesses  # noqa: E402
 from analytics.weakness.model import WEAKNESS_VERSION  # noqa: E402
 from analytics.providers.synthetic import SyntheticProvider  # noqa: E402
+from analytics.providers.jsondir import JsonDirProvider  # noqa: E402
+from analytics.schemas import DataSourceType  # noqa: E402
 from analytics.validation import fingerprint as dataset_fingerprint  # noqa: E402
 
 OUT = ROOT / "apps" / "web" / "public" / "data" / "web-bundle.json"
+OUT_REAL = ROOT / "apps" / "web" / "public" / "data" / "web-bundle-c9.json"
 
 
-def main() -> None:
-    ds = SyntheticProvider().load()
+def build_bundle(ds, label: str, notice: str) -> dict:
     fp = dataset_fingerprint(ds)
 
     matches: dict[str, dict] = {}
@@ -59,7 +61,7 @@ def main() -> None:
 
     bundle = {
         "meta": {
-            "label": "SYNTHETIC",
+            "label": label,
             "source_type": ds.source_type.value,
             "dataset_fingerprint": fp,
             "analytics_version": ANALYTICS_VERSION,
@@ -69,8 +71,7 @@ def main() -> None:
             "rosterfit_version": ROSTERFIT_VERSION,
             "weakness_version": WEAKNESS_VERSION,
             "generator": "apps/web/scripts/generate_web_bundle.py",
-            "notice": "All values computed by the analytics engine over the bundled SYNTHETIC "
-                      "demonstration dataset. Fictional teams and champions; not real results.",
+            "notice": notice,
         },
         "teams": [json.loads(t.model_dump_json()) for t in ds.teams],
         "players": [json.loads(p.model_dump_json()) for p in ds.players],
@@ -90,10 +91,37 @@ def main() -> None:
                        for t in ds.teams},
         "matches": matches,
     }
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(json.dumps(bundle, separators=(",", ":")))
-    print(f"wrote {OUT} ({OUT.stat().st_size} bytes), fingerprint {fp[:16]}, "
-          f"{len(matches)} matches, {len(ds.teams)} teams")
+    return bundle, fp
+
+
+def write_bundle(ds, label: str, notice: str, out: Path) -> None:
+    bundle, fp = build_bundle(ds, label, notice)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(bundle, separators=(",", ":")))
+    print(f"wrote {out} ({out.stat().st_size} bytes), fingerprint {fp[:16]}, "
+          f"{len(bundle['matches'])} matches, {len(ds.teams)} teams")
+
+
+def main() -> None:
+    write_bundle(
+        SyntheticProvider().load(),
+        "SYNTHETIC",
+        "All values computed by the analytics engine over the bundled SYNTHETIC "
+        "demonstration dataset. Fictional teams and champions; not real results.",
+        OUT,
+    )
+    oe_dir = ROOT / "data" / "real" / "c9_2026"
+    if oe_dir.exists():
+        write_bundle(
+            JsonDirProvider(oe_dir, DataSourceType.PUBLIC_DATASET).load(),
+            "REAL \u00b7 ORACLE'S ELIXIR 2026",
+            "All values computed by the analytics engine over the bundled REAL Oracle's Elixir "
+            "2026 slice: 107 professional games involving Cloud9 (source and license: "
+            "data/real/c9_2026/REAL_DATA_NOTICE.txt). Real teams, real results. Metrics that "
+            "need objective/gold timeline events are unavailable in this public data and show "
+            "as no-data by design; nothing was invented to fill them.",
+            OUT_REAL,
+        )
 
 
 if __name__ == "__main__":

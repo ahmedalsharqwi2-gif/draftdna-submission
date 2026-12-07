@@ -19,7 +19,7 @@ function scorePct(score: number): number {
  * API's labelled mock adapter - always flagged as MOCK, never as analysis.
  */
 export function DraftLab() {
-  const { status, bundle } = useAppData();
+  const { status, bundle, datasetKind } = useAppData();
   const live = status === "live";
   const label = (bundle?.meta.label ?? "SYNTHETIC").toUpperCase();
 
@@ -232,6 +232,27 @@ export function DraftLab() {
   }, [champions, search]);
 
   if (!bundle) return <Spinner label="Loading engine data" />;
+
+  if (datasetKind === "real") {
+    return (
+      <div className="space-y-6">
+        <div>
+          <h1 className="text-xl font-bold">Draft Lab</h1>
+          <p className="mt-1 text-sm text-ink-mute">
+            Fearless draft planning with evidence-linked recommendations. Heuristics, not
+            probabilities.
+          </p>
+        </div>
+        <Notice kind="info">
+          Draft Lab is a synthetic-dataset feature in this static build: the in-browser draft
+          engine is bundled with the synthetic demo teams and champions only, and we do not show
+          mock or mismatched recommendations for real champions. The real Oracle's Elixir Cloud9
+          2026 slice powers the Dashboard, Team Radar and Evidence views. Switch datasets in the
+          header to use Draft Lab.
+        </Notice>
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-6">
