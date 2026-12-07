@@ -6,7 +6,9 @@ import random
 import sys
 from pathlib import Path
 
-import numpy as np
+import pytest
+
+np = pytest.importorskip("numpy")  # training-time dependency only
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from analytics.model.train_winprob import build_features  # noqa: E402
