@@ -215,3 +215,24 @@ def test_full_pipeline_boundaries(tmp_path):
     rr = subprocess.run([sys.executable, str(ROOT / "scripts" / "reconcile_grid.py"),
                          "--dir", str(out)], capture_output=True, text=True)
     assert rr.returncode == 0, rr.stderr
+
+
+def test_draft_lab_on_real_grid_series():
+    """Run the draft engine over a REAL local GRID series (skipped when the
+    local-only slice is absent, e.g. in CI - the slice is never committed)."""
+    full = ROOT / "data" / "local" / "grid_lol_full"
+    if not (full / "series.json").exists():
+        pytest.skip("local GRID slice not present")
+    from analytics.providers.jsondir import JsonDirProvider
+    from analytics.service import recommend_for_session
+    ds = JsonDirProvider(full).load()
+    s = ds.series[0]
+    sess_games = [m for m in ds.matches if m.series_id == s.series_id]
+    assert sess_games, "real GRID series has no games"
+    g1 = [m for m in sess_games if m.game_number == 1]
+    drafts_g1 = [d for d in ds.drafts if d.match_id == g1[0].match_id] if g1 else []
+    assert len(drafts_g1) == 20, f"expected a full 20-action draft, got {len(drafts_g1)}"
+    used = [d.champion_id for d in drafts_g1 if d.action == "pick"][:4]
+    recs = recommend_for_session(ds, session_id="t", series_id=s.series_id,
+                                 fearless=False, used=used, action="pick", k=5)
+    assert recs and all(r.champion_id not in used for r in recs)
