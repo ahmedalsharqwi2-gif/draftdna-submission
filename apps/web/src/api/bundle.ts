@@ -33,6 +33,14 @@ export interface BundleMeta {
   weakness_version?: string;
   generator: string;
   notice: string;
+  /** Engine quality_report over the bundled dataset (computed at generation time). */
+  quality?: {
+    status: string;
+    errors: number;
+    warnings: number;
+    issues: Array<{ severity: string; code: string; message: string; ref?: string }>;
+    unsupported_metrics?: string[];
+  };
 }
 
 export type BundleTeam = Team;

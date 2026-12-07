@@ -5,7 +5,7 @@ import { Chart, baseGrid, chartText } from "../components/Chart";
 import { DataTag, Empty, Notice, Panel, Spinner, StatCard, formatPct } from "../components/ui";
 
 export function Dashboard() {
-  const { status, bundle, dataset, health, quality, refresh } = useAppData();
+  const { status, bundle, dataset, health, quality, refresh, datasetKind } = useAppData();
 
   const label =
     status === "live" && dataset ? dataset.label.toUpperCase() : (bundle?.meta.label ?? "SYNTHETIC").toUpperCase();
@@ -99,8 +99,10 @@ export function Dashboard() {
 
       {status === "fallback" && (
         <Notice kind="info">
-          Static demo build: running on the bundled in-browser engine, no server needed.
-          All data is SYNTHETIC demo data.{" "}
+          Static demo build: running on the bundled in-browser engine, no server needed.{" "}
+          {datasetKind === "real"
+            ? "Showing the REAL Oracle's Elixir 2026 slice: 107 pro games involving Cloud9 (source in repo). Switch datasets in the header."
+            : "All data is SYNTHETIC demo data."}{" "}
           <button onClick={refresh} className="underline underline-offset-2 hover:text-ink">
             Retry
           </button>
@@ -123,7 +125,7 @@ export function Dashboard() {
               <span className="text-ok">{"\u2713"} pass</span>
             )
           }
-          hint={quality ? `${quality.errors} errors, ${quality.warnings} warnings` : bundle ? "bundled report: 0 errors, 0 warnings" : undefined}
+          hint={quality ? `${quality.errors} errors, ${quality.warnings} warnings` : bundle?.meta.quality ? `bundled report: ${bundle.meta.quality.errors} errors, ${bundle.meta.quality.warnings} warnings` : undefined}
         />
         <StatCard
           label="Matches"
@@ -138,7 +140,7 @@ export function Dashboard() {
         <StatCard
           label="Champions"
           value={counts?.champions ?? "n/a"}
-          hint="Named 'Champion NN' - fictional demo set"
+          hint={datasetKind === "real" ? "Real champion names from pro play" : "Named 'Champion NN' - fictional demo set"}
         />
       </div>
 
@@ -234,17 +236,19 @@ export function Dashboard() {
 function QualityPanel() {
   const { status, quality, bundle } = useAppData();
 
-  // Offline: reproduce the bundled report fields we know from data/demo/quality_report.json.
+  // Offline: use the quality report the generator computed over the active bundle.
   const report = status === "live" ? quality : null;
+  const bundledQ = bundle?.meta.quality;
   const unsupported =
     report?.unsupported_metrics ??
+    bundledQ?.unsupported_metrics ??
     (bundle
       ? [
           "position heatmaps (no PositionEvent in dataset)",
           "ward clears (no VisionEvent in dataset)",
         ]
       : []);
-  const issues = report?.issues ?? [];
+  const issues = report?.issues ?? bundledQ?.issues ?? [];
 
   return (
     <div className="space-y-4 text-sm">

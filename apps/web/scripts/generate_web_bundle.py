@@ -29,7 +29,7 @@ from analytics.weakness.model import WEAKNESS_VERSION  # noqa: E402
 from analytics.providers.synthetic import SyntheticProvider  # noqa: E402
 from analytics.providers.jsondir import JsonDirProvider  # noqa: E402
 from analytics.schemas import DataSourceType  # noqa: E402
-from analytics.validation import fingerprint as dataset_fingerprint  # noqa: E402
+from analytics.validation import fingerprint as dataset_fingerprint, quality_report  # noqa: E402
 
 OUT = ROOT / "apps" / "web" / "public" / "data" / "web-bundle.json"
 OUT_REAL = ROOT / "apps" / "web" / "public" / "data" / "web-bundle-c9.json"
@@ -71,6 +71,7 @@ def build_bundle(ds, label: str, notice: str) -> dict:
             "rosterfit_version": ROSTERFIT_VERSION,
             "weakness_version": WEAKNESS_VERSION,
             "generator": "apps/web/scripts/generate_web_bundle.py",
+            "quality": quality_report(ds),
             "notice": notice,
         },
         "teams": [json.loads(t.model_dump_json()) for t in ds.teams],
