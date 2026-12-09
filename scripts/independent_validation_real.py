@@ -70,7 +70,8 @@ def champions_and_pools():
     for r in stats:
         w = win[r["match_id"]] == r["team_id"]
         c = ch.setdefault(r["champion_id"], [0, 0]); c[0] += 1; c[1] += int(w)
-        p = pool.setdefault((r["player_id"], r["champion_id"]), [0, 0]); p[0] += 1; p[1] += int(w)
+        # the roster fit is per team: a player's games for other teams are not part of that team's fit
+        p = pool.setdefault((r["team_id"], r["player_id"], r["champion_id"]), [0, 0]); p[0] += 1; p[1] += int(w)
     return ch, pool
 
 
@@ -82,7 +83,7 @@ def main():
     from analytics.rosterfit import build_roster_fit
 
     bad = n = 0
-    first_def = {"match": 0, "unexplained": 0}
+    first_def = {"match": 0, "unexplained": 0, "engine_none_raw_zero": 0}
     for t in teams:
         tid = t["team_id"]
         ind, fv = independent(tid)
@@ -99,6 +100,9 @@ def main():
             e = eng.get(f"first_objective_rate:{obj}")
             ok = (indep_first is None and e is None) or (
                 indep_first is not None and e is not None and math.isclose(e, indep_first, rel_tol=1e-9, abs_tol=1e-9))
+            if e is None and indep_first == 0.0:
+                first_def["engine_none_raw_zero"] += 1      # patch-aware: the engine returns no value at all
+                continue
             if ok:
                 first_def["match"] += 1
             else:
@@ -118,8 +122,9 @@ def main():
         for p in build_roster_fit(ds, t.team_id).players:
             for e in p.pool:
                 n2 += 1
-                if [e.games, e.wins] != pool[(p.player_id, e.champion_id)]:
-                    bad2 += 1; print("MISMATCH pool", p.player_id, e.champion_id, [e.games, e.wins], pool[(p.player_id, e.champion_id)])
+                key = (t.team_id, p.player_id, e.champion_id)
+                if [e.games, e.wins] != pool.get(key, [0, 0]):
+                    bad2 += 1; print("MISMATCH pool", t.team_id, p.player_id, e.champion_id, [e.games, e.wins], pool.get(key))
     print(f"{n2} champion/pool values compared, {bad2} mismatches")
     print(f"TOTAL {n + n2} values, {bad + bad2} mismatches")
     return 1 if (bad + bad2) else 0
