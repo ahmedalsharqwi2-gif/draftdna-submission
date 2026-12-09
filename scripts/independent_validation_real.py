@@ -41,10 +41,13 @@ def independent(team):
             r = ts.get(m["match_id"])
             if r is None:
                 continue
-            n += 1
             mine += r.get(obj + "s") or 0
             opp += r.get(f"opp_{obj}s") or 0
-            if r.get(f"first_{obj}") is True:
+            flag = r.get(f"first_{obj}")
+            if flag is None:
+                continue          # the objective was not recorded in this game, so it is not in the rate
+            n += 1
+            if flag is True:
                 first += 1
         out[f"objective_share:{obj}"] = mine / (mine + opp) if (mine + opp) else None
         first_variants[obj] = first / n if n else None
@@ -110,6 +113,7 @@ def main():
                 print("UNEXPLAINED first_objective_rate", tid, obj, "engine", e, "independent", indep_first)
     print(f"{n} team metric values compared across {len(teams)} teams, {bad} mismatches")
     print("first_objective_rate (independent from the explicit first_* flags):", first_def)
+    print("note: the rate covers games where the first-objective flag is recorded, which is what the engine counts")
 
     ds = JsonDirProvider(SRC, DataSourceType.PUBLIC_DATASET).load()
     ch, pool = champions_and_pools()
