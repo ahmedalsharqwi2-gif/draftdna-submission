@@ -286,9 +286,11 @@ export function DraftLab() {
             >
               {series.map((s) => (
                 <option key={s.series_id} value={s.series_id}>
-                  {s.series_id}: {teamName(s.team_a_id)} vs {teamName(s.team_b_id)} (Bo
-                  {s.best_of}
-                  {s.fearless ? ", fearless" : ""})
+                  {s.series_id}: {teamName(s.team_a_id)} vs {teamName(s.team_b_id)}{" "}
+                  {/* GRID publishes no series-format metadata: there best_of is games recorded, so never print "Bo". */}
+                  {datasetKind === "grid"
+                    ? `(${s.best_of} game${s.best_of === 1 ? "" : "s"} recorded${s.fearless ? ", fearless" : ""})`
+                    : `(Bo${s.best_of}${s.fearless ? ", fearless" : ""})`}
                 </option>
               ))}
             </select>
