@@ -13,14 +13,14 @@ Status: the recording exists as a silent screen capture; narration is not record
 
 | Window | Line |
 |--------|------|
-| 0:06-0:16 | "This is DraftDNA, a scouting and draft tool for League of Legends coaches. Everything you see runs on real professional match data." |
-| 0:16-0:36 | "Team Radar turns a team's recorded games into a fingerprint: how early they fight, how they control objectives, which side they favour. Here, Cloud9 across thirteen seasons. Every axis is a documented heuristic, not a probability." |
-| 0:36-0:48 | "Below it, macro tendencies with the sample size behind each number, and the patches those games came from." |
-| 0:48-1:06 | "Draft Lab plans a series under Fearless rules. I mark Aatrox as already used in this series, then ask the engine whether it can be picked again." |
-| 1:06-1:18 | "Blocked: pick rejected, Fearless locked, and here are the legal alternatives with their scores. The engine explains every rejection instead of silently refusing." |
-| 1:18-1:30 | "The win forecast is labelled experimental, and the panel is blunt about it: an Elo-only model scores the same, so the draft features add nothing yet. That is our own ablation, shown to judges." |
-| 1:30-1:41 | "Both datasets are labelled on every screen: the real Oracle's Elixir slice, and a synthetic demo set for the panels that need champion tags." |
-| 1:41-1:53 | "Evidence drill-down, sample sizes, and an open repository behind it. DraftDNA. Read the opponent. Rewrite the game." |
+| 0:06-0:17 (6-17 s) | "This is DraftDNA, a scouting and draft tool for League of Legends coaches, built on real professional match data." |
+| 0:17-0:34 (17-34 s) | "Team Radar turns a team's recorded games into a fingerprint: how early they fight, how they take objectives, which side they favour. This is Cloud9 across thirteen seasons. Every axis is a documented heuristic, not a probability." |
+| 0:34-0:45 (34-45 s) | "Below it, macro tendencies, each with the number of games behind it and the patches those games came from." |
+| 0:45-1:06 (45-66 s) | "Draft Lab plans a series under Fearless rules. This is a real best-of-three from the data. I mark Aatrox as used, then ask the engine whether it can be picked again." |
+| 1:06-1:18 (66-78 s) | "Blocked. The engine says the pick is rejected, Fearless locked, and lists the legal alternatives with their scores." |
+| 1:18-1:30 (78-90 s) | "The win forecast is labelled experimental, and it is blunt: an Elo-only model scores the same, so these draft features add nothing yet." |
+| 1:30-1:41 (90-101 s) | "Both datasets are labelled on every screen: a real Oracle's Elixir slice, and a synthetic set for panels that need champion tags." |
+| 1:41-1:53 (101-113 s) | "Evidence drill-down, sample sizes, and an open repository behind it. DraftDNA. Read the opponent. Rewrite the game." |
 
 ## Still to do
 
