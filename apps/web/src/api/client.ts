@@ -33,11 +33,19 @@ declare global {
   }
 }
 
-export const API_BASE: string =
-  window.__DRAFTDNA_API_URL__ ??
-  import.meta.env.VITE_API_URL ??
-  import.meta.env.VITE_API_BASE ??
-  "/api";
+const CONFIGURED_API_BASE: string | undefined =
+  window.__DRAFTDNA_API_URL__ ?? import.meta.env.VITE_API_URL ?? import.meta.env.VITE_API_BASE;
+
+// A static deployment with no API configured has nothing to call: the bundled engine data is what
+// renders. Probing "/api" anyway put four 404s in a first-time visitor's console on GitHub Pages.
+// Local dev and `vite preview` proxy "/api" (see vite.config.ts), so they keep probing.
+const LOCAL_HOST =
+  typeof window !== "undefined" &&
+  ["localhost", "127.0.0.1", "[::1]"].includes(window.location.hostname);
+
+export const API_ENABLED: boolean = CONFIGURED_API_BASE !== undefined || LOCAL_HOST;
+
+export const API_BASE: string = CONFIGURED_API_BASE ?? "/api";
 
 const TIMEOUT_MS = 5000;
 
@@ -52,6 +60,9 @@ export class ApiError extends Error {
 }
 
 async function request<T>(method: string, path: string, body?: unknown): Promise<T> {
+  if (!API_ENABLED) {
+    throw new ApiError("No API is configured on this deployment; the bundled engine data is in use.");
+  }
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), TIMEOUT_MS);
   try {
