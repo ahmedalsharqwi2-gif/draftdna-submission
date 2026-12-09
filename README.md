@@ -10,7 +10,7 @@ Two labelled datasets are bundled: a SYNTHETIC fictional demo set (fictional tea
 
 ## Win forecast and GRID (read before judging)
 - EXPERIMENTAL win forecast panel: logistic model on pre-game Elo, champion form and patch side rate, trained on 83,337 Oracle's Elixir games (fit 2017-2024, tested 2026: 64.0% vs 53.6% blue-side baseline). An Elo-only model scores the same (64.02% vs 64.04%; 2026 test Brier 0.2211 full vs 0.2212 Elo-only; paired series-bootstrap 95% CI on the accuracy difference includes zero; the Brier and log-loss gaps are statistically detectable but about 0.0001, too small to matter), so the draft features give no practical improvement over team strength. It is a forecast, kept separate from the heuristic indices (which are never probabilities). Not a proven draft-improvement engine.
-- GRID: the official hackathon GRID data was converted and analysed locally under its license. It is not in this repo or the public demo (git-ignored, guarded; `docs/GRID_DATA.md`). The public model and demo use Oracle's Elixir and synthetic data only. GRID has no series-format, Fearless or role fields, so none are claimed.
+- GRID: the official hackathon GRID data was converted and analysed locally under its license. It is not in this repo or the public demo (git-ignored, guarded; `docs/GRID_DATA.md`). The public model and demo use Oracle's Elixir and synthetic data only, and the demo video is recorded from the public demo, so it contains no GRID data or footage. GRID has no series-format, Fearless or role fields, so none are claimed.
 
 ## What works today
 - Data model (18 Pydantic entities), CSV/JSON ingestion with a data-quality report, original files preserved.
@@ -36,6 +36,6 @@ cd apps/web && npm ci && npm run build && npx vite preview --port 4173
 ```
 Docker files exist (DEPLOY.md); the image build is verified in CI (GitHub Actions 'docker' job, first green run 2026-12-07).
 
-Docs: docs/COMPLETION_MATRIX.md (requirement status), docs/DEMO_VIDEO_SCRIPT.md (recording plan), docs/UX_REVIEW.md, docs/DEVPOST_SUBMISSION.md (draft, unsubmitted), docs/INDEPENDENT_VALIDATION.md.
+Docs: docs/COMPLETION_MATRIX.md (requirement status), docs/DEMO_VIDEO_SCRIPT_LIVE.md (the recorded demo and its narration windows), docs/UX_REVIEW.md, docs/DEVPOST_SUBMISSION.md (draft, unsubmitted), docs/INDEPENDENT_VALIDATION.md.
 
 License: MIT. Copyright (c) 2026 Ahmed Abdelfattah Kamal Husnien Alsharqwi (see LICENSE).

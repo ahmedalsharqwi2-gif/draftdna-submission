@@ -9,7 +9,7 @@ DraftDNA
 Evidence-linked League of Legends macro scouting and Fearless Draft planning for coaches: every number carries its sample size and source matches, and no heuristic score is ever presented as a win probability. A separate forecast panel is labelled EXPERIMENTAL and reports its real accuracy and limits.
 
 ## Category
-Category 2 (LoL): Macro Scouting & Draft Management System. (Official GRID data was converted and analysed locally under its license for development and demo footage; the public repo and public demo contain no GRID data. See Disclosures.)
+Category 2 (LoL): Macro Scouting & Draft Management System. (Official GRID data was converted and analysed locally under its license for local development and analysis only; the public repo, the public demo and the submission video contain no GRID data or footage. See Disclosures.)
 
 ## Inspiration
 Pre-match prep for a draft series still lives in spreadsheets: pick and ban history, objective habits, and Fearless availability tracked by hand, across tabs, the night before a match. The hackathon brief named exactly that problem, and I wanted to build the tool I kept wishing existed: one pre-match briefing where every number links back to the matches behind it, so a coach can check a claim instead of trusting it. If the evidence chain is one click away, the analysis can be argued with, and that is what makes it useful.
