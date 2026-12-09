@@ -8,7 +8,7 @@ export function Dashboard() {
   const { status, bundle, dataset, health, quality, refresh, datasetKind } = useAppData();
 
   const label =
-    status === "live" && dataset ? dataset.label.toUpperCase() : (bundle?.meta.label ?? "SYNTHETIC").toUpperCase();
+    status === "live" && dataset ? dataset.label.toUpperCase() : (bundle?.meta.label ?? "LOADING").toUpperCase();
 
   const counts: Record<string, number> | undefined =
     status === "live" && dataset

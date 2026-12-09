@@ -33,7 +33,7 @@ export function Evidence() {
   const [matchId, setMatchId] = useState(params.get("match") ?? "");
 
   const selectedTeam = teamId || teams[0]?.team_id || "";
-  const label = (bundle?.meta.label ?? "SYNTHETIC").toUpperCase();
+  const label = (bundle?.meta.label ?? "LOADING").toUpperCase();
   const matchBundle = matchId && bundle ? bundle.matches[matchId] : undefined;
 
   // The report carries one evidence id per finding, so the same match can

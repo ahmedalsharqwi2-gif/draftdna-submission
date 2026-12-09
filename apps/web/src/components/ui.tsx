@@ -46,16 +46,21 @@ export function StatCard({ label, value, hint }: { label: string; value: ReactNo
 
 /** Small provenance tag shown on every chart/data panel. Text, never color-only. */
 export function DataTag({ label, extra }: { label: string; extra?: string }) {
-  const synthetic = label.toUpperCase().includes("SYNTHETIC");
+  // LOADING is neutral: the default dataset is the real slice, so the tag must not read as
+  // either REAL or SYNTHETIC until the bundle meta says which it is.
+  const pending = label.toUpperCase() === "LOADING";
+  const synthetic = !pending && label.toUpperCase().includes("SYNTHETIC");
   return (
     <span
       className={`inline-flex items-center gap-1 rounded border px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider ${
-        synthetic
-          ? "border-warn/50 bg-warn/10 text-warn"
-          : "border-ok/50 bg-ok/10 text-ok"
+        pending
+          ? "border-ink-faint/50 bg-ink-faint/10 text-ink-mute"
+          : synthetic
+            ? "border-warn/50 bg-warn/10 text-warn"
+            : "border-ok/50 bg-ok/10 text-ok"
       }`}
     >
-      <span aria-hidden="true">{synthetic ? "\u25B2" : "\u25CF"}</span>
+      <span aria-hidden="true">{pending ? "\u25CB" : synthetic ? "\u25B2" : "\u25CF"}</span>
       {label}
       {extra ? ` \u00B7 ${extra}` : ""}
     </span>

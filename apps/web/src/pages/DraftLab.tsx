@@ -22,7 +22,7 @@ function scorePct(score: number): number {
 export function DraftLab() {
   const { status, bundle, datasetKind } = useAppData();
   const live = status === "live";
-  const label = (bundle?.meta.label ?? "SYNTHETIC").toUpperCase();
+  const label = (bundle?.meta.label ?? "LOADING").toUpperCase();
 
   const series = bundle?.series ?? [];
   const champions = useMemo(

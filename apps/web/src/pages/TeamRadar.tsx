@@ -40,7 +40,7 @@ export function TeamRadar() {
   const fp = bundle?.fingerprints[selected];
   const macro = bundle?.macro[selected];
   const team = teams.find((t) => t.team_id === selected);
-  const label = (bundle?.meta.label ?? "SYNTHETIC").toUpperCase();
+  const label = (bundle?.meta.label ?? "LOADING").toUpperCase();
 
   const gamesPlayed = useMemo(() => {
     if (!bundle || !selected) return 0;
