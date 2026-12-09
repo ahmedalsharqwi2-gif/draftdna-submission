@@ -4,7 +4,7 @@ React 18 + TypeScript + Vite + Tailwind + ECharts. Evidence-linked LoL macro
 scouting and Fearless draft planning for coaches.
 
 Independent hackathon project. Not affiliated with or endorsed by Cloud9,
-JetBrains or Riot Games. All bundled data is SYNTHETIC and fictional.
+JetBrains or Riot Games. Bundled data is two labelled sets: a SYNTHETIC fictional demo set and a REAL Oracle's Elixir Cloud9 slice (see the top-level README).
 
 ## Pages
 

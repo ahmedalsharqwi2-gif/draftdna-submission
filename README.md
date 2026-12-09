@@ -9,7 +9,7 @@ JetBrains tools used: PyCharm Pro (tests, debugger, code inspection) and Junie C
 Two labelled datasets are bundled: a SYNTHETIC fictional demo set (fictional teams, "Champion NN") and a REAL slice of Oracle's Elixir 2014-2026 (1,068 pro games involving Cloud9 across 13 seasons, free public data, non-commercial use, no endorsement). Every screen says which dataset it shows. See DATA_LICENSES.md, DATA_PROVENANCE.md and docs/DATA_PROVENANCE.md.
 
 ## Win forecast and GRID (read before judging)
-- EXPERIMENTAL win forecast panel: logistic model on pre-game Elo, champion form and patch side rate, trained on 83,337 Oracle's Elixir games (fit 2017-2024, tested 2026: 64.0% vs 53.6% blue-side baseline). An Elo-only model scores the same (64.02% vs 64.04%; paired series-bootstrap 95% CI on the accuracy difference includes zero; Brier differs by about 0.0001), so the draft features give no practical improvement over team strength. It is a forecast, kept separate from the heuristic indices (which are never probabilities). Not a proven draft-improvement engine.
+- EXPERIMENTAL win forecast panel: logistic model on pre-game Elo, champion form and patch side rate, trained on 83,337 Oracle's Elixir games (fit 2017-2024, tested 2026: 64.0% vs 53.6% blue-side baseline). An Elo-only model scores the same (64.02% vs 64.04%; 2026 test Brier 0.2211 full vs 0.2212 Elo-only; paired series-bootstrap 95% CI on the accuracy difference includes zero; the Brier and log-loss gaps are statistically detectable but about 0.0001, too small to matter), so the draft features give no practical improvement over team strength. It is a forecast, kept separate from the heuristic indices (which are never probabilities). Not a proven draft-improvement engine.
 - GRID: the official hackathon GRID data was converted and analysed locally under its license. It is not in this repo or the public demo (git-ignored, guarded; `docs/GRID_DATA.md`). The public model and demo use Oracle's Elixir and synthetic data only. GRID has no series-format, Fearless or role fields, so none are claimed.
 
 ## What works today
@@ -24,7 +24,7 @@ Two labelled datasets are bundled: a SYNTHETIC fictional demo set (fictional tea
 - FastAPI service and a React UI (Dashboard, Team Radar, Draft Lab, Evidence). With the API offline, the UI runs the same Python in the browser via Pyodide. Pyodide itself is fetched from the jsdelivr CDN on first load, so a cold start needs internet once; if it is unreachable the UI falls back to labelled precomputed output. Weaknesses and roster profiles come from the bundled engine output offline.
 
 ## Not done yet
-Tactical map, match explorer, series branching, server-side PDF and report charts (the printable HTML saves to PDF from the browser), 3 of 10 fingerprint dimensions, deployment. The Docker files have not been built (no Docker was available); the Python install and web build were checked from a clean checkout instead. See docs/COMPLETION_MATRIX.md for the status of every requirement.
+Tactical map, match explorer, series branching, server-side PDF and report charts (the printable HTML saves to PDF from the browser), 3 of 10 fingerprint dimensions, a hosted API. Deployment status: only the static GitHub Pages demo is live (https://ahmedalsharqwi2-gif.github.io/draftdna/, in-browser engine, no server); there is no hosted API. The Docker image build is verified in CI (GitHub Actions 'docker' job, first green run 2026-12-07). See docs/COMPLETION_MATRIX.md for the status of every requirement.
 
 ## Run it
 ```
@@ -38,4 +38,4 @@ Docker files exist (DEPLOY.md); the image build is verified in CI (GitHub Action
 
 Docs: docs/COMPLETION_MATRIX.md (requirement status), docs/DEMO_VIDEO_SCRIPT.md (recording plan), docs/UX_REVIEW.md, docs/DEVPOST_SUBMISSION.md (draft, unsubmitted), docs/INDEPENDENT_VALIDATION.md.
 
-License: MIT (see LICENSE; copyright holder name to be set by the owner).
+License: MIT. Copyright (c) 2026 Ahmed Abdelfattah Kamal Husnien Alsharqwi (see LICENSE).

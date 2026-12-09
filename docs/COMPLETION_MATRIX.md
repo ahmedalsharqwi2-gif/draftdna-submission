@@ -1,7 +1,7 @@
 # Completion matrix
 Statuses: Planned, Implemented, Unit-tested, Integration-tested, Live-verified, Blocked, Deferred.
 "Live-verified" means run against the deployed demo. The app bundles two labelled datasets: a SYNTHETIC fictional demo set and a REAL Oracle's Elixir 2014-2026 slice (1,068 C9 pro games); every screen labels which one it shows.
-Evidence base: see git log, 244 passed + 0 skipped in the dev environment; 236 passed + 3 skipped on a fresh clone without numpy (pytest -q, 2026-12-09).
+Evidence base: see git log, 244 collected; 242 passed + 2 skipped on a fresh clone with numpy (pytest -q, measured 2026-12-09; the 2 skips need the local-only GRID slice).
 
 | # | Requirement | Status | Evidence |
 |---|---|---|---|

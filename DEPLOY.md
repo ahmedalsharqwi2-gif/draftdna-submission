@@ -1,8 +1,10 @@
 # Deploying DraftDNA (local, free)
 
-DraftDNA runs locally with Docker. There is no cloud deployment: no paid host,
-no external service, no accounts. The bundled dataset is SYNTHETIC and
-generated in-process; the container fetches nothing at runtime.
+DraftDNA runs locally with Docker. There is no hosted API and no paid host.
+The only public deployment is the static GitHub Pages demo
+(https://ahmedalsharqwi2-gif.github.io/draftdna/), which runs the engine in the
+browser. The container's synthetic dataset is generated in-process and the
+container fetches nothing at runtime.
 
 ## Prereqs
 
