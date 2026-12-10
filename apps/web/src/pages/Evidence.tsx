@@ -226,7 +226,7 @@ export function Evidence() {
               id="scout-team"
               value={selectedTeam}
               onChange={(e) => setTeamId(e.target.value)}
-              className="rounded-lg border border-edge bg-bg px-3 py-1.5 text-sm"
+              className="min-w-0 max-w-full rounded-lg border border-edge bg-bg px-3 py-1.5 text-sm"
             >
               {teams.map((t) => (
                 <option key={t.team_id} value={t.team_id}>
@@ -298,7 +298,8 @@ export function Evidence() {
                 id="match-select"
                 value={matchId}
                 onChange={(e) => jumpToMatch(e.target.value)}
-                className="min-w-64 flex-1 rounded-lg border border-edge bg-bg px-3 py-1.5 text-sm"
+                title={matchList.find((m) => m.match_id === matchId)?.match_id}
+                className="min-w-0 max-w-full flex-1 rounded-lg border border-edge bg-bg px-3 py-1.5 text-sm sm:min-w-64"
               >
                 <option value="">Choose a match...</option>
                 {matchList.map((m) => (
@@ -427,6 +428,7 @@ function MatchDetail({
           {mb.drafts.length ? (
             <div>
             <div className="max-h-72 overflow-y-auto">
+              <div className="-mx-1 overflow-x-auto">
               <table className="w-full text-left text-sm">
                 <thead className="sticky top-0 bg-panel">
                   <tr className="border-b border-edge text-xs uppercase tracking-wide text-ink-mute">
@@ -453,6 +455,7 @@ function MatchDetail({
                   ))}
                 </tbody>
               </table>
+              </div>
             </div>
             <p className="mt-2 text-xs text-ink-mute">
               The source records each team&apos;s own ban1&ndash;ban5 and pick1&ndash;pick5, not the
@@ -468,6 +471,7 @@ function MatchDetail({
         <Panel title="Player stat lines" subtitle="Kills / deaths / assists, gold, damage, vision." actions={<DataTag label={label} />}>
           {mb.stats.length ? (
             <div className="max-h-72 overflow-y-auto">
+              <div className="-mx-1 overflow-x-auto">
               <table className="w-full text-left text-sm">
                 <thead className="sticky top-0 bg-panel">
                   <tr className="border-b border-edge text-xs uppercase tracking-wide text-ink-mute">
@@ -496,6 +500,7 @@ function MatchDetail({
                     ))}
                 </tbody>
               </table>
+              </div>
             </div>
           ) : (
             <Empty>No stat lines recorded.</Empty>

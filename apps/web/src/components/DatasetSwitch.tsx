@@ -30,7 +30,7 @@ export function DatasetSwitch() {
           aria-pressed={datasetKind === kind}
           title={title}
           onClick={() => setDatasetKind(kind)}
-          className={`rounded px-2 py-1 font-semibold tracking-wide ${
+          className={`tap-target rounded px-2 py-1 font-semibold tracking-wide ${
             datasetKind === kind
               ? kind === "real"
                 ? "bg-ok/20 text-ok"

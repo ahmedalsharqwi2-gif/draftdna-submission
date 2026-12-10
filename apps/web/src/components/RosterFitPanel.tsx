@@ -84,7 +84,8 @@ export function RosterFitPanel({ teamId, label }: { teamId: string; label: strin
       ) : (
         <div className="space-y-4">
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-sm">
+            <div className="-mx-1 overflow-x-auto">
+              <table className="w-full text-left text-sm">
               <thead>
                 <tr className="border-b border-edge text-xs uppercase tracking-wide text-ink-mute">
                   <th scope="col" className="py-2 pr-4">Player</th>
@@ -131,6 +132,7 @@ export function RosterFitPanel({ teamId, label }: { teamId: string; label: strin
                 ))}
               </tbody>
             </table>
+              </div>
           </div>
           {rf.caveats.map((c) => (
             <p key={c} className="text-xs text-ink-faint">{c}</p>

@@ -70,6 +70,7 @@ export function CounterStrategyPanel({ teamId, teamName, label }: { teamId: stri
             {s.game1_pick_rates.length === 0 ? (
               <Empty>No fearless-era game 1 recorded vs Cloud9.</Empty>
             ) : (
+              <div className="-mx-1 overflow-x-auto">
               <table className="w-full text-left">
                 <thead>
                   <tr className="border-b border-edge text-xs text-ink-mute">
@@ -90,6 +91,7 @@ export function CounterStrategyPanel({ teamId, teamName, label }: { teamId: stri
                   ))}
                 </tbody>
               </table>
+              </div>
             )}
           </div>
           <div>
@@ -115,6 +117,7 @@ export function CounterStrategyPanel({ teamId, teamName, label }: { teamId: stri
             {s.ban_responses.length === 0 ? (
               <Empty>No ban-response record computed.</Empty>
             ) : (
+              <div className="-mx-1 overflow-x-auto">
               <table className="w-full text-left">
                 <thead>
                   <tr className="border-b border-edge text-xs text-ink-mute">
@@ -137,6 +140,7 @@ export function CounterStrategyPanel({ teamId, teamName, label }: { teamId: stri
                   ))}
                 </tbody>
               </table>
+              </div>
             )}
             <p className="mt-2 text-xs text-ink-faint">
               Records are Cloud9&apos;s series results in this slice when the champion was banned

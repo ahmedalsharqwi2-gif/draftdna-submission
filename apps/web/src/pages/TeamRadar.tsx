@@ -8,6 +8,7 @@ import { BriefingPanels } from "../components/BriefingPanels";
 import { WeaknessPanel } from "../components/WeaknessPanel";
 import { Chart, baseGrid, chartText } from "../components/Chart";
 import { DataTag, Empty, Notice, Panel, Spinner, formatPct } from "../components/ui";
+import { useNarrow } from "../lib/useNarrow";
 
 const AXIS_LABELS: Record<string, string> = {
   early_aggression: "Early aggression",
@@ -18,6 +19,16 @@ const AXIS_LABELS: Record<string, string> = {
   first_move: "First to objectives",
   conversion: "Objective conversion",
 };
+
+/** Narrow screens: the same axis names, wrapped so the canvas never clips them.
+ *  The full name still reaches the tooltip, the data table and the aria-label. */
+function wrapAxisName(name: string): string {
+  const [head, ...tail] = name.split(" (");
+  const paren = tail.length ? `\n(${tail.join(" (")}` : "";
+  const words = head.split(" ");
+  const wrappedHead = words.length > 1 ? `${words[0]}\n${words.slice(1).join(" ")}` : head;
+  return wrappedHead + paren;
+}
 
 /** Axes are 0..1 heuristic indices except side_bias (-1..1); normalize for display. */
 function displayValue(axis: string, v: number | null): number | null {
@@ -60,6 +71,7 @@ export function TeamRadar() {
     return out;
   }, [bundle]);
 
+  const narrow = useNarrow();
   const axes = Object.keys(AXIS_LABELS);
   const isReal = (bundle?.meta.source_type ?? "") === "public_dataset";
   const missingAxes = fp ? axes.filter((a) => (fp.axes[a]?.value ?? null) === null) : [];
@@ -91,11 +103,15 @@ export function TeamRadar() {
       },
       radar: {
         indicator: axes.map((a) => ({ name: AXIS_LABELS[a], min: 0, max: 1 })),
-        axisName: { color: "#94A3B8", fontSize: 12 },
+        axisName: {
+          color: "#94A3B8",
+          fontSize: narrow ? 10 : 12,
+          formatter: narrow ? (name: string) => wrapAxisName(name) : undefined,
+        },
         splitLine: { lineStyle: { color: "#1F2C46" } },
         splitArea: { areaStyle: { color: ["transparent", "rgba(31,44,70,0.25)"] } },
         axisLine: { lineStyle: { color: "#1F2C46" } },
-        radius: "62%",
+        radius: narrow ? "46%" : "62%",
         center: ["50%", "50%"],
       },
       series: [
@@ -121,7 +137,7 @@ export function TeamRadar() {
       ],
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [fp, leagueAvg, selected, team?.name]);
+  }, [fp, leagueAvg, selected, team?.name, narrow]);
 
   const pickStyleOption: EChartsOption = useMemo(() => {
     const entries = Object.entries(fp?.pick_style ?? {}).sort((a, b) => b[1] - a[1]);
@@ -221,7 +237,7 @@ export function TeamRadar() {
             <>
               <Chart
                 option={radarOption}
-                height={340}
+                height={narrow ? 400 : 340}
                 ariaLabel={`Radar chart of tactical fingerprint for ${team?.name}. ${axes
                   .map((a) => `${AXIS_LABELS[a]} ${rawLabel(a, fp.axes[a]?.value ?? null)}`)
                   .join(", ")}`}
@@ -230,7 +246,8 @@ export function TeamRadar() {
                 <summary className="cursor-pointer text-xs text-ink-mute hover:text-ink">
                   Data table (screen-reader alternative)
                 </summary>
-                <table className="mt-2 w-full text-left text-sm">
+                <div className="-mx-1 overflow-x-auto">
+              <table className="mt-2 w-full text-left text-sm">
                   <thead>
                     <tr className="border-b border-edge text-xs uppercase tracking-wide text-ink-mute">
                       <th scope="col" className="py-1.5 pr-4">Axis</th>
@@ -252,6 +269,7 @@ export function TeamRadar() {
                     ))}
                   </tbody>
                 </table>
+              </div>
               </details>
               {missingAxes.length > 0 && (
                 <p className="mt-2 rounded border border-edge/60 bg-panel px-2 py-1.5 text-xs text-ink-mute">
@@ -312,6 +330,7 @@ export function TeamRadar() {
               </p>
             </div>
             <div className="overflow-x-auto">
+              <div className="-mx-1 overflow-x-auto">
               <table className="w-full text-left text-sm">
                 <thead>
                   <tr className="border-b border-edge text-xs uppercase tracking-wide text-ink-mute">
@@ -339,6 +358,7 @@ export function TeamRadar() {
                   ))}
                 </tbody>
               </table>
+              </div>
             </div>
             {macro.patch_splits.length > 0 && (
               <div>

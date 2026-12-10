@@ -16,6 +16,30 @@ body {
   @apply bg-bg text-ink font-sans antialiased;
 }
 
+/* A native <select> is sized by its widest option, so a long series or match
+   label used to widen the whole page past the viewport. Cap it: the closed
+   control truncates with an ellipsis, and the expanded option list still shows
+   every label in full. Desktop widths that fit are unaffected. */
+@layer base {
+  select {
+    max-width: 100%;
+    text-overflow: ellipsis;
+  }
+}
+
+/* Tap targets on a narrow viewport: at least 44x44 CSS px, one consistent
+   height for a control strip. Above 640px the compact sizing stays exactly as
+   it was, so the desktop layout does not move. */
+@media (max-width: 639px) {
+  .tap-target {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
 /* Visible keyboard focus everywhere (a11y: never rely on color or hover alone). */
 :focus-visible {
   outline: 2px solid #22d3ee;

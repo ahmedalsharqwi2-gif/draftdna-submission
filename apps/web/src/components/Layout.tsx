@@ -49,14 +49,14 @@ export function Layout() {
             </div>
           </div>
           <nav aria-label="Primary" className="order-3 -mx-1 w-full sm:order-none sm:w-auto">
-            <ul className="flex gap-1">
+            <ul className="flex flex-nowrap gap-1 overflow-x-auto">
               {NAV.map((n) => (
                 <li key={n.to}>
                   <NavLink
                     to={n.to}
                     end={n.end}
                     className={({ isActive }) =>
-                      `rounded-md px-3 py-1.5 text-sm font-medium transition-colors ${
+                      `tap-target whitespace-nowrap rounded-md px-2 py-1.5 text-sm font-medium transition-colors sm:px-3 ${
                         isActive
                           ? "bg-cyan/15 text-cyan-dim"
                           : "text-ink-mute hover:bg-panel hover:text-ink"

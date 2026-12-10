@@ -37,6 +37,16 @@ export function DraftLab() {
     [bundle],
   );
 
+  /** One series label, shared by the option list and the closed control's title.
+   *  Neither GRID nor Oracle's Elixir publishes a series format: there best_of is
+   *  the number of recorded games (a lower bound), so never print "Bo" for those
+   *  datasets. Only the synthetic generator knows a real format. */
+  const seriesLabel = (s: { series_id: string; team_a_id: string; team_b_id: string; best_of: number; fearless?: boolean }) =>
+    `${s.series_id}: ${teamName(s.team_a_id)} vs ${teamName(s.team_b_id)} ` +
+    (datasetKind === "synthetic"
+      ? `(Bo${s.best_of}${s.fearless ? ", fearless" : ""})`
+      : `(${s.best_of} game${s.best_of === 1 ? "" : "s"} recorded${s.fearless ? ", fearless" : ""})`);
+
   const [seriesId, setSeriesId] = useState("");
   const [fearless, setFearless] = useState(true);
   const [session, setSession] = useState<DraftSession | null>(null);
@@ -79,7 +89,9 @@ export function DraftLab() {
       const localId = `local-${Math.random().toString(36).slice(2, 10)}`;
       setSession({ session_id: localId, series_id: selectedSeries.series_id, fearless, used_champions: [] });
       setLocalOnly(true);
-      loadRecs(localId, true, []).catch((e) => setError(e instanceof Error ? e.message : String(e)));
+      loadRecs(localId, true, [], selectedSeries.series_id).catch((e) =>
+        setError(e instanceof Error ? e.message : String(e)),
+      );
     } finally {
       setBusy(false);
     }
@@ -121,7 +133,7 @@ export function DraftLab() {
       } else {
         setSession({ ...session, used_champions: list });
       }
-      await loadRecs(session.session_id, localOnly, list);
+      await loadRecs(session.session_id, localOnly, list, session.series_id);
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
     } finally {
@@ -130,13 +142,13 @@ export function DraftLab() {
   }
 
   const loadRecs = useCallback(
-    async (sid: string, isLocal: boolean, usedList: string[]) => {
+    async (sid: string, isLocal: boolean, usedList: string[], seriesIdArg: string) => {
       if (isLocal) {
         // Preferred offline path: the real Python engine in the browser (Pyodide).
         try {
           setEngineState("loading");
           const r = await engineRecommend({
-            sessionId: sid, seriesId: session?.series_id ?? selectedSeries?.series_id ?? "",
+            sessionId: sid, seriesId: seriesIdArg,
             fearless, used: usedList, action, k, kind: datasetKind,
           });
           setEngineState("in-browser");
@@ -145,7 +157,7 @@ export function DraftLab() {
         } catch {
           try {
             if (datasetKind === "real") throw new Error("precomputed states cover the synthetic dataset only");
-            const r = await precomputedRecommend(session?.series_id ?? selectedSeries?.series_id ?? "", fearless, usedList, k);
+            const r = await precomputedRecommend(seriesIdArg, fearless, usedList, k);
             setEngineState("precomputed");
             setRecs(r as DraftRecommendation[]);
             return;
@@ -174,13 +186,13 @@ export function DraftLab() {
       const r = await endpoints.recommendations(sid, action, k);
       setRecs(r);
     },
-    [action, champions, fearless, k, session, selectedSeries, datasetKind],
+    [action, champions, fearless, k, datasetKind],
   );
 
   useEffect(() => {
     if (!session) return;
     setRecs(null);
-    loadRecs(session.session_id, localOnly, session.used_champions ?? used).catch((e) =>
+    loadRecs(session.session_id, localOnly, session.used_champions ?? used, session.series_id).catch((e) =>
       setError(e instanceof Error ? e.message : String(e)),
     );
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -278,7 +290,7 @@ export function DraftLab() {
 
       <Panel title="1 · Session" subtitle="Pick a series and ruleset, then create a draft session.">
         <div className="flex flex-wrap items-end gap-4">
-          <div>
+          <div className="w-full min-w-0 sm:w-auto">
             <label htmlFor="series-select" className="mb-1 block text-xs font-medium uppercase tracking-wide text-ink-mute">
               Series
             </label>
@@ -286,17 +298,12 @@ export function DraftLab() {
               id="series-select"
               value={seriesId || series[0]?.series_id || ""}
               onChange={(e) => setSeriesId(e.target.value)}
-              className="rounded-lg border border-edge bg-bg px-3 py-1.5 text-sm"
+              title={selectedSeries ? seriesLabel(selectedSeries) : undefined}
+              className="w-full max-w-full truncate rounded-lg border border-edge bg-bg px-3 py-1.5 text-sm sm:w-auto"
             >
               {series.map((s) => (
                 <option key={s.series_id} value={s.series_id}>
-                  {s.series_id}: {teamName(s.team_a_id)} vs {teamName(s.team_b_id)}{" "}
-                  {/* Neither GRID nor Oracle's Elixir publishes a series format: there best_of is the number of
-                      recorded games (a lower bound), so never print "Bo" for those datasets. Only the synthetic
-                      generator knows a real format. */}
-                  {datasetKind === "synthetic"
-                    ? `(Bo${s.best_of}${s.fearless ? ", fearless" : ""})`
-                    : `(${s.best_of} game${s.best_of === 1 ? "" : "s"} recorded${s.fearless ? ", fearless" : ""})`}
+                  {seriesLabel(s)}
                 </option>
               ))}
             </select>
@@ -435,7 +442,7 @@ export function DraftLab() {
                       key={a}
                       onClick={() => setAction(a)}
                       aria-pressed={action === a}
-                      className={`px-3 py-1 text-sm capitalize ${
+                      className={`tap-target px-3 py-1 text-sm capitalize ${
                         action === a ? "bg-cyan/15 text-cyan-dim" : "text-ink-mute hover:text-ink"
                       }`}
                     >
@@ -511,7 +518,7 @@ export function DraftLab() {
                               key={d}
                               onClick={() => record(d, r)}
                               disabled={busy}
-                              className={`${btnGhost} px-2 py-1 text-xs`}
+                              className={`tap-target ${btnGhost} px-2 py-1 text-xs`}
                             >
                               {DECISION_LABELS[d]}
                             </button>
