@@ -93,6 +93,72 @@ def score_counter_only(p, opp):
     return 20.0 * (1.0 - (ow + 1.0) / (og + 2.0)) if og else 10.0
 
 
+def fit_prep(train, drafts, meta):
+    """Training-only inputs for the opponent-preparation rules.
+
+    Everything here is counted from matches strictly before the cutoff: the opponent's win
+    record, how often it picks and bans each champion, how it has fared when a champion was
+    picked against it, and how it has fared on its own picks.
+    """
+    train_matches = {p["match_id"] for p in train}
+    team_games, team_wins = defaultdict(int), defaultdict(int)
+    for mid in train_matches:
+        m = meta[mid]
+        team_games[m["blue_team_id"]] += 1
+        team_games[m["red_team_id"]] += 1
+        team_wins[m["winner_team_id"]] += 1
+    faced = defaultdict(lambda: [0, 0])   # (opponent, champion) -> [games, opponent wins]
+    for p in train:
+        r = faced[(p["opp"], p["champ"])]
+        r[0] += 1
+        r[1] += 1 - p["won"]
+    picks, bans = defaultdict(int), defaultdict(int)
+    for d in drafts:
+        if d["match_id"] not in train_matches:
+            continue
+        key = (d["team_id"], d["champion_id"])
+        if d["action"] == "pick":
+            picks[key] += 1
+        elif d["action"] == "ban":
+            bans[key] += 1
+    own = defaultdict(lambda: [0, 0])     # (team, champion) -> [games, wins]
+    for p in train:
+        r = own[(p["team"], p["champ"])]
+        r[0] += 1
+        r[1] += p["won"]
+    return team_games, team_wins, faced, picks, bans, own
+
+
+def score_prep(p, prof):
+    """The shipped opponent-preparation index, reimplemented from analytics/draft/opponent_prep.py.
+
+    50 exploit (the opponent's win share when this champion was picked against them, shrunk by
+    two pseudo-games at 50%), 30 contest (how often the opponent picks or bans this champion),
+    20 comfort (how the opponent's own results on this champion have gone).
+    """
+    team_games, _team_wins, faced, picks, bans, own = prof
+    o, c = p["opp"], p["champ"]
+    fg, fw = faced.get((o, c), (0, 0))
+    exploit = 50.0 * (1.0 - (fw + 1.0) / (fg + 2.0))
+    g = max(1, team_games.get(o, 0))
+    contest = 30.0 * (1.0 - min(1.0, (picks.get((o, c), 0) + bans.get((o, c), 0)) / g))
+    og, ow = own.get((o, c), (0, 0))
+    comfort = 20.0 * (1.0 - (ow + 1.0) / (og + 2.0))
+    return exploit + contest + comfort
+
+
+def score_opp_strength(p, prof):
+    """How beatable the opponent has looked in training: 1 minus its shrunk win share."""
+    team_games, team_wins, *_ = prof
+    g = team_games.get(p["opp"], 0)
+    return (1.0 - (team_wins.get(p["opp"], 0) + 1.0) / (g + 2.0)) if g else 0.5
+
+
+def score_prep_full(p, prof):
+    """The panel's prep priority: half opponent strength, half champion-level prep. 0-100."""
+    return 0.5 * 100.0 * score_opp_strength(p, prof) + 0.5 * score_prep(p, prof)
+
+
 def auc(rows, key):
     """Rank-based AUC of key for predicting won=1."""
     pairs = [(r[key], r["won"]) for r in rows]
@@ -136,6 +202,7 @@ def run(cutoff):
     train = [p for p in allp if p["date"] < cutoff]
     test = [p for p in allp if p["date"] >= cutoff]
     games, wins, opp = fit(train, champions)
+    prep_prof = fit_prep(train, json.load(open(f"{DATA}/drafts.json")), meta)
     for p in test:
         p["app"] = score_app(p, games, wins, opp, champions)
         p["counter_only"] = score_counter_only(p, opp)
@@ -144,8 +211,12 @@ def run(cutoff):
         p["winrate_min5"] = (w / g) if g >= 5 else 0.5
         p["mostplayed"] = games.get(p["champ"], 0)
         p["has_counter"] = 1 if opp.get((p["opp"], p["champ"]), (0, 0))[0] else 0
+        p["prep"] = score_prep(p, prep_prof)
+        p["opp_strength"] = score_opp_strength(p, prep_prof)
+        p["prep_full"] = score_prep_full(p, prep_prof)
 
-    keys = ["app", "winrate", "winrate_min5", "mostplayed"]
+    keys = ["app", "winrate", "winrate_min5", "mostplayed",
+            "prep", "opp_strength", "prep_full"]
     print(f"\n===== cutoff {cutoff} =====")
     print(f"train picks {len(train)} over {len({p['match_id'] for p in train})} matches; "
           f"test picks {len(test)} over {len({p['match_id'] for p in test})} matches")
@@ -208,6 +279,31 @@ def run(cutoff):
     for k, v in paired.items():
         v.sort()
         print(f"  app - {k:14s} {base['app']-base[k]:+.4f}  [{v[24]:+.4f}, {v[974]:+.4f}]")
+
+    # paired difference prep_full - opp_strength: does the champion-level half add anything
+    # once the opponent's own record is already in the score?
+    print("\n-- paired AUC difference (prep_full minus opp_strength) over the same resamples --")
+    rng = random.Random(7)
+    extra = []
+    for _ in range(1000):
+        sample = []
+        for _ in range(len(mids)):
+            sample.extend(by_match[rng.choice(mids)])
+        a, b = auc(sample, "prep_full"), auc(sample, "opp_strength")
+        if a is not None and b is not None:
+            extra.append(a - b)
+    extra.sort()
+    print(f"  prep_full - opp_strength {base['prep_full']-base['opp_strength']:+.4f}  "
+          f"[{extra[24]:+.4f}, {extra[974]:+.4f}]")
+
+    # within-opponent: hold the opponent fixed and ask whether the champion-level prep
+    # ordering beats chance inside one opponent's own picks.
+    print("\n-- within-opponent AUC of the champion-level prep score (opponent held fixed) --")
+    for o in sorted({p["opp"] for p in test}):
+        rows = [p for p in test if p["opp"] == o]
+        a = auc(rows, "prep")
+        if a is not None:
+            print(f"  {o:6s} {a:.4f} over {len(rows)} picks")
 
     # decision-level: what each rule would actually recommend, and do they differ
     role_eligible = defaultdict(set)
