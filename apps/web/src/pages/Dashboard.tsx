@@ -9,7 +9,7 @@ export function Skeleton({ w = "w-10" }: { w?: string }) {
 }
 
 export function Dashboard() {
-  const { status, bundle, dataset, health, quality, refresh, datasetKind } = useAppData();
+  const { status, bundle, dataset, health, quality, datasetKind } = useAppData();
 
   const label =
     status === "live" && dataset ? dataset.label.toUpperCase() : (bundle?.meta.label ?? "LOADING").toUpperCase();
@@ -122,10 +122,7 @@ export function Dashboard() {
             ? "Showing the REAL Oracle's Elixir slice: 1,068 pro games involving Cloud9 across 13 seasons, 2014-2026 (source in repo). Switch datasets in the header."
             : datasetKind === "grid"
               ? "LOCAL DEMO: showing the licensed GRID hackathon slice (728 series). Never deployed publicly."
-              : "All data is SYNTHETIC demo data."}{" "}
-          <button onClick={refresh} className="underline underline-offset-2 hover:text-ink">
-            Retry
-          </button>
+              : "All data is SYNTHETIC demo data."}
         </Notice>
       )}
 

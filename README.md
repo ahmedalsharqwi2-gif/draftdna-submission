@@ -36,7 +36,14 @@ python3 scripts/generate_demo.py
 python3 -m uvicorn apps.api.main:app --port 8000
 cd apps/web && npm ci && npm run build && npx vite preview --port 4173
 ```
-Test environment: a clean clone gives `258 passed, 2 skipped` in about 16 s on Python 3.10 with `pip install -r requirements.txt`. The two skips are the GRID tests: the licensed GRID slice is not redistributed in this repo, so those tests skip when it is absent. On the machine that holds that slice the same command gives 260 passed, 0 skipped, and numpy is in `requirements.txt` because the win-probability leakage tests need it (they skip without it).
+Test environment: verified from a fresh virtualenv with nothing but `pip install -r requirements.txt`, on Python 3.10, with the licensed GRID slice absent (it is git-ignored, so a clean clone does not have it):
+
+```
+python3 -m pytest -q
+258 passed, 2 skipped in 13.70s
+```
+
+The two skips are the GRID tests (`tests/test_import_grid.py`, `tests/test_fearless_constraints.py`), which skip because the GRID slice is not redistributed. On the machine that holds that slice the same command gives 260 passed, 0 skipped. `requirements.txt` carries every test dependency, including numpy and pandas (the win-probability leakage tests import `analytics/model/train_winprob.py`, which needs both; without them the module skips instead of collecting).
 
 Docker files exist (DEPLOY.md); the image build is verified in CI (GitHub Actions 'docker' job, first green run 2026-12-07).
 
