@@ -131,7 +131,7 @@ export function WinprobPanel({
               Trained on all Oracle&apos;s Elixir pro games 2017-2026 with pick/ban data (83,337
               games), not on the C9 slice shown elsewhere in this app. Weights fit on 2017-2024
               only; every figure below is pre-game and out-of-sample.
-            </p>
+             The model is trained on real data and applied to whichever dataset is loaded.</p>
             {test && (
               <p className="tabular-nums">
                 Test 2026: {(test.accuracy * 100).toFixed(1)}% accuracy vs {(test.majority_baseline * 100).toFixed(1)}%

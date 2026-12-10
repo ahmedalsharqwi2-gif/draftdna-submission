@@ -53,7 +53,7 @@ export function Dashboard() {
   // shows teams with at least MIN_GAMES recorded games, each label carries its game count,
   // and the table below still lists every team with its own denominator.
   const TOP_N = 15;
-  const MIN_GAMES = 5;
+  const MIN_GAMES = 20;
   const topRates = useMemo(
     () => winRates.filter((r) => r.games >= MIN_GAMES).slice(0, TOP_N),
     [winRates],
