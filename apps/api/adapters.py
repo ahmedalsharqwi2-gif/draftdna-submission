@@ -47,6 +47,17 @@ def recommend(ds, session: DraftSession, action: str, k: int) -> list[DraftRecom
                                    list(session.used_champions), action, k)
 
 
+def prep(ds, session: DraftSession, k: int = 5, role: str | None = None) -> dict:
+    """Opponent preparation for the session's series: the prep index plus the champion score as tie-break."""
+    m = _try("analytics.service")
+    if not m or not hasattr(m, "prep_for_session"):
+        return {"signals": [], "tie_break": {}, "evidence": {}, "opponent": {"games": 0, "wins": 0, "win_rate": None, "state": "unavailable"},
+                "pick_counts": {}, "ban_counts": {},
+                "caveats": ["MOCK: the prep module is not available in this build, so there is nothing to show."]}
+    return m.prep_for_session(ds, session.session_id, session.series_id, session.fearless,
+                              list(session.used_champions or []), role=role, k=k)
+
+
 def _mock_recommend(ds, session, action, k):
     used = set(session.used_champions)
     out = []

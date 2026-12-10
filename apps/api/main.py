@@ -180,6 +180,17 @@ def recommendations(session_id: str, action: str = Query("pick", pattern="^(pick
     return adapters.recommend(_dataset(), s, action, k)
 
 
+@app.get("/draft/sessions/{session_id}/prep")
+def prep(session_id: str, k: int = Query(5, ge=1, le=20), role: Optional[str] = None):
+    """Opponent preparation: the opponent's own record, picks and bans, and the prep index per champion.
+
+    The shipped champion score travels alongside as a tie-break, never as the headline.
+    """
+    s = SESSIONS.get(session_id)
+    if not s: raise HTTPException(404, "unknown session")
+    return adapters.prep(_dataset(), s, k=k, role=role)
+
+
 @app.get("/draft/sessions/{session_id}/check-pick")
 def check_pick_endpoint(session_id: str, champion_id: str, used: Optional[str] = None):
     """Legality check from the draft engine's own rule; blocked picks return the reason and legal alternatives."""

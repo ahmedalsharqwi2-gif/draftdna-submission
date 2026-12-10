@@ -6,6 +6,11 @@ from collections import Counter, defaultdict
 from analytics.providers.base import Dataset
 from analytics.schemas import DraftRecommendation
 from analytics.draft import DraftEngine, recommend as _recommend
+from analytics.draft.opponent_prep import (
+    build_opponent_profile,
+    opponent_state,
+    prep_signals,
+)
 
 
 def ban_frequency(ds: Dataset) -> tuple[Counter, dict[str, list[str]], int]:
@@ -70,3 +75,66 @@ def check_pick(ds: Dataset, session_id: str, series_id: str, fearless: bool, use
         recs, _ = _recommend(eng, ds, series.team_a_id, None, alternatives, opponent_team_id=series.team_b_id)
         out["alternatives"] = [{"champion_id": r.champion_id, "score": r.score, "evidence_ids": list(r.evidence_ids)} for r in recs]
     return out
+
+
+def prep_for_session(ds: Dataset, session_id: str, series_id: str, fearless: bool, used: list[str],
+                     role=None, k: int = 5) -> dict:
+    """Opponent preparation as the headline of the Draft Lab, with the champion score as tie-break.
+
+    The prep signals come from the opponent's own recorded behaviour (their record when a champion
+    was picked against them, how often they pick or ban it, how their own picks have gone). The
+    shipped champion score is returned alongside, not instead, and is used only to break ties.
+    Every rate travels with its denominator; nothing here is a win probability.
+    """
+    series = next(s for s in ds.series if s.series_id == series_id)
+    eng = DraftEngine(champions={c.champion_id: c for c in ds.champions}, series_id=series_id, session_id=session_id,
+                      team_ids=(series.team_a_id, series.team_b_id), fearless=fearless)
+    if fearless:
+        eng._series_locked |= set(used)
+    elif used:
+        eng._picks |= set(used)
+    opponent_id = series.team_b_id
+    profile = build_opponent_profile(ds, opponent_id)
+    state = opponent_state(ds, opponent_id)
+    signals, refs = prep_signals(ds, eng, opponent_id, role=role, top_n=k)
+    recs, _ = _recommend(eng, ds, series.team_a_id, role, len(ds.champions), opponent_team_id=opponent_id)
+    tie_break = {r.champion_id: r.score for r in recs}
+
+    def top(counts: dict) -> dict:
+        return dict(sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))[:10])
+
+    caveats = [
+        "The prep index is a preparation priority built from the opponent's recorded draft behaviour, "
+        "not a win probability and not a model output.",
+        "The champion score (role fit, recorded results, tag synergy, the opponent's record against the "
+        "champion) is shown as a tie-break only.",
+        "Every rate here is printed with the number of recorded games behind it.",
+    ]
+    if state == "no_recorded_games":
+        caveats.append("This opponent has no recorded games in the dataset, so there is nothing to prepare from.")
+    return {
+        "session_id": session_id,
+        "series_id": series_id,
+        "opponent_team_id": opponent_id,
+        "opponent_name": profile.name,
+        "opponent": {"games": profile.games, "wins": profile.wins,
+                     "win_rate": profile.win_rate(), "state": state},
+        "pick_counts": top(profile.pick_counts),
+        "ban_counts": top(profile.ban_counts),
+        "signals": [
+            {
+                "champion_id": sig.champion_id,
+                "score": round(sig.score, 2),
+                "components": {ck: round(cv, 2) for ck, cv in sig.components.items()},
+                "notes": list(sig.notes),
+                "evidence_ids": [eid for eid in refs
+                                 if eid.startswith(f"ev-prep-{session_id}-{sig.champion_id}-")],
+                "tie_break_score": tie_break.get(sig.champion_id),
+            }
+            for sig in signals
+        ],
+        "tie_break": {sig.champion_id: tie_break.get(sig.champion_id) for sig in signals},
+        "evidence": {eid: (ref.model_dump() if hasattr(ref, "model_dump") else dict(ref))
+                     for eid, ref in refs.items()},
+        "caveats": caveats,
+    }
