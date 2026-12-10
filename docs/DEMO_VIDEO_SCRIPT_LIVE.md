@@ -2,11 +2,11 @@
 
 Status: a finished cut exists with narration, mixed and verified, and it is NOT uploaded. The owner uploads it from his own account; until then the video line in docs/DEVPOST_SUBMISSION.md stays PENDING.
 
-Final file: `draftdna-demo-freeze-v2.mp4`, 2:18.24 (138.24 s), 1920x1080, 30 fps, H.264 High crf 20 + AAC 192 kb/s, 48 kHz mono, 8,493,826 bytes, no music. Kept outside the repo. sha256 e5b2e0af8069fa2b36c0453fdb16d413f3f60a6f920406e922c3668eb52635d8.
+Final file: `draftdna-demo-freeze-v2.mp4`, 2:18.240 (138.240 s), 4,147 frames, 1920x1080, 30 fps, H.264 High crf 20 + AAC 192 kb/s, 48 kHz mono, 7,676,975 bytes, no music. Kept outside the repo. sha256 `18de82aabfc0c6f015fcb77a6af16ca73770de079c78de89d09697947f2b8c3b`.
 
-Recorded against commit `13b13036e24f5963def275e02da75382e80ce974` (tag `freeze-demo-v1`), published as `assets/index-DQEoEj1U.js` from gh-pages `c8fc7872bd1d2dfd96300a8c2d809acc013731d1`, at https://ahmedalsharqwi2-gif.github.io/draftdna/.
+Recorded against tag `freeze-demo-v2` (commit `35e89355b56cc63e3a4f1aecbefa11910fca76fa`), published as `assets/index-C8DnLnDs.js` from gh-pages `c89daf82666e195c422d3f183105eafee854088b`, at https://ahmedalsharqwi2-gif.github.io/draftdna/.
 
-Which build is authoritative: the tag `freeze-demo-v1` and gh-pages `c8fc7872bd1d2dfd96300a8c2d809acc013731d1` are the truth for this submission. `main` is the working branch and moves; it has since carried documentation commits and one text-only web change. A later deploy (gh-pages `c89daf82666e195c422d3f183105eafee854088b`, from `main` commit `35e8935`) changes three strings and no behaviour: the quality panel no longer claims "all quality checks passed" under rows that were skipped, the two skipped rows say they were skipped, and the pre-game win-probability panel states that its number is the published weights evaluated in the browser. That build serves `assets/index-C8DnLnDs.js`. The frozen tag and its gh-pages commit above are still what the cut was recorded against.
+Which build is authoritative: the cut was recorded against tag `freeze-demo-v2` (commit `35e89355b56cc63e3a4f1aecbefa11910fca76fa`, gh-pages `c89daf82666e195c422d3f183105eafee854088b`, serving `assets/index-C8DnLnDs.js`), and that is the build every frame of the video shows. The demo URL now serves tag `freeze-demo-v3` (commit `0bb2098754a8422a6615f5f631783487875db1dc`, gh-pages `42dccd1d219a66764e796cb33407088b1d26fa2d`, serving `assets/index-D8LRzAh8.js`). Between the two the app changed in one place: the Coaching Brief panel on Team Radar, below the fold, used to render nothing when the static demo had no precomputed briefing for a team, and now renders one sentence saying so. That sentence appears in no frame of the video and no other code changed between the two tags. The commit range also carries one documentation-only commit (`b6843c3`) that is not part of the build.
 
 ## Structure
 
