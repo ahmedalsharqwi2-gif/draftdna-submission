@@ -47,7 +47,7 @@ python3 -m pytest -q            # clean clone, no GRID slice
 270 passed, 3 skipped, 1 warning in 16.45s
 ```
 
-The three skips on a clean clone are the two GRID tests (`tests/test_import_grid.py`, `tests/test_fearless_constraints.py`), which skip because the GRID slice is not redistributed, and one test that needs the Oracle's Elixir slice, which is no longer in the repository (see DATA_LICENSES.md). Canonical count, re-run rather than carried forward: 273 collected. A clean clone reports 270 passed and 2 skipped; any figure of 272 passed comes from a machine that holds the slice. `requirements.txt` carries every test dependency, including numpy and pandas (the win-probability leakage tests import `analytics/model/train_winprob.py`, which needs both; without them the module skips instead of collecting).
+The three skips on a clean clone are the two GRID tests (`tests/test_import_grid.py`, `tests/test_fearless_constraints.py`), which skip because the GRID slice is not redistributed, and one test that needs the Oracle's Elixir slice, which is no longer in the repository (see DATA_LICENSES.md). Canonical count, re-run rather than carried forward: 273 collected. A clean clone reports 270 passed and 3 skipped; any figure of 272 passed comes from a machine that holds the slice. `requirements.txt` carries every test dependency, including numpy and pandas (the win-probability leakage tests import `analytics/model/train_winprob.py`, which needs both; without them the module skips instead of collecting).
 
 Docker files exist (DEPLOY.md); the image build is verified in CI (GitHub Actions 'docker' job, first green run 2026-12-07).
 
