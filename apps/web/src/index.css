@@ -114,6 +114,7 @@ section,
   }
   a[href].underline,
   a[href][class*="btn"],
+  .skip-link,
   .skip-link:focus {
     display: inline-flex;
     align-items: center;
