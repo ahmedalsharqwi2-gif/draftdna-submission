@@ -1,7 +1,7 @@
 # Draft engine (brief sections 15-18)
 
 Three pieces, all working on the canonical schemas and the `Dataset` provider
-contract. The synthetic demo set is fictional; a labelled real Oracle's Elixir Cloud9 slice is also bundled (see the top-level README).
+contract. The synthetic demo set is fictional. A labelled real Oracle's Elixir Cloud9 slice is not bundled any more: it was removed from the repository on 2026-12-11 (see DATA_LICENSES.md) and can be rebuilt locally from your own download.
 
 - `engine.py` — `DraftEngine`: Fearless constraint engine. Tracks a series
   draft game by game and rejects illegal actions with stable codes:

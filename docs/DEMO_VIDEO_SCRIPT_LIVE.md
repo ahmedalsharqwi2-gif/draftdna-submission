@@ -1,5 +1,7 @@
 # Demo video script (recorded from the live public demo)
 
+Note (2026-12-11): the live demo now serves the SYNTHETIC dataset only - the Oracle's Elixir slice was removed from the repository and from the deployed demo (see DATA_LICENSES.md). This script and the published cut describe the build that still served that slice, which is what the video was recorded on. The film has not been re-cut.
+
 Status: published. The cut is live at https://youtu.be/xkaHa1teKNM - public, 2:18, on the Proverb Court channel - and the video line in docs/DEVPOST_SUBMISSION.md points at it.
 
 Final file: `draftdna-demo-freeze-v2.mp4`, 2:18.240 (138.240 s), 4,147 frames, 1920x1080, 30 fps, H.264 High crf 20 + AAC 192 kb/s, 48 kHz mono, 7,676,975 bytes, no music. Kept outside the repo. sha256 `18de82aabfc0c6f015fcb77a6af16ca73770de079c78de89d09697947f2b8c3b`. This is the working cut, and it is not the assembly that is published: checked on the published video, 1:35 and 1:40 show Draft Lab on the real slice with the honest-limits banner (scene 8 below), while this file shows the Dashboard on the real slice at 1:35 and the SYNTHETIC demo dashboard at 1:40. The timings below therefore describe the published cut, not this file.

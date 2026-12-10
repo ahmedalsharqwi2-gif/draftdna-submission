@@ -4,7 +4,7 @@ React 18 + TypeScript + Vite + Tailwind + ECharts. Evidence-linked LoL macro
 scouting and Fearless draft planning for coaches.
 
 Independent hackathon project. Not affiliated with or endorsed by Cloud9,
-JetBrains or Riot Games. Bundled data is two labelled sets: a SYNTHETIC fictional demo set and a REAL Oracle's Elixir Cloud9 slice (see the top-level README).
+JetBrains or Riot Games. Bundled data is one labelled set: a SYNTHETIC fictional demo set. The Oracle's Elixir slice was removed from the repository on 2026-12-11 (see DATA_LICENSES.md); a local build with `VITE_REAL_DEMO=1` can show it once you import it yourself with `scripts/import_oracles_elixir.py`.
 
 ## Pages
 
