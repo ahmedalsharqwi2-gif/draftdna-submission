@@ -147,7 +147,13 @@ export function BriefingPanels({ teamId, label }: { teamId: string; label: strin
               {briefing.dataset_fingerprint.slice(0, 12)}
             </p>
           </div>
-        ) : null}
+        ) : (
+          <Notice kind="info">
+            No precomputed briefing for {teamId} in the static demo. The bundled briefings cover the SYNTHETIC teams;
+            the REAL Oracle&apos;s Elixir slice carries recommendations and evidence but no coaching brief, so nothing is
+            shown rather than an empty panel. The live API serves a briefing for every team.
+          </Notice>
+        )}
       </Panel>
 
       <Panel
