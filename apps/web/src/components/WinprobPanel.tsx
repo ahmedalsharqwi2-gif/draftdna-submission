@@ -132,6 +132,11 @@ export function WinprobPanel({
               games), not on the C9 slice shown elsewhere in this app. Weights fit on 2017-2024
               only; every figure below is pre-game and out-of-sample.
              The model is trained on real data and applied to whichever dataset is loaded.</p>
+            <p>
+              Source: the published {model.model_version} weights, evaluated in this browser. This
+              number does not come from the precomputed snapshot or from the in-browser Python
+              engine; it is the same weights applied locally, so it is identical on every load.
+            </p>
             {test && (
               <p className="tabular-nums">
                 Test 2026: {(test.accuracy * 100).toFixed(1)}% accuracy vs {(test.majority_baseline * 100).toFixed(1)}%

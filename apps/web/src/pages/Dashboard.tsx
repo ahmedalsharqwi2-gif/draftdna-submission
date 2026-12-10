@@ -294,7 +294,7 @@ function QualityPanel() {
     <div className="space-y-4 text-sm">
       <div>
         <h3 className="mb-2 text-xs font-semibold uppercase tracking-wide text-ink-mute">
-          Unsupported metrics (shown disabled, with reason)
+          Skipped metrics (shown disabled, with reason)
         </h3>
         <ul className="space-y-1.5">
           {unsupported.map((u) => (
@@ -305,7 +305,7 @@ function QualityPanel() {
             >
               <span aria-hidden="true">{"\u26D4"}</span>
               <span className="line-through decoration-ink-faint/60">{u.split(" (")[0]}</span>
-              <span className="text-xs">({u.split(" (")[1]?.replace(/\)$/, "") ?? "not in dataset"})</span>
+              <span className="text-xs">(skipped: {u.split(" (")[1]?.replace(/\)$/, "") ?? "not in dataset"})</span>
             </li>
           ))}
         </ul>
@@ -333,7 +333,7 @@ function QualityPanel() {
           </ul>
         </div>
       ) : (
-        <p className="text-ink-faint">No issues reported. All quality checks passed.</p>
+        <p className="text-ink-faint">All checks that could run passed.</p>
       )}
       {report?.dataset_fingerprint && (
         <p className="font-mono text-xs text-ink-faint">
