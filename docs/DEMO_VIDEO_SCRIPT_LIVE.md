@@ -2,38 +2,52 @@
 
 Status: a finished cut exists with narration, mixed and verified, and it is NOT uploaded. The owner uploads it from his own account; until then the video line in docs/DEVPOST_SUBMISSION.md stays PENDING.
 
-Final file: `draftdna-demo-narrated-v4.mp4`, 1:49.9 (109.93 s), 1920x1080, 30 fps, H.264 + AAC 192 kb/s 48 kHz mono, 5.7 MB, no music. Kept outside the repo.
+Final file: `draftdna-demo-freeze-v2.mp4`, 2:18.24 (138.24 s), 1920x1080, 30 fps, H.264 High crf 20 + AAC 192 kb/s, 48 kHz mono, 8,493,826 bytes, no music. Kept outside the repo. sha256 e5b2e0af8069fa2b36c0453fdb16d413f3f60a6f920406e922c3668eb52635d8.
+
+Recorded against commit `13b13036e24f5963def275e02da75382e80ce974` (tag `freeze-demo-v1`), served build `assets/index-DQEoEj1U.js` at https://ahmedalsharqwi2-gif.github.io/draftdna/.
 
 ## Structure
 
-| Time | Picture | Narration |
-|------|---------|-----------|
-| 0:00-0:05 | Title card: project name, one line on what it is, synthetic-voice disclosure, independence line | none |
-| 0:11-0:19 | Dashboard on the real Oracle's Elixir slice | "This is DraftDNA, a scouting and draft tool for League of Legends coaches, built on real professional match data." |
-| 0:19-0:35 | Team Radar on Cloud9: 7-axis fingerprint | "Team Radar turns a team's recorded games into a fingerprint: how early they fight, how they take objectives, which side they favour. This is Cloud9 across thirteen seasons. Every axis is a documented heuristic, not a probability." |
-| 0:36-0:43 | Macro tendencies with games and patches behind each row | "Below it, macro tendencies, each with the number of games behind it and the patches those games came from." |
-| 0:44-0:59 | Draft Lab, real series OE-S-2023-03-30-C9-FLY, Aatrox marked used | "Draft Lab sets up a series under Fearless rules. That is the app's own assumption, not something the data states. This series has three recorded games. I mark Aatrox as used, then ask the engine whether it can be picked again." |
-| 0:59-1:08 | Pick rejected, FEARLESS_LOCKED, legal alternatives listed | "Blocked. The engine says the pick is rejected, Fearless locked, and lists the legal alternatives with their scores." |
-| 1:09-1:20 | Pre-game win probability panel, labelled EXPERIMENTAL, Elo-only ablation | "The win forecast is labelled experimental, and it is blunt: an Elo-only model scores the same, so these draft features add nothing yet." |
-| 1:21-1:30 | Dataset switch, real and synthetic both labelled on screen | "Both datasets are labelled on every screen: a real Oracle's Elixir slice, and a synthetic set for panels that need champion tags." |
-| 1:32-1:42 | Evidence drill-down on a real OE match, sample sizes, open repo | "Evidence drill-down, sample sizes, and an open repository behind it. DraftDNA. Read the opponent. Rewrite the game." |
-| 1:43-1:49 | End card: repo URL, live demo URL, data note, synthetic-voice disclosure | none |
+Eleven scenes, one per narration clip. Each scene's picture runs for its clip plus 0.4 s of air, so no clip is cut and each scene lands as its clip ends. Times are the boundaries measured on the final file.
 
-Measured speech onsets in the final file: 11.3, 19.5, 36.5, 44.1, 59.6, 69.3, 81.3, 92.3 s. Mean level -21.5 dB, sample peak -1.5 dBFS.
+| # | Time | Picture | Clip |
+|---|------|---------|------|
+| 1 | 0:00-0:09.1 | Title card: project name, one line on what it is, the synthetic-voice disclosure and the independence line | 8.68 s |
+| 2 | 0:09.1-0:26.1 | Dashboard on the real Oracle's Elixir slice: the win-rate chart with Cloud9 first at 61.4% on 1,068 games, a game count printed on every bar and the exclusion caption under it | 16.56 s |
+| 3 | 0:26.1-0:40.0 | Team Radar on Cloud9: the 7-axis fingerprint, then the side split with the games behind it and the first-blood row saying when the slice has no recorded events | 13.56 s |
+| 4 | 0:40.0-0:52.1 | Macro tendencies: objective share, first take and conversion, games and patches behind each row | 11.64 s |
+| 5 | 0:52.1-1:13.1 | Draft Lab on the real slice: the precomputed-snapshot notice with the engine still starting, the engine taking over ("computed just now"), the restart on a different opponent, a champion marked used | 20.60 s |
+| 6 | 1:13.1-1:23.8 | Pick check: the used champion comes back rejected and the alternatives are listed by champion name with their scores | 10.28 s |
+| 7 | 1:23.8-1:33.7 | Pre-game win probability, labelled EXPERIMENTAL, with the Elo-only ablation and the trained-on-real-data clause in the panel note | 9.48 s |
+| 8 | 1:33.7-1:47.7 | Draft Lab on the real slice with the honest-limits banner: Oracle's Elixir records each team's own order, not the interleaved one, so the standard sequence is assumed and the app says so on screen | 13.60 s |
+| 9 | 1:47.7-2:01.1 | Evidence: match report, draft sequence in each team's recorded order, player stat lines, and objective and gold panels that say "no events recorded" where the source has none | 12.96 s |
+| 10 | 2:01.1-2:12.4 | The same app on a phone, 390 x 844, three screens | 10.88 s |
+| 11 | 2:12.4-2:18.2 | End card: repository URL, live demo URL, data note, synthetic-voice disclosure | 6.00 s |
+
+## Narration
+
+Eleven clips, rendered before the picture was cut, with the picture built to them: 8.68, 16.56, 13.56, 11.64, 20.60, 10.28, 9.48, 13.60, 12.96, 10.88 and 6.00 s. That is 134.24 s of speech plus 10 x 0.4 s of air = 138.24 s. No clip was re-rendered, re-worded, trimmed or stretched.
+
+The voice is synthetic (text-to-speech), stated on the title card and the end card as well as in the entry text, and no voice name is given on screen.
+
+What the clips say, in order: what the project is and that every number comes from recorded pro games; the real slice, the 20-game floor and the count behind each bar; indices rather than probabilities, and the sample behind the side split; objectives counted rather than estimated; the precomputed snapshot and the engine taking over behind it; the rejection and the alternatives by name; the forecast is experimental and an Elo-only model scores the same; the two labelled datasets and what switching changes; every claim drilling to the matches behind it, with the assumed draft order named; the phone layout measured on the live build; a close.
+
+Measured on the final file: sample peak -1.4 dBFS, mean level (RMS) -17.4 dBFS. No silent gap over a second at a -40 dB threshold; four pauses of about 1.0-1.06 s sit at scene joins (39.1, 92.8, 106.9 and 131.5 s) and are the clips' own natural pauses plus the 0.4 s of air. The last picture frame ends at 138.233 s and the audio at 138.240 s, so the film ends on the last word.
 
 ## How the picture was made
 
-- Recorded from the live public demo, https://ahmedalsharqwi2-gif.github.io/draftdna/, in a real browser (headless Chrome, 1920x1080, 30 fps). Page order and dwell are driven by absolute targets, not fixed sleeps, so the recording lands on the narration windows.
-- Dead air cut at 14.8-17.3, 41.6-45.5, 61.0-66.4 and 76.1-78.0 s of the raw take, keeping a short breath before each line.
+- Captured from the live public demo, https://ahmedalsharqwi2-gif.github.io/draftdna/, in a real browser (headless Chrome, 1920x1080, 4 frames per second per scene, encoded to 30 fps), one fresh page per scene so a remount cannot leave a stale frame.
+- Captures run against the served static build with the precomputed real-data snapshot. The in-browser engine is shown warming and taking over inside the Draft Lab scene; it is never presented as instant.
+- The title card, the phone slide and the end card are stills held for the length of their scene; the other eight scenes are captures of the running app.
+- Scenes were built to the clip durations, not the other way round, and every scene had enough captured footage: none was stretched or slowed.
+- Two picture defects were found and fixed before delivery: a stale capture had left a 3.5 s flash of the synthetic demo set inside scene 8 (the real page is identical across that scene, so the surrounding real frames were used), and the end-card source recording began on the Evidence page, which reappeared when the clip was looped, so the card was rebuilt from a clean still. The narration was not touched for either.
 - Public build only: the Oracle's Elixir slice and the labelled synthetic demo set. No GRID data and no GRID footage, because the GRID slice is local-only.
-- Real interactions in the take: dataset health and dashboard, Team Radar on Cloud9, Draft Lab on OE-S-2023-03-30-C9-FLY (3 games recorded), Aatrox marked used and rejected with FEARLESS_LOCKED plus legal alternatives, undo, the EXPERIMENTAL win panel with the Elo-only ablation, the Evidence page on a real match, and the labelled dataset switch.
-- Narration: synthetic voice (Charon), disclosed on the title card and the end card as well as in the entry text.
 
 ## Claims deliberately not made
 
 - No GRID footage, no GRID statistics and no GRID series in any recorded material.
-- No series format from data that does not carry one. Oracle's Elixir publishes no format, so the line says "three recorded games", and Fearless is named as the app's own assumption rather than a fact about how the series was played.
-- No draft order claim: Oracle's Elixir publishes no per-event draft order, and the app assumes the standard competitive sequence and says so on screen.
+- No series-format claim from data that does not carry one. Oracle's Elixir publishes no format, so the Fearless ruleset is named as the app's own assumption, on screen and in the narration.
+- No draft-order claim: Oracle's Elixir publishes no per-event draft order, and the app assumes the standard competitive sequence and says so on screen.
 - No win-probability or draft-impact claim: the panel is labelled EXPERIMENTAL and the narration says the Elo-only model scores the same.
 - No JetBrains IDE footage and no claim of IDE usage in the video.
 
