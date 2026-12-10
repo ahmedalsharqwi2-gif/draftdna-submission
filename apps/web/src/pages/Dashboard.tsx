@@ -4,7 +4,11 @@ import { useAppData } from "../api/AppDataContext";
 import { Chart, baseGrid, chartText } from "../components/Chart";
 import { DataTag, Empty, Notice, Panel, Spinner, StatCard, formatPct } from "../components/ui";
 
-export function Dashboard() {
+export function Skeleton({ w = "w-10" }: { w?: string }) {
+  return <span className={`inline-block h-5 ${w} animate-pulse rounded bg-edge/60 align-middle`} aria-label="loading" />;
+}
+
+function Dashboard() {
   const { status, bundle, dataset, health, quality, refresh, datasetKind } = useAppData();
 
   const label =
@@ -131,17 +135,17 @@ export function Dashboard() {
         />
         <StatCard
           label="Matches"
-          value={counts?.matches ?? "n/a"}
-          hint={`${counts?.series ?? "n/a"} series`}
+          value={counts?.matches ?? (bundle ? "n/a" : <Skeleton />)}
+          hint={counts?.series != null ? `${counts.series} series` : bundle ? "n/a" : <Skeleton w="w-16" />}
         />
         <StatCard
           label="Teams"
-          value={counts?.teams ?? "n/a"}
-          hint={`${counts?.players ?? "n/a"} players`}
+          value={counts?.teams ?? (bundle ? "n/a" : <Skeleton />)}
+          hint={counts?.players != null ? `${counts.players} players` : bundle ? "n/a" : <Skeleton w="w-20" />}
         />
         <StatCard
           label="Champions"
-          value={counts?.champions ?? "n/a"}
+          value={counts?.champions ?? (bundle ? "n/a" : <Skeleton />)}
           hint={datasetKind === "synthetic" ? "Named 'Champion NN' - fictional demo set" : "Real champion names from pro play"}
         />
       </div>
