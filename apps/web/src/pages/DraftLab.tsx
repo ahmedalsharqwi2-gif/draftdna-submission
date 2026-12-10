@@ -4,7 +4,7 @@ import { useAppData } from "../api/AppDataContext";
 import { ApiError, endpoints } from "../api/client";
 import type { CoachDecision, DraftRecommendation, DraftSession } from "@draftdna/contracts";
 import { commit, emptyHistory, redo as redoH, undo as undoH, type History } from "../lib/history";
-import { DataTag, Empty, Notice, Panel, Spinner, btnGhost, btnPrimary } from "../components/ui";
+import { DataTag, Empty, Notice, Panel, btnGhost, btnPrimary } from "../components/ui";
 import { WinprobPanel } from "../components/WinprobPanel";
 
 const DECISION_LABELS = { accepted: "Accept", rejected: "Reject", modified: "Modify" } as const;
@@ -19,6 +19,35 @@ function scorePct(score: number): number {
  * is local and recommendations come from a client-side mock that mirrors the
  * API's labelled mock adapter - always flagged as MOCK, never as analysis.
  */
+function EngineWarming({ startedAt, onRetry }: { startedAt: number; onRetry: () => void }) {
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => {
+    const t = window.setInterval(() => setNow(Date.now()), 1000);
+    return () => window.clearInterval(t);
+  }, []);
+  const secs = Math.max(0, Math.round((now - startedAt) / 1000));
+  return (
+    <div role="status" aria-live="polite" className="space-y-2">
+      <p className="text-sm text-ink">
+        Starting the in-browser engine: the Python runtime plus the real dataset are built on your
+        machine the first time. That takes about a minute on a cold visit; later visits are quick.
+      </p>
+      <p className="text-xs text-ink-faint">
+        Working for {secs}s. Nothing here is a placeholder value: recommendations appear when the
+        engine finishes.
+      </p>
+      <div className="h-2 w-full max-w-xs overflow-hidden rounded bg-edge/50">
+        <div className="h-full w-1/3 animate-pulse rounded bg-cyan/70" />
+      </div>
+      {secs > 45 && (
+        <button onClick={onRetry} className={`${btnGhost} tap-target px-3 py-1 text-xs`}>
+          Restart the engine
+        </button>
+      )}
+    </div>
+  );
+}
+
 export function DraftLab() {
   const { status, bundle, datasetKind } = useAppData();
   const live = status === "live";
@@ -55,6 +84,7 @@ export function DraftLab() {
 
   const [seriesId, setSeriesId] = useState("");
   const [seriesQuery, setSeriesQuery] = useState("");
+  const [recsStartedAt, setRecsStartedAt] = useState(0);
   const [fearless, setFearless] = useState(true);
   const [session, setSession] = useState<DraftSession | null>(null);
   const [localOnly, setLocalOnly] = useState(false);
@@ -154,6 +184,7 @@ export function DraftLab() {
         // Preferred offline path: the real Python engine in the browser (Pyodide).
         try {
           setEngineState("loading");
+          setRecsStartedAt(Date.now());
           const r = await engineRecommend({
             sessionId: sid, seriesId: seriesIdArg,
             fearless, used: usedList, action, k, kind: datasetKind,
@@ -521,7 +552,7 @@ export function DraftLab() {
             }
           >
             {recs === null ? (
-              <Spinner label="Scoring champions" />
+              <EngineWarming startedAt={recsStartedAt || Date.now()} onRetry={() => void createSession()} />
             ) : recs.length === 0 ? (
               <Empty>No available champions under this ruleset.</Empty>
             ) : (
