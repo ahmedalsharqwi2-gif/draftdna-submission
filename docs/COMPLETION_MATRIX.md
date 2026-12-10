@@ -1,7 +1,7 @@
 # Completion matrix
 Statuses: Planned, Implemented, Unit-tested, Integration-tested, Live-verified, Blocked, Deferred.
 "Live-verified" means run against the deployed demo. The app bundles two labelled datasets: a SYNTHETIC fictional demo set and a REAL Oracle's Elixir 2014-2026 slice (1,068 C9 pro games); every screen labels which one it shows.
-Evidence base: see git log, 260 collected; 258 passed + 2 skipped on a clean clone (pytest -q, measured 2026-12-09), and 260 passed + 0 skipped where the licensed GRID slice is present. The 2 skips are the GRID tests, which skip because that slice is not redistributed.
+Evidence base: see git log. Test count re-run rather than carried forward: 260 collected; 258 passed + 2 skipped on a clean clone and 260 passed + 0 skipped where the licensed GRID slice is present (pytest -q, measured 2026-12-10 at commit 6a175a8). The 2 skips are the GRID tests, which skip because that slice is not redistributed.
 
 | # | Requirement | Status | Evidence |
 |---|---|---|---|
@@ -9,7 +9,7 @@ Evidence base: see git log, 260 collected; 258 passed + 2 skipped on a clean clo
 | 4 | Provider interface + synthetic fallback | Unit-tested | analytics/providers, tests/test_phase1.py |
 | 4 | Data rights (GRID/Riot) | Documented | DATA_LICENSES.md. GRID data used locally under its hackathon license (728 series, 1,697 games, git-ignored, never committed or deployed); the public demo, the public model and the video use Oracle's Elixir data (Riot game statistics, fan-content terms, non-commercial) and synthetic data only. |
 | 4 | DATA_LICENSES.md, DATA_PROVENANCE.md | Implemented | root |
-| 5 | Monorepo layout + Docker | Implemented; Docker build VERIFIED in CI (GitHub Actions 'docker' job, first green run Dec 7 2026) | Dockerfile, docker-compose.yml, DEPLOY.md. Substitute check RE-VERIFIED 2026-12-03 at 4998386: clean `git archive` checkout, fresh venv `pip install -r requirements.txt`, 183 passed, uvicorn /health OK; web `npm ci && npm run build` OK (dist 7.9M) |
+| 5 | Monorepo layout + Docker | Implemented; Docker build VERIFIED in CI (GitHub Actions 'docker' job, first green run Dec 7 2026) | Dockerfile, docker-compose.yml, DEPLOY.md. Substitute check RE-VERIFIED 2026-12-03 at 4998386 (historical: that commit's suite was 183 tests, not the current count): clean `git archive` checkout, fresh venv `pip install -r requirements.txt`, 183 passed, uvicorn /health OK; web `npm ci && npm run build` OK (dist 7.9M) |
 | 5 | Runs without external AI | Integration-tested | tests/test_full_flow.py |
 | 4 | Disclosed planted demo patterns (recurring opponent, 5 contradictory records via /quality?demo=planted) | Unit-tested | tests/test_planted_patterns.py, docs/DATA_PROVENANCE.md |
 | 6 | Ingestion CSV/JSON, validation, originals kept, quality report | Integration-tested | analytics/ingest, apps/api tests |

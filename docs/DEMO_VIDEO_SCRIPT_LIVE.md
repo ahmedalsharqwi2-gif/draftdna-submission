@@ -8,6 +8,8 @@ Recorded against tag `freeze-demo-v2` (commit `35e89355b56cc63e3a4f1aecbefa11910
 
 Which build is authoritative: the cut was recorded against tag `freeze-demo-v2` (commit `35e89355b56cc63e3a4f1aecbefa11910fca76fa`, gh-pages `c89daf82666e195c422d3f183105eafee854088b`, serving `assets/index-C8DnLnDs.js`), and that is the build every frame of the video shows. The demo URL now serves tag `freeze-demo-v3` (commit `0bb2098754a8422a6615f5f631783487875db1dc`, gh-pages `42dccd1d219a66764e796cb33407088b1d26fa2d`, serving `assets/index-D8LRzAh8.js`). Between the two the app changed in one place: the Coaching Brief panel on Team Radar, below the fold, used to render nothing when the static demo had no precomputed briefing for a team, and now renders one sentence saying so. That sentence appears in no frame of the video and no other code changed between the two tags. The commit range also carries one documentation-only commit (`b6843c3`) that is not part of the build.
 
+Audio continuity, measured on the final file rather than assumed: `ffmpeg silencedetect` at -40 dB with a 0.8 s threshold finds no silence anywhere in the 138.240 s, and the longest run of non-speech frames at -50 dB over the whole file is 0.82 s. The 93.9-111.83 s stretch that a reviewer flagged on an early cut is speech in this file (mean -33.1 dB RMS, normal gaps between words), and the last eight seconds carry narration at -18.4 dB RMS. There is no silent tail. Narration clip durations total 134.24 s inside a 138.24 s file, which is the 4 s of air at the head and tail.
+
 ## Structure
 
 Eleven scenes, one per narration clip. Each scene's picture runs for its clip plus 0.4 s of air, so no clip is cut and each scene lands as its clip ends. Times are the boundaries measured on the final file.

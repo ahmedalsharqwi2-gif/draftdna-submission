@@ -31,7 +31,7 @@ Tactical map, match explorer, series branching, server-side PDF and report chart
 ## Run it
 ```
 pip install -r requirements.txt
-python3 -m pytest -q          # expected on a clean clone: 258 passed, 2 skipped
+python3 -m pytest -q          # clean clone: 258 passed, 2 skipped; with the GRID slice: 260 passed, 0 skipped
 python3 scripts/generate_demo.py
 python3 -m uvicorn apps.api.main:app --port 8000
 cd apps/web && npm ci && npm run build && npx vite preview --port 4173
@@ -40,10 +40,10 @@ Test environment: verified from a fresh virtualenv with nothing but `pip install
 
 ```
 python3 -m pytest -q
-258 passed, 2 skipped in 13.70s
+258 passed, 2 skipped in 15.47s
 ```
 
-The two skips are the GRID tests (`tests/test_import_grid.py`, `tests/test_fearless_constraints.py`), which skip because the GRID slice is not redistributed. On the machine that holds that slice the same command gives 260 passed, 0 skipped. `requirements.txt` carries every test dependency, including numpy and pandas (the win-probability leakage tests import `analytics/model/train_winprob.py`, which needs both; without them the module skips instead of collecting).
+The two skips are the GRID tests (`tests/test_import_grid.py`, `tests/test_fearless_constraints.py`), which skip because the GRID slice is not redistributed. Canonical count, re-run rather than carried forward: 260 collected. On the machine that holds the licensed GRID slice: 260 passed, 0 skipped. On a clean clone (a `git archive` export of the same commit, which does not carry that slice): 258 passed, 2 skipped. Both measured 2026-12-10 at commit 6a175a8. A clean clone therefore reports 258 passed and 2 skipped, and any figure of 260 passed comes from a machine that holds the slice. `requirements.txt` carries every test dependency, including numpy and pandas (the win-probability leakage tests import `analytics/model/train_winprob.py`, which needs both; without them the module skips instead of collecting).
 
 Docker files exist (DEPLOY.md); the image build is verified in CI (GitHub Actions 'docker' job, first green run 2026-12-07).
 

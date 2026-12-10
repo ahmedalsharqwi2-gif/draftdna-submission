@@ -9,7 +9,7 @@ This file records the genuine JetBrains usage on DraftDNA for the Cloud9 x JetBr
 
 ## What was done in PyCharm
 
-1. **Full test suite**: `python -m pytest` at the project root in PyCharm's built-in terminal - **183 passed, 1 warning in 120.23s** (screenshot 1).
+1. **Full test suite**: `python -m pytest` at the project root in PyCharm's built-in terminal - **183 passed, 1 warning in 120.23s** (screenshot 1). This is a historical record of that session on that commit; the suite has grown since, and the canonical count for the submitted commit is stated at the end of this file.
 2. **Breakpoint debugging**: a line breakpoint at `analytics/draft/engine.py:87` inside `unavailable_reason`, then Debug on `tests/test_check_pick.py::test_fearless_blocks_used_champion_with_reason_and_alternatives`. Execution stopped at the breakpoint; the frame stack (`check_pick` -> `unavailable_reason`) and variables (`self` = DraftEngine, `champion_id = 'C01'`) were inspected (screenshot 2).
 3. **Code Inspection**: Code > Inspect Code > Whole project (Project Default profile) - 401 items (screenshot 3). Honest read of the 3 "errors":
    - 2 JSON parser errors in `data/demo/bad_fixtures/drafts.json`: **by design** - that folder holds deliberately malformed negative fixtures, and tests (`test_bad_fixtures_caught_and_originals_preserved`, `test_bad_fixtures_are_reported_not_repaired`) assert the ingest pipeline catches them. Not fixed, on purpose.
@@ -45,7 +45,7 @@ Running the suite on Windows for the first time exposed a real cross-platform de
 
 `tests/test_counterfactual.py` holds four tests that check the counterfactual draft scorer against hand-built cases: the same champion pool with a different opponent produces a different ranking, the recorded per-team order is respected, the fearless lock removes used champions, and an opponent with no recorded games falls back to the opponent-blind list instead of inventing evidence.
 
-They were developed on branch `junie/counterfactual-tests` (commit `a6b9c56`) and merged into `main` as merge commit `7e24b9e` with a Junie co-author trailer. The full suite on `main` after the merge is 260 passed, 0 skipped on a machine that holds the licensed GRID slice; on a clean clone, which does not carry that slice, it is 258 passed and 2 skipped.
+They were developed on branch `junie/counterfactual-tests` (commit `a6b9c56`) and merged into `main` as merge commit `7e24b9e` with a Junie co-author trailer. The full suite on `main` after the merge was 260 passed, 0 skipped on a machine that holds the licensed GRID slice, and 258 passed and 2 skipped on a clean clone, which does not carry that slice. Canonical count for the submitted commit, re-run on 2026-12-10 at commit 6a175a8: 260 collected, 260 passed and 0 skipped with the slice present, 258 passed and 2 skipped on a clean clone.
 
 ## Not claimed
 
