@@ -190,11 +190,18 @@ export function Evidence() {
     };
   }, [matchBundle, teamName]);
 
-  if (!bundle) return <Spinner label="Loading engine data" />;
-
-  const matchList = Object.values(bundle.matches)
-    .map((m) => m.match)
-    .sort((a, b) => a.match_id.localeCompare(b.match_id));
+  // Hooks must run in the same order on every render, so the match list and its filter
+  // are computed before the loading return. Computing them after it made a cold load
+  // render fewer hooks than the loaded render and threw React error #310.
+  const matchList = useMemo(
+    () =>
+      bundle
+        ? Object.values(bundle.matches)
+            .map((m) => m.match)
+            .sort((a, b) => a.match_id.localeCompare(b.match_id))
+        : [],
+    [bundle],
+  );
 
   const filteredMatches = useMemo(() => {
     const q = matchQuery.trim().toLowerCase();
@@ -207,6 +214,8 @@ export function Evidence() {
         String(m.patch).toLowerCase().includes(q),
     );
   }, [matchList, matchQuery]);
+
+  if (!bundle) return <Spinner label="Loading engine data" />;
 
   return (
     <div className="space-y-6">
