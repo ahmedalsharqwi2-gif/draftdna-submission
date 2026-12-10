@@ -7,7 +7,6 @@ dist
 dist_audit/
 audit_evidence/
 !audit_evidence/junie/
-!audit_evidence/air/
 
 # GRID hackathon data (proprietary, licensed for the hackathon only).
 # NEVER commit GRID data or anything derived from it - see
