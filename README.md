@@ -29,11 +29,13 @@ Tactical map, match explorer, series branching, server-side PDF and report chart
 ## Run it
 ```
 pip install -r requirements.txt
-python3 -m pytest -q
+python3 -m pytest -q          # expected: 260 passed, 0 skipped (Python 3.10, numpy installed)
 python3 scripts/generate_demo.py
 python3 -m uvicorn apps.api.main:app --port 8000
 cd apps/web && npm ci && npm run build && npx vite preview --port 4173
 ```
+Test environment: `requirements.txt` pins nothing and includes `numpy`, which the win-probability leakage tests need; without numpy those tests skip (`pytest.importorskip`) and the count drops, so a bare `pytest` on a machine without numpy is not comparable. Verified here on Python 3.10: `python3 -m pytest -q` gives `260 passed` in about 16 s.
+
 Docker files exist (DEPLOY.md); the image build is verified in CI (GitHub Actions 'docker' job, first green run 2026-12-07).
 
 Docs: docs/COMPLETION_MATRIX.md (requirement status), docs/DEMO_VIDEO_SCRIPT_LIVE.md (the recorded demo and its narration windows), docs/UX_REVIEW.md, docs/DEVPOST_SUBMISSION.md (draft, unsubmitted), docs/INDEPENDENT_VALIDATION.md.

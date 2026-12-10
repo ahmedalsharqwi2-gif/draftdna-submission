@@ -41,6 +41,12 @@ Running the suite on Windows for the first time exposed a real cross-platform de
 - Human review before merging: the full diff was read (per-game fallbacks, event data takes precedence, every fallback evidence id labelled `team_stats:*`, no invented values); 3 random `teamstats` rows were independently re-derived from the raw Oracle's Elixir CSV (9/9 values matched); a mutation check (inverting the `first_blood` fallback) made the new tests fail; reverted, all pass. The review also found one gap Junie left: the dataset fingerprint did not hash the new entity. That one-line fix (`analytics/validation.py`) was made by the reviewer, not by Junie, and is disclosed in `audit_evidence/junie2/README.md`.
 - Effect: on the real Oracle's Elixir slice, the four previously empty fingerprint axes now compute from real team-level aggregates.
 
+### Counterfactual draft tests (Dec 10, 2026)
+
+`tests/test_counterfactual.py` holds four tests that check the counterfactual draft scorer against hand-built cases: the same champion pool with a different opponent produces a different ranking, the recorded per-team order is respected, the fearless lock removes used champions, and an opponent with no recorded games falls back to the opponent-blind list instead of inventing evidence.
+
+They were developed on branch `junie/counterfactual-tests` (commit `a6b9c56`) and merged into `main` as merge commit `7e24b9e` with a Junie co-author trailer. The full suite on `main` after the merge is 260 passed, 0 skipped.
+
 ## Not claimed
 
 - Junie was used for exactly the two documented tasks above (the validation test suite and the TeamMatchStats feature), each behind a human review gate. It did not design the product, and nothing else in the repo is attributed to it.
