@@ -1,4 +1,5 @@
 import { engineCheckPick, engineRecommend, precomputedRecommend, type PickCheck } from "../api/engine";
+import { precomputedRealRecs } from "../api/precomputedReal";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useAppData } from "../api/AppDataContext";
 import { ApiError, endpoints } from "../api/client";
@@ -102,7 +103,7 @@ export function DraftLab() {
   const [tryId, setTryId] = useState("");
   const [check, setCheck] = useState<PickCheck | null>(null);
   const [checkErr, setCheckErr] = useState<string | null>(null);
-  const [engineState, setEngineState] = useState<"idle" | "loading" | "in-browser" | "precomputed" | "mock">("idle");
+  const [engineState, setEngineState] = useState<"idle" | "loading" | "in-browser" | "precomputed" | "precomputed-real" | "mock">("idle");
 
   const selectedSeries = series.find((s) => s.series_id === (seriesId || series[0]?.series_id));
 
@@ -181,10 +182,20 @@ export function DraftLab() {
   const loadRecs = useCallback(
     async (sid: string, isLocal: boolean, usedList: string[], seriesIdArg: string) => {
       if (isLocal) {
-        // Preferred offline path: the real Python engine in the browser (Pyodide).
-        try {
+        // First paint: a precomputed snapshot of the REAL slice renders immediately, so a
+        // cold visitor never waits on the Python runtime. The engine then takes over.
+        const snapshot = await precomputedRealRecs({
+          kind: datasetKind, seriesId: seriesIdArg, fearless, used: usedList, action, k,
+        }).catch(() => null);
+        if (snapshot && snapshot.length) {
+          setEngineState("precomputed-real");
+          setRecs(snapshot);
+        } else {
           setEngineState("loading");
           setRecsStartedAt(Date.now());
+        }
+        // Preferred offline path: the real Python engine in the browser (Pyodide).
+        try {
           const r = await engineRecommend({
             sessionId: sid, seriesId: seriesIdArg,
             fearless, used: usedList, action, k, kind: datasetKind,
@@ -347,9 +358,11 @@ export function DraftLab() {
       </div>
 
       {!live && (
-        <Notice kind={engineState === "precomputed" || engineState === "mock" ? "warn" : "info"}>
+        <Notice kind={engineState === "precomputed" || engineState === "mock" || engineState === "precomputed-real" ? "warn" : "info"}>
           {engineState === "in-browser"
             ? `Static demo build: recommendations come from the real Python draft engine running in your browser (Pyodide) on ${datasetKind === "real" ? "the REAL Oracle's Elixir 2014-2026 slice" : "SYNTHETIC data"}. Sessions are local.`
+            : engineState === "precomputed-real"
+              ? `Static demo build: showing a PRECOMPUTED SNAPSHOT of the REAL Oracle's Elixir slice - the repo's own engine output for this series and ruleset, computed offline. The in-browser engine is starting in the background; when it is ready it takes over and this line changes.`
             : engineState === "precomputed"
               ? "Static demo build: the in-browser engine could not load. Showing PRECOMPUTED output of the real engine for recorded game states (not live)."
             : engineState === "loading"
