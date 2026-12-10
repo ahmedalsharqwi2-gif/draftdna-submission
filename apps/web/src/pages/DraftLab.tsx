@@ -240,8 +240,9 @@ export function DraftLab() {
       {datasetKind === "real" && (
         <Notice kind="info">
           Draft Lab on the REAL Oracle&apos;s Elixir 2014-2026 slice. Honest limits of this data:
-          Oracle&apos;s Elixir does not publish per-event draft order, so the standard competitive
-          sequence is assumed; real champions carry role data but no style tags, so the tag-synergy
+          Oracle&apos;s Elixir records each team&apos;s own ban and pick order but not the interleaved
+          global order, so the standard competitive sequence is assumed here and on the Evidence page;
+          real champions carry role data but no style tags, so the tag-synergy
           component stays neutral. Scores remain evidence-linked heuristics on recorded history,
           never win probabilities.
         </Notice>

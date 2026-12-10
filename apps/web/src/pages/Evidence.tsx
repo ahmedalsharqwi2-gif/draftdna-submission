@@ -423,13 +423,14 @@ function MatchDetail({
       </div>
 
       <div className="grid gap-4 lg:grid-cols-2">
-        <Panel title="Draft sequence" subtitle="Picks and bans in recorded order." actions={<DataTag label={label} />}>
+        <Panel title="Draft sequence" subtitle="Each team's bans and picks in that team's own recorded order." actions={<DataTag label={label} />}>
           {mb.drafts.length ? (
+            <div>
             <div className="max-h-72 overflow-y-auto">
               <table className="w-full text-left text-sm">
                 <thead className="sticky top-0 bg-panel">
                   <tr className="border-b border-edge text-xs uppercase tracking-wide text-ink-mute">
-                    <th scope="col" className="py-1.5 pr-3">#</th>
+                    <th scope="col" className="py-1.5 pr-3">Step</th>
                     <th scope="col" className="py-1.5 pr-3">Team</th>
                     <th scope="col" className="py-1.5 pr-3">Action</th>
                     <th scope="col" className="py-1.5">Champion</th>
@@ -452,6 +453,12 @@ function MatchDetail({
                   ))}
                 </tbody>
               </table>
+            </div>
+            <p className="mt-2 text-xs text-ink-mute">
+              The source records each team&apos;s own ban1&ndash;ban5 and pick1&ndash;pick5, not the
+              interleaved global order, so the step numbers follow the standard competitive sequence
+              (assumed). Team and champion on each row are recorded.
+            </p>
             </div>
           ) : (
             <Empty>No draft events recorded.</Empty>
