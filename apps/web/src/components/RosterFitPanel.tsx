@@ -84,7 +84,7 @@ export function RosterFitPanel({ teamId, label }: { teamId: string; label: strin
       ) : (
         <div className="space-y-4">
           <div className="overflow-x-auto">
-            <div className="-mx-1 overflow-x-auto">
+            <div className="overflow-x-auto">
               <table className="w-full text-left text-sm">
               <thead>
                 <tr className="border-b border-edge text-xs uppercase tracking-wide text-ink-mute">

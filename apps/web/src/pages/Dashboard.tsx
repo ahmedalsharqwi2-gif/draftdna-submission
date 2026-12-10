@@ -165,7 +165,7 @@ export function Dashboard() {
                 <summary className="cursor-pointer text-xs text-ink-mute hover:text-ink">
                   Data table
                 </summary>
-                <div className="-mx-1 overflow-x-auto">
+                <div className="overflow-x-auto">
               <table className="mt-2 w-full text-left text-sm">
                   <thead>
                     <tr className="border-b border-edge text-xs uppercase tracking-wide text-ink-mute">

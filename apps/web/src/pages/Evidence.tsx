@@ -31,6 +31,7 @@ export function Evidence() {
 
   const [evInput, setEvInput] = useState("");
   const [matchId, setMatchId] = useState(params.get("match") ?? "");
+  const [matchQuery, setMatchQuery] = useState("");
 
   const selectedTeam = teamId || teams[0]?.team_id || "";
   const label = (bundle?.meta.label ?? "LOADING").toUpperCase();
@@ -195,6 +196,18 @@ export function Evidence() {
     .map((m) => m.match)
     .sort((a, b) => a.match_id.localeCompare(b.match_id));
 
+  const filteredMatches = useMemo(() => {
+    const q = matchQuery.trim().toLowerCase();
+    if (!q) return matchList;
+    return matchList.filter(
+      (m) =>
+        m.match_id.toLowerCase().includes(q) ||
+        teamName(m.blue_team_id).toLowerCase().includes(q) ||
+        teamName(m.red_team_id).toLowerCase().includes(q) ||
+        String(m.patch).toLowerCase().includes(q),
+    );
+  }, [matchList, matchQuery]);
+
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -291,6 +304,17 @@ export function Evidence() {
         >
           <div className="space-y-3">
             <div className="flex flex-wrap gap-2">
+              <label htmlFor="match-filter" className="sr-only">
+                Filter matches
+              </label>
+              <input
+                id="match-filter"
+                type="search"
+                value={matchQuery}
+                onChange={(e) => setMatchQuery(e.target.value)}
+                placeholder="Filter by match id, team or patch"
+                className="w-full min-w-0 max-w-full flex-1 rounded-lg border border-edge bg-bg px-3 py-1.5 text-sm sm:w-auto"
+              />
               <label htmlFor="match-select" className="sr-only">
                 Match
               </label>
@@ -302,7 +326,7 @@ export function Evidence() {
                 className="w-full min-w-0 max-w-full flex-1 rounded-lg border border-edge bg-bg px-3 py-1.5 text-sm sm:w-auto sm:min-w-64"
               >
                 <option value="">Choose a match...</option>
-                {matchList.map((m) => (
+                {filteredMatches.map((m) => (
                   <option key={m.match_id} value={m.match_id}>
                     {m.match_id} · {teamName(m.blue_team_id)} vs {teamName(m.red_team_id)} ·{" "}
                     {m.patch}
@@ -310,6 +334,9 @@ export function Evidence() {
                 ))}
               </select>
             </div>
+            <p className="text-xs text-ink-faint">
+              {filteredMatches.length} of {matchList.length} matches
+            </p>
             <form
               className="flex gap-2"
               onSubmit={(e) => {
@@ -428,7 +455,7 @@ function MatchDetail({
           {mb.drafts.length ? (
             <div>
             <div className="max-h-72 overflow-y-auto">
-              <div className="-mx-1 overflow-x-auto">
+              <div className="overflow-x-auto">
               <table className="w-full text-left text-sm">
                 <thead className="sticky top-0 bg-panel">
                   <tr className="border-b border-edge text-xs uppercase tracking-wide text-ink-mute">
@@ -471,7 +498,7 @@ function MatchDetail({
         <Panel title="Player stat lines" subtitle="Kills / deaths / assists, gold, damage, vision." actions={<DataTag label={label} />}>
           {mb.stats.length ? (
             <div className="max-h-72 overflow-y-auto">
-              <div className="-mx-1 overflow-x-auto">
+              <div className="overflow-x-auto">
               <table className="w-full text-left text-sm">
                 <thead className="sticky top-0 bg-panel">
                   <tr className="border-b border-edge text-xs uppercase tracking-wide text-ink-mute">

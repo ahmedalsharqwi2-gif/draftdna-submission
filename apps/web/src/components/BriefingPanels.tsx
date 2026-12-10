@@ -95,6 +95,12 @@ export function BriefingPanels({ teamId, label }: { teamId: string; label: strin
           <Spinner label="Composing brief" />
         ) : error ? (
           <Notice kind="danger">{error}</Notice>
+        ) : briefing && (briefing.claims?.length ?? 0) === 0 ? (
+          <Notice kind="info">
+            No precomputed briefing for {teamId} in the static demo. The bundled briefings cover the SYNTHETIC teams;
+            the REAL Oracle&apos;s Elixir slice carries recommendations and evidence but no coaching brief, so nothing is
+            shown rather than an empty panel. The live API serves a briefing for every team.
+          </Notice>
         ) : briefing ? (
           <div className="space-y-4">
             <p className="text-sm text-ink-mute">
