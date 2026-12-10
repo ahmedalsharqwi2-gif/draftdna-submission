@@ -150,7 +150,7 @@ def test_rows_state_the_opponent_sample_or_say_they_have_nothing():
         assert counter_lines, f"{r.champion_id} carries no counter-pick statement"
         joined = " ".join(counter_lines)
         # Either a count with its denominator, or an explicit "nothing recorded".
-        assert ("recorded game(s)" in joined) or ("no recorded game of" in joined)
+        assert ("recorded game" in joined) or ("no recorded game of" in joined)
 
 
 def test_no_opponent_is_labelled_neutral_and_scores_the_same_as_an_unknown_opponent():

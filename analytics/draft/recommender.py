@@ -110,6 +110,11 @@ def champion_histories(ds: Dataset) -> dict[str, ChampionHistory]:
     return hist
 
 
+def _games_phrase(n: int) -> str:
+    """1 recorded game / 2 recorded games - the count is a denominator, so read it plainly."""
+    return f"{n} recorded game" if n == 1 else f"{n} recorded games"
+
+
 def _score_components(
     champ_id: str,
     engine: DraftEngine,
@@ -137,7 +142,7 @@ def _score_components(
         # sizes spread out instead of piling onto the same score
         form_pts = FORM_POINTS * (h.wins + FORM_SHRINK_GAMES * 0.5) / (h.games + FORM_SHRINK_GAMES)
         if h.games < SMALL_SAMPLE_N:
-            caveats.append(f"Only {h.games} recorded game(s) on this champion; form signal is weak.")
+            caveats.append(f"Only {_games_phrase(h.games)} on this champion; form signal is weak.")
     else:
         caveats.append("No recorded games on this champion; form component is neutral.")
 
@@ -164,12 +169,12 @@ def _score_components(
         share = (opp.wins + FORM_SHRINK_GAMES * 0.5) / (opp.games + FORM_SHRINK_GAMES)
         counter_pts = COUNTER_POINTS * (1.0 - share)
         caveats.append(
-            f"Counter: {opp_label} are {opp.wins}-{opp.games - opp.wins} in {opp.games} recorded game(s) "
+            f"Counter: {opp_label} are {opp.wins}-{opp.games - opp.wins} in {_games_phrase(opp.games)} "
             f"where this champion was picked against them."
         )
         if opp.games < SMALL_SAMPLE_N:
             caveats.append(
-                f"Counter: only {opp.games} recorded game(s) for {opp_label} against this champion; "
+                f"Counter: only {_games_phrase(opp.games)} for {opp_label} against this champion; "
                 f"the signal is weak."
             )
         opp_ids = list(opp.match_ids)
