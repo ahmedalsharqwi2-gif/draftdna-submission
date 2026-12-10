@@ -1,0 +1,70 @@
+Junie 26.11.4 (4231.3) (pid=1925): log file: /home/sandbox/.junie/logs/log-2026-12-11_000145-pid-1925.log
+Junie update 26.12.1 is available.
+Authenticated successfully
+[38;5;78m?[0m [1mOpened file[0m
+[38;5;247manalytics/providers/base.py[0m
+[38;5;247mThe provider interface file was opened for inspection.[0m
+[38;5;78m?[0m [1mOpened file[0m
+[38;5;247mtests/test_opponent_counterpick.py [1 - 111][0m
+[38;5;247mThe opponent counter-pick test file was opened for inspection.[0m
+[38;5;78m?[0m [1mOpened file[0m
+[38;5;247manalytics/draft/engine.py[0m
+[38;5;247mThe draft engine was opened for inspection as part of the planned opponent-preparation module work.[0m
+[38;5;78m?[0m [1mOpened file[0m
+[38;5;247manalytics/schemas.py[0m
+[38;5;247mThe schema file was opened for inspection; no changes were made.[0m
+[38;5;247m! Running: [39;1mgit status --short[0m
+[38;5;78m?[0m [1mFound "evidence_match_ids|ev-prep-|EvidenceReference\(" in analytics[0m
+[38;5;247manalytics/draft/recommender.py [126?130][0m
+[38;5;247manalytics/draft/recommender.py [226?230][0m
+[38;5;247manalytics/metrics/compute.py [52?56][0m
+[38;5;247manalytics/rosterfit/fit.py [104?108][0m
+[38;5;247manalytics/schemas.py [155?159][0m
+[38;5;78m?[0m [1mFound "analytics/draft/*.py" [0m
+[38;5;247manalytics/draft/__init__.py[0m
+[38;5;247manalytics/draft/counterfactual.py[0m
+[38;5;247manalytics/draft/engine.py[0m
+[38;5;247manalytics/draft/recommender.py[0m
+[38;5;78m?[0m [1mgit status --short[0m
+[38;5;241m| ?? apps/web/ds_caps.mjs[0m
+[38;5;241m| ...[0m
+[38;5;241m| ?? apps/web/verify_brief3.mjs[0m
+[38;5;241m| ?? apps/web/verify_brief4.mjs[0m
+[38;5;247mGit status shows numerous untracked files in the web app and its scripts.[0m
+[38;5;78m?[0m [1mEdited files[0m
+[38;5;247mCreated tests/test_opponent_prep.py[0m
+[38;5;247mAdded a new test suite for opponent preparation, covering recorded-game statistics, scoring, champion availability and roles, evidence handling, and deduplication. The file was created successfully.[0m
+[38;5;247m! Running: [39;1mpython3 -m pytest -q tests/test_opponent_prep.py[0m
+[38;5;203m?[0m [1mpython3 -m pytest -q tests/test_opponent_prep.py[0m
+[38;5;241m| ==================================== ERRORS ====================================[0m
+[38;5;241m| ...[0m
+[38;5;241m| !!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!![0m
+[38;5;241m| 1 error in 1.04s[0m
+[38;5;78m?[0m [1mEdited files[0m
+[38;5;247mCreated analytics/draft/opponent_prep.py[0m
+[38;5;247mAdded opponent draft profiling and champion ranking based on recorded match data.[0m
+[38;5;247m! Running: [39;1mpython3 -m pytest -q tests/test_opponent_prep.py[0m
+[38;5;78m?[0m [1mpython3 -m pytest -q tests/test_opponent_prep.py[0m
+[38;5;241m| ......                                                                   [100%][0m
+[38;5;241m| SKIPPED TESTS: 0[0m
+[38;5;241m| 6 passed in 0.20s[0m
+[38;5;247mAll 6 opponent preparation tests passed.[0m
+[38;5;247m! Running: [39;1mpython3 -m pytest -q[0m
+[38;5;203m?[0m [1mpython3 -m pytest -q[0m
+[38;5;241m| ........................................................................ [ 27%][0m
+[38;5;241m| ...[0m
+[38;5;241m| FAILED tests/test_web_engine_bundle.py::test_engine_zip_matches_sources - Ass...[0m
+[38;5;241m| 1 failed, 265 passed, 1 warning in 17.01s[0m
+[38;5;78m?[0m [1mTASK RESULT[0m
+[38;5;247mImplemented opponent preparation using decided games and deterministic match evidence.[0m
+[38;5;247m### Changes[0m
+[38;5;247m- Added the 50/30/20 heuristic with denominator-bearing notes and availability filtering.[0m
+[38;5;247m- Added profile, scoring, evidence, and edge-case tests.[0m
+[38;5;247m### Verification[0m
+[38;5;247m- Targeted suite: **6 passed**.[0m
+[38;5;247m- Full suite: **265 passed, 1 failed**, 0 skipped.[0m
+[38;5;247m### Notes[0m
+[38;5;247m- The existing bundle-consistency test fails because `analytics.zip` lacks the new module; it was not modified, as requested.[0m
+[38;5;247m# FILES[0m
+[38;5;247mCreated tests/test_opponent_prep.py[0m
+[38;5;247mCreated analytics/draft/opponent_prep.py[0m
