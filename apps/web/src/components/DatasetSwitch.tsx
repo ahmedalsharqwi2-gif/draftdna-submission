@@ -2,16 +2,26 @@ import { useAppData } from "../api/AppDataContext";
 import type { DatasetKind } from "../api/bundle";
 
 /**
- * Global dataset switch: the real Oracle's Elixir Cloud9 2026 slice or the
- * synthetic demo set. Applies to every engine-driven view; pages remount on
- * change (Layout keys the outlet by datasetKind).
+ * Global dataset switch. The public build ships the SYNTHETIC demo set only: the
+ * public demo carries no third-party data. A local build that has the Oracle's
+ * Elixir slice can add the real dataset with VITE_REAL_DEMO=1, and the GRID
+ * overlay with VITE_GRID_DEMO=1 (never deployed). Applies to every engine-driven
+ * view; pages remount on change (Layout keys the outlet by datasetKind).
  */
 export function DatasetSwitch() {
   const { datasetKind, setDatasetKind } = useAppData();
   const options: Array<[DatasetKind, string, string]> = [
-    ["real", "REAL · OE 2014-2026", "Real Oracle's Elixir pro games involving Cloud9, 2014-2026"],
     ["synthetic", "SYNTHETIC demo", "Synthetic demo dataset (fictional teams)"],
   ];
+  // Local real-data builds only (VITE_REAL_DEMO=1): the Oracle's Elixir slice the
+  // owner imported locally. Public builds never set this flag and never ship the data.
+  if (import.meta.env.VITE_REAL_DEMO === "1") {
+    options.unshift([
+      "real",
+      "REAL · OE 2014-2026",
+      "Real Oracle's Elixir pro games involving Cloud9, 2014-2026 (local build only)",
+    ]);
+  }
   // Local demo builds only (VITE_GRID_DEMO=1): adds the local GRID slice.
   // Public builds never set this flag, so GRID data can never ship publicly.
   if (import.meta.env.VITE_GRID_DEMO === "1") {

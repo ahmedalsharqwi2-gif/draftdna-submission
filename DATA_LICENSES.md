@@ -34,7 +34,23 @@ stopped waiting and ordered the data out of the public repository. What was done
   its reversal stays visible. No further publication of that data is permitted without a written grant
   from Oracle's Elixir.
 
-Still carrying Oracle's Elixir-derived numbers: the built demo bundle
-`apps/web/public/data/web-bundle-c9.json` (the file the GitHub Pages demo serves) and the published
-figures in `docs/BACKTEST.md` and `docs/DEVPOST_SUBMISSION.md`. Those are derived outputs rather than the
-raw dataset, and whether they stay is the owner's open decision; they were not touched in this commit.
+## The public demo now serves synthetic data only (same day, Dec 11 2026)
+
+The owner's second decision, immediately after the removal: the closed door in the repository was still
+open on the live site, and that was not acceptable. So:
+
+- `apps/web/public/data/web-bundle-c9.json` (the bundle the GitHub Pages demo served, which carried the
+  same 1,068 games in derived form) was deleted, together with the three other real-slice assets
+  `draft-precomputed-real.json`, `draft-engine-real.json` and `counterstrategy-c9.json`.
+- The public build now starts on the SYNTHETIC dataset and offers no other option; the real dataset appears
+  only in a local build made with `VITE_REAL_DEMO=1` from data you imported yourself. A notice on every page
+  says the demo data is synthetic and that the backtest numbers were measured on Oracle's Elixir data the
+  reader downloads.
+- Deployed gh-pages commit `4958e39`; the live site serves the new bundle and `data/web-bundle-c9.json`
+  returns 404.
+
+What still ships that was computed from Oracle's Elixir: the published figures in `docs/BACKTEST.md`, and
+the win-probability model weights `apps/web/public/data/winprob-v6.json` (a logistic model fitted on Oracle's
+Elixir pro games; weights, not match records). Both are derived outputs rather than a copy of the dataset.
+The demo video already published was recorded on the earlier real-data build and is not re-cut yet; the owner
+decided the published video stays as it is until he asks for the re-cut.

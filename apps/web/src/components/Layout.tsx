@@ -92,6 +92,26 @@ export function Layout() {
           </div>
         </div>
       </header>
+      <div className="border-b border-warn/40 bg-warn/10">
+        <p className="mx-auto max-w-7xl px-4 py-2 text-xs leading-relaxed text-ink">
+          <span className="font-semibold uppercase tracking-wider text-warn">
+            Demo data: SYNTHETIC
+          </span>{" "}
+          - fictional teams, fictional players, champions named &quot;Champion NN&quot;. No
+          third-party match data is bundled or served here. The backtest numbers in the docs were
+          measured on Oracle&apos;s Elixir pro data, which you download yourself and import with one
+          command (
+          <a
+            className="underline decoration-dotted underline-offset-2 hover:text-cyan"
+            href="https://github.com/ahmedalsharqwi2-gif/draftdna/blob/main/docs/BACKTEST.md"
+            target="_blank"
+            rel="noreferrer"
+          >
+            docs/BACKTEST.md
+          </a>
+          ).
+        </p>
+      </div>
       <main id="main" className="mx-auto w-full max-w-7xl flex-1 px-4 py-6">
         <Outlet key={datasetKind} />
       </main>

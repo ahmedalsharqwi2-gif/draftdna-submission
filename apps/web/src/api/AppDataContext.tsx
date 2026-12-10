@@ -17,7 +17,7 @@ export interface AppData {
   status: ApiStatus;
   /** Engine-computed bundle (radar metrics, macro, match evidence) for the active dataset. */
   bundle: WebBundle | null;
-  /** Which bundled dataset is active: the real Oracle's Elixir C9 2014-2026 slice or the synthetic demo. */
+  /** Which bundled dataset is active: the synthetic demo by default; a local real-data build can switch to it. */
   datasetKind: DatasetKind;
   setDatasetKind: (kind: DatasetKind) => void;
   dataset: DatasetInfo | null;
@@ -32,7 +32,12 @@ export interface AppData {
 const Ctx = createContext<AppData | null>(null);
 
 export function AppDataProvider({ children }: { children: ReactNode }) {
-  const [datasetKind, setDatasetKind] = useState<DatasetKind>(import.meta.env.VITE_GRID_DEMO === "1" ? "grid" : "real");
+  // Public builds start on the SYNTHETIC dataset: the public demo carries no
+  // third-party data. A local build with the Oracle's Elixir slice present can opt in
+  // to the real dataset with VITE_REAL_DEMO=1.
+  const [datasetKind, setDatasetKind] = useState<DatasetKind>(
+    import.meta.env.VITE_GRID_DEMO === "1" ? "grid" : "synthetic",
+  );
   const [bundles, setBundles] = useState<Partial<Record<DatasetKind, WebBundle>>>({});
   const [dataset, setDataset] = useState<DatasetInfo | null>(null);
   const [health, setHealth] = useState<Health | null>(null);
@@ -45,8 +50,10 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const ctrl = new AbortController();
     ((import.meta.env.VITE_GRID_DEMO === "1"
-        ? ["real", "synthetic", "grid"]
-        : ["real", "synthetic"]) as DatasetKind[]).forEach((kind) => {
+        ? ["synthetic", "grid"]
+        : import.meta.env.VITE_REAL_DEMO === "1"
+          ? ["synthetic", "real"]
+          : ["synthetic"]) as DatasetKind[]).forEach((kind) => {
       loadBundle(ctrl.signal, kind)
         .then((b) => setBundles((prev) => ({ ...prev, [kind]: b })))
         .catch(() => undefined);

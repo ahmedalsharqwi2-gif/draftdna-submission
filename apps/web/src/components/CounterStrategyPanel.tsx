@@ -48,7 +48,7 @@ export function CounterStrategyPanel({ teamId, teamName, label }: { teamId: stri
     );
 
   const s = data.strategies.find((x) => x.team_id === teamId);
-  if (teamId === "C9") return null;
+  if (teamId === "C9" || !s) return null;
   return (
     <Panel
       title={`Counter-strategy: how ${teamName} drafts vs Cloud9`}

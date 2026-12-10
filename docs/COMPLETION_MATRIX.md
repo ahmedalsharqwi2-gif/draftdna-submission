@@ -1,6 +1,6 @@
 # Completion matrix
 Statuses: Planned, Implemented, Unit-tested, Integration-tested, Live-verified, Blocked, Deferred.
-"Live-verified" means run against the deployed demo. The app bundles two labelled datasets: a SYNTHETIC fictional demo set and a REAL Oracle's Elixir 2014-2026 slice (1,068 C9 pro games); every screen labels which one it shows.
+"Live-verified" means run against the deployed demo. The public demo bundles one dataset, the SYNTHETIC fictional demo set, labelled SYNTHETIC on every screen and in a banner on every page; the Oracle's Elixir 2014-2026 slice was removed from the repository and from the deployed demo on 2026-12-11 and can be rebuilt locally from your own download (see DATA_LICENSES.md).
 Evidence base: see git log. Test count re-run rather than carried forward: 273 collected; 270 passed + 3 skipped on a clean clone and 272 passed + 1 skipped where the licensed GRID slice is present (pytest -q, measured 2026-12-11 on the tree at commit 05baf7f, docs-only commits since). The skips are the two GRID tests (that slice is not redistributed) and one test that needs the Oracle's Elixir slice, which was removed from the repository on 2026-12-11.
 
 | # | Requirement | Status | Evidence |
