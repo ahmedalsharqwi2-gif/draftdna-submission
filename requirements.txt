@@ -7,3 +7,4 @@ pytest
 hypothesis
 duckdb
 zstandard
+numpy

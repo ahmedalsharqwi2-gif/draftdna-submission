@@ -41,6 +41,12 @@ export function DraftLab() {
    *  Neither GRID nor Oracle's Elixir publishes a series format: there best_of is
    *  the number of recorded games (a lower bound), so never print "Bo" for those
    *  datasets. Only the synthetic generator knows a real format. */
+  /** Caveat text split so the counter-pick component can be shown on its own line. */
+  const counterLines = (caveats: string[] | undefined) =>
+    (caveats ?? []).filter((c) => c.startsWith("Counter:")).map((c) => c.replace(/^Counter:\s*/, ""));
+  const otherCaveats = (caveats: string[] | undefined) =>
+    (caveats ?? []).filter((c) => !c.startsWith("Counter:"));
+
   const seriesLabel = (s: { series_id: string; team_a_id: string; team_b_id: string; best_of: number; fearless?: boolean }) =>
     `${s.series_id}: ${teamName(s.team_a_id)} vs ${teamName(s.team_b_id)} ` +
     (datasetKind === "synthetic"
@@ -48,6 +54,7 @@ export function DraftLab() {
       : `(${s.best_of} game${s.best_of === 1 ? "" : "s"} recorded${s.fearless ? ", fearless" : ""})`);
 
   const [seriesId, setSeriesId] = useState("");
+  const [seriesQuery, setSeriesQuery] = useState("");
   const [fearless, setFearless] = useState(true);
   const [session, setSession] = useState<DraftSession | null>(null);
   const [localOnly, setLocalOnly] = useState(false);
@@ -198,6 +205,19 @@ export function DraftLab() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [action, k]);
 
+  // A session belongs to exactly one series. Changing the series selector used to
+  // leave the previous session, its used champions and its recommendations on
+  // screen under the new series heading - the panel then named one opponent while
+  // showing another one's rows. Restart on the new series instead, through the
+  // same path the button uses, so the two can never disagree.
+  const selectedSeriesId = selectedSeries?.series_id ?? "";
+  useEffect(() => {
+    if (!session || !selectedSeriesId) return;
+    if (session.series_id === selectedSeriesId) return;
+    createSession();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selectedSeriesId]);
+
   async function record(decision: "accepted" | "rejected" | "modified", rec?: DraftRecommendation) {
     if (!session || !rationale.trim()) {
       setError("Add a short rationale before recording a decision.");
@@ -245,7 +265,29 @@ export function DraftLab() {
     );
   }, [champions, search]);
 
-  if (!bundle) return <Spinner label="Loading engine data" />;
+  const filteredSeries = useMemo(() => {
+    const q = seriesQuery.trim().toLowerCase();
+    const base = q ? series.filter((s) => seriesLabel(s).toLowerCase().includes(q)) : series;
+    const current = series.find((s) => s.series_id === (seriesId || series[0]?.series_id));
+    if (current && !base.some((s) => s.series_id === current.series_id)) return [current, ...base];
+    return base;
+  }, [series, seriesQuery, seriesId]);
+
+  if (!bundle) {
+    return (
+      <Panel title="Loading the draft engine" subtitle="First visit only: the bundle and the 2014-2026 data slice download once.">
+        <p className="text-sm text-ink-mute" role="status" aria-live="polite">
+          Fetching the engine bundle and the Oracle&apos;s Elixir slice. Panels below fill in when the data is
+          ready; nothing shows a placeholder value that could be mistaken for a result.
+        </p>
+        <div className="mt-4 space-y-2" aria-hidden="true">
+          <div className="h-3 w-2/3 animate-pulse rounded bg-edge/60" />
+          <div className="h-3 w-1/2 animate-pulse rounded bg-edge/60" />
+          <div className="h-3 w-3/5 animate-pulse rounded bg-edge/60" />
+        </div>
+      </Panel>
+    );
+  }
 
   return (
     <div className="space-y-6">
@@ -294,6 +336,17 @@ export function DraftLab() {
             <label htmlFor="series-select" className="mb-1 block text-xs font-medium uppercase tracking-wide text-ink-mute">
               Series
             </label>
+            <input
+              type="search"
+              value={seriesQuery}
+              onChange={(e) => setSeriesQuery(e.target.value)}
+              placeholder="Filter series (team, event, date)"
+              aria-label="Filter series"
+              className="mb-2 w-full max-w-full rounded-lg border border-edge bg-bg px-3 py-1.5 text-sm sm:w-64"
+            />
+            <p className="mb-1 text-xs text-ink-faint">
+              {filteredSeries.length} of {series.length} series
+            </p>
             <select
               id="series-select"
               value={seriesId || series[0]?.series_id || ""}
@@ -301,7 +354,7 @@ export function DraftLab() {
               title={selectedSeries ? seriesLabel(selectedSeries) : undefined}
               className="w-full max-w-full truncate rounded-lg border border-edge bg-bg px-3 py-1.5 text-sm sm:w-auto"
             >
-              {series.map((s) => (
+              {filteredSeries.map((s) => (
                 <option key={s.series_id} value={s.series_id}>
                   {seriesLabel(s)}
                 </option>
@@ -433,7 +486,9 @@ export function DraftLab() {
 
           <Panel
             title="3 · Recommendations"
-            subtitle="Every recommendation is a heuristic index with caveats and evidence links - never a win probability. Scores include the opposing team's own recorded record against each champion."
+            subtitle={`Every recommendation is a heuristic index with caveats and evidence links - never a win probability. Scores include the opposing team's own recorded record against each champion. Draft for ${
+              session ? (series.find((x) => x.series_id === session.series_id) ? seriesLabel(series.find((x) => x.series_id === session.series_id)!) : session.series_id) : "no session yet"
+            }.`}
             actions={
               <div className="flex items-center gap-2">
                 <div role="group" aria-label="Recommendation action" className="flex rounded-lg border border-edge">
@@ -525,9 +580,20 @@ export function DraftLab() {
                           ))}
                         </div>
                       </div>
-                      {r.caveats && r.caveats.length > 0 && (
+                      {/* The counter-pick component gets its own line, with the count and its
+                          denominator, so a reader sees why a pick sits where it does without
+                          opening anything. Display only: the weights are unchanged. */}
+                      {counterLines(r.caveats).length > 0 && (
+                        <p className="ml-9 mt-1 text-xs text-ink-mute">
+                          <span className="font-semibold uppercase tracking-wider text-ink-faint">
+                            Counter-pick
+                          </span>{" "}
+                          {counterLines(r.caveats).join(" ")}
+                        </p>
+                      )}
+                      {otherCaveats(r.caveats).length > 0 && (
                         <ul className="ml-9 mt-1.5 list-disc space-y-0.5 pl-4 text-xs text-warn">
-                          {r.caveats.map((c, ci) => (
+                          {otherCaveats(r.caveats).map((c, ci) => (
                             <li key={ci}>{c}</li>
                           ))}
                         </ul>

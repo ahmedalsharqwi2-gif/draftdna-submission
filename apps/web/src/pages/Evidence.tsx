@@ -299,7 +299,7 @@ export function Evidence() {
                 value={matchId}
                 onChange={(e) => jumpToMatch(e.target.value)}
                 title={matchList.find((m) => m.match_id === matchId)?.match_id}
-                className="min-w-0 max-w-full flex-1 rounded-lg border border-edge bg-bg px-3 py-1.5 text-sm sm:min-w-64"
+                className="w-full min-w-0 max-w-full flex-1 rounded-lg border border-edge bg-bg px-3 py-1.5 text-sm sm:w-auto sm:min-w-64"
               >
                 <option value="">Choose a match...</option>
                 {matchList.map((m) => (

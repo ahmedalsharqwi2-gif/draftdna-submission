@@ -16,6 +16,15 @@ body {
   @apply bg-bg text-ink font-sans antialiased;
 }
 
+/* A grid or flex child defaults to min-width:auto, so one wide child (a <select>
+   sized by its longest option, a wide table) used to widen the whole page and
+   every card around it. Panels are allowed to shrink; wide content inside them
+   scrolls in its own box instead. */
+section,
+.min-w-0 {
+  min-width: 0;
+}
+
 /* A native <select> is sized by its widest option, so a long series or match
    label used to widen the whole page past the viewport. Cap it: the closed
    control truncates with an ellipsis, and the expanded option list still shows
@@ -81,5 +90,33 @@ body {
   *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* Phone width: every interactive control at least 44x44 CSS px. */
+@media (max-width: 640px) {
+  button,
+  select,
+  summary,
+  input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]),
+  [role="button"] {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  input[type="checkbox"],
+  input[type="radio"] {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  summary {
+    display: flex;
+    align-items: center;
+  }
+  a[href].underline,
+  a[href][class*="btn"],
+  .skip-link:focus {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
   }
 }
