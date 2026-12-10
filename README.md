@@ -23,18 +23,20 @@ Two labelled datasets are bundled: a SYNTHETIC fictional demo set (fictional tea
 - Genuine JetBrains usage, documented with evidence: a real PyCharm Pro session (tests, debugger, code inspection; a Windows path bug found and fixed) and two real Junie CLI sessions (junie-lite free tier): Junie wrote tests/test_validation_junie.py (36 cases), then implemented the team-level per-match statistics feature end to end, taking the suite from 183 to 225 green - both reviewed by hand, mutation-checked and spot-checked against the raw data. See docs/AI_SHOWCASE.md, audit_evidence/junie/ and audit_evidence/junie2/.
 - FastAPI service and a React UI (Dashboard, Team Radar, Draft Lab, Evidence). With the API offline, the UI runs the same Python in the browser via Pyodide. Pyodide itself is fetched from the jsdelivr CDN on first load, so a cold start needs internet once; if it is unreachable the UI falls back to labelled precomputed output. Weaknesses and roster profiles come from the bundled engine output offline.
 
+Counterfactual tests: `tests/test_counterfactual.py` (4 tests) checks the counterfactual scorer against hand-built cases. It was developed on branch `junie/counterfactual-tests` at commit `a6b9c56` and merged into `main` as merge commit `7e24b9e`; see docs/AI_SHOWCASE.md.
+
 ## Not done yet
 Tactical map, match explorer, series branching, server-side PDF and report charts (the printable HTML saves to PDF from the browser), 3 of 10 fingerprint dimensions, a hosted API. Deployment status: only the static GitHub Pages demo is live (https://ahmedalsharqwi2-gif.github.io/draftdna/, in-browser engine, no server); there is no hosted API. The Docker image build is verified in CI (GitHub Actions 'docker' job, first green run 2026-12-07). See docs/COMPLETION_MATRIX.md for the status of every requirement.
 
 ## Run it
 ```
 pip install -r requirements.txt
-python3 -m pytest -q          # expected: 260 passed, 0 skipped (Python 3.10, numpy installed)
+python3 -m pytest -q          # expected on a clean clone: 258 passed, 2 skipped
 python3 scripts/generate_demo.py
 python3 -m uvicorn apps.api.main:app --port 8000
 cd apps/web && npm ci && npm run build && npx vite preview --port 4173
 ```
-Test environment: `requirements.txt` pins nothing and includes `numpy`, which the win-probability leakage tests need; without numpy those tests skip (`pytest.importorskip`) and the count drops, so a bare `pytest` on a machine without numpy is not comparable. Verified here on Python 3.10: `python3 -m pytest -q` gives `260 passed` in about 16 s.
+Test environment: a clean clone gives `258 passed, 2 skipped` in about 16 s on Python 3.10 with `pip install -r requirements.txt`. The two skips are the GRID tests: the licensed GRID slice is not redistributed in this repo, so those tests skip when it is absent. On the machine that holds that slice the same command gives 260 passed, 0 skipped, and numpy is in `requirements.txt` because the win-probability leakage tests need it (they skip without it).
 
 Docker files exist (DEPLOY.md); the image build is verified in CI (GitHub Actions 'docker' job, first green run 2026-12-07).
 
