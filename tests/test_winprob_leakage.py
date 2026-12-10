@@ -8,7 +8,8 @@ from pathlib import Path
 
 import pytest
 
-np = pytest.importorskip("numpy")  # training-time dependency only
+np = pytest.importorskip("numpy")  # training-time dependencies only: the training
+pytest.importorskip("pandas")     # module imports pandas, so skip instead of erroring
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from analytics.model.train_winprob import build_features  # noqa: E402
