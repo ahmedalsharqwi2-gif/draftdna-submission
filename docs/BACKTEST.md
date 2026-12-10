@@ -129,6 +129,48 @@ knowing who the opponent is, not by choosing between champions better than the w
   any of its 171 champions, so a 20-point component of the score is inert on the REAL slice. It
   contributes zero here and the app already says so in each recommendation's caveats.
 
+## What we tried next, and why it did not ship
+
+Gate, set before the experiment ran: a replacement score ships only if it beats the shipped score's
+out-of-sample AUC of 0.5470 at the 2025 cutoff with a bootstrap interval that excludes zero, and the
+improvement holds with the opponent held fixed.
+
+Candidate v2 replaced the shipped signals with three champion-level ones, each computed only from
+matches strictly before the match being scored:
+
+- **patch-windowed form**: the champion's win share inside a window before the match;
+- **opponent-adjusted form**: that win share corrected for the strength of the teams the champion was
+  picked against (mean of won minus expected over its window games, expected from each team's window
+  win rate);
+- **matchup**: the champion's record in that role against the enemy laner's champion.
+
+Window sensitivity, 2025 cutoff, 1,820 test picks. The shipped score is 0.5470 for reference.
+
+| window | v2 | form alone | opponent-adjusted form alone | matchup alone | v2, Cloud9-opponent picks (910) |
+| --- | --- | --- | --- | --- | --- |
+| 180 d | 0.4989 | 0.4973 | 0.4990 | 0.4989 | 0.5022 |
+| 365 d | 0.5000 | 0.5056 | 0.5062 | 0.4977 | 0.4914 |
+| 540 d | 0.5089 | 0.5113 | 0.5140 | 0.5013 | 0.5001 |
+| 730 d | 0.5120 | 0.5232 | 0.4987 | 0.5070 | 0.5051 |
+| 2000 d | 0.5058 | 0.5126 | 0.5040 | 0.4952 | 0.4891 |
+
+Best case, the 730-day window: v2 scores 0.5120 [0.4837, 0.5378], paired against the shipped score
+-0.0350 [-0.0816, +0.0148], and 0.5051 with the opponent held fixed. Nothing clears the gate. At the
+180-day window the paired difference against the shipped score is -0.0480 [-0.0882, -0.0043] at the
+2025 cutoff, -0.0230 [-0.0617, +0.0148] at 2024 and -0.0483 [-0.1141, +0.0112] at 2026.
+
+Short windows starve the champion signals in this data: the median champion has 40 recorded games
+across eleven years, roughly four per 180 days. The window was widened to 2,000 days before the idea
+was called, and it did not help.
+
+What this means: on this slice, champion-level information (recent form, strength-adjusted form, and
+champion-versus-champion history) does not predict the outcome above chance once the opponent's
+identity is removed. The recommendation therefore ships unchanged, and this section is the record that
+the alternative was tried and measured rather than assumed.
+
+Reproduction: `python3 scripts/backtest_v2.py 2025-01-01 2024-01-01 2026-01-01`, with the window
+passed to `score_all`.
+
 ## Reproduction
 
 ```
