@@ -26,9 +26,10 @@ ds = Dataset(
     stats=[PlayerMatchStats(**x) for x in payload["stats"]],
 )
 
-# The picker's first page plus the two series the demo switches between.
-series_sorted = sorted(ds.series, key=lambda s: s.series_id)
-chosen = series_sorted[:40]
+# The picker's own order (the bundle's series list), first 40, plus the two demo series.
+bundle = json.loads((ROOT / "apps/web/public/data/web-bundle-c9.json").read_text())
+by_id = {s.series_id: s for s in ds.series}
+chosen = [by_id[sid] for sid in [x["series_id"] for x in bundle["series"][:40]] if sid in by_id]
 for sid in ("OE-S-2022-01-23-C9-CLG", "OE-S-2022-04-09-C9-GG"):
     extra = next((s for s in ds.series if s.series_id == sid), None)
     if extra and extra not in chosen:
