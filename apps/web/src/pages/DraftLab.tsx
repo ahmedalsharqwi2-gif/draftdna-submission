@@ -104,6 +104,7 @@ export function DraftLab() {
   const [check, setCheck] = useState<PickCheck | null>(null);
   const [checkErr, setCheckErr] = useState<string | null>(null);
   const [engineState, setEngineState] = useState<"idle" | "loading" | "in-browser" | "precomputed" | "precomputed-real" | "mock">("idle");
+  const [engineNote, setEngineNote] = useState<"starting" | "failed" | null>(null);
 
   const selectedSeries = series.find((s) => s.series_id === (seriesId || series[0]?.series_id));
 
@@ -187,9 +188,11 @@ export function DraftLab() {
         const snapshot = await precomputedRealRecs({
           kind: datasetKind, seriesId: seriesIdArg, fearless, used: usedList, action, k,
         }).catch(() => null);
-        if (snapshot && snapshot.length) {
+        const snapshotShown = !!(snapshot && snapshot.length);
+        if (snapshotShown) {
           setEngineState("precomputed-real");
-          setRecs(snapshot);
+          setEngineNote("starting");
+          setRecs(snapshot!);
         } else {
           setEngineState("loading");
           setRecsStartedAt(Date.now());
@@ -201,9 +204,15 @@ export function DraftLab() {
             fearless, used: usedList, action, k, kind: datasetKind,
           });
           setEngineState("in-browser");
+          setEngineNote(null);
           setRecs(r);
           return;
         } catch {
+          if (snapshotShown) {
+            // The snapshot stays on screen; it is labelled, and the panel says the engine failed.
+            setEngineNote("failed");
+            return;
+          }
           try {
             if (datasetKind === "real") throw new Error("precomputed states cover the synthetic dataset only");
             const r = await precomputedRecommend(seriesIdArg, fearless, usedList, k);
@@ -307,6 +316,8 @@ export function DraftLab() {
     );
   }, [champions, search]);
 
+  const champName = (id: string) => champions.find((c) => c.champion_id === id)?.name ?? id;
+
   const filteredSeries = useMemo(() => {
     const q = seriesQuery.trim().toLowerCase();
     const base = q ? series.filter((s) => seriesLabel(s).toLowerCase().includes(q)) : series;
@@ -362,7 +373,11 @@ export function DraftLab() {
           {engineState === "in-browser"
             ? `Static demo build: recommendations come from the real Python draft engine running in your browser (Pyodide) on ${datasetKind === "real" ? "the REAL Oracle's Elixir 2014-2026 slice" : "SYNTHETIC data"}. Sessions are local.`
             : engineState === "precomputed-real"
-              ? `Static demo build: showing a PRECOMPUTED SNAPSHOT of the REAL Oracle's Elixir slice - the repo's own engine output for this series and ruleset, computed offline. The in-browser engine is starting in the background; when it is ready it takes over and this line changes.`
+              ? `Static demo build: showing a PRECOMPUTED SNAPSHOT of the REAL Oracle's Elixir slice - the repo's own engine output for this series and ruleset, computed offline. ${
+                  engineNote === "failed"
+                    ? "The in-browser engine did not start; this snapshot stays on screen."
+                    : "The in-browser engine is starting in the background; when it is ready it takes over and this line changes."
+                }`
             : engineState === "precomputed"
               ? "Static demo build: the in-browser engine could not load. Showing PRECOMPUTED output of the real engine for recorded game states (not live)."
             : engineState === "loading"
@@ -506,7 +521,7 @@ export function DraftLab() {
                 className="rounded-lg border border-edge bg-panel px-3 py-1.5 text-sm text-ink">
                 <option value="">Select a champion</option>
                 {filteredChampions.map((c) => (
-                  <option key={c.champion_id} value={c.champion_id}>{c.name} ({c.champion_id}){used.includes(c.champion_id) ? " - used" : ""}</option>
+                  <option key={c.champion_id} value={c.champion_id}>{c.name}{used.includes(c.champion_id) ? " - used" : ""}</option>
                 ))}
               </select>
               <button onClick={tryPick} disabled={!tryId} className={btnGhost}>Check pick</button>
@@ -514,14 +529,14 @@ export function DraftLab() {
             <div role="status" className="mt-3 text-sm">
               {checkErr && <Notice kind="danger">{checkErr}</Notice>}
               {check && (check.allowed ? (
-                <p>{check.champion_id}: legal pick under the current rules.</p>
+                <p>{champName(check.champion_id)}: legal pick under the current rules.</p>
               ) : (
                 <div className="space-y-1">
-                  <p className="font-medium text-warn">{check.champion_id}: pick rejected ({check.reason}).</p>
+                  <p className="font-medium text-warn">{champName(check.champion_id)}: pick rejected ({check.reason}).</p>
                   <p className="text-ink-mute">{check.rule}</p>
                   <p className="text-ink-mute">
                     Legal alternatives (heuristic scores, not probabilities):{" "}
-                    {check.alternatives.map((a) => `${a.champion_id} ${a.score.toFixed(1)}`).join(", ") || "none"}
+                    {check.alternatives.map((a) => `${champName(a.champion_id)} ${a.score.toFixed(1)}`).join(", ") || "none"}
                   </p>
                 </div>
               ))}
@@ -564,6 +579,18 @@ export function DraftLab() {
               </div>
             }
           >
+            <p className="mb-2 text-xs text-ink-faint">
+              Source:{" "}
+              {engineState === "in-browser"
+                ? "in-browser Python engine (Pyodide), computed just now"
+                : engineState === "precomputed-real"
+                  ? `precomputed snapshot of the REAL slice${engineNote === "failed" ? " (engine unavailable)" : ", engine still starting"}`
+                  : engineState === "precomputed"
+                    ? "precomputed output of the real engine (synthetic dataset)"
+                    : engineState === "mock"
+                      ? "MOCK fallback, not analysis"
+                      : "waiting for the engine"}
+            </p>
             {recs === null ? (
               <EngineWarming startedAt={recsStartedAt || Date.now()} onRetry={() => void createSession()} />
             ) : recs.length === 0 ? (

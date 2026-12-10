@@ -435,7 +435,7 @@ function MatchDetail({
       </Panel>
 
       <div className="grid gap-4 lg:grid-cols-2">
-        <Panel title="Objective timeline" subtitle="Every recorded objective event, by team." actions={<DataTag label={label} />}>
+        {mb.objectives.length > 0 && <Panel title="Objective timeline" subtitle="Every recorded objective event, by team." actions={<DataTag label={label} />}>
           {objectiveOption && mb.objectives.length > 0 ? (
             <Chart
               option={objectiveOption}
@@ -445,8 +445,8 @@ function MatchDetail({
           ) : (
             <Empty>No objective events recorded.</Empty>
           )}
-        </Panel>
-        <Panel title="Gold difference" subtitle="Blue team gold minus red team gold at each snapshot." actions={<DataTag label={label} />}>
+        </Panel>}
+        {mb.golds.length > 0 && <Panel title="Gold difference" subtitle="Blue team gold minus red team gold at each snapshot." actions={<DataTag label={label} />}>
           {goldOption && mb.golds.length > 0 ? (
             <Chart
               option={goldOption}
@@ -456,11 +456,11 @@ function MatchDetail({
           ) : (
             <Empty>No gold snapshots recorded.</Empty>
           )}
-        </Panel>
+        </Panel>}
       </div>
 
       <div className="grid gap-4 lg:grid-cols-2">
-        <Panel title="Draft sequence" subtitle="Each team's bans and picks in that team's own recorded order." actions={<DataTag label={label} />}>
+        <Panel title="Draft sequence" subtitle="Each team's bans and picks in that team's own recorded order. The step numbers follow the standard competitive sequence: Oracle's Elixir records each team's own order, not the interleaved global order." actions={<DataTag label={label} />}>
           {mb.drafts.length ? (
             <div>
             <div className="max-h-72 overflow-y-auto">

@@ -50,6 +50,7 @@ export function RosterFitPanel({ teamId, label }: { teamId: string; label: strin
   const { status, bundle } = useAppData();
   const rf = bundle?.roster_fit?.[teamId];
   const champs = bundle?.champions ?? [];
+  const champName = (id: string) => champs.find((c) => c.champion_id === id)?.name ?? id;
   const [championId, setChampionId] = useState("");
   const [fits, setFits] = useState<ChampionFit[] | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -114,7 +115,7 @@ export function RosterFitPanel({ teamId, label }: { teamId: string; label: strin
                     <td className="py-2 pr-4 tabular-nums">
                       {(p.pool ?? []).slice(0, 3).map((e) => (
                         <div key={e.champion_id}>
-                          {e.champion_id} ({e.games}, {formatPct(e.win_rate)})
+                          {champName(e.champion_id)} ({e.games}, {formatPct(e.win_rate)})
                         </div>
                       ))}
                     </td>
@@ -152,7 +153,7 @@ export function RosterFitPanel({ teamId, label }: { teamId: string; label: strin
                 <option value="">Select a champion</option>
                 {champs.map((c) => (
                   <option key={c.champion_id} value={c.champion_id}>
-                    {c.name} ({c.champion_id})
+                    {c.name}
                   </option>
                 ))}
               </select>

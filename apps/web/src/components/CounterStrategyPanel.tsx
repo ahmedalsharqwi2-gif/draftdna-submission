@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Empty, Panel, Spinner, DataTag } from "./ui";
+import { useAppData } from "../api/AppDataContext";
 
 type PickRate = { champion_id: string; games: number; series: number; rate: number; match_ids: string[] };
 type BanResponse = {
@@ -22,6 +23,8 @@ const pct = (v: number | null) => (v === null ? "n/a" : `${(v * 100).toFixed(0)}
  * games 3-5 comfort picks, ban-response records. No modelling.
  */
 export function CounterStrategyPanel({ teamId, teamName, label }: { teamId: string; teamName: string; label: string }) {
+  const { bundle } = useAppData();
+  const champName = (id: string) => bundle?.champions.find((c) => c.champion_id === id)?.name ?? id;
   const [data, setData] = useState<Bundle | null>(null);
   const [failed, setFailed] = useState(false);
 
@@ -83,7 +86,7 @@ export function CounterStrategyPanel({ teamId, teamName, label }: { teamId: stri
                 <tbody>
                   {s.game1_pick_rates.slice(0, 8).map((p) => (
                     <tr key={p.champion_id} className="border-b border-edge/50">
-                      <td className="py-1.5 pr-4 font-medium">{p.champion_id}</td>
+                      <td className="py-1.5 pr-4 font-medium">{champName(p.champion_id)}</td>
                       <td className="py-1.5 pr-4 tabular-nums">{pct(p.rate)}</td>
                       <td className="py-1.5 pr-4 tabular-nums">{p.series}</td>
                       <td className="py-1.5 tabular-nums">{p.games}</td>
@@ -104,7 +107,7 @@ export function CounterStrategyPanel({ teamId, teamName, label }: { teamId: stri
               <div className="flex flex-wrap gap-2">
                 {s.deep_game_picks.slice(0, 10).map((p) => (
                   <span key={p.champion_id} className="rounded-lg border border-edge bg-bg/60 px-3 py-1.5 tabular-nums">
-                    {p.champion_id} · {pct(p.rate)} ({p.series} series)
+                    {champName(p.champion_id)} · {pct(p.rate)} ({p.series} series)
                   </span>
                 ))}
               </div>
@@ -129,7 +132,7 @@ export function CounterStrategyPanel({ teamId, teamName, label }: { teamId: stri
                 <tbody>
                   {s.ban_responses.slice(0, 6).map((b) => (
                     <tr key={b.champion_id} className="border-b border-edge/50">
-                      <td className="py-1.5 pr-4 font-medium">{b.champion_id}</td>
+                      <td className="py-1.5 pr-4 font-medium">{champName(b.champion_id)}</td>
                       <td className="py-1.5 pr-4 tabular-nums">
                         {b.wins_when_banned}-{b.series_when_banned - b.wins_when_banned} ({pct(b.win_rate_when_banned)}, {b.series_when_banned} series)
                       </td>
