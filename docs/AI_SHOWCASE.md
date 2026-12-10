@@ -9,9 +9,9 @@ This file records the genuine JetBrains usage on DraftDNA for the Cloud9 x JetBr
 
 ## What was done in PyCharm
 
-1. **Full test suite**: `python -m pytest` at the project root in PyCharm's built-in terminal - **183 passed, 1 warning in 120.23s** ([screenshot 1](jetbrains-1-tests-green.jpg)). This is a historical record of that session on that commit; the suite has grown since, and the canonical count for the submitted commit is stated at the end of this file.
-2. **Breakpoint debugging**: a line breakpoint at `analytics/draft/engine.py:87` inside `unavailable_reason`, then Debug on `tests/test_check_pick.py::test_fearless_blocks_used_champion_with_reason_and_alternatives`. Execution stopped at the breakpoint; the frame stack (`check_pick` -> `unavailable_reason`) and variables (`self` = DraftEngine, `champion_id = 'C01'`) were inspected ([screenshot 2](jetbrains-2-breakpoint.jpg)).
-3. **Code Inspection**: Code > Inspect Code > Whole project (Project Default profile) - 401 items ([screenshot 3](jetbrains-3-code-inspection.jpg)). Honest read of the 3 "errors":
+1. **Full test suite**: `python -m pytest` at the project root in PyCharm's built-in terminal - **183 passed, 1 warning in 120.23s** ([screenshot 1](../audit_evidence/jetbrains-1-tests-green.jpg)). This is a historical record of that session on that commit; the suite has grown since, and the canonical count for the submitted commit is stated at the end of this file.
+2. **Breakpoint debugging**: a line breakpoint at `analytics/draft/engine.py:87` inside `unavailable_reason`, then Debug on `tests/test_check_pick.py::test_fearless_blocks_used_champion_with_reason_and_alternatives`. Execution stopped at the breakpoint; the frame stack (`check_pick` -> `unavailable_reason`) and variables (`self` = DraftEngine, `champion_id = 'C01'`) were inspected ([screenshot 2](../audit_evidence/jetbrains-2-breakpoint.jpg)).
+3. **Code Inspection**: Code > Inspect Code > Whole project (Project Default profile) - 401 items ([screenshot 3](../audit_evidence/jetbrains-3-code-inspection.jpg)). Honest read of the 3 "errors":
    - 2 JSON parser errors in `data/demo/bad_fixtures/drafts.json`: **by design** - that folder holds deliberately malformed negative fixtures, and tests (`test_bad_fixtures_caught_and_originals_preserved`, `test_bad_fixtures_are_reported_not_repaired`) assert the ingest pipeline catches them. Not fixed, on purpose.
    - 1 Python "error" (`No module named 'build_engine_bundle'` in `tests/test_web_engine_bundle.py`): an IDE-only false positive - the test inserts `apps/web/scripts` into `sys.path` at runtime, which static analysis does not follow; pytest passes 183/183. Documented with a `# noinspection PyUnresolvedReferences` comment. The remaining items (warnings, proofreading typos) are logged but not yet triaged.
 
@@ -21,7 +21,7 @@ Running the suite on Windows for the first time exposed a real cross-platform de
 
 ## Evidence handling
 
-- The three screenshots are the public evidence: [terminal test run](jetbrains-1-tests-green.jpg), [debugger stopped at the breakpoint](jetbrains-2-breakpoint.jpg), [inspection results](jetbrains-3-code-inspection.jpg).
+- The three screenshots are the public evidence: [terminal test run](../audit_evidence/jetbrains-1-tests-green.jpg), [debugger stopped at the breakpoint](../audit_evidence/jetbrains-2-breakpoint.jpg), [inspection results](../audit_evidence/jetbrains-3-code-inspection.jpg).
 - The session's `.idea` folder was zipped and reviewed: no credentials or secrets; one Windows username appears in a local path inside `workspace.xml`. It is archived privately as verification backup and is **not** committed to the repository (PyCharm's default `.gitignore` already excludes `workspace.xml`). It can be shared privately with judges on the owner's approval.
 
 ## Junie (JetBrains AI) - used, for real (Dec 7, 2026)
