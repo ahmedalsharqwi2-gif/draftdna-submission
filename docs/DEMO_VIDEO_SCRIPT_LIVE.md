@@ -4,7 +4,9 @@ Status: a finished cut exists with narration, mixed and verified, and it is NOT 
 
 Final file: `draftdna-demo-freeze-v2.mp4`, 2:18.24 (138.24 s), 1920x1080, 30 fps, H.264 High crf 20 + AAC 192 kb/s, 48 kHz mono, 8,493,826 bytes, no music. Kept outside the repo. sha256 e5b2e0af8069fa2b36c0453fdb16d413f3f60a6f920406e922c3668eb52635d8.
 
-Recorded against commit `13b13036e24f5963def275e02da75382e80ce974` (tag `freeze-demo-v1`), served build `assets/index-DQEoEj1U.js` at https://ahmedalsharqwi2-gif.github.io/draftdna/.
+Recorded against commit `13b13036e24f5963def275e02da75382e80ce974` (tag `freeze-demo-v1`), published as `assets/index-DQEoEj1U.js` from gh-pages `c8fc7872bd1d2dfd96300a8c2d809acc013731d1`, at https://ahmedalsharqwi2-gif.github.io/draftdna/.
+
+Which build is authoritative: the tag `freeze-demo-v1` and gh-pages `c8fc7872bd1d2dfd96300a8c2d809acc013731d1` are the truth for this submission. `main` is the working branch and moves; it has since carried documentation commits and one text-only web change. A later deploy (gh-pages `c89daf82666e195c422d3f183105eafee854088b`, from `main` commit `35e8935`) changes three strings and no behaviour: the quality panel no longer claims "all quality checks passed" under rows that were skipped, the two skipped rows say they were skipped, and the pre-game win-probability panel states that its number is the published weights evaluated in the browser. That build serves `assets/index-C8DnLnDs.js`. The frozen tag and its gh-pages commit above are still what the cut was recorded against.
 
 ## Structure
 
