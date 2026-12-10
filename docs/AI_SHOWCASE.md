@@ -47,7 +47,19 @@ Running the suite on Windows for the first time exposed a real cross-platform de
 
 They were developed on branch `junie/counterfactual-tests` (commit `a6b9c56`) and merged into `main` as merge commit `7e24b9e` with a Junie co-author trailer. The full suite on `main` after the merge was 260 passed, 0 skipped on a machine that holds the licensed GRID slice, and 258 passed and 2 skipped on a clean clone, which does not carry that slice. Canonical count for the submitted commit, re-run on 2026-12-10 at commit 6a175a8: 260 collected, 260 passed and 0 skipped with the slice present, 258 passed and 2 skipped on a clean clone.
 
+## Air in PyCharm 2026.3 - the bundled plugin, attempted, not obtained
+
+Air is not a separate application. In PyCharm 2026.3 it ships as a bundled plugin, listed by the IDE's own startup log as `Air (com.intellij.air, 263.7307.206-linux-x86_64)`; there is no separate Air download, installer or account. You enable it in the IDE and open its Agent Sessions window from the toolbar ("New Session").
+
+On Dec 11, 2026 the owner's agent attempted a real Air session on a free PyCharm 2026.3 install (build 263.7307.206, unpacked from download.jetbrains.com, free mode, no subscription, no trial). It did not produce a session, for two independent reasons, both recorded in `audit_evidence/air/README.md`:
+
+1. **Memory.** Opening the Agent Sessions window spawns Air's CEF subprocesses next to the IDE JVM; on a 1,993 MB machine with no swap the kernel OOM-killer terminated the IDE (`Out of memory: Killed process ... (java) total-vm:6276908kB, anon-rss:1481152kB`). Reproduced three times, including with the IDE heap lowered to 512 MB. There is no Java `OutOfMemoryError` and no `hs_err` file: the machine ran out of RAM, not the JVM of heap.
+2. **Account entitlement.** Air's built-in agent needs a JetBrains Account sign-in with an AI entitlement. The log records `No JetBrains Account sign-in. Cannot load the AI terms document: aiEua`, and Air's own telemetry settles the login state as `JBA_AUTH_REQUIRED`. Under this project's rules (free only, no trial, no paid plan) that path was closed by the project's constraints, not by the tool. Air's free route around it - hosting a third-party ACP agent, and its registry does list Junie - also runs through the Agent Sessions window, so it hit the same memory wall.
+
+**No Air session is claimed.** The JetBrains evidence in this file is the PyCharm and Junie CLI sessions that actually ran.
+
 ## Not claimed
 
-- Junie was used for exactly the two documented tasks above (the validation test suite and the TeamMatchStats feature), each behind a human review gate. It did not design the product, and nothing else in the repo is attributed to it.
+- Junie was used for exactly the documented tasks above (the validation test suite, the TeamMatchStats feature, the counterfactual tests and the opponent-prep module), each behind a human review gate. It did not design the product, and nothing else in the repo is attributed to it.
+- No Air agent session is claimed; the attempt and its two blockers are documented in `audit_evidence/air/`.
 - No endorsement by JetBrains is implied; the IDE licenses are hackathon promo licenses and Junie Lite is JetBrains' free tier.
