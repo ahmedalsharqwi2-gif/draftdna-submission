@@ -48,8 +48,20 @@ export function Dashboard() {
   // A vertical bar per team crammed 81 rotated names onto one axis and none of them
   // could be read. The chart shows the top 15 as horizontal bars; every team stays in
   // the data table below, and the caption says so.
+  // A win rate on one game is arithmetic, not strength, and a descending sort puts those
+  // at the top, which made the opening chart read as "everyone wins everything". The chart
+  // shows teams with at least MIN_GAMES recorded games, each label carries its game count,
+  // and the table below still lists every team with its own denominator.
   const TOP_N = 15;
-  const topRates = useMemo(() => winRates.slice(0, TOP_N), [winRates]);
+  const MIN_GAMES = 5;
+  const topRates = useMemo(
+    () => winRates.filter((r) => r.games >= MIN_GAMES).slice(0, TOP_N),
+    [winRates],
+  );
+  const thinSamples = useMemo(
+    () => winRates.filter((r) => r.games < MIN_GAMES).length,
+    [winRates],
+  );
 
   const winRateOption: EChartsOption = useMemo(
     () => ({
@@ -93,7 +105,10 @@ export function Dashboard() {
             position: "right",
             color: "#E6EDF7",
             fontSize: 11,
-            formatter: (o: { value: number | null }) => (o.value === null ? "n/a" : `${Math.round(o.value * 100)}%`),
+            formatter: (o: { dataIndex: number; value: number | null }) =>
+              o.value === null
+                ? "n/a"
+                : `${Math.round(o.value * 100)}% · ${topRates[o.dataIndex]?.games ?? 0} games`,
           },
         },
       ],
@@ -172,13 +187,15 @@ export function Dashboard() {
               <Chart
                 option={winRateOption}
                 height={Math.max(260, topRates.length * 26 + 40)}
-                ariaLabel={`Bar chart of win rate for the top ${topRates.length} of ${winRates.length} teams. ${topRates
+                ariaLabel={`Bar chart of win rate for the top ${topRates.length} of ${winRates.length} teams with at least ${MIN_GAMES} recorded games. ${topRates
                   .map((r) => `${r.name} ${formatPct(r.winRate)}`)
                   .join(", ")}`}
               />
               <p className="mt-2 text-xs text-ink-faint">
-                Top {topRates.length} of {winRates.length} teams by win rate, best first. The data table below has
-                every team.
+                Top {topRates.length} of {winRates.length} teams by win rate, best first, among the{" "}
+                {winRates.length - thinSamples} teams with at least {MIN_GAMES} recorded games. Each label carries its
+                game count: 100% on 7 games and 100% on 70 games are not the same claim. The data table below has every
+                team, including the {thinSamples} with fewer than {MIN_GAMES} games.
               </p>
               <details className="mt-3">
                 <summary className="cursor-pointer text-xs text-ink-mute hover:text-ink">
