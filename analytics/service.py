@@ -47,7 +47,7 @@ def recommend_for_session(ds: Dataset, session_id: str, series_id: str, fearless
                      f"({100.0 * counts[c] / games:.1f}%). The score is that percentage, ranked over "
                      f"champions still legal in this session."])
             for c in ranked]
-    recs, _ = _recommend(eng, ds, series.team_a_id, None, k)
+    recs, _ = _recommend(eng, ds, series.team_a_id, None, k, opponent_team_id=series.team_b_id)
     return recs
 
 
@@ -67,6 +67,6 @@ def check_pick(ds: Dataset, session_id: str, series_id: str, fearless: bool, use
            "rule": "DraftDNA's simplified Fearless model: a champion used earlier in the series is locked for both teams.",
            "caveats": ["Alternatives are ranked by a heuristic score, not a win probability."]}
     if reason is not None:
-        recs, _ = _recommend(eng, ds, series.team_a_id, None, alternatives)
+        recs, _ = _recommend(eng, ds, series.team_a_id, None, alternatives, opponent_team_id=series.team_b_id)
         out["alternatives"] = [{"champion_id": r.champion_id, "score": r.score, "evidence_ids": list(r.evidence_ids)} for r in recs]
     return out

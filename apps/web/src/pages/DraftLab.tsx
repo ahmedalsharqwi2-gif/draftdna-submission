@@ -243,7 +243,10 @@ export function DraftLab() {
           Oracle&apos;s Elixir records each team&apos;s own ban and pick order but not the interleaved
           global order, so the standard competitive sequence is assumed here and on the Evidence page;
           real champions carry role data but no style tags, so the tag-synergy
-          component stays neutral. Scores remain evidence-linked heuristics on recorded history,
+          component stays neutral. Recommendations also score the opponent&apos;s own recorded record
+          against each champion; this slice is a Cloud9 game log, so an opponent&apos;s counter-pick
+          record is their recorded games against C9, and every row prints the exact count it used.
+          Scores remain evidence-linked heuristics on recorded history,
           never win probabilities.
         </Notice>
       )}
@@ -423,7 +426,7 @@ export function DraftLab() {
 
           <Panel
             title="3 · Recommendations"
-            subtitle="Every recommendation is a heuristic index with caveats and evidence links - never a win probability."
+            subtitle="Every recommendation is a heuristic index with caveats and evidence links - never a win probability. Scores include the opposing team's own recorded record against each champion."
             actions={
               <div className="flex items-center gap-2">
                 <div role="group" aria-label="Recommendation action" className="flex rounded-lg border border-edge">
