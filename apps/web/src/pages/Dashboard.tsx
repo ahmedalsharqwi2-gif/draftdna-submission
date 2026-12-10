@@ -45,6 +45,12 @@ export function Dashboard() {
       .sort((a, b) => (b.winRate ?? -1) - (a.winRate ?? -1));
   }, [bundle]);
 
+  // A vertical bar per team crammed 81 rotated names onto one axis and none of them
+  // could be read. The chart shows the top 15 as horizontal bars; every team stays in
+  // the data table below, and the caption says so.
+  const TOP_N = 15;
+  const topRates = useMemo(() => winRates.slice(0, TOP_N), [winRates]);
+
   const winRateOption: EChartsOption = useMemo(
     () => ({
       backgroundColor: "transparent",
@@ -57,34 +63,42 @@ export function Dashboard() {
         textStyle: { color: "#E6EDF7" },
         formatter: (params: unknown) => {
           const p = (params as { dataIndex: number }[])[0];
-          const row = winRates[p.dataIndex];
+          const row = topRates[p.dataIndex];
           return `${row.name}<br/>Win rate: ${formatPct(row.winRate)}<br/>Games: ${row.games}`;
         },
       },
-      grid: baseGrid,
+      grid: { ...baseGrid, left: 8, right: 56, top: 8, bottom: 8, containLabel: true },
       xAxis: {
-        type: "category",
-        data: winRates.map((r) => r.name),
-        axisLabel: { color: "#94A3B8", interval: 0, rotate: winRates.length > 5 ? 20 : 0 },
-        axisLine: { lineStyle: { color: "#1F2C46" } },
-      },
-      yAxis: {
         type: "value",
         max: 1,
         axisLabel: { color: "#94A3B8", formatter: (v: number) => `${Math.round(v * 100)}%` },
         splitLine: { lineStyle: { color: "#1F2C46" } },
       },
+      yAxis: {
+        type: "category",
+        inverse: true,
+        data: topRates.map((r) => r.name),
+        axisLabel: { color: "#94A3B8", width: 150, overflow: "truncate" },
+        axisLine: { lineStyle: { color: "#1F2C46" } },
+      },
       series: [
         {
           name: "Win rate",
           type: "bar",
-          data: winRates.map((r) => (r.winRate === null ? null : +r.winRate.toFixed(4))),
-          itemStyle: { color: "#22D3EE", borderRadius: [4, 4, 0, 0] },
-          barMaxWidth: 42,
+          data: topRates.map((r) => (r.winRate === null ? null : +r.winRate.toFixed(4))),
+          itemStyle: { color: "#22D3EE", borderRadius: [0, 4, 4, 0] },
+          barMaxWidth: 20,
+          label: {
+            show: true,
+            position: "right",
+            color: "#E6EDF7",
+            fontSize: 11,
+            formatter: (o: { value: number | null }) => (o.value === null ? "n/a" : `${Math.round(o.value * 100)}%`),
+          },
         },
       ],
     }),
-    [winRates],
+    [topRates],
   );
 
   if (!bundle && status === "connecting") return <Spinner label="Loading dataset" />;
@@ -160,11 +174,15 @@ export function Dashboard() {
             <>
               <Chart
                 option={winRateOption}
-                height={280}
-                ariaLabel={`Bar chart of win rate by team. ${winRates
+                height={Math.max(260, topRates.length * 26 + 40)}
+                ariaLabel={`Bar chart of win rate for the top ${topRates.length} of ${winRates.length} teams. ${topRates
                   .map((r) => `${r.name} ${formatPct(r.winRate)}`)
                   .join(", ")}`}
               />
+              <p className="mt-2 text-xs text-ink-faint">
+                Top {topRates.length} of {winRates.length} teams by win rate, best first. The data table below has
+                every team.
+              </p>
               <details className="mt-3">
                 <summary className="cursor-pointer text-xs text-ink-mute hover:text-ink">
                   Data table
