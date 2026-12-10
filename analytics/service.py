@@ -1,9 +1,29 @@
 """Session-level draft recommendation, shared by the API and the in-browser (Pyodide) engine.
 Fearless exclusion is enforced by DraftEngine, not by callers."""
 from __future__ import annotations
+from collections import Counter, defaultdict
+
 from analytics.providers.base import Dataset
 from analytics.schemas import DraftRecommendation
 from analytics.draft import DraftEngine, recommend as _recommend
+
+
+def ban_frequency(ds: Dataset) -> tuple[Counter, dict[str, list[str]], int]:
+    """How often each champion was banned, counted from the recorded bans in this dataset.
+
+    Returns (bans per champion, up to five match ids per champion, number of games).
+    This is a count of what teams actually banned, not a model of what they should ban.
+    """
+    games = {m.match_id for m in ds.matches}
+    counts: Counter = Counter()
+    evidence: dict[str, list[str]] = defaultdict(list)
+    for d in ds.drafts:
+        if d.action != "ban":
+            continue
+        counts[d.champion_id] += 1
+        if len(evidence[d.champion_id]) < 5:
+            evidence[d.champion_id].append(d.match_id)
+    return counts, evidence, len(games)
 
 
 def recommend_for_session(ds: Dataset, session_id: str, series_id: str, fearless: bool, used: list[str],
@@ -16,9 +36,17 @@ def recommend_for_session(ds: Dataset, session_id: str, series_id: str, fearless
     elif used:
         eng._picks |= set(used)
     if action == "ban":
-        return [DraftRecommendation(session_id=session_id, champion_id=c, action="ban", score=0.0, evidence_ids=[],
-                caveats=["Ban suggestions are not implemented; this is an availability list, not analysis."])
-                for c in eng.available()[:k]]
+        counts, evidence, games = ban_frequency(ds)
+        if not games:
+            return []
+        ranked = sorted((c for c in eng.available() if counts.get(c)), key=lambda c: (-counts[c], c))[:k]
+        return [DraftRecommendation(
+            session_id=session_id, champion_id=c, action="ban",
+            score=round(100.0 * counts[c] / games, 1), evidence_ids=evidence[c],
+            caveats=[f"Ban frequency, not a forecast: banned in {counts[c]} of {games} recorded games "
+                     f"({100.0 * counts[c] / games:.1f}%). The score is that percentage, ranked over "
+                     f"champions still legal in this session."])
+            for c in ranked]
     recs, _ = _recommend(eng, ds, series.team_a_id, None, k)
     return recs
 
