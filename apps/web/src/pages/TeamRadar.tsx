@@ -49,6 +49,21 @@ export function TeamRadar() {
 
   const selected = teamId || teams.find((t) => t.team_id === "C9")?.team_id || teams[0]?.team_id || "";
   const fp = bundle?.fingerprints[selected];
+  // Counts behind the side split, so the percentage can be read against its sample.
+  const sideCounts = useMemo(() => {
+    const ms = bundle ? Object.values(bundle.matches).map((x) => x.match) : [];
+    const mine = ms.filter((m) => m.blue_team_id === selected || m.red_team_id === selected);
+    const blue = mine.filter((m) => m.blue_team_id === selected);
+    const red = mine.filter((m) => m.red_team_id === selected);
+    return {
+      blueGames: blue.length,
+      blueWins: blue.filter((m) => m.winner_team_id === selected).length,
+      redGames: red.length,
+      redWins: red.filter((m) => m.winner_team_id === selected).length,
+      total: mine.length,
+    };
+  }, [bundle, selected]);
+
   const macro = bundle?.macro[selected];
   const team = teams.find((t) => t.team_id === selected);
   const label = (bundle?.meta.label ?? "LOADING").toUpperCase();
@@ -321,12 +336,15 @@ export function TeamRadar() {
               </p>
               <p>
                 <span className="text-ink-mute">Preferred side: </span>
-                {macro.preferred_side} (blue {formatPct(macro.blue_win_rate)}, red{" "}
-                {formatPct(macro.red_win_rate)})
+                {macro.preferred_side} (blue {formatPct(macro.blue_win_rate)} on {sideCounts.blueWins} of{" "}
+                {sideCounts.blueGames} games, red {formatPct(macro.red_win_rate)} on {sideCounts.redWins} of{" "}
+                {sideCounts.redGames} games)
               </p>
               <p>
                 <span className="text-ink-mute">First blood win conversion: </span>
-                {formatPct(macro.first_blood_win_conversion)}
+                {macro.first_blood_win_conversion === null
+                  ? "no recorded first-blood events in this slice"
+                  : formatPct(macro.first_blood_win_conversion)}
               </p>
             </div>
             <div className="overflow-x-auto">
