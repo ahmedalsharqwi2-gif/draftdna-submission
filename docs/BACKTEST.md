@@ -1,8 +1,11 @@
 # Read the opponent: an out-of-sample test of the draft recommendation
 
-Status: measured, not asserted. This document reports what the shipped recommender's advice is worth
-when it is scored on matches it never saw, against two rules a reader could apply by hand. The result
-is small, it comes from one component, and the negative findings are printed with the positive one.
+Status: measured, not asserted. This document reports what the draft recommendation is worth when it
+is scored on matches it never saw, against two rules a reader could apply by hand. The result is small,
+it comes from one component, and the negative findings are printed with the positive one. The product
+now leads with that component: opponent preparation is the Draft Lab's headline score and the champion
+ranking is a tie-break. The section "What the product now ships" reports the shipped score's own
+out-of-sample number, 0.5998 at the 2025 cutoff against 0.5470 for the champion ranking alone.
 
 ## The claim under test
 
@@ -76,6 +79,39 @@ Other cutoffs, same procedure:
 The margin over the trivial rule is real at two cutoffs and not distinguishable from zero at the
 smallest one (107 test matches). It is small everywhere: about 0.03 to 0.04 AUC, roughly three to four
 percentage points of ranking quality, on a task where the trivial rule is close to a coin flip.
+
+## What the product now ships, and what it scores
+
+The finding above is not a footnote any more, it is the product. The Draft Lab's headline is opponent
+preparation: the opponent's own record, what they pick, what they ban, and how they have fared when a
+champion was picked against them, turned into a per-champion prep index (`analytics/draft/opponent_prep.py`:
+50 exploit, 30 contest, 20 comfort, every note printed with its counts and denominator). The champion
+ranking is demoted to a visible tie-break.
+
+Three scores are measured out of sample on the same procedure and the same test picks:
+
+| cutoff | shipped champion score (`app`) | prep index alone (`prep`) | opponent strength alone | prep priority as shipped (`prep_full`) |
+| --- | --- | --- | --- | --- |
+| 2025-01-01 | 0.5470 | 0.5768 | 0.5971 | **0.5998** |
+| 2024-01-01 | 0.5235 | 0.5614 | 0.5809 | **0.5769** |
+| 2026-01-01 | 0.5457 | 0.5676 | 0.5991 | **0.5943** |
+
+`prep_full` is the panel's number: half opponent strength (how beatable the opponent has looked, with
+its game count) and half the champion-level prep index. It beats the shipped champion score at all
+three cutoffs by about +0.03 to +0.05 AUC.
+
+The honest limit is in the same table. `prep_full` minus opponent strength alone is +0.0027
+[-0.0107, +0.0156] at the 2025 cutoff, -0.0040 at 2024 and -0.0048 at 2026: the champion-level half
+does not add anything once the opponent's own record is in the score. Within one opponent, the prep
+index ranks that opponent's own picks at 0.5128 (Cloud9, 910 picks), 0.5184 (FlyQuest, 165) and
+0.4696-0.5100 elsewhere, which is chance. The product therefore claims exactly this: the opponent's
+record is the signal that predicts the outcome, the prep board tells a coach what that record says to
+prepare for, and the champion ranking breaks ties between candidates the prep board rates alike. It
+does not claim the ranking wins games, and the earlier section of this document is the evidence for why
+that claim would be false.
+
+Quintile spread at the 2025 cutoff, top fifth against bottom fifth of picks by score: `prep_full`
+64.3% against 40.7% (+23.6 pp), `app` 56.4% against 45.5% (+10.9 pp).
 
 ## Where the margin comes from
 
