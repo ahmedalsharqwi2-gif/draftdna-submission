@@ -1,7 +1,7 @@
 # Completion matrix
 Statuses: Planned, Implemented, Unit-tested, Integration-tested, Live-verified, Blocked, Deferred.
 "Live-verified" means run against the deployed demo. The app bundles two labelled datasets: a SYNTHETIC fictional demo set and a REAL Oracle's Elixir 2014-2026 slice (1,068 C9 pro games); every screen labels which one it shows.
-Evidence base: see git log. Test count re-run rather than carried forward: 272 collected; 270 passed + 2 skipped on a clean clone and 272 passed + 0 skipped where the licensed GRID slice is present (pytest -q, measured 2026-12-11 on the tree at commit 05baf7f, docs-only commits since). The 2 skips are the GRID tests, which skip because that slice is not redistributed.
+Evidence base: see git log. Test count re-run rather than carried forward: 273 collected; 270 passed + 3 skipped on a clean clone and 272 passed + 1 skipped where the licensed GRID slice is present (pytest -q, measured 2026-12-11 on the tree at commit 05baf7f, docs-only commits since). The skips are the two GRID tests (that slice is not redistributed) and one test that needs the Oracle's Elixir slice, which was removed from the repository on 2026-12-11.
 
 | # | Requirement | Status | Evidence |
 |---|---|---|---|
@@ -29,7 +29,7 @@ Evidence base: see git log. Test count re-run rather than carried forward: 272 c
 | 28 | Free deployment, judge-accessible demo | Deployed: https://ahmedalsharqwi2-gif.github.io/draftdna/ (GitHub Pages, approved by Ahmed Dec 7 2026). Static sub-path build verified in headless Chrome with API off: in-browser Pyodide engine (about 4 s, needs jsdelivr CDN), precomputed fallback verified with CDN blocked | apps/web, apps/web/public/engine. No URL exists |
 | 29 | Open-source license | Implemented (MIT; holder's full legal name is in LICENSE only) | LICENSE |
 | 29 | Public repo | Done (approved Dec 7 2026) | https://github.com/ahmedalsharqwi2-gif/draftdna |
-| 30-31 | Automated tests, analytical validation | Unit-tested. Headline metrics independently recomputed from raw data (114 + 595 values, 0 mismatches; same author, see docs/INDEPENDENT_VALIDATION.md). Heuristic scores not independently recomputed | 272 collected: 270 passed and 2 skipped on a clone without the licensed GRID slice, 272 passed and 0 skipped where it is present (see Evidence base) |
+| 30-31 | Automated tests, analytical validation | Unit-tested. Headline metrics independently recomputed from raw data (114 + 595 values, 0 mismatches; same author, see docs/INDEPENDENT_VALIDATION.md). Heuristic scores not independently recomputed | 273 collected: 270 passed and 3 skipped on a clone without the licensed GRID slice, 272 passed and 1 skipped where it is present (see Evidence base) |
 | 32 | Security review | Partly | tests/SECURITY_REVIEW.md |
 | 33 | Accessibility/performance | Partly | axe (WCAG 2A/AA/2.1AA) 0 violations on 4 pages via apps/web/scripts/a11y_axe.mjs; no formal keyboard-only or screen-reader walkthrough; performance only spot-checked |
 | 36 | AI_SHOWCASE.md | Implemented | docs/AI_SHOWCASE.md, written only from the real sessions; documents both the PyCharm session and the Junie Lite session, with evidence committed in audit_evidence/junie/ |

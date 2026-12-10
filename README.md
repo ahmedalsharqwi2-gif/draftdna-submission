@@ -31,7 +31,7 @@ Tactical map, match explorer, series branching, server-side PDF and report chart
 ## Run it
 ```
 pip install -r requirements.txt
-python3 -m pytest -q          # clean clone: 270 passed, 2 skipped; with the GRID slice: 272 passed, 0 skipped
+python3 -m pytest -q          # clean clone: 270 passed, 3 skipped; with the GRID slice: 272 passed, 1 skipped
 python3 scripts/generate_demo.py
 python3 -m uvicorn apps.api.main:app --port 8000
 cd apps/web && npm ci && npm run build && npx vite preview --port 4173
@@ -40,14 +40,14 @@ Test environment: Python 3.10 with `pip install -r requirements.txt`. The licens
 
 ```
 python3 -m pytest -q            # on a machine that holds the licensed GRID slice
-272 passed, 1 warning in 17.53s
+272 passed, 1 skipped, 1 warning in 16.20s
 
 git archive HEAD | tar -x -C /tmp/cleancheck && cd /tmp/cleancheck
 python3 -m pytest -q            # clean clone, no GRID slice
-270 passed, 2 skipped, 1 warning in 17.20s
+270 passed, 3 skipped, 1 warning in 16.45s
 ```
 
-The two skips are the GRID tests (`tests/test_import_grid.py`, `tests/test_fearless_constraints.py`), which skip because the GRID slice is not redistributed. Canonical count, re-run rather than carried forward: 272 collected. A clean clone reports 270 passed and 2 skipped; any figure of 272 passed comes from a machine that holds the slice. `requirements.txt` carries every test dependency, including numpy and pandas (the win-probability leakage tests import `analytics/model/train_winprob.py`, which needs both; without them the module skips instead of collecting).
+The three skips on a clean clone are the two GRID tests (`tests/test_import_grid.py`, `tests/test_fearless_constraints.py`), which skip because the GRID slice is not redistributed, and one test that needs the Oracle's Elixir slice, which is no longer in the repository (see DATA_LICENSES.md). Canonical count, re-run rather than carried forward: 273 collected. A clean clone reports 270 passed and 2 skipped; any figure of 272 passed comes from a machine that holds the slice. `requirements.txt` carries every test dependency, including numpy and pandas (the win-probability leakage tests import `analytics/model/train_winprob.py`, which needs both; without them the module skips instead of collecting).
 
 Docker files exist (DEPLOY.md); the image build is verified in CI (GitHub Actions 'docker' job, first green run 2026-12-07).
 
