@@ -34,7 +34,7 @@ export function Panel({
   );
 }
 
-export function StatCard({ label, value, hint }: { label: string; value: ReactNode; hint?: string }) {
+export function StatCard({ label, value, hint }: { label: string; value: ReactNode; hint?: ReactNode }) {
   return (
     <div className="rounded-xl border border-edge bg-panel p-4">
       <p className="text-xs font-medium uppercase tracking-wide text-ink-mute">{label}</p>

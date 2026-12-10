@@ -8,7 +8,7 @@ export function Skeleton({ w = "w-10" }: { w?: string }) {
   return <span className={`inline-block h-5 ${w} animate-pulse rounded bg-edge/60 align-middle`} aria-label="loading" />;
 }
 
-function Dashboard() {
+export function Dashboard() {
   const { status, bundle, dataset, health, quality, refresh, datasetKind } = useAppData();
 
   const label =
