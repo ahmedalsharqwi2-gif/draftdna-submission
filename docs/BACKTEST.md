@@ -15,8 +15,16 @@ the margin should be visible on games the recommendation never saw. That is what
 
 ## Method
 
-**Data.** `data/real/c9_2014_2026/`, the REAL Oracle's Elixir slice the demo ships: 1,068 matches from
+**Data.** `data/real/c9_2014_2026/`, the REAL Oracle's Elixir slice: 1,068 matches from
 2014-01-17 to 2026-10-16, 10,680 player-picks, both teams present in every match.
+
+**That directory is no longer in the repository.** The 24 files of the Oracle's Elixir slice were
+removed from the public repo on 2026-12-11 because there is no written redistribution grant (see
+DATA_LICENSES.md). Every number below was measured on the slice before it was removed, and nothing
+here was re-run on different data. To reproduce it: download the free yearly CSVs from
+oracleselixir.com, then
+`python3 scripts/import_oracles_elixir.py <csv> data/real/c9_2014_2026` and
+`python3 scripts/backtest_advice.py 2025-01-01 2024-01-01 2026-01-01`.
 
 **Unit of evaluation.** One observed champion pick: one match x one team x one role slot.
 
@@ -213,7 +221,7 @@ passed to `score_all`.
 python3 scripts/backtest_advice.py 2025-01-01 2024-01-01 2026-01-01
 ```
 
-Standard library only, reads `data/real/c9_2014_2026/`, about 30 seconds for all three cutoffs. The
+Standard library only, reads `data/real/c9_2014_2026/` (rebuilt locally from your own Oracle's Elixir download, as above), about 30 seconds for all three cutoffs. The
 script prints the tables above, the bootstrap intervals, the component decomposition and the controls.
 `scripts/backtest_advice.py` also exposes `run_extra` and `run_controls` for the component and
 within-opponent sections.

@@ -1,4 +1,7 @@
 """The prep board reaches the API: opponent block, prep signals, champion score as tie-break."""
+from pathlib import Path
+
+import pytest
 from fastapi.testclient import TestClient
 
 from apps.api.main import app
@@ -66,7 +69,27 @@ def test_prep_endpoint_unknown_session_404():
     assert c.get("/draft/sessions/nope/prep").status_code == 404
 
 
+def test_json_dir_dataset_prep_matches_direct_call():
+    """The API path and a direct call agree on a JSON-dir dataset.
+
+    Runs on the committed SYNTHETIC fixture, so it needs no third-party data.
+    """
+    ds = JsonDirProvider("data/fixtures/synthetic_slice").load()
+    ser = ds.series[0]
+    out = prep_for_session(ds, "s1", ser.series_id, False, [], k=3)
+    from analytics.draft.engine import DraftEngine
+    from analytics.draft.opponent_prep import prep_signals
+    eng = DraftEngine(champions={ch.champion_id: ch for ch in ds.champions}, series_id=ser.series_id,
+                      session_id="s1", team_ids=(ser.team_a_id, ser.team_b_id), fearless=False)
+    direct, _ = prep_signals(ds, eng, ser.team_b_id, role=None, top_n=3)
+    assert [s["champion_id"] for s in out["signals"]] == [s.champion_id for s in direct]
+    assert [s["score"] for s in out["signals"]] == [round(s.score, 2) for s in direct]
+
+
+@pytest.mark.skipif(not Path("data/real/c9_2014_2026").exists(),
+                    reason="Oracle's Elixir slice is not in the repository; see DATA_LICENSES.md")
 def test_real_slice_prep_matches_direct_call():
+    """Same equivalence check on the owner's local Oracle's Elixir slice, when present."""
     ds = JsonDirProvider("data/real/c9_2014_2026").load()
     ser = ds.series[0]
     out = prep_for_session(ds, "s1", ser.series_id, False, [], k=3)

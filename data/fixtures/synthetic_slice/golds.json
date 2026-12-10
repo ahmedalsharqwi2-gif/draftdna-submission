@@ -1,0 +1,2834 @@
+[
+ {
+  "match_id": "M0001",
+  "t_s": 300,
+  "team_id": "TM1",
+  "gold": 6729
+ },
+ {
+  "match_id": "M0001",
+  "t_s": 600,
+  "team_id": "TM1",
+  "gold": 12859
+ },
+ {
+  "match_id": "M0001",
+  "t_s": 900,
+  "team_id": "TM1",
+  "gold": 18621
+ },
+ {
+  "match_id": "M0001",
+  "t_s": 1200,
+  "team_id": "TM1",
+  "gold": 24163
+ },
+ {
+  "match_id": "M0001",
+  "t_s": 300,
+  "team_id": "TM6",
+  "gold": 6429
+ },
+ {
+  "match_id": "M0001",
+  "t_s": 600,
+  "team_id": "TM6",
+  "gold": 12397
+ },
+ {
+  "match_id": "M0001",
+  "t_s": 900,
+  "team_id": "TM6",
+  "gold": 20557
+ },
+ {
+  "match_id": "M0001",
+  "t_s": 1200,
+  "team_id": "TM6",
+  "gold": 24862
+ },
+ {
+  "match_id": "M0002",
+  "t_s": 300,
+  "team_id": "TM6",
+  "gold": 5767
+ },
+ {
+  "match_id": "M0002",
+  "t_s": 600,
+  "team_id": "TM6",
+  "gold": 12845
+ },
+ {
+  "match_id": "M0002",
+  "t_s": 900,
+  "team_id": "TM6",
+  "gold": 19225
+ },
+ {
+  "match_id": "M0002",
+  "t_s": 1200,
+  "team_id": "TM6",
+  "gold": 25206
+ },
+ {
+  "match_id": "M0002",
+  "t_s": 300,
+  "team_id": "TM1",
+  "gold": 5855
+ },
+ {
+  "match_id": "M0002",
+  "t_s": 600,
+  "team_id": "TM1",
+  "gold": 13226
+ },
+ {
+  "match_id": "M0002",
+  "t_s": 900,
+  "team_id": "TM1",
+  "gold": 17267
+ },
+ {
+  "match_id": "M0002",
+  "t_s": 1200,
+  "team_id": "TM1",
+  "gold": 27145
+ },
+ {
+  "match_id": "M0003",
+  "t_s": 300,
+  "team_id": "TM1",
+  "gold": 6495
+ },
+ {
+  "match_id": "M0003",
+  "t_s": 600,
+  "team_id": "TM1",
+  "gold": 11454
+ },
+ {
+  "match_id": "M0003",
+  "t_s": 900,
+  "team_id": "TM1",
+  "gold": 19448
+ },
+ {
+  "match_id": "M0003",
+  "t_s": 1200,
+  "team_id": "TM1",
+  "gold": 26182
+ },
+ {
+  "match_id": "M0003",
+  "t_s": 300,
+  "team_id": "TM6",
+  "gold": 6324
+ },
+ {
+  "match_id": "M0003",
+  "t_s": 600,
+  "team_id": "TM6",
+  "gold": 11876
+ },
+ {
+  "match_id": "M0003",
+  "t_s": 900,
+  "team_id": "TM6",
+  "gold": 17760
+ },
+ {
+  "match_id": "M0003",
+  "t_s": 1200,
+  "team_id": "TM6",
+  "gold": 24360
+ },
+ {
+  "match_id": "M0004",
+  "t_s": 300,
+  "team_id": "TM5",
+  "gold": 6349
+ },
+ {
+  "match_id": "M0004",
+  "t_s": 600,
+  "team_id": "TM5",
+  "gold": 13431
+ },
+ {
+  "match_id": "M0004",
+  "t_s": 900,
+  "team_id": "TM5",
+  "gold": 20225
+ },
+ {
+  "match_id": "M0004",
+  "t_s": 1200,
+  "team_id": "TM5",
+  "gold": 24296
+ },
+ {
+  "match_id": "M0004",
+  "t_s": 300,
+  "team_id": "TM2",
+  "gold": 6217
+ },
+ {
+  "match_id": "M0004",
+  "t_s": 600,
+  "team_id": "TM2",
+  "gold": 13286
+ },
+ {
+  "match_id": "M0004",
+  "t_s": 900,
+  "team_id": "TM2",
+  "gold": 18974
+ },
+ {
+  "match_id": "M0004",
+  "t_s": 1200,
+  "team_id": "TM2",
+  "gold": 24269
+ },
+ {
+  "match_id": "M0005",
+  "t_s": 300,
+  "team_id": "TM2",
+  "gold": 6080
+ },
+ {
+  "match_id": "M0005",
+  "t_s": 600,
+  "team_id": "TM2",
+  "gold": 13522
+ },
+ {
+  "match_id": "M0005",
+  "t_s": 900,
+  "team_id": "TM2",
+  "gold": 19830
+ },
+ {
+  "match_id": "M0005",
+  "t_s": 1200,
+  "team_id": "TM2",
+  "gold": 25468
+ },
+ {
+  "match_id": "M0005",
+  "t_s": 300,
+  "team_id": "TM5",
+  "gold": 6401
+ },
+ {
+  "match_id": "M0005",
+  "t_s": 600,
+  "team_id": "TM5",
+  "gold": 14171
+ },
+ {
+  "match_id": "M0005",
+  "t_s": 900,
+  "team_id": "TM5",
+  "gold": 20745
+ },
+ {
+  "match_id": "M0005",
+  "t_s": 1200,
+  "team_id": "TM5",
+  "gold": 23662
+ },
+ {
+  "match_id": "M0006",
+  "t_s": 300,
+  "team_id": "TM5",
+  "gold": 6585
+ },
+ {
+  "match_id": "M0006",
+  "t_s": 600,
+  "team_id": "TM5",
+  "gold": 12779
+ },
+ {
+  "match_id": "M0006",
+  "t_s": 900,
+  "team_id": "TM5",
+  "gold": 21133
+ },
+ {
+  "match_id": "M0006",
+  "t_s": 1200,
+  "team_id": "TM5",
+  "gold": 24167
+ },
+ {
+  "match_id": "M0006",
+  "t_s": 300,
+  "team_id": "TM2",
+  "gold": 6708
+ },
+ {
+  "match_id": "M0006",
+  "t_s": 600,
+  "team_id": "TM2",
+  "gold": 11905
+ },
+ {
+  "match_id": "M0006",
+  "t_s": 900,
+  "team_id": "TM2",
+  "gold": 17773
+ },
+ {
+  "match_id": "M0006",
+  "t_s": 1200,
+  "team_id": "TM2",
+  "gold": 25214
+ },
+ {
+  "match_id": "M0007",
+  "t_s": 300,
+  "team_id": "TM2",
+  "gold": 5790
+ },
+ {
+  "match_id": "M0007",
+  "t_s": 600,
+  "team_id": "TM2",
+  "gold": 13192
+ },
+ {
+  "match_id": "M0007",
+  "t_s": 900,
+  "team_id": "TM2",
+  "gold": 18533
+ },
+ {
+  "match_id": "M0007",
+  "t_s": 1200,
+  "team_id": "TM2",
+  "gold": 23517
+ },
+ {
+  "match_id": "M0007",
+  "t_s": 300,
+  "team_id": "TM5",
+  "gold": 6644
+ },
+ {
+  "match_id": "M0007",
+  "t_s": 600,
+  "team_id": "TM5",
+  "gold": 14109
+ },
+ {
+  "match_id": "M0007",
+  "t_s": 900,
+  "team_id": "TM5",
+  "gold": 18373
+ },
+ {
+  "match_id": "M0007",
+  "t_s": 1200,
+  "team_id": "TM5",
+  "gold": 23769
+ },
+ {
+  "match_id": "M0008",
+  "t_s": 300,
+  "team_id": "TM5",
+  "gold": 6760
+ },
+ {
+  "match_id": "M0008",
+  "t_s": 600,
+  "team_id": "TM5",
+  "gold": 13230
+ },
+ {
+  "match_id": "M0008",
+  "t_s": 900,
+  "team_id": "TM5",
+  "gold": 17884
+ },
+ {
+  "match_id": "M0008",
+  "t_s": 1200,
+  "team_id": "TM5",
+  "gold": 23773
+ },
+ {
+  "match_id": "M0008",
+  "t_s": 300,
+  "team_id": "TM2",
+  "gold": 6529
+ },
+ {
+  "match_id": "M0008",
+  "t_s": 600,
+  "team_id": "TM2",
+  "gold": 12397
+ },
+ {
+  "match_id": "M0008",
+  "t_s": 900,
+  "team_id": "TM2",
+  "gold": 18175
+ },
+ {
+  "match_id": "M0008",
+  "t_s": 1200,
+  "team_id": "TM2",
+  "gold": 25532
+ },
+ {
+  "match_id": "M0009",
+  "t_s": 300,
+  "team_id": "TM4",
+  "gold": 6487
+ },
+ {
+  "match_id": "M0009",
+  "t_s": 600,
+  "team_id": "TM4",
+  "gold": 13133
+ },
+ {
+  "match_id": "M0009",
+  "t_s": 900,
+  "team_id": "TM4",
+  "gold": 20021
+ },
+ {
+  "match_id": "M0009",
+  "t_s": 1200,
+  "team_id": "TM4",
+  "gold": 26961
+ },
+ {
+  "match_id": "M0009",
+  "t_s": 300,
+  "team_id": "TM2",
+  "gold": 5794
+ },
+ {
+  "match_id": "M0009",
+  "t_s": 600,
+  "team_id": "TM2",
+  "gold": 12239
+ },
+ {
+  "match_id": "M0009",
+  "t_s": 900,
+  "team_id": "TM2",
+  "gold": 19522
+ },
+ {
+  "match_id": "M0009",
+  "t_s": 1200,
+  "team_id": "TM2",
+  "gold": 26303
+ },
+ {
+  "match_id": "M0010",
+  "t_s": 300,
+  "team_id": "TM2",
+  "gold": 6031
+ },
+ {
+  "match_id": "M0010",
+  "t_s": 600,
+  "team_id": "TM2",
+  "gold": 12364
+ },
+ {
+  "match_id": "M0010",
+  "t_s": 900,
+  "team_id": "TM2",
+  "gold": 17563
+ },
+ {
+  "match_id": "M0010",
+  "t_s": 1200,
+  "team_id": "TM2",
+  "gold": 26368
+ },
+ {
+  "match_id": "M0010",
+  "t_s": 300,
+  "team_id": "TM4",
+  "gold": 6650
+ },
+ {
+  "match_id": "M0010",
+  "t_s": 600,
+  "team_id": "TM4",
+  "gold": 12877
+ },
+ {
+  "match_id": "M0010",
+  "t_s": 900,
+  "team_id": "TM4",
+  "gold": 20755
+ },
+ {
+  "match_id": "M0010",
+  "t_s": 1200,
+  "team_id": "TM4",
+  "gold": 26138
+ },
+ {
+  "match_id": "M0011",
+  "t_s": 300,
+  "team_id": "TM4",
+  "gold": 6541
+ },
+ {
+  "match_id": "M0011",
+  "t_s": 600,
+  "team_id": "TM4",
+  "gold": 13970
+ },
+ {
+  "match_id": "M0011",
+  "t_s": 900,
+  "team_id": "TM4",
+  "gold": 18425
+ },
+ {
+  "match_id": "M0011",
+  "t_s": 1200,
+  "team_id": "TM4",
+  "gold": 26051
+ },
+ {
+  "match_id": "M0011",
+  "t_s": 300,
+  "team_id": "TM2",
+  "gold": 6715
+ },
+ {
+  "match_id": "M0011",
+  "t_s": 600,
+  "team_id": "TM2",
+  "gold": 13702
+ },
+ {
+  "match_id": "M0011",
+  "t_s": 900,
+  "team_id": "TM2",
+  "gold": 18864
+ },
+ {
+  "match_id": "M0011",
+  "t_s": 1200,
+  "team_id": "TM2",
+  "gold": 26575
+ },
+ {
+  "match_id": "M0012",
+  "t_s": 300,
+  "team_id": "TM5",
+  "gold": 6337
+ },
+ {
+  "match_id": "M0012",
+  "t_s": 600,
+  "team_id": "TM5",
+  "gold": 14063
+ },
+ {
+  "match_id": "M0012",
+  "t_s": 900,
+  "team_id": "TM5",
+  "gold": 19405
+ },
+ {
+  "match_id": "M0012",
+  "t_s": 1200,
+  "team_id": "TM5",
+  "gold": 23697
+ },
+ {
+  "match_id": "M0012",
+  "t_s": 300,
+  "team_id": "TM2",
+  "gold": 5896
+ },
+ {
+  "match_id": "M0012",
+  "t_s": 600,
+  "team_id": "TM2",
+  "gold": 11948
+ },
+ {
+  "match_id": "M0012",
+  "t_s": 900,
+  "team_id": "TM2",
+  "gold": 20048
+ },
+ {
+  "match_id": "M0012",
+  "t_s": 1200,
+  "team_id": "TM2",
+  "gold": 24285
+ },
+ {
+  "match_id": "M0013",
+  "t_s": 300,
+  "team_id": "TM2",
+  "gold": 6580
+ },
+ {
+  "match_id": "M0013",
+  "t_s": 600,
+  "team_id": "TM2",
+  "gold": 13468
+ },
+ {
+  "match_id": "M0013",
+  "t_s": 900,
+  "team_id": "TM2",
+  "gold": 18516
+ },
+ {
+  "match_id": "M0013",
+  "t_s": 1200,
+  "team_id": "TM2",
+  "gold": 23510
+ },
+ {
+  "match_id": "M0013",
+  "t_s": 300,
+  "team_id": "TM5",
+  "gold": 6398
+ },
+ {
+  "match_id": "M0013",
+  "t_s": 600,
+  "team_id": "TM5",
+  "gold": 12702
+ },
+ {
+  "match_id": "M0013",
+  "t_s": 900,
+  "team_id": "TM5",
+  "gold": 19121
+ },
+ {
+  "match_id": "M0013",
+  "t_s": 1200,
+  "team_id": "TM5",
+  "gold": 25560
+ },
+ {
+  "match_id": "M0014",
+  "t_s": 300,
+  "team_id": "TM5",
+  "gold": 6771
+ },
+ {
+  "match_id": "M0014",
+  "t_s": 600,
+  "team_id": "TM5",
+  "gold": 13825
+ },
+ {
+  "match_id": "M0014",
+  "t_s": 900,
+  "team_id": "TM5",
+  "gold": 20204
+ },
+ {
+  "match_id": "M0014",
+  "t_s": 1200,
+  "team_id": "TM5",
+  "gold": 24775
+ },
+ {
+  "match_id": "M0014",
+  "t_s": 300,
+  "team_id": "TM2",
+  "gold": 5834
+ },
+ {
+  "match_id": "M0014",
+  "t_s": 600,
+  "team_id": "TM2",
+  "gold": 13012
+ },
+ {
+  "match_id": "M0014",
+  "t_s": 900,
+  "team_id": "TM2",
+  "gold": 20389
+ },
+ {
+  "match_id": "M0014",
+  "t_s": 1200,
+  "team_id": "TM2",
+  "gold": 25257
+ },
+ {
+  "match_id": "M0015",
+  "t_s": 300,
+  "team_id": "TM2",
+  "gold": 6310
+ },
+ {
+  "match_id": "M0015",
+  "t_s": 600,
+  "team_id": "TM2",
+  "gold": 13637
+ },
+ {
+  "match_id": "M0015",
+  "t_s": 900,
+  "team_id": "TM2",
+  "gold": 19411
+ },
+ {
+  "match_id": "M0015",
+  "t_s": 1200,
+  "team_id": "TM2",
+  "gold": 24776
+ },
+ {
+  "match_id": "M0015",
+  "t_s": 300,
+  "team_id": "TM5",
+  "gold": 6968
+ },
+ {
+  "match_id": "M0015",
+  "t_s": 600,
+  "team_id": "TM5",
+  "gold": 11796
+ },
+ {
+  "match_id": "M0015",
+  "t_s": 900,
+  "team_id": "TM5",
+  "gold": 19834
+ },
+ {
+  "match_id": "M0015",
+  "t_s": 1200,
+  "team_id": "TM5",
+  "gold": 28216
+ },
+ {
+  "match_id": "M0016",
+  "t_s": 300,
+  "team_id": "TM5",
+  "gold": 5957
+ },
+ {
+  "match_id": "M0016",
+  "t_s": 600,
+  "team_id": "TM5",
+  "gold": 12886
+ },
+ {
+  "match_id": "M0016",
+  "t_s": 900,
+  "team_id": "TM5",
+  "gold": 18510
+ },
+ {
+  "match_id": "M0016",
+  "t_s": 1200,
+  "team_id": "TM5",
+  "gold": 24679
+ },
+ {
+  "match_id": "M0016",
+  "t_s": 300,
+  "team_id": "TM2",
+  "gold": 5997
+ },
+ {
+  "match_id": "M0016",
+  "t_s": 600,
+  "team_id": "TM2",
+  "gold": 13391
+ },
+ {
+  "match_id": "M0016",
+  "t_s": 900,
+  "team_id": "TM2",
+  "gold": 19533
+ },
+ {
+  "match_id": "M0016",
+  "t_s": 1200,
+  "team_id": "TM2",
+  "gold": 25583
+ },
+ {
+  "match_id": "M0017",
+  "t_s": 300,
+  "team_id": "TM5",
+  "gold": 6068
+ },
+ {
+  "match_id": "M0017",
+  "t_s": 600,
+  "team_id": "TM5",
+  "gold": 13277
+ },
+ {
+  "match_id": "M0017",
+  "t_s": 900,
+  "team_id": "TM5",
+  "gold": 18094
+ },
+ {
+  "match_id": "M0017",
+  "t_s": 1200,
+  "team_id": "TM5",
+  "gold": 25316
+ },
+ {
+  "match_id": "M0017",
+  "t_s": 300,
+  "team_id": "TM6",
+  "gold": 6602
+ },
+ {
+  "match_id": "M0017",
+  "t_s": 600,
+  "team_id": "TM6",
+  "gold": 13382
+ },
+ {
+  "match_id": "M0017",
+  "t_s": 900,
+  "team_id": "TM6",
+  "gold": 18310
+ },
+ {
+  "match_id": "M0017",
+  "t_s": 1200,
+  "team_id": "TM6",
+  "gold": 25548
+ },
+ {
+  "match_id": "M0018",
+  "t_s": 300,
+  "team_id": "TM3",
+  "gold": 6177
+ },
+ {
+  "match_id": "M0018",
+  "t_s": 600,
+  "team_id": "TM3",
+  "gold": 12584
+ },
+ {
+  "match_id": "M0018",
+  "t_s": 900,
+  "team_id": "TM3",
+  "gold": 17130
+ },
+ {
+  "match_id": "M0018",
+  "t_s": 1200,
+  "team_id": "TM3",
+  "gold": 26647
+ },
+ {
+  "match_id": "M0018",
+  "t_s": 300,
+  "team_id": "TM6",
+  "gold": 6037
+ },
+ {
+  "match_id": "M0018",
+  "t_s": 600,
+  "team_id": "TM6",
+  "gold": 12637
+ },
+ {
+  "match_id": "M0018",
+  "t_s": 900,
+  "team_id": "TM6",
+  "gold": 18128
+ },
+ {
+  "match_id": "M0018",
+  "t_s": 1200,
+  "team_id": "TM6",
+  "gold": 23494
+ },
+ {
+  "match_id": "M0019",
+  "t_s": 300,
+  "team_id": "TM5",
+  "gold": 6229
+ },
+ {
+  "match_id": "M0019",
+  "t_s": 600,
+  "team_id": "TM5",
+  "gold": 11971
+ },
+ {
+  "match_id": "M0019",
+  "t_s": 900,
+  "team_id": "TM5",
+  "gold": 20155
+ },
+ {
+  "match_id": "M0019",
+  "t_s": 1200,
+  "team_id": "TM5",
+  "gold": 24222
+ },
+ {
+  "match_id": "M0019",
+  "t_s": 300,
+  "team_id": "TM3",
+  "gold": 6547
+ },
+ {
+  "match_id": "M0019",
+  "t_s": 600,
+  "team_id": "TM3",
+  "gold": 11470
+ },
+ {
+  "match_id": "M0019",
+  "t_s": 900,
+  "team_id": "TM3",
+  "gold": 18263
+ },
+ {
+  "match_id": "M0019",
+  "t_s": 1200,
+  "team_id": "TM3",
+  "gold": 26912
+ },
+ {
+  "match_id": "M0020",
+  "t_s": 300,
+  "team_id": "TM4",
+  "gold": 6987
+ },
+ {
+  "match_id": "M0020",
+  "t_s": 600,
+  "team_id": "TM4",
+  "gold": 13223
+ },
+ {
+  "match_id": "M0020",
+  "t_s": 900,
+  "team_id": "TM4",
+  "gold": 17595
+ },
+ {
+  "match_id": "M0020",
+  "t_s": 1200,
+  "team_id": "TM4",
+  "gold": 23848
+ },
+ {
+  "match_id": "M0020",
+  "t_s": 300,
+  "team_id": "TM2",
+  "gold": 6092
+ },
+ {
+  "match_id": "M0020",
+  "t_s": 600,
+  "team_id": "TM2",
+  "gold": 12759
+ },
+ {
+  "match_id": "M0020",
+  "t_s": 900,
+  "team_id": "TM2",
+  "gold": 18926
+ },
+ {
+  "match_id": "M0020",
+  "t_s": 1200,
+  "team_id": "TM2",
+  "gold": 27375
+ },
+ {
+  "match_id": "M0021",
+  "t_s": 300,
+  "team_id": "TM2",
+  "gold": 6541
+ },
+ {
+  "match_id": "M0021",
+  "t_s": 600,
+  "team_id": "TM2",
+  "gold": 12390
+ },
+ {
+  "match_id": "M0021",
+  "t_s": 900,
+  "team_id": "TM2",
+  "gold": 20114
+ },
+ {
+  "match_id": "M0021",
+  "t_s": 1200,
+  "team_id": "TM2",
+  "gold": 24265
+ },
+ {
+  "match_id": "M0021",
+  "t_s": 300,
+  "team_id": "TM4",
+  "gold": 6238
+ },
+ {
+  "match_id": "M0021",
+  "t_s": 600,
+  "team_id": "TM4",
+  "gold": 13302
+ },
+ {
+  "match_id": "M0021",
+  "t_s": 900,
+  "team_id": "TM4",
+  "gold": 17877
+ },
+ {
+  "match_id": "M0021",
+  "t_s": 1200,
+  "team_id": "TM4",
+  "gold": 25664
+ },
+ {
+  "match_id": "M0022",
+  "t_s": 300,
+  "team_id": "TM4",
+  "gold": 6164
+ },
+ {
+  "match_id": "M0022",
+  "t_s": 600,
+  "team_id": "TM4",
+  "gold": 14000
+ },
+ {
+  "match_id": "M0022",
+  "t_s": 900,
+  "team_id": "TM4",
+  "gold": 21004
+ },
+ {
+  "match_id": "M0022",
+  "t_s": 1200,
+  "team_id": "TM4",
+  "gold": 24046
+ },
+ {
+  "match_id": "M0022",
+  "t_s": 300,
+  "team_id": "TM2",
+  "gold": 5741
+ },
+ {
+  "match_id": "M0022",
+  "t_s": 600,
+  "team_id": "TM2",
+  "gold": 11930
+ },
+ {
+  "match_id": "M0022",
+  "t_s": 900,
+  "team_id": "TM2",
+  "gold": 18829
+ },
+ {
+  "match_id": "M0022",
+  "t_s": 1200,
+  "team_id": "TM2",
+  "gold": 26195
+ },
+ {
+  "match_id": "M0023",
+  "t_s": 300,
+  "team_id": "TM4",
+  "gold": 6179
+ },
+ {
+  "match_id": "M0023",
+  "t_s": 600,
+  "team_id": "TM4",
+  "gold": 12437
+ },
+ {
+  "match_id": "M0023",
+  "t_s": 900,
+  "team_id": "TM4",
+  "gold": 17812
+ },
+ {
+  "match_id": "M0023",
+  "t_s": 1200,
+  "team_id": "TM4",
+  "gold": 27950
+ },
+ {
+  "match_id": "M0023",
+  "t_s": 300,
+  "team_id": "TM2",
+  "gold": 5997
+ },
+ {
+  "match_id": "M0023",
+  "t_s": 600,
+  "team_id": "TM2",
+  "gold": 12595
+ },
+ {
+  "match_id": "M0023",
+  "t_s": 900,
+  "team_id": "TM2",
+  "gold": 17869
+ },
+ {
+  "match_id": "M0023",
+  "t_s": 1200,
+  "team_id": "TM2",
+  "gold": 24960
+ },
+ {
+  "match_id": "M0024",
+  "t_s": 300,
+  "team_id": "TM2",
+  "gold": 6040
+ },
+ {
+  "match_id": "M0024",
+  "t_s": 600,
+  "team_id": "TM2",
+  "gold": 13003
+ },
+ {
+  "match_id": "M0024",
+  "t_s": 900,
+  "team_id": "TM2",
+  "gold": 19017
+ },
+ {
+  "match_id": "M0024",
+  "t_s": 1200,
+  "team_id": "TM2",
+  "gold": 25555
+ },
+ {
+  "match_id": "M0024",
+  "t_s": 300,
+  "team_id": "TM4",
+  "gold": 6883
+ },
+ {
+  "match_id": "M0024",
+  "t_s": 600,
+  "team_id": "TM4",
+  "gold": 12207
+ },
+ {
+  "match_id": "M0024",
+  "t_s": 900,
+  "team_id": "TM4",
+  "gold": 21019
+ },
+ {
+  "match_id": "M0024",
+  "t_s": 1200,
+  "team_id": "TM4",
+  "gold": 27964
+ },
+ {
+  "match_id": "M0025",
+  "t_s": 300,
+  "team_id": "TM4",
+  "gold": 5937
+ },
+ {
+  "match_id": "M0025",
+  "t_s": 600,
+  "team_id": "TM4",
+  "gold": 12720
+ },
+ {
+  "match_id": "M0025",
+  "t_s": 900,
+  "team_id": "TM4",
+  "gold": 19691
+ },
+ {
+  "match_id": "M0025",
+  "t_s": 1200,
+  "team_id": "TM4",
+  "gold": 23422
+ },
+ {
+  "match_id": "M0025",
+  "t_s": 300,
+  "team_id": "TM2",
+  "gold": 5749
+ },
+ {
+  "match_id": "M0025",
+  "t_s": 600,
+  "team_id": "TM2",
+  "gold": 13029
+ },
+ {
+  "match_id": "M0025",
+  "t_s": 900,
+  "team_id": "TM2",
+  "gold": 19743
+ },
+ {
+  "match_id": "M0025",
+  "t_s": 1200,
+  "team_id": "TM2",
+  "gold": 25486
+ },
+ {
+  "match_id": "M0026",
+  "t_s": 300,
+  "team_id": "TM2",
+  "gold": 6056
+ },
+ {
+  "match_id": "M0026",
+  "t_s": 600,
+  "team_id": "TM2",
+  "gold": 12744
+ },
+ {
+  "match_id": "M0026",
+  "t_s": 900,
+  "team_id": "TM2",
+  "gold": 20448
+ },
+ {
+  "match_id": "M0026",
+  "t_s": 1200,
+  "team_id": "TM2",
+  "gold": 27247
+ },
+ {
+  "match_id": "M0026",
+  "t_s": 300,
+  "team_id": "TM4",
+  "gold": 6656
+ },
+ {
+  "match_id": "M0026",
+  "t_s": 600,
+  "team_id": "TM4",
+  "gold": 13759
+ },
+ {
+  "match_id": "M0026",
+  "t_s": 900,
+  "team_id": "TM4",
+  "gold": 20493
+ },
+ {
+  "match_id": "M0026",
+  "t_s": 1200,
+  "team_id": "TM4",
+  "gold": 25300
+ },
+ {
+  "match_id": "M0027",
+  "t_s": 300,
+  "team_id": "TM1",
+  "gold": 6377
+ },
+ {
+  "match_id": "M0027",
+  "t_s": 600,
+  "team_id": "TM1",
+  "gold": 12021
+ },
+ {
+  "match_id": "M0027",
+  "t_s": 900,
+  "team_id": "TM1",
+  "gold": 17266
+ },
+ {
+  "match_id": "M0027",
+  "t_s": 1200,
+  "team_id": "TM1",
+  "gold": 27116
+ },
+ {
+  "match_id": "M0027",
+  "t_s": 300,
+  "team_id": "TM5",
+  "gold": 5932
+ },
+ {
+  "match_id": "M0027",
+  "t_s": 600,
+  "team_id": "TM5",
+  "gold": 12080
+ },
+ {
+  "match_id": "M0027",
+  "t_s": 900,
+  "team_id": "TM5",
+  "gold": 18586
+ },
+ {
+  "match_id": "M0027",
+  "t_s": 1200,
+  "team_id": "TM5",
+  "gold": 24729
+ },
+ {
+  "match_id": "M0028",
+  "t_s": 300,
+  "team_id": "TM5",
+  "gold": 6571
+ },
+ {
+  "match_id": "M0028",
+  "t_s": 600,
+  "team_id": "TM5",
+  "gold": 12431
+ },
+ {
+  "match_id": "M0028",
+  "t_s": 900,
+  "team_id": "TM5",
+  "gold": 17989
+ },
+ {
+  "match_id": "M0028",
+  "t_s": 1200,
+  "team_id": "TM5",
+  "gold": 24599
+ },
+ {
+  "match_id": "M0028",
+  "t_s": 300,
+  "team_id": "TM1",
+  "gold": 6473
+ },
+ {
+  "match_id": "M0028",
+  "t_s": 600,
+  "team_id": "TM1",
+  "gold": 11493
+ },
+ {
+  "match_id": "M0028",
+  "t_s": 900,
+  "team_id": "TM1",
+  "gold": 16953
+ },
+ {
+  "match_id": "M0028",
+  "t_s": 1200,
+  "team_id": "TM1",
+  "gold": 27032
+ },
+ {
+  "match_id": "M0029",
+  "t_s": 300,
+  "team_id": "TM1",
+  "gold": 5652
+ },
+ {
+  "match_id": "M0029",
+  "t_s": 600,
+  "team_id": "TM1",
+  "gold": 11565
+ },
+ {
+  "match_id": "M0029",
+  "t_s": 900,
+  "team_id": "TM1",
+  "gold": 19317
+ },
+ {
+  "match_id": "M0029",
+  "t_s": 1200,
+  "team_id": "TM1",
+  "gold": 26143
+ },
+ {
+  "match_id": "M0029",
+  "t_s": 300,
+  "team_id": "TM5",
+  "gold": 6698
+ },
+ {
+  "match_id": "M0029",
+  "t_s": 600,
+  "team_id": "TM5",
+  "gold": 12535
+ },
+ {
+  "match_id": "M0029",
+  "t_s": 900,
+  "team_id": "TM5",
+  "gold": 18406
+ },
+ {
+  "match_id": "M0029",
+  "t_s": 1200,
+  "team_id": "TM5",
+  "gold": 27317
+ },
+ {
+  "match_id": "M0030",
+  "t_s": 300,
+  "team_id": "TM5",
+  "gold": 7066
+ },
+ {
+  "match_id": "M0030",
+  "t_s": 600,
+  "team_id": "TM5",
+  "gold": 11890
+ },
+ {
+  "match_id": "M0030",
+  "t_s": 900,
+  "team_id": "TM5",
+  "gold": 20758
+ },
+ {
+  "match_id": "M0030",
+  "t_s": 1200,
+  "team_id": "TM5",
+  "gold": 23962
+ },
+ {
+  "match_id": "M0030",
+  "t_s": 300,
+  "team_id": "TM1",
+  "gold": 6473
+ },
+ {
+  "match_id": "M0030",
+  "t_s": 600,
+  "team_id": "TM1",
+  "gold": 11705
+ },
+ {
+  "match_id": "M0030",
+  "t_s": 900,
+  "team_id": "TM1",
+  "gold": 19581
+ },
+ {
+  "match_id": "M0030",
+  "t_s": 1200,
+  "team_id": "TM1",
+  "gold": 24378
+ },
+ {
+  "match_id": "M0031",
+  "t_s": 300,
+  "team_id": "TM1",
+  "gold": 6646
+ },
+ {
+  "match_id": "M0031",
+  "t_s": 600,
+  "team_id": "TM1",
+  "gold": 13102
+ },
+ {
+  "match_id": "M0031",
+  "t_s": 900,
+  "team_id": "TM1",
+  "gold": 19327
+ },
+ {
+  "match_id": "M0031",
+  "t_s": 1200,
+  "team_id": "TM1",
+  "gold": 24071
+ },
+ {
+  "match_id": "M0031",
+  "t_s": 300,
+  "team_id": "TM5",
+  "gold": 6746
+ },
+ {
+  "match_id": "M0031",
+  "t_s": 600,
+  "team_id": "TM5",
+  "gold": 12287
+ },
+ {
+  "match_id": "M0031",
+  "t_s": 900,
+  "team_id": "TM5",
+  "gold": 18214
+ },
+ {
+  "match_id": "M0031",
+  "t_s": 1200,
+  "team_id": "TM5",
+  "gold": 28048
+ },
+ {
+  "match_id": "M0032",
+  "t_s": 300,
+  "team_id": "TM5",
+  "gold": 6718
+ },
+ {
+  "match_id": "M0032",
+  "t_s": 600,
+  "team_id": "TM5",
+  "gold": 12255
+ },
+ {
+  "match_id": "M0032",
+  "t_s": 900,
+  "team_id": "TM5",
+  "gold": 21148
+ },
+ {
+  "match_id": "M0032",
+  "t_s": 1200,
+  "team_id": "TM5",
+  "gold": 24156
+ },
+ {
+  "match_id": "M0032",
+  "t_s": 300,
+  "team_id": "TM1",
+  "gold": 5987
+ },
+ {
+  "match_id": "M0032",
+  "t_s": 600,
+  "team_id": "TM1",
+  "gold": 11384
+ },
+ {
+  "match_id": "M0032",
+  "t_s": 900,
+  "team_id": "TM1",
+  "gold": 18020
+ },
+ {
+  "match_id": "M0032",
+  "t_s": 1200,
+  "team_id": "TM1",
+  "gold": 25037
+ },
+ {
+  "match_id": "M0033",
+  "t_s": 300,
+  "team_id": "TM2",
+  "gold": 6694
+ },
+ {
+  "match_id": "M0033",
+  "t_s": 600,
+  "team_id": "TM2",
+  "gold": 11421
+ },
+ {
+  "match_id": "M0033",
+  "t_s": 900,
+  "team_id": "TM2",
+  "gold": 18697
+ },
+ {
+  "match_id": "M0033",
+  "t_s": 1200,
+  "team_id": "TM2",
+  "gold": 23985
+ },
+ {
+  "match_id": "M0033",
+  "t_s": 300,
+  "team_id": "TM3",
+  "gold": 6709
+ },
+ {
+  "match_id": "M0033",
+  "t_s": 600,
+  "team_id": "TM3",
+  "gold": 12515
+ },
+ {
+  "match_id": "M0033",
+  "t_s": 900,
+  "team_id": "TM3",
+  "gold": 17719
+ },
+ {
+  "match_id": "M0033",
+  "t_s": 1200,
+  "team_id": "TM3",
+  "gold": 25385
+ },
+ {
+  "match_id": "M0034",
+  "t_s": 300,
+  "team_id": "TM3",
+  "gold": 6161
+ },
+ {
+  "match_id": "M0034",
+  "t_s": 600,
+  "team_id": "TM3",
+  "gold": 13227
+ },
+ {
+  "match_id": "M0034",
+  "t_s": 900,
+  "team_id": "TM3",
+  "gold": 19055
+ },
+ {
+  "match_id": "M0034",
+  "t_s": 1200,
+  "team_id": "TM3",
+  "gold": 25672
+ },
+ {
+  "match_id": "M0034",
+  "t_s": 300,
+  "team_id": "TM4",
+  "gold": 6298
+ },
+ {
+  "match_id": "M0034",
+  "t_s": 600,
+  "team_id": "TM4",
+  "gold": 12274
+ },
+ {
+  "match_id": "M0034",
+  "t_s": 900,
+  "team_id": "TM4",
+  "gold": 20184
+ },
+ {
+  "match_id": "M0034",
+  "t_s": 1200,
+  "team_id": "TM4",
+  "gold": 24266
+ },
+ {
+  "match_id": "M0035",
+  "t_s": 300,
+  "team_id": "TM6",
+  "gold": 6219
+ },
+ {
+  "match_id": "M0035",
+  "t_s": 600,
+  "team_id": "TM6",
+  "gold": 13107
+ },
+ {
+  "match_id": "M0035",
+  "t_s": 900,
+  "team_id": "TM6",
+  "gold": 17056
+ },
+ {
+  "match_id": "M0035",
+  "t_s": 1200,
+  "team_id": "TM6",
+  "gold": 24402
+ },
+ {
+  "match_id": "M0035",
+  "t_s": 300,
+  "team_id": "TM5",
+  "gold": 6569
+ },
+ {
+  "match_id": "M0035",
+  "t_s": 600,
+  "team_id": "TM5",
+  "gold": 12701
+ },
+ {
+  "match_id": "M0035",
+  "t_s": 900,
+  "team_id": "TM5",
+  "gold": 20344
+ },
+ {
+  "match_id": "M0035",
+  "t_s": 1200,
+  "team_id": "TM5",
+  "gold": 27346
+ },
+ {
+  "match_id": "M0036",
+  "t_s": 300,
+  "team_id": "TM5",
+  "gold": 6871
+ },
+ {
+  "match_id": "M0036",
+  "t_s": 600,
+  "team_id": "TM5",
+  "gold": 14128
+ },
+ {
+  "match_id": "M0036",
+  "t_s": 900,
+  "team_id": "TM5",
+  "gold": 20640
+ },
+ {
+  "match_id": "M0036",
+  "t_s": 1200,
+  "team_id": "TM5",
+  "gold": 24006
+ },
+ {
+  "match_id": "M0036",
+  "t_s": 300,
+  "team_id": "TM6",
+  "gold": 6531
+ },
+ {
+  "match_id": "M0036",
+  "t_s": 600,
+  "team_id": "TM6",
+  "gold": 11476
+ },
+ {
+  "match_id": "M0036",
+  "t_s": 900,
+  "team_id": "TM6",
+  "gold": 17782
+ },
+ {
+  "match_id": "M0036",
+  "t_s": 1200,
+  "team_id": "TM6",
+  "gold": 24985
+ },
+ {
+  "match_id": "M0037",
+  "t_s": 300,
+  "team_id": "TM6",
+  "gold": 5863
+ },
+ {
+  "match_id": "M0037",
+  "t_s": 600,
+  "team_id": "TM6",
+  "gold": 12860
+ },
+ {
+  "match_id": "M0037",
+  "t_s": 900,
+  "team_id": "TM6",
+  "gold": 17343
+ },
+ {
+  "match_id": "M0037",
+  "t_s": 1200,
+  "team_id": "TM6",
+  "gold": 26105
+ },
+ {
+  "match_id": "M0037",
+  "t_s": 300,
+  "team_id": "TM5",
+  "gold": 6427
+ },
+ {
+  "match_id": "M0037",
+  "t_s": 600,
+  "team_id": "TM5",
+  "gold": 13385
+ },
+ {
+  "match_id": "M0037",
+  "t_s": 900,
+  "team_id": "TM5",
+  "gold": 19812
+ },
+ {
+  "match_id": "M0037",
+  "t_s": 1200,
+  "team_id": "TM5",
+  "gold": 24453
+ },
+ {
+  "match_id": "M0038",
+  "t_s": 300,
+  "team_id": "TM1",
+  "gold": 6392
+ },
+ {
+  "match_id": "M0038",
+  "t_s": 600,
+  "team_id": "TM1",
+  "gold": 13031
+ },
+ {
+  "match_id": "M0038",
+  "t_s": 900,
+  "team_id": "TM1",
+  "gold": 18433
+ },
+ {
+  "match_id": "M0038",
+  "t_s": 1200,
+  "team_id": "TM1",
+  "gold": 25960
+ },
+ {
+  "match_id": "M0038",
+  "t_s": 300,
+  "team_id": "TM2",
+  "gold": 5741
+ },
+ {
+  "match_id": "M0038",
+  "t_s": 600,
+  "team_id": "TM2",
+  "gold": 13209
+ },
+ {
+  "match_id": "M0038",
+  "t_s": 900,
+  "team_id": "TM2",
+  "gold": 19019
+ },
+ {
+  "match_id": "M0038",
+  "t_s": 1200,
+  "team_id": "TM2",
+  "gold": 23625
+ },
+ {
+  "match_id": "M0039",
+  "t_s": 300,
+  "team_id": "TM2",
+  "gold": 6337
+ },
+ {
+  "match_id": "M0039",
+  "t_s": 600,
+  "team_id": "TM2",
+  "gold": 11832
+ },
+ {
+  "match_id": "M0039",
+  "t_s": 900,
+  "team_id": "TM2",
+  "gold": 17944
+ },
+ {
+  "match_id": "M0039",
+  "t_s": 1200,
+  "team_id": "TM2",
+  "gold": 25158
+ },
+ {
+  "match_id": "M0039",
+  "t_s": 300,
+  "team_id": "TM1",
+  "gold": 6755
+ },
+ {
+  "match_id": "M0039",
+  "t_s": 600,
+  "team_id": "TM1",
+  "gold": 13523
+ },
+ {
+  "match_id": "M0039",
+  "t_s": 900,
+  "team_id": "TM1",
+  "gold": 17610
+ },
+ {
+  "match_id": "M0039",
+  "t_s": 1200,
+  "team_id": "TM1",
+  "gold": 25465
+ },
+ {
+  "match_id": "M0040",
+  "t_s": 300,
+  "team_id": "TM1",
+  "gold": 5736
+ },
+ {
+  "match_id": "M0040",
+  "t_s": 600,
+  "team_id": "TM1",
+  "gold": 13282
+ },
+ {
+  "match_id": "M0040",
+  "t_s": 900,
+  "team_id": "TM1",
+  "gold": 18603
+ },
+ {
+  "match_id": "M0040",
+  "t_s": 1200,
+  "team_id": "TM1",
+  "gold": 23659
+ },
+ {
+  "match_id": "M0040",
+  "t_s": 300,
+  "team_id": "TM2",
+  "gold": 5812
+ },
+ {
+  "match_id": "M0040",
+  "t_s": 600,
+  "team_id": "TM2",
+  "gold": 13443
+ },
+ {
+  "match_id": "M0040",
+  "t_s": 900,
+  "team_id": "TM2",
+  "gold": 20329
+ },
+ {
+  "match_id": "M0040",
+  "t_s": 1200,
+  "team_id": "TM2",
+  "gold": 26200
+ },
+ {
+  "match_id": "M0041",
+  "t_s": 300,
+  "team_id": "TM2",
+  "gold": 6283
+ },
+ {
+  "match_id": "M0041",
+  "t_s": 600,
+  "team_id": "TM2",
+  "gold": 12307
+ },
+ {
+  "match_id": "M0041",
+  "t_s": 900,
+  "team_id": "TM2",
+  "gold": 17811
+ },
+ {
+  "match_id": "M0041",
+  "t_s": 1200,
+  "team_id": "TM2",
+  "gold": 27102
+ },
+ {
+  "match_id": "M0041",
+  "t_s": 300,
+  "team_id": "TM1",
+  "gold": 6002
+ },
+ {
+  "match_id": "M0041",
+  "t_s": 600,
+  "team_id": "TM1",
+  "gold": 11377
+ },
+ {
+  "match_id": "M0041",
+  "t_s": 900,
+  "team_id": "TM1",
+  "gold": 19286
+ },
+ {
+  "match_id": "M0041",
+  "t_s": 1200,
+  "team_id": "TM1",
+  "gold": 22666
+ },
+ {
+  "match_id": "M0042",
+  "t_s": 300,
+  "team_id": "TM5",
+  "gold": 5972
+ },
+ {
+  "match_id": "M0042",
+  "t_s": 600,
+  "team_id": "TM5",
+  "gold": 14167
+ },
+ {
+  "match_id": "M0042",
+  "t_s": 900,
+  "team_id": "TM5",
+  "gold": 19393
+ },
+ {
+  "match_id": "M0042",
+  "t_s": 1200,
+  "team_id": "TM5",
+  "gold": 27437
+ },
+ {
+  "match_id": "M0042",
+  "t_s": 300,
+  "team_id": "TM4",
+  "gold": 6631
+ },
+ {
+  "match_id": "M0042",
+  "t_s": 600,
+  "team_id": "TM4",
+  "gold": 12305
+ },
+ {
+  "match_id": "M0042",
+  "t_s": 900,
+  "team_id": "TM4",
+  "gold": 20313
+ },
+ {
+  "match_id": "M0042",
+  "t_s": 1200,
+  "team_id": "TM4",
+  "gold": 23877
+ },
+ {
+  "match_id": "M0043",
+  "t_s": 300,
+  "team_id": "TM4",
+  "gold": 6281
+ },
+ {
+  "match_id": "M0043",
+  "t_s": 600,
+  "team_id": "TM4",
+  "gold": 11965
+ },
+ {
+  "match_id": "M0043",
+  "t_s": 900,
+  "team_id": "TM4",
+  "gold": 20026
+ },
+ {
+  "match_id": "M0043",
+  "t_s": 1200,
+  "team_id": "TM4",
+  "gold": 26302
+ },
+ {
+  "match_id": "M0043",
+  "t_s": 300,
+  "team_id": "TM5",
+  "gold": 6523
+ },
+ {
+  "match_id": "M0043",
+  "t_s": 600,
+  "team_id": "TM5",
+  "gold": 13677
+ },
+ {
+  "match_id": "M0043",
+  "t_s": 900,
+  "team_id": "TM5",
+  "gold": 17843
+ },
+ {
+  "match_id": "M0043",
+  "t_s": 1200,
+  "team_id": "TM5",
+  "gold": 25839
+ },
+ {
+  "match_id": "M0044",
+  "t_s": 300,
+  "team_id": "TM1",
+  "gold": 6640
+ },
+ {
+  "match_id": "M0044",
+  "t_s": 600,
+  "team_id": "TM1",
+  "gold": 11476
+ },
+ {
+  "match_id": "M0044",
+  "t_s": 900,
+  "team_id": "TM1",
+  "gold": 18134
+ },
+ {
+  "match_id": "M0044",
+  "t_s": 1200,
+  "team_id": "TM1",
+  "gold": 25264
+ },
+ {
+  "match_id": "M0044",
+  "t_s": 300,
+  "team_id": "TM3",
+  "gold": 5985
+ },
+ {
+  "match_id": "M0044",
+  "t_s": 600,
+  "team_id": "TM3",
+  "gold": 11838
+ },
+ {
+  "match_id": "M0044",
+  "t_s": 900,
+  "team_id": "TM3",
+  "gold": 18193
+ },
+ {
+  "match_id": "M0044",
+  "t_s": 1200,
+  "team_id": "TM3",
+  "gold": 26691
+ },
+ {
+  "match_id": "M0045",
+  "t_s": 300,
+  "team_id": "TM3",
+  "gold": 6539
+ },
+ {
+  "match_id": "M0045",
+  "t_s": 600,
+  "team_id": "TM3",
+  "gold": 13046
+ },
+ {
+  "match_id": "M0045",
+  "t_s": 900,
+  "team_id": "TM3",
+  "gold": 19849
+ },
+ {
+  "match_id": "M0045",
+  "t_s": 1200,
+  "team_id": "TM3",
+  "gold": 25518
+ },
+ {
+  "match_id": "M0045",
+  "t_s": 300,
+  "team_id": "TM1",
+  "gold": 6531
+ },
+ {
+  "match_id": "M0045",
+  "t_s": 600,
+  "team_id": "TM1",
+  "gold": 12168
+ },
+ {
+  "match_id": "M0045",
+  "t_s": 900,
+  "team_id": "TM1",
+  "gold": 18942
+ },
+ {
+  "match_id": "M0045",
+  "t_s": 1200,
+  "team_id": "TM1",
+  "gold": 26280
+ },
+ {
+  "match_id": "M0046",
+  "t_s": 300,
+  "team_id": "TM1",
+  "gold": 5684
+ },
+ {
+  "match_id": "M0046",
+  "t_s": 600,
+  "team_id": "TM1",
+  "gold": 11952
+ },
+ {
+  "match_id": "M0046",
+  "t_s": 900,
+  "team_id": "TM1",
+  "gold": 20319
+ },
+ {
+  "match_id": "M0046",
+  "t_s": 1200,
+  "team_id": "TM1",
+  "gold": 23657
+ },
+ {
+  "match_id": "M0046",
+  "t_s": 300,
+  "team_id": "TM3",
+  "gold": 6474
+ },
+ {
+  "match_id": "M0046",
+  "t_s": 600,
+  "team_id": "TM3",
+  "gold": 12466
+ },
+ {
+  "match_id": "M0046",
+  "t_s": 900,
+  "team_id": "TM3",
+  "gold": 18438
+ },
+ {
+  "match_id": "M0046",
+  "t_s": 1200,
+  "team_id": "TM3",
+  "gold": 25080
+ },
+ {
+  "match_id": "M0047",
+  "t_s": 300,
+  "team_id": "TM3",
+  "gold": 5934
+ },
+ {
+  "match_id": "M0047",
+  "t_s": 600,
+  "team_id": "TM3",
+  "gold": 11472
+ },
+ {
+  "match_id": "M0047",
+  "t_s": 900,
+  "team_id": "TM3",
+  "gold": 18893
+ },
+ {
+  "match_id": "M0047",
+  "t_s": 1200,
+  "team_id": "TM3",
+  "gold": 27323
+ },
+ {
+  "match_id": "M0047",
+  "t_s": 300,
+  "team_id": "TM1",
+  "gold": 6365
+ },
+ {
+  "match_id": "M0047",
+  "t_s": 600,
+  "team_id": "TM1",
+  "gold": 12983
+ },
+ {
+  "match_id": "M0047",
+  "t_s": 900,
+  "team_id": "TM1",
+  "gold": 19489
+ },
+ {
+  "match_id": "M0047",
+  "t_s": 1200,
+  "team_id": "TM1",
+  "gold": 26533
+ },
+ {
+  "match_id": "M0048",
+  "t_s": 300,
+  "team_id": "TM1",
+  "gold": 5834
+ },
+ {
+  "match_id": "M0048",
+  "t_s": 600,
+  "team_id": "TM1",
+  "gold": 13347
+ },
+ {
+  "match_id": "M0048",
+  "t_s": 900,
+  "team_id": "TM1",
+  "gold": 19714
+ },
+ {
+  "match_id": "M0048",
+  "t_s": 1200,
+  "team_id": "TM1",
+  "gold": 27207
+ },
+ {
+  "match_id": "M0048",
+  "t_s": 300,
+  "team_id": "TM2",
+  "gold": 6655
+ },
+ {
+  "match_id": "M0048",
+  "t_s": 600,
+  "team_id": "TM2",
+  "gold": 12564
+ },
+ {
+  "match_id": "M0048",
+  "t_s": 900,
+  "team_id": "TM2",
+  "gold": 19158
+ },
+ {
+  "match_id": "M0048",
+  "t_s": 1200,
+  "team_id": "TM2",
+  "gold": 27433
+ },
+ {
+  "match_id": "M0049",
+  "t_s": 300,
+  "team_id": "TM2",
+  "gold": 6186
+ },
+ {
+  "match_id": "M0049",
+  "t_s": 600,
+  "team_id": "TM2",
+  "gold": 12899
+ },
+ {
+  "match_id": "M0049",
+  "t_s": 900,
+  "team_id": "TM2",
+  "gold": 19109
+ },
+ {
+  "match_id": "M0049",
+  "t_s": 1200,
+  "team_id": "TM2",
+  "gold": 24231
+ },
+ {
+  "match_id": "M0049",
+  "t_s": 300,
+  "team_id": "TM1",
+  "gold": 6397
+ },
+ {
+  "match_id": "M0049",
+  "t_s": 600,
+  "team_id": "TM1",
+  "gold": 13123
+ },
+ {
+  "match_id": "M0049",
+  "t_s": 900,
+  "team_id": "TM1",
+  "gold": 19401
+ },
+ {
+  "match_id": "M0049",
+  "t_s": 1200,
+  "team_id": "TM1",
+  "gold": 24617
+ },
+ {
+  "match_id": "M0050",
+  "t_s": 300,
+  "team_id": "TM3",
+  "gold": 6074
+ },
+ {
+  "match_id": "M0050",
+  "t_s": 600,
+  "team_id": "TM3",
+  "gold": 11752
+ },
+ {
+  "match_id": "M0050",
+  "t_s": 900,
+  "team_id": "TM3",
+  "gold": 17041
+ },
+ {
+  "match_id": "M0050",
+  "t_s": 1200,
+  "team_id": "TM3",
+  "gold": 25163
+ },
+ {
+  "match_id": "M0050",
+  "t_s": 300,
+  "team_id": "TM6",
+  "gold": 6818
+ },
+ {
+  "match_id": "M0050",
+  "t_s": 600,
+  "team_id": "TM6",
+  "gold": 12041
+ },
+ {
+  "match_id": "M0050",
+  "t_s": 900,
+  "team_id": "TM6",
+  "gold": 19391
+ },
+ {
+  "match_id": "M0050",
+  "t_s": 1200,
+  "team_id": "TM6",
+  "gold": 24093
+ },
+ {
+  "match_id": "M0051",
+  "t_s": 300,
+  "team_id": "TM6",
+  "gold": 6010
+ },
+ {
+  "match_id": "M0051",
+  "t_s": 600,
+  "team_id": "TM6",
+  "gold": 13266
+ },
+ {
+  "match_id": "M0051",
+  "t_s": 900,
+  "team_id": "TM6",
+  "gold": 17449
+ },
+ {
+  "match_id": "M0051",
+  "t_s": 1200,
+  "team_id": "TM6",
+  "gold": 25477
+ },
+ {
+  "match_id": "M0051",
+  "t_s": 300,
+  "team_id": "TM3",
+  "gold": 5962
+ },
+ {
+  "match_id": "M0051",
+  "t_s": 600,
+  "team_id": "TM3",
+  "gold": 12233
+ },
+ {
+  "match_id": "M0051",
+  "t_s": 900,
+  "team_id": "TM3",
+  "gold": 20284
+ },
+ {
+  "match_id": "M0051",
+  "t_s": 1200,
+  "team_id": "TM3",
+  "gold": 23252
+ },
+ {
+  "match_id": "M0052",
+  "t_s": 300,
+  "team_id": "TM3",
+  "gold": 6800
+ },
+ {
+  "match_id": "M0052",
+  "t_s": 600,
+  "team_id": "TM3",
+  "gold": 12666
+ },
+ {
+  "match_id": "M0052",
+  "t_s": 900,
+  "team_id": "TM3",
+  "gold": 17095
+ },
+ {
+  "match_id": "M0052",
+  "t_s": 1200,
+  "team_id": "TM3",
+  "gold": 24152
+ },
+ {
+  "match_id": "M0052",
+  "t_s": 300,
+  "team_id": "TM6",
+  "gold": 6394
+ },
+ {
+  "match_id": "M0052",
+  "t_s": 600,
+  "team_id": "TM6",
+  "gold": 11550
+ },
+ {
+  "match_id": "M0052",
+  "t_s": 900,
+  "team_id": "TM6",
+  "gold": 17403
+ },
+ {
+  "match_id": "M0052",
+  "t_s": 1200,
+  "team_id": "TM6",
+  "gold": 25846
+ },
+ {
+  "match_id": "M0053",
+  "t_s": 300,
+  "team_id": "TM6",
+  "gold": 6631
+ },
+ {
+  "match_id": "M0053",
+  "t_s": 600,
+  "team_id": "TM6",
+  "gold": 12518
+ },
+ {
+  "match_id": "M0053",
+  "t_s": 900,
+  "team_id": "TM6",
+  "gold": 18943
+ },
+ {
+  "match_id": "M0053",
+  "t_s": 1200,
+  "team_id": "TM6",
+  "gold": 26745
+ },
+ {
+  "match_id": "M0053",
+  "t_s": 300,
+  "team_id": "TM3",
+  "gold": 6063
+ },
+ {
+  "match_id": "M0053",
+  "t_s": 600,
+  "team_id": "TM3",
+  "gold": 12041
+ },
+ {
+  "match_id": "M0053",
+  "t_s": 900,
+  "team_id": "TM3",
+  "gold": 19155
+ },
+ {
+  "match_id": "M0053",
+  "t_s": 1200,
+  "team_id": "TM3",
+  "gold": 24734
+ },
+ {
+  "match_id": "M0054",
+  "t_s": 300,
+  "team_id": "TM4",
+  "gold": 6940
+ },
+ {
+  "match_id": "M0054",
+  "t_s": 600,
+  "team_id": "TM4",
+  "gold": 12007
+ },
+ {
+  "match_id": "M0054",
+  "t_s": 900,
+  "team_id": "TM4",
+  "gold": 20180
+ },
+ {
+  "match_id": "M0054",
+  "t_s": 1200,
+  "team_id": "TM4",
+  "gold": 27572
+ },
+ {
+  "match_id": "M0054",
+  "t_s": 300,
+  "team_id": "TM5",
+  "gold": 6259
+ },
+ {
+  "match_id": "M0054",
+  "t_s": 600,
+  "team_id": "TM5",
+  "gold": 14038
+ },
+ {
+  "match_id": "M0054",
+  "t_s": 900,
+  "team_id": "TM5",
+  "gold": 20438
+ },
+ {
+  "match_id": "M0054",
+  "t_s": 1200,
+  "team_id": "TM5",
+  "gold": 25964
+ },
+ {
+  "match_id": "M0055",
+  "t_s": 300,
+  "team_id": "TM5",
+  "gold": 6268
+ },
+ {
+  "match_id": "M0055",
+  "t_s": 600,
+  "team_id": "TM5",
+  "gold": 13460
+ },
+ {
+  "match_id": "M0055",
+  "t_s": 900,
+  "team_id": "TM5",
+  "gold": 18570
+ },
+ {
+  "match_id": "M0055",
+  "t_s": 1200,
+  "team_id": "TM5",
+  "gold": 28117
+ },
+ {
+  "match_id": "M0055",
+  "t_s": 300,
+  "team_id": "TM4",
+  "gold": 6646
+ },
+ {
+  "match_id": "M0055",
+  "t_s": 600,
+  "team_id": "TM4",
+  "gold": 13557
+ },
+ {
+  "match_id": "M0055",
+  "t_s": 900,
+  "team_id": "TM4",
+  "gold": 20510
+ },
+ {
+  "match_id": "M0055",
+  "t_s": 1200,
+  "team_id": "TM4",
+  "gold": 24599
+ },
+ {
+  "match_id": "M0056",
+  "t_s": 300,
+  "team_id": "TM4",
+  "gold": 5932
+ },
+ {
+  "match_id": "M0056",
+  "t_s": 600,
+  "team_id": "TM4",
+  "gold": 12949
+ },
+ {
+  "match_id": "M0056",
+  "t_s": 900,
+  "team_id": "TM4",
+  "gold": 18055
+ },
+ {
+  "match_id": "M0056",
+  "t_s": 1200,
+  "team_id": "TM4",
+  "gold": 25616
+ },
+ {
+  "match_id": "M0056",
+  "t_s": 300,
+  "team_id": "TM5",
+  "gold": 6490
+ },
+ {
+  "match_id": "M0056",
+  "t_s": 600,
+  "team_id": "TM5",
+  "gold": 13739
+ },
+ {
+  "match_id": "M0056",
+  "t_s": 900,
+  "team_id": "TM5",
+  "gold": 20041
+ },
+ {
+  "match_id": "M0056",
+  "t_s": 1200,
+  "team_id": "TM5",
+  "gold": 24284
+ },
+ {
+  "match_id": "M0057",
+  "t_s": 300,
+  "team_id": "TM4",
+  "gold": 6188
+ },
+ {
+  "match_id": "M0057",
+  "t_s": 600,
+  "team_id": "TM4",
+  "gold": 12279
+ },
+ {
+  "match_id": "M0057",
+  "t_s": 900,
+  "team_id": "TM4",
+  "gold": 20609
+ },
+ {
+  "match_id": "M0057",
+  "t_s": 1200,
+  "team_id": "TM4",
+  "gold": 25957
+ },
+ {
+  "match_id": "M0057",
+  "t_s": 300,
+  "team_id": "TM1",
+  "gold": 6770
+ },
+ {
+  "match_id": "M0057",
+  "t_s": 600,
+  "team_id": "TM1",
+  "gold": 12608
+ },
+ {
+  "match_id": "M0057",
+  "t_s": 900,
+  "team_id": "TM1",
+  "gold": 19523
+ },
+ {
+  "match_id": "M0057",
+  "t_s": 1200,
+  "team_id": "TM1",
+  "gold": 24832
+ },
+ {
+  "match_id": "M0058",
+  "t_s": 300,
+  "team_id": "TM3",
+  "gold": 5766
+ },
+ {
+  "match_id": "M0058",
+  "t_s": 600,
+  "team_id": "TM3",
+  "gold": 12979
+ },
+ {
+  "match_id": "M0058",
+  "t_s": 900,
+  "team_id": "TM3",
+  "gold": 18814
+ },
+ {
+  "match_id": "M0058",
+  "t_s": 1200,
+  "team_id": "TM3",
+  "gold": 23600
+ },
+ {
+  "match_id": "M0058",
+  "t_s": 300,
+  "team_id": "TM2",
+  "gold": 6559
+ },
+ {
+  "match_id": "M0058",
+  "t_s": 600,
+  "team_id": "TM2",
+  "gold": 13601
+ },
+ {
+  "match_id": "M0058",
+  "t_s": 900,
+  "team_id": "TM2",
+  "gold": 17657
+ },
+ {
+  "match_id": "M0058",
+  "t_s": 1200,
+  "team_id": "TM2",
+  "gold": 24574
+ },
+ {
+  "match_id": "M0059",
+  "t_s": 300,
+  "team_id": "TM1",
+  "gold": 6383
+ },
+ {
+  "match_id": "M0059",
+  "t_s": 600,
+  "team_id": "TM1",
+  "gold": 13176
+ },
+ {
+  "match_id": "M0059",
+  "t_s": 900,
+  "team_id": "TM1",
+  "gold": 19380
+ },
+ {
+  "match_id": "M0059",
+  "t_s": 1200,
+  "team_id": "TM1",
+  "gold": 26716
+ },
+ {
+  "match_id": "M0059",
+  "t_s": 300,
+  "team_id": "TM3",
+  "gold": 6138
+ },
+ {
+  "match_id": "M0059",
+  "t_s": 600,
+  "team_id": "TM3",
+  "gold": 12021
+ },
+ {
+  "match_id": "M0059",
+  "t_s": 900,
+  "team_id": "TM3",
+  "gold": 18829
+ },
+ {
+  "match_id": "M0059",
+  "t_s": 1200,
+  "team_id": "TM3",
+  "gold": 24991
+ }
+]

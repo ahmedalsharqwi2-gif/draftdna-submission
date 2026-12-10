@@ -1,0 +1,98 @@
+[
+ {
+  "match_id": "M0001",
+  "series_id": "S001",
+  "game_number": 1,
+  "patch": "S1.1",
+  "played_at": "2026-09-01",
+  "duration_s": 1772,
+  "blue_team_id": "TM1",
+  "red_team_id": "TM6",
+  "winner_team_id": "TM6",
+  "source_type": "synthetic"
+ },
+ {
+  "match_id": "M0002",
+  "series_id": "S001",
+  "game_number": 2,
+  "patch": "S1.1",
+  "played_at": "2026-09-01",
+  "duration_s": 2152,
+  "blue_team_id": "TM6",
+  "red_team_id": "TM1",
+  "winner_team_id": "TM6",
+  "source_type": "synthetic"
+ },
+ {
+  "match_id": "M0003",
+  "series_id": "S002",
+  "game_number": 1,
+  "patch": "S1.1",
+  "played_at": "2026-09-02",
+  "duration_s": 2249,
+  "blue_team_id": "TM1",
+  "red_team_id": "TM6",
+  "winner_team_id": "TM6",
+  "source_type": "synthetic"
+ },
+ {
+  "match_id": "M0004",
+  "series_id": "S003",
+  "game_number": 1,
+  "patch": "S1.1",
+  "played_at": "2026-09-03",
+  "duration_s": 1931,
+  "blue_team_id": "TM5",
+  "red_team_id": "TM2",
+  "winner_team_id": "TM2",
+  "source_type": "synthetic"
+ },
+ {
+  "match_id": "M0005",
+  "series_id": "S003",
+  "game_number": 2,
+  "patch": "S1.1",
+  "played_at": "2026-09-03",
+  "duration_s": 1533,
+  "blue_team_id": "TM2",
+  "red_team_id": "TM5",
+  "winner_team_id": "TM5",
+  "source_type": "synthetic"
+ },
+ {
+  "match_id": "M0006",
+  "series_id": "S003",
+  "game_number": 3,
+  "patch": "S1.1",
+  "played_at": "2026-09-03",
+  "duration_s": 1743,
+  "blue_team_id": "TM5",
+  "red_team_id": "TM2",
+  "winner_team_id": "TM2",
+  "source_type": "synthetic"
+ },
+ {
+  "match_id": "M0007",
+  "series_id": "S003",
+  "game_number": 4,
+  "patch": "S1.1",
+  "played_at": "2026-09-03",
+  "duration_s": 1883,
+  "blue_team_id": "TM2",
+  "red_team_id": "TM5",
+  "winner_team_id": "TM5",
+  "source_type": "synthetic"
+ },
+ {
+  "match_id": "M0008",
+  "series_id": "S003",
+  "game_number": 5,
+  "patch": "S1.1",
+  "played_at": "2026-09-03",
+  "duration_s": 1661,
+  "blue_team_id": "TM5",
+  "red_team_id": "TM2",
+  "winner_team_id": "TM5",
+  "source_type": "synthetic"
+ }
+]

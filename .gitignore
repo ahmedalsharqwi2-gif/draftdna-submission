@@ -8,6 +8,11 @@ dist_audit/
 audit_evidence/
 !audit_evidence/junie/
 
+# Third-party datasets are not redistributed: the Oracle's Elixir slice was removed
+# from the public repo on 2026-12-11 (see DATA_LICENSES.md). Rebuild it locally with
+# scripts/import_oracles_elixir.py from your own download; never commit it.
+data/real/
+
 # GRID hackathon data (proprietary, licensed for the hackathon only).
 # NEVER commit GRID data or anything derived from it - see
 # docs/GRID_DATA.md. Redistribution is prohibited by LICENSE.md of

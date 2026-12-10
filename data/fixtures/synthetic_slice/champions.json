@@ -1,0 +1,1070 @@
+[
+ {
+  "champion_id": "C01",
+  "name": "Champion 01",
+  "roles": [
+   "top",
+   "jungle"
+  ],
+  "tags": [
+   "split_push",
+   "peel"
+  ]
+ },
+ {
+  "champion_id": "C02",
+  "name": "Champion 02",
+  "roles": [
+   "jungle",
+   "mid"
+  ],
+  "tags": [
+   "peel",
+   "split_push"
+  ]
+ },
+ {
+  "champion_id": "C03",
+  "name": "Champion 03",
+  "roles": [
+   "mid",
+   "bot"
+  ],
+  "tags": [
+   "engage",
+   "peel"
+  ]
+ },
+ {
+  "champion_id": "C04",
+  "name": "Champion 04",
+  "roles": [
+   "bot",
+   "support"
+  ],
+  "tags": [
+   "peel",
+   "engage"
+  ]
+ },
+ {
+  "champion_id": "C05",
+  "name": "Champion 05",
+  "roles": [
+   "support",
+   "top"
+  ],
+  "tags": [
+   "peel",
+   "split_push"
+  ]
+ },
+ {
+  "champion_id": "C06",
+  "name": "Champion 06",
+  "roles": [
+   "top",
+   "jungle"
+  ],
+  "tags": [
+   "poke",
+   "pick"
+  ]
+ },
+ {
+  "champion_id": "C08",
+  "name": "Champion 08",
+  "roles": [
+   "mid",
+   "bot"
+  ],
+  "tags": [
+   "poke",
+   "peel"
+  ]
+ },
+ {
+  "champion_id": "C09",
+  "name": "Champion 09",
+  "roles": [
+   "bot",
+   "support"
+  ],
+  "tags": [
+   "split_push",
+   "peel"
+  ]
+ },
+ {
+  "champion_id": "C10",
+  "name": "Champion 10",
+  "roles": [
+   "support",
+   "top"
+  ],
+  "tags": [
+   "split_push",
+   "peel"
+  ]
+ },
+ {
+  "champion_id": "C11",
+  "name": "Champion 11",
+  "roles": [
+   "top",
+   "jungle"
+  ],
+  "tags": [
+   "pick",
+   "split_push"
+  ]
+ },
+ {
+  "champion_id": "C12",
+  "name": "Champion 12",
+  "roles": [
+   "jungle",
+   "mid"
+  ],
+  "tags": [
+   "pick",
+   "engage"
+  ]
+ },
+ {
+  "champion_id": "C13",
+  "name": "Champion 13",
+  "roles": [
+   "mid",
+   "bot"
+  ],
+  "tags": [
+   "scaling",
+   "poke"
+  ]
+ },
+ {
+  "champion_id": "C15",
+  "name": "Champion 15",
+  "roles": [
+   "support",
+   "top"
+  ],
+  "tags": [
+   "pick",
+   "poke"
+  ]
+ },
+ {
+  "champion_id": "C16",
+  "name": "Champion 16",
+  "roles": [
+   "top",
+   "jungle"
+  ],
+  "tags": [
+   "poke",
+   "split_push"
+  ]
+ },
+ {
+  "champion_id": "C18",
+  "name": "Champion 18",
+  "roles": [
+   "mid",
+   "bot"
+  ],
+  "tags": [
+   "scaling",
+   "peel"
+  ]
+ },
+ {
+  "champion_id": "C19",
+  "name": "Champion 19",
+  "roles": [
+   "bot",
+   "support"
+  ],
+  "tags": [
+   "pick",
+   "scaling"
+  ]
+ },
+ {
+  "champion_id": "C20",
+  "name": "Champion 20",
+  "roles": [
+   "support",
+   "top"
+  ],
+  "tags": [
+   "poke",
+   "scaling"
+  ]
+ },
+ {
+  "champion_id": "C21",
+  "name": "Champion 21",
+  "roles": [
+   "top",
+   "jungle"
+  ],
+  "tags": [
+   "poke",
+   "peel"
+  ]
+ },
+ {
+  "champion_id": "C23",
+  "name": "Champion 23",
+  "roles": [
+   "mid",
+   "bot"
+  ],
+  "tags": [
+   "poke",
+   "scaling"
+  ]
+ },
+ {
+  "champion_id": "C24",
+  "name": "Champion 24",
+  "roles": [
+   "bot",
+   "support"
+  ],
+  "tags": [
+   "peel",
+   "poke"
+  ]
+ },
+ {
+  "champion_id": "C26",
+  "name": "Champion 26",
+  "roles": [
+   "top",
+   "jungle"
+  ],
+  "tags": [
+   "pick",
+   "scaling"
+  ]
+ },
+ {
+  "champion_id": "C27",
+  "name": "Champion 27",
+  "roles": [
+   "jungle",
+   "mid"
+  ],
+  "tags": [
+   "scaling",
+   "poke"
+  ]
+ },
+ {
+  "champion_id": "C28",
+  "name": "Champion 28",
+  "roles": [
+   "mid",
+   "bot"
+  ],
+  "tags": [
+   "engage",
+   "scaling"
+  ]
+ },
+ {
+  "champion_id": "C29",
+  "name": "Champion 29",
+  "roles": [
+   "bot",
+   "support"
+  ],
+  "tags": [
+   "poke",
+   "split_push"
+  ]
+ },
+ {
+  "champion_id": "C30",
+  "name": "Champion 30",
+  "roles": [
+   "support",
+   "top"
+  ],
+  "tags": [
+   "poke",
+   "scaling"
+  ]
+ },
+ {
+  "champion_id": "C31",
+  "name": "Champion 31",
+  "roles": [
+   "top",
+   "jungle"
+  ],
+  "tags": [
+   "engage",
+   "pick"
+  ]
+ },
+ {
+  "champion_id": "C33",
+  "name": "Champion 33",
+  "roles": [
+   "mid",
+   "bot"
+  ],
+  "tags": [
+   "split_push",
+   "pick"
+  ]
+ },
+ {
+  "champion_id": "C36",
+  "name": "Champion 36",
+  "roles": [
+   "top",
+   "jungle"
+  ],
+  "tags": [
+   "pick",
+   "poke"
+  ]
+ },
+ {
+  "champion_id": "C37",
+  "name": "Champion 37",
+  "roles": [
+   "jungle",
+   "mid"
+  ],
+  "tags": [
+   "peel",
+   "scaling"
+  ]
+ },
+ {
+  "champion_id": "C39",
+  "name": "Champion 39",
+  "roles": [
+   "bot",
+   "support"
+  ],
+  "tags": [
+   "poke",
+   "split_push"
+  ]
+ },
+ {
+  "champion_id": "C40",
+  "name": "Champion 40",
+  "roles": [
+   "support",
+   "top"
+  ],
+  "tags": [
+   "scaling",
+   "poke"
+  ]
+ },
+ {
+  "champion_id": "C42",
+  "name": "Champion 42",
+  "roles": [
+   "jungle",
+   "mid"
+  ],
+  "tags": [
+   "pick",
+   "peel"
+  ]
+ },
+ {
+  "champion_id": "C43",
+  "name": "Champion 43",
+  "roles": [
+   "mid",
+   "bot"
+  ],
+  "tags": [
+   "split_push",
+   "peel"
+  ]
+ },
+ {
+  "champion_id": "C45",
+  "name": "Champion 45",
+  "roles": [
+   "support",
+   "top"
+  ],
+  "tags": [
+   "peel",
+   "split_push"
+  ]
+ },
+ {
+  "champion_id": "C46",
+  "name": "Champion 46",
+  "roles": [
+   "top",
+   "jungle"
+  ],
+  "tags": [
+   "split_push",
+   "scaling"
+  ]
+ },
+ {
+  "champion_id": "C47",
+  "name": "Champion 47",
+  "roles": [
+   "jungle",
+   "mid"
+  ],
+  "tags": [
+   "engage",
+   "peel"
+  ]
+ },
+ {
+  "champion_id": "C48",
+  "name": "Champion 48",
+  "roles": [
+   "mid",
+   "bot"
+  ],
+  "tags": [
+   "poke",
+   "split_push"
+  ]
+ },
+ {
+  "champion_id": "C49",
+  "name": "Champion 49",
+  "roles": [
+   "bot",
+   "support"
+  ],
+  "tags": [
+   "poke",
+   "peel"
+  ]
+ },
+ {
+  "champion_id": "C51",
+  "name": "Champion 51",
+  "roles": [
+   "top",
+   "jungle"
+  ],
+  "tags": [
+   "poke",
+   "peel"
+  ]
+ },
+ {
+  "champion_id": "C52",
+  "name": "Champion 52",
+  "roles": [
+   "jungle",
+   "mid"
+  ],
+  "tags": [
+   "split_push",
+   "engage"
+  ]
+ },
+ {
+  "champion_id": "C53",
+  "name": "Champion 53",
+  "roles": [
+   "mid",
+   "bot"
+  ],
+  "tags": [
+   "engage",
+   "peel"
+  ]
+ },
+ {
+  "champion_id": "C54",
+  "name": "Champion 54",
+  "roles": [
+   "bot",
+   "support"
+  ],
+  "tags": [
+   "poke",
+   "engage"
+  ]
+ },
+ {
+  "champion_id": "C56",
+  "name": "Champion 56",
+  "roles": [
+   "top",
+   "jungle"
+  ],
+  "tags": [
+   "engage",
+   "pick"
+  ]
+ },
+ {
+  "champion_id": "C57",
+  "name": "Champion 57",
+  "roles": [
+   "jungle",
+   "mid"
+  ],
+  "tags": [
+   "poke",
+   "peel"
+  ]
+ },
+ {
+  "champion_id": "C60",
+  "name": "Champion 60",
+  "roles": [
+   "support",
+   "top"
+  ],
+  "tags": [
+   "engage",
+   "pick"
+  ]
+ },
+ {
+  "champion_id": "C61",
+  "name": "Champion 61",
+  "roles": [
+   "top",
+   "jungle"
+  ],
+  "tags": [
+   "split_push",
+   "scaling"
+  ]
+ },
+ {
+  "champion_id": "C63",
+  "name": "Champion 63",
+  "roles": [
+   "mid",
+   "bot"
+  ],
+  "tags": [
+   "engage",
+   "poke"
+  ]
+ },
+ {
+  "champion_id": "C64",
+  "name": "Champion 64",
+  "roles": [
+   "bot",
+   "support"
+  ],
+  "tags": [
+   "pick",
+   "scaling"
+  ]
+ },
+ {
+  "champion_id": "C66",
+  "name": "Champion 66",
+  "roles": [
+   "top",
+   "jungle"
+  ],
+  "tags": [
+   "split_push",
+   "scaling"
+  ]
+ },
+ {
+  "champion_id": "C67",
+  "name": "Champion 67",
+  "roles": [
+   "jungle",
+   "mid"
+  ],
+  "tags": [
+   "poke",
+   "scaling"
+  ]
+ },
+ {
+  "champion_id": "C68",
+  "name": "Champion 68",
+  "roles": [
+   "mid",
+   "bot"
+  ],
+  "tags": [
+   "engage",
+   "poke"
+  ]
+ },
+ {
+  "champion_id": "C69",
+  "name": "Champion 69",
+  "roles": [
+   "bot",
+   "support"
+  ],
+  "tags": [
+   "scaling",
+   "poke"
+  ]
+ },
+ {
+  "champion_id": "C70",
+  "name": "Champion 70",
+  "roles": [
+   "support",
+   "top"
+  ],
+  "tags": [
+   "poke",
+   "peel"
+  ]
+ },
+ {
+  "champion_id": "C71",
+  "name": "Champion 71",
+  "roles": [
+   "top",
+   "jungle"
+  ],
+  "tags": [
+   "scaling",
+   "poke"
+  ]
+ },
+ {
+  "champion_id": "C72",
+  "name": "Champion 72",
+  "roles": [
+   "jungle",
+   "mid"
+  ],
+  "tags": [
+   "peel",
+   "pick"
+  ]
+ },
+ {
+  "champion_id": "C73",
+  "name": "Champion 73",
+  "roles": [
+   "mid",
+   "bot"
+  ],
+  "tags": [
+   "engage",
+   "split_push"
+  ]
+ },
+ {
+  "champion_id": "C74",
+  "name": "Champion 74",
+  "roles": [
+   "bot",
+   "support"
+  ],
+  "tags": [
+   "poke",
+   "scaling"
+  ]
+ },
+ {
+  "champion_id": "C75",
+  "name": "Champion 75",
+  "roles": [
+   "support",
+   "top"
+  ],
+  "tags": [
+   "split_push",
+   "scaling"
+  ]
+ },
+ {
+  "champion_id": "C78",
+  "name": "Champion 78",
+  "roles": [
+   "mid",
+   "bot"
+  ],
+  "tags": [
+   "engage",
+   "pick"
+  ]
+ },
+ {
+  "champion_id": "C79",
+  "name": "Champion 79",
+  "roles": [
+   "bot",
+   "support"
+  ],
+  "tags": [
+   "engage",
+   "split_push"
+  ]
+ },
+ {
+  "champion_id": "C80",
+  "name": "Champion 80",
+  "roles": [
+   "support",
+   "top"
+  ],
+  "tags": [
+   "engage",
+   "peel"
+  ]
+ },
+ {
+  "champion_id": "C81",
+  "name": "Champion 81",
+  "roles": [
+   "top",
+   "jungle"
+  ],
+  "tags": [
+   "engage",
+   "scaling"
+  ]
+ },
+ {
+  "champion_id": "C83",
+  "name": "Champion 83",
+  "roles": [
+   "mid",
+   "bot"
+  ],
+  "tags": [
+   "peel",
+   "engage"
+  ]
+ },
+ {
+  "champion_id": "C85",
+  "name": "Champion 85",
+  "roles": [
+   "support",
+   "top"
+  ],
+  "tags": [
+   "poke",
+   "pick"
+  ]
+ },
+ {
+  "champion_id": "C86",
+  "name": "Champion 86",
+  "roles": [
+   "top",
+   "jungle"
+  ],
+  "tags": [
+   "pick",
+   "poke"
+  ]
+ },
+ {
+  "champion_id": "C87",
+  "name": "Champion 87",
+  "roles": [
+   "jungle",
+   "mid"
+  ],
+  "tags": [
+   "peel",
+   "split_push"
+  ]
+ },
+ {
+  "champion_id": "C89",
+  "name": "Champion 89",
+  "roles": [
+   "bot",
+   "support"
+  ],
+  "tags": [
+   "engage",
+   "scaling"
+  ]
+ },
+ {
+  "champion_id": "C90",
+  "name": "Champion 90",
+  "roles": [
+   "support",
+   "top"
+  ],
+  "tags": [
+   "pick",
+   "split_push"
+  ]
+ },
+ {
+  "champion_id": "C91",
+  "name": "Champion 91",
+  "roles": [
+   "top",
+   "jungle"
+  ],
+  "tags": [
+   "split_push",
+   "peel"
+  ]
+ },
+ {
+  "champion_id": "C93",
+  "name": "Champion 93",
+  "roles": [
+   "mid",
+   "bot"
+  ],
+  "tags": [
+   "engage",
+   "pick"
+  ]
+ },
+ {
+  "champion_id": "C95",
+  "name": "Champion 95",
+  "roles": [
+   "support",
+   "top"
+  ],
+  "tags": [
+   "pick",
+   "engage"
+  ]
+ },
+ {
+  "champion_id": "C96",
+  "name": "Champion 96",
+  "roles": [
+   "top",
+   "jungle"
+  ],
+  "tags": [
+   "peel",
+   "engage"
+  ]
+ },
+ {
+  "champion_id": "C97",
+  "name": "Champion 97",
+  "roles": [
+   "jungle",
+   "mid"
+  ],
+  "tags": [
+   "engage",
+   "scaling"
+  ]
+ },
+ {
+  "champion_id": "C98",
+  "name": "Champion 98",
+  "roles": [
+   "mid",
+   "bot"
+  ],
+  "tags": [
+   "scaling",
+   "split_push"
+  ]
+ },
+ {
+  "champion_id": "C100",
+  "name": "Champion 100",
+  "roles": [
+   "support",
+   "top"
+  ],
+  "tags": [
+   "split_push",
+   "poke"
+  ]
+ },
+ {
+  "champion_id": "C102",
+  "name": "Champion 102",
+  "roles": [
+   "jungle",
+   "mid"
+  ],
+  "tags": [
+   "split_push",
+   "scaling"
+  ]
+ },
+ {
+  "champion_id": "C103",
+  "name": "Champion 103",
+  "roles": [
+   "mid",
+   "bot"
+  ],
+  "tags": [
+   "split_push",
+   "scaling"
+  ]
+ },
+ {
+  "champion_id": "C104",
+  "name": "Champion 104",
+  "roles": [
+   "bot",
+   "support"
+  ],
+  "tags": [
+   "peel",
+   "engage"
+  ]
+ },
+ {
+  "champion_id": "C106",
+  "name": "Champion 106",
+  "roles": [
+   "top",
+   "jungle"
+  ],
+  "tags": [
+   "engage",
+   "poke"
+  ]
+ },
+ {
+  "champion_id": "C108",
+  "name": "Champion 108",
+  "roles": [
+   "mid",
+   "bot"
+  ],
+  "tags": [
+   "poke",
+   "engage"
+  ]
+ },
+ {
+  "champion_id": "C109",
+  "name": "Champion 109",
+  "roles": [
+   "bot",
+   "support"
+  ],
+  "tags": [
+   "split_push",
+   "peel"
+  ]
+ },
+ {
+  "champion_id": "C110",
+  "name": "Champion 110",
+  "roles": [
+   "support",
+   "top"
+  ],
+  "tags": [
+   "engage",
+   "pick"
+  ]
+ },
+ {
+  "champion_id": "C111",
+  "name": "Champion 111",
+  "roles": [
+   "top",
+   "jungle"
+  ],
+  "tags": [
+   "split_push",
+   "peel"
+  ]
+ },
+ {
+  "champion_id": "C112",
+  "name": "Champion 112",
+  "roles": [
+   "jungle",
+   "mid"
+  ],
+  "tags": [
+   "engage",
+   "pick"
+  ]
+ },
+ {
+  "champion_id": "C113",
+  "name": "Champion 113",
+  "roles": [
+   "mid",
+   "bot"
+  ],
+  "tags": [
+   "poke",
+   "peel"
+  ]
+ },
+ {
+  "champion_id": "C115",
+  "name": "Champion 115",
+  "roles": [
+   "support",
+   "top"
+  ],
+  "tags": [
+   "poke",
+   "peel"
+  ]
+ },
+ {
+  "champion_id": "C116",
+  "name": "Champion 116",
+  "roles": [
+   "top",
+   "jungle"
+  ],
+  "tags": [
+   "peel",
+   "poke"
+  ]
+ },
+ {
+  "champion_id": "C117",
+  "name": "Champion 117",
+  "roles": [
+   "jungle",
+   "mid"
+  ],
+  "tags": [
+   "scaling",
+   "engage"
+  ]
+ },
+ {
+  "champion_id": "C119",
+  "name": "Champion 119",
+  "roles": [
+   "bot",
+   "support"
+  ],
+  "tags": [
+   "peel",
+   "split_push"
+  ]
+ }
+]

@@ -1,0 +1,26 @@
+[
+ {
+  "series_id": "S001",
+  "tournament_id": "T-SYN-1",
+  "team_a_id": "TM1",
+  "team_b_id": "TM6",
+  "best_of": 3,
+  "fearless": true
+ },
+ {
+  "series_id": "S002",
+  "tournament_id": "T-SYN-1",
+  "team_a_id": "TM1",
+  "team_b_id": "TM6",
+  "best_of": 1,
+  "fearless": false
+ },
+ {
+  "series_id": "S003",
+  "tournament_id": "T-SYN-1",
+  "team_a_id": "TM5",
+  "team_b_id": "TM2",
+  "best_of": 5,
+  "fearless": true
+ }
+]
