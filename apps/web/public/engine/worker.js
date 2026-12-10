@@ -39,6 +39,7 @@ _ds = SyntheticProvider().load()
 import json
 from analytics.service import recommend_for_session
 from analytics.service import check_pick
+from analytics.service import prep_for_session
 from analytics.briefing import build_briefing
 from analytics.analyst import explainer as _explainer
 from analytics.rosterfit import rank_players_for_champion
@@ -46,6 +47,8 @@ from analytics.rosterfit import rank_players_for_champion
 def rec(session_id, series_id, fearless, used, action, k):
     r = recommend_for_session(_ds, session_id, series_id, bool(fearless), list(used), action, int(k))
     return json.dumps([x.model_dump(mode="json") for x in r])
+def prep(session_id, series_id, fearless, used, role, k):
+    return json.dumps(prep_for_session(_ds, session_id, series_id, bool(fearless), list(used), role=role, k=int(k)))
 def checkpick(session_id, series_id, fearless, used, champion_id):
     return json.dumps(check_pick(_ds, session_id, series_id, bool(fearless), list(used), champion_id))
 def brief(team_id):
@@ -68,6 +71,10 @@ self.onmessage = async (e) => {
       const py = await ready;
       const fn = py.globals.get("rec");
       const out = fn(m.session_id, m.series_id, m.fearless, py.toPy(m.used), m.action, m.k);
+      self.postMessage({ id: m.id, ok: true, result: JSON.parse(out) });
+    } else if (m.type === "prep") {
+      const py = await ready;
+      const out = py.globals.get("prep")(m.session_id, m.series_id, m.fearless, py.toPy(m.used), m.role ?? null, m.k);
       self.postMessage({ id: m.id, ok: true, result: JSON.parse(out) });
     } else if (m.type === "checkpick") {
       const py = await ready;

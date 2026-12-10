@@ -1,4 +1,4 @@
-import { engineCheckPick, engineRecommend, precomputedRecommend, type PickCheck } from "../api/engine";
+import { engineCheckPick, enginePrep, engineRecommend, precomputedRecommend, type PickCheck } from "../api/engine";
 import { precomputedRealRecs } from "../api/precomputedReal";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useAppData } from "../api/AppDataContext";
@@ -9,6 +9,27 @@ import { DataTag, Empty, Notice, Panel, btnGhost, btnPrimary } from "../componen
 import { WinprobPanel } from "../components/WinprobPanel";
 
 const DECISION_LABELS = { accepted: "Accept", rejected: "Reject", modified: "Modify" } as const;
+
+/** The prep payload the Python engine returns: the opponent's own record, their picks and bans,
+ *  and a prep index per champion with the shipped champion score carried as a tie-break. */
+type PrepSignal = {
+  champion_id: string;
+  score: number;
+  components: Record<string, number>;
+  notes: string[];
+  evidence_ids: string[];
+  tie_break_score: number | null;
+};
+type PrepPayload = {
+  opponent_team_id: string;
+  opponent_name: string | null;
+  opponent: { games: number; wins: number; win_rate: number | null; state: string };
+  pick_counts: Record<string, number>;
+  ban_counts: Record<string, number>;
+  signals: PrepSignal[];
+  tie_break: Record<string, number | null>;
+  caveats: string[];
+};
 
 function scorePct(score: number): number {
   return Math.min(100, Math.max(0, score > 1 ? score : score * 100));
@@ -246,6 +267,35 @@ export function DraftLab() {
     },
     [action, champions, fearless, k, datasetKind],
   );
+
+  const [prep, setPrep] = useState<PrepPayload | null>(null);
+
+  useEffect(() => {
+    const s = session;
+    if (!s) {
+      setPrep(null);
+      return;
+    }
+    let alive = true;
+    enginePrep({
+      sessionId: s.session_id,
+      seriesId: s.series_id,
+      fearless: s.fearless ?? fearless,
+      used: s.used_champions ?? used,
+      k: 5,
+      kind: datasetKind,
+    })
+      .then((p) => {
+        if (alive) setPrep(p as PrepPayload);
+      })
+      .catch(() => {
+        if (alive) setPrep(null);
+      });
+    return () => {
+      alive = false;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [session, datasetKind, used, fearless]);
 
   useEffect(() => {
     if (!session) return;
@@ -544,7 +594,78 @@ export function DraftLab() {
           </Panel>
 
           <Panel
-            title="3 · Recommendations"
+            title="Opponent prep - the headline"
+            subtitle="What this opponent actually does: their record, what they pick, what they ban, and how they have fared when each candidate was picked against them. Every rate is printed with the number of recorded games behind it. The champion score appears here only as a tie-break."
+          >
+            {prep === null ? (
+              <p className="text-xs text-ink-faint">
+                Reading the opponent&apos;s recorded drafts from the same engine that produces the picks below.
+              </p>
+            ) : (
+              <div className="space-y-3">
+                <div className="grid gap-3 md:grid-cols-3">
+                  <div className="rounded-lg border border-edge bg-bg/60 px-3 py-2">
+                    <p className="text-[10px] uppercase tracking-wide text-ink-faint">Opponent</p>
+                    <p className="font-medium">{prep.opponent_name ?? prep.opponent_team_id}</p>
+                    <p className="text-xs text-ink-mute">
+                      {prep.opponent.games
+                        ? `${prep.opponent.wins}-${prep.opponent.games - prep.opponent.wins} in ${prep.opponent.games} recorded games (${(100 * (prep.opponent.win_rate ?? 0)).toFixed(1)}%)`
+                        : "no recorded games in this dataset"}
+                    </p>
+                  </div>
+                  <div className="rounded-lg border border-edge bg-bg/60 px-3 py-2">
+                    <p className="text-[10px] uppercase tracking-wide text-ink-faint">They pick</p>
+                    <p className="text-xs text-ink-mute">
+                      {Object.entries(prep.pick_counts).length
+                        ? Object.entries(prep.pick_counts)
+                            .slice(0, 4)
+                            .map(([cid, n]) => `${champName(cid)} x${n}`)
+                            .join(" · ")
+                        : "nothing recorded"}
+                    </p>
+                  </div>
+                  <div className="rounded-lg border border-edge bg-bg/60 px-3 py-2">
+                    <p className="text-[10px] uppercase tracking-wide text-ink-faint">They ban</p>
+                    <p className="text-xs text-ink-mute">
+                      {Object.entries(prep.ban_counts).length
+                        ? Object.entries(prep.ban_counts)
+                            .slice(0, 4)
+                            .map(([cid, n]) => `${champName(cid)} x${n}`)
+                            .join(" · ")
+                        : "nothing recorded"}
+                    </p>
+                  </div>
+                </div>
+                {prep.signals.length === 0 ? (
+                  <Empty>No legal champion carries an opponent record in this state.</Empty>
+                ) : (
+                  <ol className="space-y-2">
+                    {prep.signals.map((sig, i) => (
+                      <li key={`${sig.champion_id}-${i}`} className="rounded-lg border border-edge bg-bg/60 px-3 py-2">
+                        <div className="flex flex-wrap items-baseline gap-3">
+                          <span className="w-6 text-center font-mono text-sm text-ink-faint">{i + 1}</span>
+                          <span className="min-w-32 font-medium">{champName(sig.champion_id)}</span>
+                          <span className="font-mono text-sm tabular-nums text-cyan-dim">
+                            prep {sig.score.toFixed(1)}
+                          </span>
+                          {sig.tie_break_score !== null && (
+                            <span className="rounded border border-edge px-1.5 py-0.5 text-[10px] uppercase tracking-wider text-ink-faint">
+                              champion score {sig.tie_break_score.toFixed(1)} · tie-break
+                            </span>
+                          )}
+                        </div>
+                        <p className="mt-1 text-xs text-ink-mute">{sig.notes[0]}</p>
+                      </li>
+                    ))}
+                  </ol>
+                )}
+                <p className="text-xs text-ink-faint">{prep.caveats.join(" ")}</p>
+              </div>
+            )}
+          </Panel>
+
+          <Panel
+            title="Champion picks - tie-break"
             subtitle={`Every recommendation is a heuristic index with caveats and evidence links - never a win probability. Scores include the opposing team's own recorded record against each champion. Draft for ${
               session ? (series.find((x) => x.series_id === session.series_id) ? seriesLabel(series.find((x) => x.series_id === session.series_id)!) : session.series_id) : "no session yet"
             }.`}

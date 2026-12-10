@@ -53,6 +53,27 @@ export function initEngine(kind: string = "synthetic"): Promise<void> {
   return initPromise;
 }
 
+export async function enginePrep(args: {
+  sessionId: string;
+  seriesId: string;
+  fearless: boolean;
+  used: string[];
+  role?: string | null;
+  k: number;
+  kind?: string;
+}): Promise<unknown> {
+  await initEngine(args.kind ?? "synthetic");
+  return call({
+    type: "prep",
+    session_id: args.sessionId,
+    series_id: args.seriesId,
+    fearless: args.fearless,
+    used: args.used,
+    role: args.role ?? null,
+    k: args.k,
+  });
+}
+
 export async function engineRecommend(args: {
   sessionId: string;
   seriesId: string;
