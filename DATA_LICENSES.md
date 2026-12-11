@@ -50,7 +50,14 @@ open on the live site, and that was not acceptable. So:
   returns 404.
 
 What still ships that was computed from Oracle's Elixir: the published figures in `docs/BACKTEST.md`, and
-the win-probability model weights `apps/web/public/data/winprob-v6.json` (a logistic model fitted on Oracle's
-Elixir pro games; weights, not match records). Both are derived outputs rather than a copy of the dataset.
-The demo video already published was recorded on the earlier real-data build and is not re-cut yet; the owner
-decided the published video stays as it is until he asks for the re-cut.
+`apps/web/public/data/winprob-v6.json`. The second is a derived model file, not a copy of the dataset, and
+this is what is actually in it: four fitted logistic weights (intercept, Elo difference over 400, champion-form
+difference, patch blue-side rate minus 0.5); Elo ratings for 1,791 teams; play and win counts for 173 champions;
+blue-side play and win counts for 220 patches; the ablation accuracies; the 2026 evaluation block (calibration,
+paired bootstrap, same-split check); and the model's caveats. It carries no match records, no player names and
+no per-game rows. It was fitted on Oracle's Elixir pro games (83,337 games with pick/ban data; weights fit on
+2017-2024 only) and the published accuracies were measured on that data.
+The demo video already published was recorded from the deployed public demo at tag `freeze-demo-v2` (commit
+`35e8935`), which still served the Oracle's Elixir slice; that deployment was replaced by the synthetic-only
+build `4958e39` on 11 December 2026 at 01:43 (Cairo). The video is not re-cut yet; the owner decided it stays
+as it is until he asks for the re-cut.

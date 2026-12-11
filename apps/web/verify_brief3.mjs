@@ -1,0 +1,17 @@
+import puppeteer from "puppeteer-core";
+const b = await puppeteer.launch({ executablePath: "/usr/bin/google-chrome", headless: "new", args: ["--no-sandbox","--window-size=1920,1080"] });
+const p = await b.newPage();
+await p.setViewport({ width:1920, height:1080, deviceScaleFactor:1 });
+await p.goto("https://ahmedalsharqwi2-gif.github.io/draftdna/", { waitUntil:"networkidle2", timeout:120000 });
+await p.waitForFunction(()=>document.body.innerText.includes("DATA: REAL"),{timeout:90000});
+await p.evaluate(()=>{const el=[...document.querySelectorAll("a,button")].find(e=>/team\s*radar/i.test(e.innerText||"")); if(el) el.click();});
+await new Promise(r=>setTimeout(r,5000));
+const txt = await p.evaluate(()=>document.body.innerText);
+const low = txt.toLowerCase();
+const i = low.indexOf("coaching");
+console.log("LEN", txt.length, "IDX", i);
+console.log("SEGMENT:", i>=0 ? txt.slice(i, i+800).replace(/\n+/g," | ") : "ABSENT");
+console.log("HAS 'No precomputed briefing':", low.includes("no precomputed briefing"));
+console.log("TAIL:", txt.slice(-500).replace(/\n+/g," | "));
+await p.screenshot({path:"/downloads/_verify_v3.png", fullPage:false});
+await b.close();

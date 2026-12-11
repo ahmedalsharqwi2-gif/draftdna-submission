@@ -1,0 +1,16 @@
+import puppeteer from "puppeteer-core";
+const b = await puppeteer.launch({ executablePath: "/usr/bin/google-chrome", headless: "new", args: ["--no-sandbox", "--disable-dev-shm-usage"] });
+const p = await b.newPage(); await p.setViewport({ width: 1536, height: 864 });
+const errs = [];
+p.on("console", (m) => { if (m.type() === "error") errs.push(m.text().slice(0, 120)); });
+p.on("requestfailed", (r) => errs.push("FAILED " + r.url().slice(0, 90) + " " + (r.failure()?.errorText ?? "")));
+await p.goto("https://ahmedalsharqwi2-gif.github.io/draftdna/#/draft", { waitUntil: "networkidle2", timeout: 60000 });
+await new Promise((r) => setTimeout(r, 3000));
+const clicked = await p.evaluate(() => { const el = [...document.querySelectorAll("button")].find((e) => /Create session|Restart session/i.test(e.textContent)); if (el) { el.click(); return el.textContent.trim(); } return "no button"; });
+console.log("clicked:", clicked);
+await new Promise((r) => setTimeout(r, 25000));
+const txt = await p.evaluate(() => document.body.innerText.replace(/\s+/g, " "));
+const i = txt.indexOf("Recommendations");
+console.log("around recs:", txt.slice(Math.max(0, i - 100), i + 400));
+console.log("errors:", errs.slice(0, 4).join(" | ") || "none");
+await b.close();

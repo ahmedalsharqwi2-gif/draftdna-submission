@@ -1,0 +1,21 @@
+import puppeteer from "puppeteer-core";
+const BASE="https://ahmedalsharqwi2-gif.github.io/draftdna/";
+const b=await puppeteer.launch({executablePath:"/usr/bin/google-chrome",headless:"new",args:["--no-sandbox"]});
+const p=await b.newPage(); await p.setViewport({width:1536,height:864});
+await p.goto(`${BASE}#/draft`,{waitUntil:"networkidle2",timeout:120000});
+await p.waitForFunction(()=>/Draft Lab/.test(document.body.innerText),{timeout:60000});
+await new Promise(r=>setTimeout(r,2000));
+await p.evaluate(()=>{const s=document.querySelector("#series-select");const set=Object.getOwnPropertyDescriptor(window.HTMLSelectElement.prototype,"value").set;set.call(s,"OE-S-2022-01-23-C9-CLG");s.dispatchEvent(new Event("change",{bubbles:true}));});
+await new Promise(r=>setTimeout(r,800));
+await p.evaluate(()=>[...document.querySelectorAll("button")].find(e=>/Create session|Restart session/i.test(e.textContent))?.click());
+await p.waitForFunction(()=>/Counter:/.test(document.body.innerText),{timeout:300000});
+console.log(JSON.stringify(await p.evaluate(()=>{
+  const titles=[...document.querySelectorAll("h2")].map(h=>h.textContent.slice(0,40));
+  const hit=[...document.querySelectorAll("h2,h3,summary,div")].find(e=>/3 · Recommendations/i.test(e.textContent)&&e.children.length<3);
+  const before=window.scrollY;
+  if(hit) window.scrollTo({top:hit.getBoundingClientRect().top+window.scrollY-10});
+  return {titles, found: !!hit, hitTag: hit?hit.tagName:null, before, after: window.scrollY, docH: document.documentElement.scrollHeight};
+})));
+await new Promise(r=>setTimeout(r,1200));
+await p.screenshot({path:"/tmp/vid5/dbg-scroll.png"});
+await b.close();
