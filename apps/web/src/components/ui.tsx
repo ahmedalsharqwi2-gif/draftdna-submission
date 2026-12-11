@@ -46,7 +46,7 @@ export function StatCard({ label, value, hint }: { label: string; value: ReactNo
 
 /** Small provenance tag shown on every chart/data panel. Text, never color-only. */
 export function DataTag({ label, extra }: { label: string; extra?: string }) {
-  // LOADING is neutral: the default dataset is the real slice, so the tag must not read as
+  // LOADING is neutral: a local build can serve the real slice, so the tag must not read as
   // either REAL or SYNTHETIC until the bundle meta says which it is.
   const pending = label.toUpperCase() === "LOADING";
   const synthetic = !pending && label.toUpperCase().includes("SYNTHETIC");

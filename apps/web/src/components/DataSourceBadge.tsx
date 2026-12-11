@@ -7,8 +7,9 @@ import { useAppData } from "../api/AppDataContext";
  * API is offline.
  *
  * Until the bundle arrives the badge reads LOADING rather than defaulting to
- * SYNTHETIC: the default dataset is the real Oracle's Elixir slice, and a
- * visitor's first glance must never show the wrong dataset label.
+ * SYNTHETIC: the public demo serves the synthetic dataset, but a local build can
+ * serve the real Oracle's Elixir slice (VITE_REAL_DEMO=1), and a visitor's first
+ * glance must never show the wrong dataset label.
  */
 export function DataSourceBadge() {
   const { status, dataset, bundle } = useAppData();
