@@ -8,7 +8,8 @@ hackathon period. Summary of the binding terms (read its LICENSE.md; it wins ove
   IS redistribution, even in a private repo. The pre-commit guard
   (scripts/check_no_grid_data.sh, installed into .git/hooks) blocks known shapes.
 - Never upload or publish the data or derived datasets anywhere outside this machine:
-  the public GitHub repo and the GitHub Pages demo stay Oracle's-Elixir/synthetic only.
+  the public GitHub repo and the GitHub Pages demo carry no GRID data or weights, and no Oracle's Elixir
+  data or weights either; the demo serves the synthetic set only and the public model is fitted on it.
 - Judges and organizers may be shown derived outputs (screens, stats, charts), and
   small excerpts may be included in the submission to demonstrate the project.
 - No commercial use. Models trained on GRID data must not be used after the hackathon
