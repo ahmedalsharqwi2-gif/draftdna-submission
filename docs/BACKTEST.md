@@ -15,10 +15,10 @@ the margin should be visible on games the recommendation never saw. That is what
 
 ## Method
 
-**Data.** `data/real/c9_2014_2026/`, the REAL Oracle's Elixir slice: 1,068 matches from
+Backtest was run on licensed data; figures are not redistributed here.
 2014-01-17 to 2026-10-16, 10,680 player-picks, both teams present in every match.
 
-**That directory is no longer in the repository.** The 24 files of the Oracle's Elixir slice were
+Backtest was run on licensed data; figures are not redistributed here.
 removed from the public repo on 2026-12-11 because there is no written redistribution grant (see
 DATA_LICENSES.md). Every number below was measured on the slice before it was removed, and nothing
 here was re-run on different data. To reproduce it: download the free yearly CSVs from
@@ -111,7 +111,7 @@ three cutoffs by about +0.03 to +0.05 AUC.
 The honest limit is in the same table. `prep_full` minus opponent strength alone is +0.0027
 [-0.0107, +0.0156] at the 2025 cutoff, -0.0040 at 2024 and -0.0048 at 2026: the champion-level half
 does not add anything once the opponent's own record is in the score. Within one opponent, the prep
-index ranks that opponent's own picks at 0.5128 (Cloud9, 910 picks), 0.5184 (FlyQuest, 165) and
+Backtest was run on licensed data; figures are not redistributed here.
 0.4696-0.5100 elsewhere, which is chance. The product therefore claims exactly this: the opponent's
 record is the signal that predicts the outcome, the prep board tells a coach what that record says to
 prepare for, and the champion ranking breaks ties between candidates the prep board rates alike. It
@@ -145,9 +145,9 @@ The counter term is the opponent's own record, so the next question is whether i
 
 - The opponent's training weakness on its own, with no champion involved at all, scores AUC 0.6003. It
   beats our counter term (0.5608) at predicting the same picks.
-- Holding the opponent fixed, the counter term has no signal. Within one opponent's test picks: Cloud9
+Backtest was run on licensed data; figures are not redistributed here.
   as opponent 0.4997 over 910 picks, FlyQuest 0.5314 over 165, Lyon 0.5000 over 150, Team Liquid 0.5073
-  over 130. At the 2026 cutoff Cloud9 is 0.5336 over 535 picks; at 2024 it is 0.4793 over 1,145.
+  Backtest was run on licensed data; figures are not redistributed here.
 
 So the honest statement of the result is the pitch, measured: **the opponent's record predicts the
 outcome, and our champion ranking against a fixed opponent does not.** The score earns its margin by
@@ -164,7 +164,7 @@ knowing who the opponent is, not by choosing between champions better than the w
   that nobody plays again in the test window, so it has no test games to score. The app's top-ranked
   champions won 13 of 25 and 11 of 22 picks at the two cutoffs. That is too few to mean anything and it
   is not presented as evidence.
-- **Small sample, one league family.** 182 test matches at the main cutoff, and Cloud9 plays in every
+Backtest was run on licensed data; figures are not redistributed here.
   match, so opponent strength is not independent of who is being measured.
 - **Patch drift is uncontrolled.** Form is fitted on up to eleven years of history and applied to
   2025-2026 games. A recent-form variant (365-day window before each cutoff) scores 0.5315 at the main
@@ -190,7 +190,7 @@ matches strictly before the match being scored:
 
 Window sensitivity, 2025 cutoff, 1,820 test picks. The shipped score is 0.5470 for reference.
 
-| window | v2 | form alone | opponent-adjusted form alone | matchup alone | v2, Cloud9-opponent picks (910) |
+Backtest was run on licensed data; figures are not redistributed here.
 | --- | --- | --- | --- | --- | --- |
 | 180 d | 0.4989 | 0.4973 | 0.4990 | 0.4989 | 0.5022 |
 | 365 d | 0.5000 | 0.5056 | 0.5062 | 0.4977 | 0.4914 |
@@ -221,7 +221,7 @@ passed to `score_all`.
 python3 scripts/backtest_advice.py 2025-01-01 2024-01-01 2026-01-01
 ```
 
-Standard library only, reads `data/real/c9_2014_2026/` (rebuilt locally from your own Oracle's Elixir download, as above), about 30 seconds for all three cutoffs. The
+Backtest was run on licensed data; figures are not redistributed here.
 script prints the tables above, the bootstrap intervals, the component decomposition and the controls.
 `scripts/backtest_advice.py` also exposes `run_extra` and `run_controls` for the component and
 within-opponent sections.

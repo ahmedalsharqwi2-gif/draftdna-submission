@@ -39,7 +39,7 @@ the submission.
 Counterfactual tests: `tests/test_counterfactual.py` (4 tests) checks the counterfactual scorer against hand-built cases. It was developed on branch `junie/counterfactual-tests` at commit `a6b9c56` and merged into `main` as merge commit `7e24b9e`; see docs/AI_SHOWCASE.md.
 
 ## Not done yet
-Tactical map, match explorer, series branching, server-side PDF and report charts (the printable HTML saves to PDF from the browser), 3 of 10 fingerprint dimensions, a hosted API. Deployment status: only the static GitHub Pages demo is live (https://ahmedalsharqwi2-gif.github.io/draftdna/, in-browser engine, no server); there is no hosted API. The Docker image build is verified in CI (GitHub Actions 'docker' job, first green run 2026-12-07). See docs/COMPLETION_MATRIX.md for the status of every requirement.
+Tactical map, match explorer, series branching, server-side PDF and report charts (the printable HTML saves to PDF from the browser), 3 of 10 fingerprint dimensions, a hosted API. Deployment status: only the static GitHub Pages demo is live (https://ahmedalsharqwi2-gif.github.io/draftdna-submission/, in-browser engine, no server); there is no hosted API. The Docker image build is verified in CI (GitHub Actions 'docker' job, first green run 2026-12-07). See docs/COMPLETION_MATRIX.md for the status of every requirement.
 
 ## Run it
 ```

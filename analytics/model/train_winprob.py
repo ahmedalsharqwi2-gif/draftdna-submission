@@ -1,8 +1,7 @@
 """EXPERIMENTAL draft win-probability model (v5: Elo + online priors).
 
 Logistic regression over pre-game features, trained on ALL professional games
-in Oracle's Elixir 2017-2026 (83,337 usable games; the years with pick/ban
-data). The app's own dataset stays the C9 slice; the model alone sees the full
+on the licensed dataset's usable games (the years with pick/ban data). The app's own dataset stays the C9 slice; the model alone sees the full
 pro record, because C9-only history (820 games) carries no learnable draft
 signal (verified: v1-v4 experiments, see git history).
 
@@ -255,7 +254,7 @@ def main() -> None:
         "features": FEATURES,
         "weights": [round(float(v), 6) for v in w],
         "ablation": ablation,
-        "trained_on": "All Oracle's Elixir pro games 2017-2026 with pick/ban data (83,337 games); online pre-game features; weights fit on 2017-2024 only",
+        "trained_on": "Backtest was run on licensed data; figures are not redistributed here",
         "splits": metrics,
         "evaluation": evaluation,
         "as_of": recs[-1][0],

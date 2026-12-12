@@ -6,7 +6,7 @@ Status: published. The cut is live at https://youtu.be/xkaHa1teKNM - public, 2:1
 
 Final file: `draftdna-demo-freeze-v2.mp4`, 2:18.240 (138.240 s), 4,147 frames, 1920x1080, 30 fps, H.264 High crf 20 + AAC 192 kb/s, 48 kHz mono, 7,676,975 bytes, no music. Kept outside the repo. sha256 `18de82aabfc0c6f015fcb77a6af16ca73770de079c78de89d09697947f2b8c3b`. This is the working cut, and it is not the assembly that is published: checked on the published video, 1:35 and 1:40 show Draft Lab on the real slice with the honest-limits banner (scene 8 below), while this file shows the Dashboard on the real slice at 1:35 and the SYNTHETIC demo dashboard at 1:40. The timings below therefore describe the published cut, not this file.
 
-Recorded against tag `freeze-demo-v2` (commit `35e89355b56cc63e3a4f1aecbefa11910fca76fa`), published as `assets/index-C8DnLnDs.js` from gh-pages `c89daf82666e195c422d3f183105eafee854088b`, at https://ahmedalsharqwi2-gif.github.io/draftdna/.
+Recorded against tag `freeze-demo-v2` (commit `35e89355b56cc63e3a4f1aecbefa11910fca76fa`), published as `assets/index-C8DnLnDs.js` from gh-pages `c89daf82666e195c422d3f183105eafee854088b`, at https://ahmedalsharqwi2-gif.github.io/draftdna-submission/.
 
 Which build is authoritative: the cut was recorded against tag `freeze-demo-v2` (commit `35e89355b56cc63e3a4f1aecbefa11910fca76fa`, gh-pages `c89daf82666e195c422d3f183105eafee854088b`, serving `assets/index-C8DnLnDs.js`), and that is the build every frame of the video shows. The demo URL now serves tag `freeze-demo-v3` (commit `0bb2098754a8422a6615f5f631783487875db1dc`, gh-pages `42dccd1d219a66764e796cb33407088b1d26fa2d`, serving `assets/index-D8LRzAh8.js`). Between the two the app changed in one place: the Coaching Brief panel on Team Radar, below the fold, used to render nothing when the static demo had no precomputed briefing for a team, and now renders one sentence saying so. That sentence appears in no frame of the video and no other code changed between the two tags. The commit range also carries one documentation-only commit (`b6843c3`) that is not part of the build.
 
@@ -42,7 +42,7 @@ Measured on the final file: sample peak -1.4 dBFS, mean level (RMS) -17.4 dBFS. 
 
 ## How the picture was made
 
-- Captured from the live public demo, https://ahmedalsharqwi2-gif.github.io/draftdna/, in a real browser (headless Chrome, 1920x1080, 4 frames per second per scene, encoded to 30 fps), one fresh page per scene so a remount cannot leave a stale frame.
+- Captured from the live public demo, https://ahmedalsharqwi2-gif.github.io/draftdna-submission/, in a real browser (headless Chrome, 1920x1080, 4 frames per second per scene, encoded to 30 fps), one fresh page per scene so a remount cannot leave a stale frame.
 - Captures run against the served static build with the precomputed real-data snapshot. The in-browser engine is shown warming and taking over inside the Draft Lab scene; it is never presented as instant.
 - The title card, the phone slide and the end card are stills held for the length of their scene; the other eight scenes are captures of the running app.
 - Scenes were built to the clip durations, not the other way round, and every scene had enough captured footage: none was stretched or slowed.
