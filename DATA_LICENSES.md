@@ -67,6 +67,10 @@ removed on 11 December 2026, is still public on the same channel; it is not the 
 Both licensed sources are used under terms that end with the hackathon period, so the plan below says what is
 removed, and where it lives now, so a judge can check it against the repository rather than take it on trust.
 
+The licence's own rule at the end of the period is narrower than deletion: copies need not be deleted, but
+they may not be used (LICENSE.md section 6). The steps below delete them anyway, because a copy that cannot be
+used is easier to check when it is gone.
+
 **The GRID licence ends with the hackathon period and expires on its own: no renewal is assumed.** The
 submission deadline is 12 January 2027, 11:00 PT (21:00 Cairo), and after that date no GRID-derived work is
 used in any form - no data, no extract, no derivative, and nothing trained on it. The removal steps below are

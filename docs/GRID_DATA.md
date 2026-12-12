@@ -52,17 +52,28 @@ Layout:
 
 ## Evidence from a real run
 
-The committed tests for this converter run on fabricated mini GRID envelopes (`tests/test_import_grid.py`), not
-on the licensed data: committing anything derived from the GRID slice is redistribution, so a real-data fixture
-cannot live in this repository.
+The committed tests for this converter run on fabricated mini GRID envelopes (`tests/test_import_grid.py`), not on
+the licensed data: committing anything derived from the GRID slice is redistribution, so a real-data fixture cannot
+live in this repository. What follows was measured by running the converter on the starter repository itself.
 
-What a real run produced, recorded when it was made: 728 of the 745 series in the slice converted, 1,697 games,
-and 53 Cloud9 series verified against the feed (`docs/GRID_INTEGRATION_PLAN.md`, `docs/COMPLETION_MATRIX.md`).
-`scripts/reconcile_grid.py` runs the integrity pass on that local directory and prints the report - referential
-integrity across teams, players and champions, duplicates, draft-action counts, and remakes without a duration -
-and exits non-zero when an invariant breaks. The report itself is not committed, for the same licence reason; it
-can be shown to judges on request.
+**Run of 2026-12-12** - `scripts/import_grid.py` at commit `1991c53`, working tree clean according to the run's own
+`_provenance.json`, on a fresh clone of the public starter (745 series listed in `lol/series.csv`):
 
-Every run writes `_provenance.json` beside its output, so a real run is tied to the commit it ran from. The
-committed evidence is the converter, the integrity checker, the limitations above and the numbers in this
-section; the data itself stays on the owner's machine.
+- 728 of 745 series converted; 17 skipped (a series is skipped when its event file is absent from the clone or
+  carries no full state).
+- 1,697 matches, 33,902 draft actions, 3,392 team-game stat rows, 16,960 player-game stat rows, 31,764 objective
+  events, 44 teams, 282 players, 156 champions, 41 tournaments, 28 patches.
+- `scripts/reconcile_grid.py` on that directory: **all invariants hold** - referential integrity across teams,
+  players and champions, no duplicate draft or objective rows, no duplicate draft order per match. It reports 13
+  games whose draft action count is not 20 (paused or remade drafts) and 4 matches with no duration (remakes); both
+  are properties of the source, not failures. The report is not committed, for the same licence reason, and can be
+  shown to judges on request.
+
+The first run of the slice failed that check: 85 objective rows shared `(match_id, whole second, team, objective)`
+because GRID timestamps carry milliseconds while the rows kept only whole seconds, so two distinct events inside one
+second looked like a feed-rollback replay. Rows now carry `t_ms` beside `t_s` and the duplicate check keys on it
+(commit `1991c53`); a genuine replay is still deduped on its source identity.
+
+Every run writes `_provenance.json` beside its output - tool, repository commit, whether the working tree was dirty,
+source directory, UTC timestamp, series converted and row counts - so a real run is tied to the code that produced
+it, and a stamp that names a commit cannot hide uncommitted changes.
