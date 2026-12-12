@@ -4,6 +4,26 @@ Note (2026-12-11): the live demo now serves the SYNTHETIC dataset only - the Ora
 
 Status: published. The cut is live at https://youtu.be/xkaHa1teKNM - public, 2:18, on the Proverb Court channel - and the video line in docs/DEVPOST_SUBMISSION.md points at it.
 
+## The replacement cut is built and not yet uploaded
+
+`draftdna-demo-synthetic-v5.mp4`: 135.728 s (2:15.7), 12,975,428 bytes, sha256
+`ba7553dacd377456183ef152a8588e0fdf8ff0724cb0b486b2e7546bfdb48406`. Recorded from the synthetic-only
+build that the public demo now serves, so it carries no Oracle's Elixir screen and no figure measured on
+that data; the app's own banner on screen discloses that the backtest was run on that data and that its
+figures are not published. Same eleven-scene structure as the cut below, with two changes: the
+win-probability clip now ends by saying that on this sample the model does not beat the baseline
+either, and the end card carries the submission repository and demo URLs
+(https://github.com/ahmedalsharqwi2-gif/draftdna-submission and
+https://ahmedalsharqwi2-gif.github.io/draftdna-submission/). Loudness measured on the file: -18.1 LUFS
+integrated, -1.5 dBTP.
+
+The per-scene boundaries for this cut are not written down here yet; they will be measured from the
+file when it is uploaded. Until it is, the cut published on YouTube is still the one described below,
+which was recorded on the earlier build that served the Oracle's Elixir slice. DEVPOST discloses that
+difference in its "Demo data vs video" paragraph.
+
+## The published cut (freeze-v2)
+
 Final file: `draftdna-demo-freeze-v2.mp4`, 2:18.240 (138.240 s), 4,147 frames, 1920x1080, 30 fps, H.264 High crf 20 + AAC 192 kb/s, 48 kHz mono, 7,676,975 bytes, no music. Kept outside the repo. sha256 `18de82aabfc0c6f015fcb77a6af16ca73770de079c78de89d09697947f2b8c3b`. This is the working cut, and it is not the assembly that is published: checked on the published video, 1:35 and 1:40 show Draft Lab on the real slice with the honest-limits banner (scene 8 below), while this file shows the Dashboard on the real slice at 1:35 and the SYNTHETIC demo dashboard at 1:40. The timings below therefore describe the published cut, not this file.
 
 Recorded against tag `freeze-demo-v2` (commit `35e89355b56cc63e3a4f1aecbefa11910fca76fa`), published as `assets/index-C8DnLnDs.js` from gh-pages `c89daf82666e195c422d3f183105eafee854088b`, at the demo URL of the working repository, https://ahmedalsharqwi2-gif.github.io/draftdna/ - that repository, not this submission repository, is where this cut was recorded.
