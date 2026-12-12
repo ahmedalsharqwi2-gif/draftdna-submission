@@ -38,8 +38,9 @@ function latestPatchTerm(m: Model): { patch: string; term: number } {
 }
 
 /**
- * EXPERIMENTAL pre-game win probability (winprob v6).
- * Trained on all OE pro games 2017-2026; weights fit on 2017-2024 only.
+ * EXPERIMENTAL pre-game win probability (winprob_syn-1).
+ * Fitted on the SYNTHETIC demo set only (59 matches; weights fit on the first 41, scored on the
+ * remaining 18). The earlier model fitted on licensed data was removed with that data.
  * Ablated: Elo alone carries the signal, draft-form features add ~0pp -
  * the UI says so plainly. Champion-form term is neutral in the lab because
  * the shared used-champion list does not attribute picks to a side.

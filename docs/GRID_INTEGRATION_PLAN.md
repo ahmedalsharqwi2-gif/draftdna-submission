@@ -34,8 +34,8 @@ Scope: how DraftDNA uses the official Cloud9 x GRID starter data
    guard scripts/check_no_grid_data.sh blocks known shapes; we never
    git add -A blindly when data files are around.
 2. PUBLIC ARTIFACTS STAY GRID-FREE. The public GitHub repo, the GitHub Pages
-   demo and the public winprob model (trained on Oracle's Elixir 2017-2026
-   only) contain no GRID data or GRID-derived datasets. No public URL serves
+   demo and the public winprob model (fitted on the synthetic demo set only)
+   contain no GRID data or GRID-derived datasets. No public URL serves
    a GRID-derived bundle.
 3. JUDGES SEE GRID OUTPUTS THE PERMITTED WAY. GRID-powered screens (real
    draft order, objective timelines, counter-strategy counts) appear in the
@@ -45,7 +45,7 @@ Scope: how DraftDNA uses the official Cloud9 x GRID starter data
    Residual question (public video audience vs the "judges and organizers"
    wording) is being confirmed in writing through the official organizer
    channel before the video is published.
-4. NO PERSISTENT ML ON GRID. The winprob model trains on OE only. Any
+4. NO PERSISTENT ML ON GRID. The public winprob model is fitted on the synthetic demo set only. Any
    GRID-derived features used during the hackathon are discarded/unused after
    the Hackathon Period (S3(c), S3(d), S6).
 5. ENGINE UNCHANGED. GRID is a third labelled dataset through the existing

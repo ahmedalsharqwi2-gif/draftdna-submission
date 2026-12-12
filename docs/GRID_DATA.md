@@ -12,7 +12,7 @@ hackathon period. Summary of the binding terms (read its LICENSE.md; it wins ove
 - Judges and organizers may be shown derived outputs (screens, stats, charts), and
   small excerpts may be included in the submission to demonstrate the project.
 - No commercial use. Models trained on GRID data must not be used after the hackathon
-  or outside the project (our public winprob model is trained on Oracle's Elixir only).
+  or outside the project (our public winprob model is fitted on the synthetic demo set only).
 
 Layout:
 - The data repo is cloned OUTSIDE this repo (default ../stl-hackathon-2026-grid-starter,
