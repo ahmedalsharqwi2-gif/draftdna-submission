@@ -18,12 +18,24 @@ import argparse
 import csv
 import json
 import re
+import subprocess
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
 
 import zstandard  # pip install zstandard
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def _repo_commit() -> str | None:
+    """The commit of this repository the run started from, for the provenance stamp."""
+    try:
+        done = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "HEAD"],
+                              capture_output=True, text=True, timeout=5, check=True)
+    except Exception:
+        return None
+    return done.stdout.strip() or None
 DRAKE = {"slayCloudDrake", "slayInfernalDrake", "slayMountainDrake", "slayOceanDrake",
          "slayHextechDrake", "slayChemtechDrake", "slayElderDragon"}
 
@@ -329,7 +341,24 @@ def main() -> None:
         {"patch": p, "objectives": _patch_objectives(p), "released": None} for p in patch_set]))
     for k, rows in entity.items():
         (out / f"{k}.json").write_text(json.dumps(rows))
+    # Provenance stamp: ties this local output to the exact commit of this repository it was
+    # produced from, so a derived artifact can be checked against the code that made it.
+    # The output directory is local-only and git-ignored (docs/GRID_DATA.md).
+    prov = {
+        "tool": "scripts/import_grid.py",
+        "repo_commit": _repo_commit(),
+        "generated_at_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "source_data_dir": str(src),
+        "series_converted": f"{n_ok}/{len(lol_series)}",
+        "counts": {k: len(v) for k, v in entity.items()},
+        "license": ("GRID data is proprietary and licensed for this hackathon project only: no "
+                    "redistribution, no commercial use, and nothing trained on it may outlive the "
+                    "hackathon (DATA_LICENSES.md, docs/GRID_DATA.md). This directory is local-only and "
+                    "git-ignored; never commit, push or deploy it."),
+    }
+    (out / "_provenance.json").write_text(json.dumps(prov, indent=2) + "\n")
     print(f"converted {n_ok}/{len(lol_series)} series -> {out}")
+    print(f"  provenance: _provenance.json (repo commit {prov['repo_commit'] or 'unknown'})")
     for k, rows in entity.items():
         print(f"  {k}: {len(rows)}")
 

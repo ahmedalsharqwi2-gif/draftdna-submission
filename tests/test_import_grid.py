@@ -199,6 +199,15 @@ def test_full_pipeline_boundaries(tmp_path):
     assert all(m["match_id"] != "GRID-G-g3" for m in load("matches"))
     assert all(o["match_id"] != "GRID-G-g3" for o in objs)
 
+    # provenance stamp: the output names the tool and the commit it ran from, so a local
+    # artifact can be tied to this version of the code (DATA_LICENSES.md, removal/expiry plan)
+    prov = json.loads((out / "_provenance.json").read_text())
+    assert prov["tool"] == "scripts/import_grid.py"
+    assert prov["generated_at_utc"].endswith("+00:00")
+    assert "repo_commit" in prov and "license" in prov
+    assert prov["counts"]["matches"] >= 1
+    assert prov["series_converted"].endswith("/2")
+
     # remake: 0-duration game yields duration_s null, not 0
     m2 = [m for m in load("matches") if m["match_id"] == "GRID-G-g2"][0]
     assert m2["duration_s"] is None

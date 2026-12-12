@@ -61,3 +61,35 @@ aggregates derived from that source ship in this repository.
 The demo video on the submission (https://youtu.be/4y2skmVZYpY) was recorded from the synthetic-only build the
 deployed demo serves, so it carries no Oracle's Elixir screen. An earlier cut, recorded before the slice was
 removed on 11 December 2026, is still public on the same channel; it is not the submission video.
+
+## Removal / expiry plan
+
+Both licensed sources are used under terms that end with the hackathon period, so the plan below says what is
+removed, and where it lives now, so a judge can check it against the repository rather than take it on trust.
+
+- **GRID data is local only: not in this repository, not on the demo, not in any commit.** The official GRID
+  starter is cloned outside this repo (default `../stl-hackathon-2026-grid-starter`, override with
+  `STL_DATA_DIR`), and everything `scripts/import_grid.py` writes goes to `data/local/grid_lol/`, which is
+  git-ignored. The pre-commit guard `scripts/check_no_grid_data.sh` blocks known GRID shapes from being
+  committed. No GRID data, extract, derived dataset, chart or series record is committed, deployed or served.
+- **The shipped model has zero GRID dependency.** `apps/web/public/data/winprob-v6.json` is fitted on the
+  synthetic demo set only (`scripts/train_winprob_synthetic.py`: 59 matches, weights fitted on the first 41,
+  scored on the remaining 18). No GRID weights, aggregates or features ship anywhere, and no model trained on
+  GRID data ships at all, so the "models trained on it must not outlive the hackathon" term binds nothing in
+  what is published. The same holds for Oracle's Elixir: no data, no weights and no measured figure ship.
+- **Removal steps when the hackathon period ends.** 1) Delete the local clone of the GRID starter and
+  `data/local/grid_lol/` (and any other `data/local/*` output produced from it). 2) Delete the local Oracle's
+  Elixir import under `data/real/` and the raw CSVs downloaded from oracleselixir.com. 3) Delete the git
+  bundle backup of the earlier working history that is kept outside the repo on the development machine. 4)
+  The private working repository that still holds the Oracle's Elixir history is not part of this submission
+  and must not be made public; whether it is deleted is the owner's call, since it is the only copy of that
+  history. 5) Re-check the public side: `scripts/check_no_grid_data.sh` and a `git grep` for the guard's
+  shapes on a fresh clone. Nothing on the public side needs deleting: this repository and the Pages demo have
+  carried no GRID or Oracle's Elixir data since 11 December 2026.
+- **Importing is the reader's own action, from the reader's own copy.** Neither dataset is redistributed here:
+  `scripts/import_grid.py` and `scripts/import_oracles_elixir.py` read a copy the reader obtained themselves
+  (the GRID starter for hackathon participants; the free Oracle's Elixir download at oracleselixir.com). Every
+  GRID import stamps its output directory with `_provenance.json` - the tool, the commit of this repository the
+  run started from, the source directory, the UTC timestamp, the series converted and the row counts - so a
+  derived artifact can be tied back to the exact code that produced it. The stamp is local-only, like the
+  output it sits in.

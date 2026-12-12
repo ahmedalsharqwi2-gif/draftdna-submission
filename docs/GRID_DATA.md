@@ -20,6 +20,9 @@ Layout:
   override with STL_DATA_DIR).
 - Derived entity JSONs from scripts/import_grid.py go to data/local/grid_lol/ (git-ignored).
 - Load them with the existing JsonDirProvider; engine, tests and UI are unchanged.
+- Every import writes `_provenance.json` next to the JSONs: tool, repository commit, source directory,
+  UTC timestamp and row counts. It is the only link between a local artifact and the code that made it,
+  and it stays local with the data (removal and expiry plan: DATA_LICENSES.md).
 
 ## Known limitations of the GRID slice (read before quoting any number)
 
