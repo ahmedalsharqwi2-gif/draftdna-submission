@@ -6,21 +6,38 @@ Status: published. The cut is live at https://youtu.be/xkaHa1teKNM - public, 2:1
 
 ## The replacement cut is built and not yet uploaded
 
-`draftdna-demo-synthetic-v5.mp4`: 135.728 s (2:15.7), 12,975,428 bytes, sha256
-`ba7553dacd377456183ef152a8588e0fdf8ff0724cb0b486b2e7546bfdb48406`. Recorded from the synthetic-only
-build that the public demo now serves, so it carries no Oracle's Elixir screen and no figure measured on
-that data; the app's own banner on screen discloses that the backtest was run on that data and that its
-figures are not published. Same eleven-scene structure as the cut below, with two changes: the
-win-probability clip now ends by saying that on this sample the model does not beat the baseline
-either, and the end card carries the submission repository and demo URLs
-(https://github.com/ahmedalsharqwi2-gif/draftdna-submission and
-https://ahmedalsharqwi2-gif.github.io/draftdna-submission/). Loudness measured on the file: -18.1 LUFS
-integrated, -1.5 dBTP.
+`draftdna-demo-synthetic-v6.mp4`: 137.729 s (2:17.7), 16,134,740 bytes, sha256
+`adb0551812b9c8f392e97dbfeb03ecd787422ea9e5d46ae5fa39c2e39efa423b`. Recorded from the
+synthetic-only build that the public demo serves, so it carries no Oracle's Elixir screen and no figure
+measured on that data; the app's own banner on screen discloses that the backtest was run on that data
+and that its figures are not published. Loudness measured on the file: -18.1 LUFS integrated, -1.5 dBTP
+true peak.
 
-The per-scene boundaries for this cut are not written down here yet; they will be measured from the
-file when it is uploaded. Until it is, the cut published on YouTube is still the one described below,
-which was recorded on the earlier build that served the Oracle's Elixir slice. DEVPOST discloses that
-difference in its "Demo data vs video" paragraph.
+It was cut after the look-ahead defect in the recommendation was found and fixed (docs/LEAKAGE_FIX.md),
+so scenes 5 and 6 were re-shot against the fixed engine: the prep board, the champion list, and the
+used-champion rejection all show the numbers the shipped engine produces now. Scene 6 still uses
+Champion 108, matching its narration.
+
+A two-second still sits at the end of scene 5, on the app's own history-window line, so the claim is
+visible in the film rather than only in the docs: "History window: scored from the 32 recorded games
+dated before 2026-10-13, the date of this series' first game. Games from this series onward are
+excluded."
+
+Scene boundaries measured on the file:
+
+| # | Time | What is on screen |
+|---|------|-------------------|
+| 1 | 0:00.0-0:09.1 | Title card, synthetic-voice and synthetic-data disclosure |
+| 2 | 0:09.1-0:25.4 | Dashboard on the synthetic set, win-rate chart with the games behind each bar |
+| 3 | 0:25.4-0:39.4 | Team Radar indices and the side split |
+| 4 | 0:39.4-0:51.4 | Macro tendencies with counts and denominators |
+| 5 | 0:51.4-1:10.7 | Draft Lab: prep board, then the champion list with the history-window line, then the 2 s still on that line |
+| 6 | 1:10.7-1:21.4 | Champion 108 marked used, pick rejected (FEARLESS_LOCKED), legal alternatives with scores |
+| 7 | 1:21.4-1:34.8 | Pre-game win probability, EXPERIMENTAL, with the Elo ablation |
+| 8 | 1:34.8-1:48.2 | One dataset, labelled synthetic |
+| 9 | 1:48.2-2:00.1 | Evidence drill-down to the matches behind a claim |
+| 10 | 2:00.1-2:11.4 | The same app on a phone at 390 x 844 |
+| 11 | 2:11.4-2:17.7 | End card: submission repository and demo URLs |
 
 ## The published cut (freeze-v2)
 
