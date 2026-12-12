@@ -77,11 +77,10 @@ champion was picked against them, turned into a per-champion prep index
 (`analytics/draft/opponent_prep.py`: 50 exploit, 30 contest, 20 comfort, every note printed with its
 counts and denominator). The champion ranking is demoted to a visible tie-break.
 
-The shipped prep priority was measured out of sample on the same procedure and the same test picks. It
-scored above the champion-only score at all three cutoffs, by a wider margin than the champion score
-had over the trivial rule. The honest limit is measured in the same run: once the opponent's own
-strength is in the score, the champion-level half of it adds nothing measurable, and at two of the
-three cutoffs that half was slightly negative. The product therefore claims exactly this: the
+Prep priority scored above the champion-only score at all three cutoffs, but that is descriptive, not
+a proven improvement: once the opponent's own strength is in the score the champion-level half adds
+nothing measurable, and its interval includes zero at the 2025 cutoff (slightly negative at the other
+two). The product therefore claims exactly this: the
 opponent's record is the signal that predicts the outcome, the prep board tells a coach what that
 record says to prepare for, and the champion ranking breaks ties between candidates the prep board
 rates alike. It does not claim the ranking wins games, and the section above is the evidence for why

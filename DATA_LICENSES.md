@@ -51,7 +51,7 @@ open on the live site, and that was not acceptable. So:
 - The demo now served from this repository's `gh-pages` branch is built from the synthetic-only source and
   requests no Oracle's Elixir asset at all.
 
-What ships that was computed from Oracle's Elixir: nothing. The model file that used to be fitted on that data
+What ships that was computed from Oracle's Elixir: no data, no weights and no measured figure. What remains is qualitative: docs/BACKTEST.md states the method and the finding in words, and the app's banner names the source of the backtest without printing any of its numbers. The model file that used to be fitted on that data
 (`winprob-v6.json`) was replaced on 2026-12-12 by a model fitted on the synthetic demo set only
 (`scripts/train_winprob_synthetic.py`, 59 matches, weights fit on the first 41, holdout on the remaining 18), and the
 two older Oracle's-Elixir-derived artifacts (`data/model/winprob_v1.json`, `winprob_v5.json`) were removed. The
