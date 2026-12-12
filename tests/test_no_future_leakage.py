@@ -124,3 +124,42 @@ def test_ban_frequency_uses_the_same_window():
     _flip(flipped, [m for m in flipped.matches if m.played_at >= cutoff])
     after = recommend_for_session(flipped, "s1", "S013", False, [], "ban", 5)
     assert [r.champion_id for r in bans] == [r.champion_id for r in after]
+
+
+def test_briefing_with_a_cutoff_ignores_future_results():
+    from analytics.briefing import build_briefing
+    ds = _dataset()
+    cutoff = "2026-10-13"
+    base = build_briefing(ds, "TM1", as_of=cutoff)
+    flipped = copy.deepcopy(ds)
+    _flip(flipped, [m for m in flipped.matches if m.played_at >= cutoff])
+    after = build_briefing(flipped, "TM1", as_of=cutoff)
+    assert [c.text for c in base.claims] == [c.text for c in after.claims]
+    notes = {c for cl in base.claims for c in cl.caveats if c.startswith("History window:")}
+    assert len(notes) == 1 and cutoff in list(notes)[0]
+
+
+def test_briefing_without_a_cutoff_says_it_is_the_whole_import():
+    from analytics.briefing import build_briefing
+    b = build_briefing(_dataset(), "TM1")
+    notes = {c for cl in b.claims for c in cl.caveats if c.startswith("History window:")}
+    assert len(notes) == 1
+    note = list(notes)[0]
+    assert "whole imported dataset" in note and "not a pre-match view" in note
+
+
+def test_counterfactuals_with_a_cutoff_ignore_future_results():
+    from analytics.draft import DraftEngine
+    from analytics.draft.counterfactual import counterfactuals
+    ds = _dataset()
+    ser = next(s for s in ds.series if s.series_id == "S013")
+    cutoff = series_first_game_date(ds, ser.series_id)
+    eng = DraftEngine(champions={c.champion_id: c for c in ds.champions}, series_id=ser.series_id,
+                      session_id="s1", team_ids=(ser.team_a_id, ser.team_b_id), fearless=False)
+    base = counterfactuals(eng, ds, ser.team_a_id, top_n=3, as_of=cutoff)
+    flipped = copy.deepcopy(ds)
+    _flip(flipped, [m for m in flipped.matches if m.played_at >= cutoff])
+    eng2 = DraftEngine(champions={c.champion_id: c for c in flipped.champions}, series_id=ser.series_id,
+                       session_id="s1", team_ids=(ser.team_a_id, ser.team_b_id), fearless=False)
+    after = counterfactuals(eng2, flipped, ser.team_a_id, top_n=3, as_of=cutoff)
+    assert [c.champion_id for c in base] == [c.champion_id for c in after]

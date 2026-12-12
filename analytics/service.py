@@ -7,9 +7,14 @@ games reaches the score. `as_of=None` asks for the whole imported dataset explic
 caveats say so, because that view is not a pre-match view."""
 from __future__ import annotations
 from collections import Counter, defaultdict
-from dataclasses import replace
-
 from analytics.providers.base import Dataset
+from analytics.window import (
+    AS_OF_AUTO,
+    dataset_as_of,
+    history_window_note,
+    resolve_as_of,
+    series_first_game_date,
+)
 from analytics.schemas import DraftRecommendation
 from analytics.draft import DraftEngine, recommend as _recommend
 from analytics.draft.opponent_prep import (
@@ -17,55 +22,6 @@ from analytics.draft.opponent_prep import (
     opponent_state,
     prep_signals,
 )
-
-
-AS_OF_AUTO = "auto"
-
-
-def series_first_game_date(ds: Dataset, series_id: str) -> str | None:
-    """The date of this series' first recorded game: the moment the decision is made."""
-    dates = [m.played_at for m in ds.matches if m.series_id == series_id and m.played_at]
-    return min(dates) if dates else None
-
-
-def dataset_as_of(ds: Dataset, as_of: str | None) -> Dataset:
-    """The dataset as it stood strictly before ``as_of``: only earlier matches and their records.
-
-    ``as_of=None`` returns the dataset untouched, which is the whole-import view and not a
-    pre-match view; callers that use it must say so (``history_window_note`` does).
-    """
-    if as_of is None:
-        return ds
-    keep = {m.match_id for m in ds.matches if m.played_at and m.played_at < as_of}
-
-    def only(rows):
-        return [r for r in rows if getattr(r, "match_id", None) in keep]
-
-    return replace(ds, matches=only(ds.matches), stats=only(ds.stats), teamstats=only(ds.teamstats),
-                   drafts=only(ds.drafts), objectives=only(ds.objectives), golds=only(ds.golds),
-                   positions=only(ds.positions), visions=only(ds.visions))
-
-
-def resolve_as_of(ds: Dataset, series_id: str, as_of: str | None) -> str | None:
-    """``auto`` means the series' first game date; ``None`` means the whole import; a date is used as given."""
-    if as_of is None:
-        return None
-    if as_of == AS_OF_AUTO:
-        return series_first_game_date(ds, series_id)
-    return as_of
-
-
-def history_window_note(as_of: str | None, games: int) -> str:
-    """One sentence naming the window a score was computed from, for display next to the score."""
-    if as_of is None:
-        return (f"History window: scored from the whole imported dataset ({games} recorded games), "
-                f"including games played after this series - this is not a pre-match view.")
-    if games == 0:
-        return (f"History window: no game in this import is dated before {as_of} (this series' first "
-                f"game), so every score here is a prior with no recorded game behind it.")
-    plural = "game" if games == 1 else "games"
-    return (f"History window: scored from the {games} recorded {plural} dated before {as_of}, the date "
-            f"of this series' first game. Games from this series onward are excluded.")
 
 
 def ban_frequency(ds: Dataset) -> tuple[Counter, dict[str, list[str]], int]:

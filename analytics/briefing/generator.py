@@ -15,6 +15,7 @@ from analytics.scouting import build_report
 from analytics.fingerprint.fingerprint import build_fingerprint
 from analytics.macro.tendencies import macro_tendencies
 from analytics.draft import DraftEngine, recommend, counterfactuals, champion_histories
+from analytics.window import dataset_as_of, history_window_note
 from analytics.briefing.model import (Briefing, Claim, EvidenceItem, BriefingError,
                                       HEURISTIC, DESCRIPTIVE, HYPOTHETICAL, NOT_COMPUTABLE, LABELS)
 
@@ -49,8 +50,15 @@ def _opponent(ds: Dataset, team_id: str) -> str:
 
 def build_briefing(ds: Dataset, team_id: str, opponent_id: Optional[str] = None,
                    engine: Optional[DraftEngine] = None, role: Optional[Role] = None,
-                   top_n: int = 5) -> Briefing:
-    """Briefing about ``team_id`` (the team being scouted/coached)."""
+                   top_n: int = 5, as_of: Optional[str] = None) -> Briefing:
+    """Briefing about ``team_id`` (the team being scouted/coached).
+
+    ``as_of`` cuts the records to games dated strictly before that date, the same rule the draft
+    recommendations follow. The default is the whole imported dataset, which is what a team-level
+    briefing usually means; the payload then says so in a caveat instead of implying a pre-match view.
+    """
+    window_note = history_window_note(as_of, len(dataset_as_of(ds, as_of).matches))
+    ds = dataset_as_of(ds, as_of)
     names = {t.team_id: t.name for t in ds.teams}
     if team_id not in names:
         raise BriefingError(f"unknown team {team_id}")
@@ -90,7 +98,7 @@ def build_briefing(ds: Dataset, team_id: str, opponent_id: Optional[str] = None,
         if computable and not eids:
             raise BriefingError(f"scouting finding without evidence: {text}")
         label = HEURISTIC if "heuristic index" in text else (DESCRIPTIVE if computable else NOT_COMPUTABLE)
-        add(SEC_SCOUT, text, label, eids if computable else [], list(cav))
+        add(SEC_SCOUT, text, label, eids if computable else [], list(cav) + [window_note])
     missing = set(report.evidence_ids) - set(evidence)
     if missing:
         raise BriefingError("scouting report cites evidence the briefing could not resolve")
@@ -135,14 +143,14 @@ def build_briefing(ds: Dataset, team_id: str, opponent_id: Optional[str] = None,
         cname = champ_name.get(r.champion_id, r.champion_id)
         if r.evidence_ids:
             add(SEC_DRAFT, f"Consider {cname} ({r.champion_id}): heuristic score {r.score:.2f}. Not a probability.",
-                HEURISTIC, list(r.evidence_ids), list(r.caveats))
+                HEURISTIC, list(r.evidence_ids), list(r.caveats) + [window_note])
         else:
             add(SEC_DRAFT, f"{cname} ({r.champion_id}): heuristic score {r.score:.2f} with no recorded games to cite.",
-                NOT_COMPUTABLE, [], list(r.caveats))
+                NOT_COMPUTABLE, [], list(r.caveats) + [window_note])
 
     # --- what-if for champions blocked in this draft state
     hist = champion_histories(ds)
-    for cf in counterfactuals(engine, ds, team_id, role=role, top_n=3):
+    for cf in counterfactuals(engine, ds, team_id, role=role, top_n=3, as_of=as_of):
         h = hist.get(cf.champion_id)
         eids = [add_ev(f"ev-cf-{engine.session_id}-{cf.champion_id}-{i}", m, "match", "recorded game on this champion")
                 for i, m in enumerate((h.match_ids if h else [])[:3])]

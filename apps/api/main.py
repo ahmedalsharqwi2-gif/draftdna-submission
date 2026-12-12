@@ -219,9 +219,10 @@ from analytics.analyst import explainer as _explainer
 
 
 @app.get("/teams/{team_id}/briefing", response_model=Briefing)
-def briefing(team_id: str, opponent_id: Optional[str] = None, format: str = Query("json", pattern="^(json|html|md)$")):
+def briefing(team_id: str, opponent_id: Optional[str] = None, format: str = Query("json", pattern="^(json|html|md)$"),
+             as_of: Optional[str] = Query(None, description="Cut records to games dated strictly before this date")):
     try:
-        b = build_briefing(_dataset(), team_id, opponent_id)
+        b = build_briefing(_dataset(), team_id, opponent_id, as_of=as_of)
     except BriefingError as e:
         raise HTTPException(404, str(e))
     if format == "html":

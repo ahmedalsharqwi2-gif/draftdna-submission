@@ -30,6 +30,7 @@ from analytics.draft.recommender import (
     recommend,
 )
 from analytics.providers.base import Dataset
+from analytics.window import dataset_as_of
 from analytics.schemas import Role
 
 REASON_LABELS = {
@@ -82,9 +83,15 @@ def counterfactuals(
     team_id: str,
     role: Optional[Role] = None,
     top_n: int = 3,
+    as_of: Optional[str] = None,
 ) -> list[Counterfactual]:
-    """Rank the most valuable unavailable champions for ``team_id``."""
+    """Rank the most valuable unavailable champions for ``team_id``.
+
+    ``as_of`` cuts the records to games dated strictly before that date, so a counterfactual asked at a
+    draft cannot be scored with games played later.
+    """
     engine._check_team(team_id)
+    ds = dataset_as_of(ds, as_of)
     hist = champion_histories(ds)
 
     ally_picks = [

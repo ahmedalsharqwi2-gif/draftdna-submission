@@ -64,9 +64,23 @@ licensed data:
 - the whole-import view is still reachable but labelled as not a pre-match view;
 - the prep board and the ban list use the same window as the pick list.
 
-## What this does not cover yet
+## The briefing and the counterfactual panel (same day)
 
-The briefing generator (`analytics/briefing/generator.py`) and the counterfactual panel
-(`analytics/draft/counterfactual.py`) still read the full dataset. They are labelled analysis of the
-imported data rather than a pre-match view, but they would benefit from the same window; that is the
-next piece of this work, not a claim made here.
+Both read the full dataset at first, so both were fixed the same way rather than left as an exception:
+
+- `analytics/briefing/generator.py`: `build_briefing(..., as_of=None)` cuts the records to games dated
+  strictly before the date, and the scouting and draft claims carry the same "History window" sentence.
+  With no date the briefing is about the whole imported dataset and says so; that is a legitimate view
+  for a team-level briefing, and it is labelled instead of being presented as pre-match.
+- `analytics/draft/counterfactual.py`: `counterfactuals(..., as_of=None)` does the same for the what-if
+  panel, and the briefing's own counterfactual call passes its window through.
+- `apps/api/main.py`: `GET /teams/{id}/briefing?as_of=YYYY-MM-DD` exposes the cut.
+- The window helpers now live in `analytics/window.py` so the service, the briefing and the
+  counterfactual path cannot drift apart; `analytics/service.py` imports them from there.
+
+`tests/test_no_future_leakage.py` covers all of it: the briefing and the counterfactuals are unchanged
+when only future results change, and the briefing with no date reports the whole-import window.
+
+What is still not windowed: the aggregate panels that describe the imported dataset as a whole (the
+dataset-level dashboard counts, the evidence browser). Those describe what was imported rather than a
+decision at a point in time, and they carry the dataset label on screen.
