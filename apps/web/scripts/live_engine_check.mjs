@@ -25,6 +25,7 @@ for (let i = 0; i < 24; i++) {
   }
 }
 const draft = await p.evaluate(() => ({
+  historyWindow: (document.body.innerText.match(/History window:[^\n]*/) || [""])[0].slice(0, 260),
   engineLine: (document.body.innerText.match(/[^\n]*(computed just now|in-browser engine|PRECOMPUTED)[^\n]*/i) || [""])[0].slice(0, 240),
   synthBanner: /SYNTHETIC/i.test(document.body.innerText),
   mock: /labelled MOCK fallback/i.test(document.body.innerText),
