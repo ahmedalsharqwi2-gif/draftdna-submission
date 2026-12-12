@@ -5,7 +5,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import puppeteer from "puppeteer-core";
 const LIVE = process.argv[2] === "live";
-const BASE = LIVE ? "https://ahmedalsharqwi2-gif.github.io/draftdna/" : "http://127.0.0.1:4191/draftdna/";
+const BASE = LIVE ? "https://ahmedalsharqwi2-gif.github.io/draftdna-submission/" : "http://127.0.0.1:4191/draftdna/";
 const DIST = "/home/sandbox/draftdna/apps/web/dist";
 const MIME = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".zip": "application/zip", ".png": "image/png", ".svg": "image/svg+xml" };
 let srv;

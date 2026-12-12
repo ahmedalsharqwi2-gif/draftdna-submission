@@ -4,7 +4,7 @@
 // each. No local server, no local build: this is the live page.
 import puppeteer from "puppeteer-core";
 
-const URL = "https://ahmedalsharqwi2-gif.github.io/draftdna/#/draft";
+const URL = "https://ahmedalsharqwi2-gif.github.io/draftdna-submission/#/draft";
 const OUT = "/tmp/opp-shots";
 import { mkdir } from "node:fs/promises";
 await mkdir(OUT, { recursive: true });

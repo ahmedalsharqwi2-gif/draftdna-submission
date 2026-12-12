@@ -2,7 +2,7 @@
 // elements that push past the viewport, so the fix targets the real cause.
 import puppeteer from "puppeteer-core";
 
-const BASE = process.env.BASE ?? "https://ahmedalsharqwi2-gif.github.io/draftdna/";
+const BASE = process.env.BASE ?? "https://ahmedalsharqwi2-gif.github.io/draftdna-submission/";
 const ROUTES = ["/", "/radar", "/draft", "/evidence"];
 
 const b = await puppeteer.launch({ executablePath: "/usr/bin/google-chrome", headless: "new", args: ["--no-sandbox"] });

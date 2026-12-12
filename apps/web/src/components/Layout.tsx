@@ -98,12 +98,12 @@ export function Layout() {
             Demo data: SYNTHETIC
           </span>{" "}
           - fictional teams, fictional players, champions named &quot;Champion NN&quot;. No
-          third-party match data is bundled or served here. The backtest numbers in the docs were
-          measured on Oracle&apos;s Elixir pro data, which you download yourself and import with one
-          command (
+          third-party match data is bundled or served here. The backtest in the docs was run on
+          Oracle&apos;s Elixir pro data, which you download yourself and import with one command; the
+          measured figures are not published, the doc gives the method and the commands (
           <a
             className="underline decoration-dotted underline-offset-2 hover:text-cyan"
-            href="https://github.com/ahmedalsharqwi2-gif/draftdna/blob/main/docs/BACKTEST.md"
+            href="https://github.com/ahmedalsharqwi2-gif/draftdna-submission/blob/main/docs/BACKTEST.md"
             target="_blank"
             rel="noreferrer"
           >

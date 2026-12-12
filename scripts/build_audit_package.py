@@ -61,7 +61,7 @@ def main():
     put("08_Security", ROOT / "tests/SECURITY_REVIEW.md"); put("08_Security", ROOT / "tests/test_security.py")
     for f in ["DEPLOY.md", "Dockerfile", "docker-compose.yml"]: put("09_Deployment", ROOT / f)
     (stage / "09_Deployment" / "STATUS.txt").write_text(
-        "Deployed demo EXISTS: https://ahmedalsharqwi2-gif.github.io/draftdna/ (GitHub Pages static build, offline Pyodide engine).\n"
+        "Deployed demo EXISTS: https://ahmedalsharqwi2-gif.github.io/draftdna-submission/ (GitHub Pages static build, offline Pyodide engine).\n"
         "Docker image build VERIFIED: GitHub Actions ci.yml 'docker' job builds the image and smoke-tests /health on every push;\n"
         "first green run Dec 7 2026 on the public repo.\n")
     vid = ev / "demo-video.mp4" if ev.exists() else None
