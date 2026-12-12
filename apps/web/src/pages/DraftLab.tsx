@@ -95,8 +95,12 @@ export function DraftLab() {
   /** Caveat text split so the counter-pick component can be shown on its own line. */
   const counterLines = (caveats: string[] | undefined) =>
     (caveats ?? []).filter((c) => c.startsWith("Counter:")).map((c) => c.replace(/^Counter:\s*/, ""));
+  // The pre-match window sentence is the same for every row, so it is shown once above the list
+  // instead of repeated under each champion.
+  const historyLine = (caveats: string[] | undefined) =>
+    (caveats ?? []).find((c) => c.startsWith("History window:"));
   const otherCaveats = (caveats: string[] | undefined) =>
-    (caveats ?? []).filter((c) => !c.startsWith("Counter:"));
+    (caveats ?? []).filter((c) => !c.startsWith("Counter:") && !c.startsWith("History window:"));
 
   const seriesLabel = (s: { series_id: string; team_a_id: string; team_b_id: string; best_of: number; fearless?: boolean }) =>
     `${s.series_id}: ${teamName(s.team_a_id)} vs ${teamName(s.team_b_id)} ` +
@@ -712,6 +716,11 @@ export function DraftLab() {
                       ? "MOCK fallback, not analysis"
                       : "waiting for the engine"}
             </p>
+            {recs && recs.length > 0 && historyLine(recs[0].caveats) && (
+              <p className="mb-2 rounded-lg border border-edge bg-bg/40 px-3 py-2 text-xs text-ink-mute">
+                {historyLine(recs[0].caveats)}
+              </p>
+            )}
             {recs === null ? (
               <EngineWarming startedAt={recsStartedAt || Date.now()} onRetry={() => void createSession()} />
             ) : recs.length === 0 ? (

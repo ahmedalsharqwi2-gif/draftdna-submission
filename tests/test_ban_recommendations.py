@@ -13,6 +13,16 @@ def _dataset():
     return SyntheticProvider().load()
 
 
+def _series_with_prior_games(ds):
+    """A series whose bans are visible inside the pre-match window the app now uses."""
+    from analytics.service import series_first_game_date
+    for ser in ds.series:
+        cut = series_first_game_date(ds, ser.series_id)
+        if cut and any(m.played_at < cut for m in ds.matches):
+            return ser
+    raise AssertionError("fixture has no series with earlier games")
+
+
 def test_ban_frequency_counts_recorded_bans():
     ds = _dataset()
     counts, evidence, games = ban_frequency(ds)
@@ -24,7 +34,7 @@ def test_ban_frequency_counts_recorded_bans():
 
 def test_ban_recommendations_are_ranked_frequencies():
     ds = _dataset()
-    series = ds.series[0]
+    series = _series_with_prior_games(ds)
     recs = recommend_for_session(ds, "t", series.series_id, False, [], "ban", 5)
     assert recs, "the synthetic dataset has recorded bans"
     scores = [r.score for r in recs]
@@ -38,7 +48,7 @@ def test_ban_recommendations_are_ranked_frequencies():
 
 def test_ban_recommendations_skip_used_champions():
     ds = _dataset()
-    series = ds.series[0]
+    series = _series_with_prior_games(ds)
     first = recommend_for_session(ds, "t", series.series_id, False, [], "ban", 3)
     assert first
     taken = first[0].champion_id
