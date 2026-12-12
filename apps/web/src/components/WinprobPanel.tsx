@@ -7,12 +7,16 @@ type Model = {
   features: string[];
   weights: number[];
   trained_on: string;
-  splits: { split: string; games: number; accuracy: number; majority_baseline: number; log_loss: number }[];
-  ablation: { features: string; train_2017_2024: number; validation_2025: number; test_2026: number }[];
+  splits: { split: string; games: number }[];
+  ablation: { features: string; train: number; test_holdout: number; brier_holdout: number }[];
   evaluation?: {
-    same_split: Record<string, { games: number; elo_only: { brier: number; log_loss: number }; full: { brier: number; log_loss: number } }>;
-    paired_bootstrap?: Record<string, { series_clusters: number; brier_full_minus_elo: { mean: number; ci95: number[] }; accuracy_full_minus_elo: { mean: number; ci95: number[]; ci_includes_zero: boolean } }>;
-    cloud9_test_2026?: { games: number; accuracy: number; brier: number; note: string };
+    holdout: {
+      games: number;
+      full: { accuracy: number; brier: number; log_loss: number };
+      elo_only: { accuracy: number; brier: number; log_loss: number };
+      blue_side_baseline_accuracy: number;
+    };
+    in_sample?: { games: number; accuracy: number; brier: number; log_loss: number };
   };
   as_of: string;
   elo_k: number;
@@ -82,10 +86,8 @@ export function WinprobPanel({
 
   if (failed) return null;
 
-  const test = model?.splits.find((s) => s.split === "test_2026");
-  const eloOnly = model?.ablation.find((a) => a.features === "elo_only");
-  const full = model?.ablation.find((a) => a.features === "full_elo_champ_patch");
-  const draftDelta = eloOnly && full ? full.test_2026 - eloOnly.test_2026 : null;
+  const hold = model?.evaluation?.holdout;
+  const draftDelta = hold ? hold.full.accuracy - hold.elo_only.accuracy : null;
 
   return (
     <Panel
@@ -128,50 +130,31 @@ export function WinprobPanel({
           )}
           <div className="rounded-lg border border-edge bg-bg/40 p-3 text-xs text-ink-mute space-y-1.5">
             <p>
-              Trained on all Oracle&apos;s Elixir pro games 2017-2026 with pick/ban data (83,337
-              games), not on the C9 slice shown elsewhere in this app. Weights fit on 2017-2024
-              only; every figure below is pre-game and out-of-sample.
-             The model is trained on real data and applied to whichever dataset is loaded.</p>
+              Fitted on the SYNTHETIC demo set only: {hold ? hold.games + 41 : 59} matches, six
+              fictional teams, champions named &quot;Champion NN&quot;. Weights fit on the first 41
+              matches; the numbers below are scored on the remaining {hold ? hold.games : 18}. This
+              is far too small a sample to claim forecasting skill, and the panel says so rather
+              than dressing it up.</p>
             <p>
               Source: the published {model.model_version} weights, evaluated in this browser. This
               number does not come from the precomputed snapshot or from the in-browser Python
               engine; it is the same weights applied locally, so it is identical on every load.
             </p>
-            {test && (
+            {hold && (
               <p className="tabular-nums">
-                Test 2026: {(test.accuracy * 100).toFixed(1)}% accuracy vs {(test.majority_baseline * 100).toFixed(1)}%
-                blue-side baseline ({test.games.toLocaleString()} games). Validation 2025: 63.0%.
+                Holdout: {(hold.full.accuracy * 100).toFixed(1)}% accuracy on {hold.games} games
+                against a {(hold.blue_side_baseline_accuracy * 100).toFixed(1)}% blue-side baseline.
+                Brier {hold.full.brier.toFixed(4)}, log loss {hold.full.log_loss.toFixed(4)}; a coin
+                flip scores 0.2500 / 0.6931.
               </p>
             )}
             {draftDelta !== null && (
               <p className="font-semibold text-ink">
-                Ablation, test 2026: team-strength Elo alone {(eloOnly!.test_2026 * 100).toFixed(1)}%;
-                adding champion-form and patch side balance {(full!.test_2026 * 100).toFixed(1)}%
-                ({draftDelta >= 0 ? "+" : ""}{(draftDelta * 100).toFixed(1)}pp). Team strength
-                drives nearly all of this signal - this is not a draft-impact claim.
-              </p>
-            )}
-            {model.evaluation?.same_split.test_2026 && (
-              <p className="tabular-nums">
-                Test 2026 Brier / log loss: Elo-only {model.evaluation.same_split.test_2026.elo_only.brier.toFixed(4)} /{" "}
-                {model.evaluation.same_split.test_2026.elo_only.log_loss.toFixed(4)}; full{" "}
-                {model.evaluation.same_split.test_2026.full.brier.toFixed(4)} /{" "}
-                {model.evaluation.same_split.test_2026.full.log_loss.toFixed(4)}; coin flip 0.2500 / 0.6931.
-                Predicted probabilities track observed blue-side win rates across ten bins (calibration table in
-                winprob-v6.json).
-                {model.evaluation.paired_bootstrap?.test_2026 && (
-                  <> Paired series bootstrap (full minus Elo-only, {model.evaluation.paired_bootstrap.test_2026.series_clusters} series):
-                  Brier {model.evaluation.paired_bootstrap.test_2026.brier_full_minus_elo.mean.toFixed(5)} (95% CI{" "}
-                  {model.evaluation.paired_bootstrap.test_2026.brier_full_minus_elo.ci95.map((v) => v.toFixed(5)).join(" to ")}),
-                  accuracy {(model.evaluation.paired_bootstrap.test_2026.accuracy_full_minus_elo.mean * 100).toFixed(2)}pp
-                  (95% CI {model.evaluation.paired_bootstrap.test_2026.accuracy_full_minus_elo.ci95.map((v) => (v * 100).toFixed(2)).join(" to ")}pp,
-                  {model.evaluation.paired_bootstrap.test_2026.accuracy_full_minus_elo.ci_includes_zero ? " includes zero" : " excludes zero"}).
-                  The Brier gain is detectable but about 0.0001, too small to matter; this is not a draft improvement over Elo.</>
-                )}
-                {model.evaluation.cloud9_test_2026 && (
-                  <> Cloud9 only, 2026: {(model.evaluation.cloud9_test_2026.accuracy * 100).toFixed(1)}% over{" "}
-                  {model.evaluation.cloud9_test_2026.games} games, a small sample with wide uncertainty.</>
-                )}
+                Ablation on the same holdout: Elo alone {(hold!.elo_only.accuracy * 100).toFixed(1)}%,
+                adding champion-form and patch side balance {(hold!.full.accuracy * 100).toFixed(1)}%
+                ({draftDelta >= 0 ? "+" : ""}{(draftDelta * 100).toFixed(1)}pp). The draft features
+                add nothing measurable here, and on this sample the model does not beat the
+                blue-side baseline at all.
               </p>
             )}
             <p>

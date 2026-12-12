@@ -49,14 +49,12 @@ open on the live site, and that was not acceptable. So:
 - Deployed gh-pages commit `4958e39`; the live site serves the new bundle and `data/web-bundle-c9.json`
   returns 404.
 
-What still ships that was computed from Oracle's Elixir: the published figures in `docs/BACKTEST.md`, and
-`apps/web/public/data/winprob-v6.json`. The second is a derived model file, not a copy of the dataset, and
-this is what is actually in it: four fitted logistic weights (intercept, Elo difference over 400, champion-form
-difference, patch blue-side rate minus 0.5); Elo ratings for 1,791 teams; play and win counts for 173 champions;
-blue-side play and win counts for 220 patches; the ablation accuracies; the 2026 evaluation block (calibration,
-paired bootstrap, same-split check); and the model's caveats. It carries no match records, no player names and
-no per-game rows. It was fitted on Oracle's Elixir pro games (83,337 games with pick/ban data; weights fit on
-2017-2024 only) and the published accuracies were measured on that data.
+What ships that was computed from Oracle's Elixir: nothing. The model file that used to be fitted on that data
+(`winprob-v6.json`) was replaced on 2026-12-12 by a model fitted on the synthetic demo set only
+(`scripts/train_winprob_synthetic.py`, 59 matches, weights fit on the first 41, holdout on the remaining 18), and the
+two older Oracle's-Elixir-derived artifacts (`data/model/winprob_v1.json`, `winprob_v5.json`) were removed. The
+backtest figures in `docs/BACKTEST.md` remain in the repository as a written record of numbers measured on Oracle's
+Elixir data the reader downloads themselves; no data, weights or aggregates derived from that source ship here.
 The demo video already published was recorded from the deployed public demo at tag `freeze-demo-v2` (commit
 `35e8935`), which still served the Oracle's Elixir slice; that deployment was replaced by the synthetic-only
 build `4958e39` on 11 December 2026 at 01:43 (Cairo). The video is not re-cut yet; the owner decided it stays
