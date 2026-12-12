@@ -1,7 +1,7 @@
 """Candidate replacement score (v2): opponent-adjusted and patch-windowed form, evaluated under the gate.
 
-Gate (set by the project owner): v2 ships only if it beats the shipped score's out-of-sample AUC of
-0.5470 with a bootstrap interval that excludes zero, and the improvement does not depend on the
+Gate (set by the project owner): v2 ships only if it beats the shipped score's out-of-sample AUC with a
+bootstrap interval that excludes zero, and the improvement does not depend on the
 opponent's identity alone (so it must also hold with the opponent held fixed).
 
 Every feature for a match is computed only from matches strictly before that match's date, inside a

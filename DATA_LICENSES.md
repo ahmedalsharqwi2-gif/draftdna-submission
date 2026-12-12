@@ -2,7 +2,7 @@
 | Source | Status | Notes |
 |---|---|---|
 | Synthetic generator (analytics/providers/synthetic.py) | Bundled, MIT | Fictional teams, players, champions. Not real results. |
-| Oracle's Elixir yearly match data 2014-2026 (oracleselixir.com) | **REMOVED from the public repo on 2026-12-11** (was: a bundled REAL slice of 1,068 Cloud9 games) | Free public download for analysts and fans under Riot's fan content policy; non-commercial use only; no endorsement by Oracle's Elixir, Riot Games or Cloud9 implied. Source and terms: https://oracleselixir.com/tools/downloads (read 2026-12-07). Imported unmodified; provenance and assumptions in DATA_PROVENANCE.md and data/real/c9_2014_2026/REAL_DATA_NOTICE.txt. |
+| Oracle's Elixir yearly match data 2014-2026 (oracleselixir.com) | **REMOVED from the public repo on 2026-12-11** (was: a bundled REAL slice of Cloud9 pro games) | Free public download for analysts and fans under Riot's fan content policy; non-commercial use only; no endorsement by Oracle's Elixir, Riot Games or Cloud9 implied. Source and terms: https://oracleselixir.com/tools/downloads (read 2026-12-07). Imported unmodified; provenance and assumptions in DATA_PROVENANCE.md and data/real/c9_2014_2026/REAL_DATA_NOTICE.txt. |
 | GRID official esports data (cloud9esports/stl-hackathon-2026-grid-starter) | USED locally only | Terms verified from its LICENSE.md (Dec 7, 2026): proprietary, licensed to hackathon participants for the hackathon period only; no redistribution (committing the data or any derived dataset to any repo/website is redistribution); no commercial use; judges may be shown derived outputs and small submission excerpts; ML models trained on it must not outlive the hackathon. Design: data and derivatives stay local and git-ignored (see docs/GRID_DATA.md); the public repo, Pages demo and public winprob model remain Oracle's-Elixir/synthetic only. |
 | Riot Games API | NOT USED | Riot policy requires the product to be registered and audited on the Developer Portal, to use supported services for ingestion, and to carry the non-endorsement notice. No scraping, no rate-limit bypass. |
 | User-provided files | Supported by design (Phase 2) | User must hold rights. Originals preserved, never redistributed. |
@@ -12,15 +12,16 @@ Riot notice to display when relevant: "DraftDNA isn't endorsed by Riot Games and
 Verification note: the Riot statements above come from the policy page fetched 2026-12-02 (https://developer.riotgames.com/policies/general). The 'one All Products Pack code and one AI Ultimate code per registrant' claim is quoted from https://cloud9.devpost.com/rules section on tools, 'while supplies last'.
 
 ## Owner decision on Oracle's Elixir redistribution (recorded Dec 7 2026, 18:21 Cairo)
-Oracle's Elixir states its match data is provided free of charge for analysts, commentators and fans, that game statistics are the property of Riot Games, and that unclear usage terms should be clarified with its founder (pages read 2026-12-07: https://oracleselixir.com/tools/downloads and https://oracleselixir.com/about). No explicit redistribution licence for a bundled slice was found. Residual risk: the bundled 1,068-game Cloud9 slice is redistributed in this public repo and demo without a written grant from Oracle's Elixir. Decision by the project owner (WhatsApp, Dec 7 2026 18:21): keep using the data as is; no rework. A written permission request was sent on 9 December 2026 at 18:49 Cairo to tsevenhuysen@oracleselixir.com, subject "Permission request: Cloud9 game data from your downloads in a public hackathon repo". No reply had arrived by 10 December 2026, and there is still no written grant. This risk is disclosed, not resolved.
+Oracle's Elixir states its match data is provided free of charge for analysts, commentators and fans, that game statistics are the property of Riot Games, and that unclear usage terms should be clarified with its founder (pages read 2026-12-07: https://oracleselixir.com/tools/downloads and https://oracleselixir.com/about). No explicit redistribution licence for a bundled slice was found. Residual risk at the time: a bundled Cloud9 slice was redistributed in the then-public repo and demo without a written grant from Oracle's Elixir. Decision by the project owner (WhatsApp, Dec 7 2026 18:21): keep using the data as is; no rework. That decision was reversed on 11 December 2026 (see the removal sections below); the disclosure stays because the risk was real while it lasted. A written permission request was sent on 9 December 2026 at 18:49 Cairo to tsevenhuysen@oracleselixir.com, subject "Permission request: Cloud9 game data from your downloads in a public hackathon repo". No reply had arrived by 10 December 2026, and there is still no written grant. This risk is disclosed, not resolved.
 
 ## Removal of the Oracle's Elixir slice from the public repository (Dec 11 2026)
 
 No reply to the permission request of 9 December had arrived by 11 December 2026, so the project owner
 stopped waiting and ordered the data out of the public repository. What was done, at his instruction:
 
-- All 24 tracked files under `data/real/` were deleted from the repository with `git rm` and a normal
-  commit, so the removal is visible in history rather than rewritten away. That covers the two raw
+- All 24 tracked files under `data/real/` were taken out on 2026-12-11, first by `git rm` in a normal
+  commit in the working repository, and then by publishing this submission repository from a filtered
+  history: those paths appear in no commit here. That covers the two raw
   Oracle's Elixir CSV exports under `data/real/originals/` and the 22 imported JSON files under
   `data/real/c9_2014_2026/` and `data/real/c9_2026/`.
 - Nothing else in the repo was changed to work around the absence: the importer
@@ -29,32 +30,34 @@ stopped waiting and ordered the data out of the public repository. What was done
 - The test that used the slice now runs on a committed SYNTHETIC fixture of the same shape
   (`data/fixtures/synthetic_slice/`, produced by `scripts/export_fixture.py`), and a second test that
   needs the real slice skips with an explicit reason when the directory is absent.
-- Historical copies of the removed files remain in the repository's git history before this commit. They
-  were not rewritten out of history on the owner's instruction, so the record of the earlier decision and
-  its reversal stays visible. No further publication of that data is permitted without a written grant
-  from Oracle's Elixir.
+- This submission repository carries no copy of that data in any commit: the history it was published
+  with was filtered so the 24 raw files, the derived web bundles and the model artifacts fitted on them
+  appear in no commit on any branch. The earlier working repository, which still holds that history, is
+  not the submission. No further publication of that data is permitted without a written grant from
+  Oracle's Elixir.
 
 ## The public demo now serves synthetic data only (same day, Dec 11 2026)
 
 The owner's second decision, immediately after the removal: the closed door in the repository was still
 open on the live site, and that was not acceptable. So:
 
-- `apps/web/public/data/web-bundle-c9.json` (the bundle the GitHub Pages demo served, which carried the
-  same 1,068 games in derived form) was deleted, together with the three other real-slice assets
+- `apps/web/public/data/web-bundle-c9.json` (the bundle the earlier demo served, which carried the same
+  games in derived form) was deleted, together with the three other real-slice assets
   `draft-precomputed-real.json`, `draft-engine-real.json` and `counterstrategy-c9.json`.
 - The public build now starts on the SYNTHETIC dataset and offers no other option; the real dataset appears
   only in a local build made with `VITE_REAL_DEMO=1` from data you imported yourself. A notice on every page
   says the demo data is synthetic and that the backtest numbers were measured on Oracle's Elixir data the
   reader downloads.
-- Deployed gh-pages commit `4958e39`; the live site serves the new bundle and `data/web-bundle-c9.json`
-  returns 404.
+- The demo now served from this repository's `gh-pages` branch is built from the synthetic-only source and
+  requests no Oracle's Elixir asset at all.
 
 What ships that was computed from Oracle's Elixir: nothing. The model file that used to be fitted on that data
 (`winprob-v6.json`) was replaced on 2026-12-12 by a model fitted on the synthetic demo set only
 (`scripts/train_winprob_synthetic.py`, 59 matches, weights fit on the first 41, holdout on the remaining 18), and the
 two older Oracle's-Elixir-derived artifacts (`data/model/winprob_v1.json`, `winprob_v5.json`) were removed. The
-backtest figures in `docs/BACKTEST.md` remain in the repository as a written record of numbers measured on Oracle's
-Elixir data the reader downloads themselves; no data, weights or aggregates derived from that source ship here.
+backtest figures themselves are not redistributed here: `docs/BACKTEST.md` keeps the method and the finding but
+replaces the measured numbers with one line saying the backtest was run on licensed data. No data, weights or
+aggregates derived from that source ship in this repository.
 The demo video already published was recorded from the deployed public demo at tag `freeze-demo-v2` (commit
 `35e8935`), which still served the Oracle's Elixir slice; that deployment was replaced by the synthetic-only
 build `4958e39` on 11 December 2026 at 01:43 (Cairo). The video is not re-cut yet; the owner decided it stays

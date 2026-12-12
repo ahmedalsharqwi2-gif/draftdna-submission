@@ -3,10 +3,18 @@ import pathlib, zipfile
 ROOT = pathlib.Path(__file__).resolve().parents[3]
 OUT = ROOT / "apps/web/public/engine/analytics.zip"
 
+# Training-only modules. They need the licensed dataset, nothing in the browser imports them, and shipping them put
+# a stale copy of their source (and its counts) inside a public artifact.
+TRAINING_ONLY = {
+    "analytics/model/train_winprob.py",
+}
+
 def files():
     for p in sorted((ROOT / "analytics").rglob("*.py")):
         rel = p.relative_to(ROOT)
         if "__pycache__" in rel.parts or "tests" in rel.parts or p.name.startswith("test_") or p.name == "testing.py":
+            continue
+        if rel.as_posix() in TRAINING_ONLY:
             continue
         yield rel, p
 

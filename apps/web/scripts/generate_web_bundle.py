@@ -118,7 +118,7 @@ def main() -> None:
             JsonDirProvider(oe_dir, DataSourceType.PUBLIC_DATASET).load(),
             "REAL \u00b7 ORACLE'S ELIXIR 2014-2026",
             "All values computed by the analytics engine over the bundled REAL Oracle's Elixir "
-            "2014-2026 slice: 1,068 professional games played by Cloud9 across 13 seasons "
+            "2014-2026 slice: professional games played by Cloud9 across 13 seasons "
             "(source and license: data/real/c9_2014_2026/REAL_DATA_NOTICE.txt). Real teams, "
             "real results. Metrics that need objective/gold timeline events are unavailable in "
             "this public data and show as no-data by design; nothing was invented to fill them.",

@@ -6,7 +6,7 @@ Status: published. The cut is live at https://youtu.be/xkaHa1teKNM - public, 2:1
 
 Final file: `draftdna-demo-freeze-v2.mp4`, 2:18.240 (138.240 s), 4,147 frames, 1920x1080, 30 fps, H.264 High crf 20 + AAC 192 kb/s, 48 kHz mono, 7,676,975 bytes, no music. Kept outside the repo. sha256 `18de82aabfc0c6f015fcb77a6af16ca73770de079c78de89d09697947f2b8c3b`. This is the working cut, and it is not the assembly that is published: checked on the published video, 1:35 and 1:40 show Draft Lab on the real slice with the honest-limits banner (scene 8 below), while this file shows the Dashboard on the real slice at 1:35 and the SYNTHETIC demo dashboard at 1:40. The timings below therefore describe the published cut, not this file.
 
-Recorded against tag `freeze-demo-v2` (commit `35e89355b56cc63e3a4f1aecbefa11910fca76fa`), published as `assets/index-C8DnLnDs.js` from gh-pages `c89daf82666e195c422d3f183105eafee854088b`, at https://ahmedalsharqwi2-gif.github.io/draftdna-submission/.
+Recorded against tag `freeze-demo-v2` (commit `35e89355b56cc63e3a4f1aecbefa11910fca76fa`), published as `assets/index-C8DnLnDs.js` from gh-pages `c89daf82666e195c422d3f183105eafee854088b`, at the demo URL of the working repository, https://ahmedalsharqwi2-gif.github.io/draftdna/ - that repository, not this submission repository, is where this cut was recorded.
 
 Which build is authoritative: the cut was recorded against tag `freeze-demo-v2` (commit `35e89355b56cc63e3a4f1aecbefa11910fca76fa`, gh-pages `c89daf82666e195c422d3f183105eafee854088b`, serving `assets/index-C8DnLnDs.js`), and that is the build every frame of the video shows. The demo URL now serves tag `freeze-demo-v3` (commit `0bb2098754a8422a6615f5f631783487875db1dc`, gh-pages `42dccd1d219a66764e796cb33407088b1d26fa2d`, serving `assets/index-D8LRzAh8.js`). Between the two the app changed in one place: the Coaching Brief panel on Team Radar, below the fold, used to render nothing when the static demo had no precomputed briefing for a team, and now renders one sentence saying so. That sentence appears in no frame of the video and no other code changed between the two tags. The commit range also carries one documentation-only commit (`b6843c3`) that is not part of the build.
 
@@ -19,7 +19,7 @@ Eleven scenes, one per narration clip. Each scene's picture runs for its clip pl
 | # | Time | Picture | Clip |
 |---|------|---------|------|
 | 1 | 0:00-0:09.1 | Title card: project name, one line on what it is, the synthetic-voice disclosure and the independence line | 8.68 s |
-| 2 | 0:09.1-0:26.1 | Dashboard on the real Oracle's Elixir slice: the win-rate chart with Cloud9 first at 61.4% on 1,068 games, a game count printed on every bar and the exclusion caption under it | 16.56 s |
+| 2 | 0:09.1-0:26.1 | Dashboard on the real Oracle's Elixir slice: the win-rate chart with Cloud9 first, the games behind each bar printed on it and the exclusion caption under it | 16.56 s |
 | 3 | 0:26.1-0:40.0 | Team Radar on Cloud9: the 7-axis fingerprint, then the side split with the games behind it and the first-blood row saying when the slice has no recorded events | 13.56 s |
 | 4 | 0:40.0-0:52.1 | Macro tendencies: objective share, first take and conversion, games and patches behind each row | 11.64 s |
 | 5 | 0:52.1-1:13.1 | Draft Lab on the real slice: the precomputed-snapshot notice with the engine still starting, the engine taking over ("computed just now"), the restart on a different opponent, a champion marked used | 20.60 s |

@@ -134,7 +134,7 @@ export function Dashboard() {
         <Notice kind="info">
           Static demo build: running on the bundled in-browser engine, no server needed.{" "}
           {datasetKind === "real"
-            ? "Showing the REAL Oracle's Elixir slice: 1,068 pro games involving Cloud9 across 13 seasons, 2014-2026 (source in repo). Switch datasets in the header."
+            ? "Showing the REAL Oracle's Elixir slice you imported: Cloud9 pro games across 13 seasons, 2014-2026. Switch datasets in the header."
             : datasetKind === "grid"
               ? "LOCAL DEMO: showing the licensed GRID hackathon slice (728 series). Never deployed publicly."
               : "All data is SYNTHETIC demo data."}
