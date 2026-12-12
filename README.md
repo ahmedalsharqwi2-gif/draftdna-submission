@@ -38,7 +38,7 @@ the submission.
 - Genuine JetBrains usage, documented with evidence: a real PyCharm Pro session (tests, debugger, code inspection; a Windows path bug found and fixed) and two real Junie CLI sessions (junie-lite free tier): Junie wrote tests/test_validation_junie.py (36 cases), then implemented the team-level per-match statistics feature end to end, taking the suite from 183 to 225 green - both reviewed by hand, mutation-checked and spot-checked against the raw data. See docs/AI_SHOWCASE.md, audit_evidence/junie/ and audit_evidence/junie2/.
 - FastAPI service and a React UI (Dashboard, Team Radar, Draft Lab, Evidence). With the API offline, the UI runs the same Python in the browser via Pyodide. Pyodide itself is fetched from the jsdelivr CDN on first load, so a cold start needs internet once; if it is unreachable the UI falls back to labelled precomputed output. Weaknesses and roster profiles come from the bundled engine output offline.
 
-Counterfactual tests: `tests/test_counterfactual.py` (4 tests) checks the counterfactual scorer against hand-built cases. It was developed on branch `junie/counterfactual-tests` at commit `a6b9c56` and merged into `main` as merge commit `7e24b9e`; see docs/AI_SHOWCASE.md.
+Counterfactual tests: `tests/test_counterfactual.py` (4 tests) checks the counterfactual scorer against hand-built cases. It was developed on a Junie branch of the working repository and merged into `main` there; that repository's history is not part of this submission, so no branch or commit hash from it is cited here. See docs/AI_SHOWCASE.md.
 
 ## Not done yet
 Tactical map, match explorer, series branching, server-side PDF and report charts (the printable HTML saves to PDF from the browser), 3 of 10 fingerprint dimensions, a hosted API. Deployment status: only the static GitHub Pages demo is live (https://ahmedalsharqwi2-gif.github.io/draftdna-submission/, in-browser engine, no server); there is no hosted API. The Docker image build is verified in CI (GitHub Actions 'docker' job, first green run 2026-12-07). See docs/COMPLETION_MATRIX.md for the status of every requirement.
@@ -51,20 +51,21 @@ python3 scripts/generate_demo.py
 python3 -m uvicorn apps.api.main:app --port 8000
 cd apps/web && npm ci && npm run build && npx vite preview --port 4173
 ```
-Test environment: Python 3.10 with `pip install -r requirements.txt`. The licensed GRID slice is git-ignored, so a clean clone does not have it. Both runs below were made on 2026-12-11 on the tree at commit `05baf7f` (docs-only commits since):
+Test environment: Python 3.10 with `pip install -r requirements.txt`. The licensed GRID slice is git-ignored, so a clean clone does not have it. The run below was made on 2026-12-12 on the tree at commit `c90d74a`:
 
 ```
 git archive HEAD | tar -x -C /tmp/cleancheck && cd /tmp/cleancheck
-python3 -m pytest -q            # clean clone, no GRID slice, measured 2026-12-12 on this tree
-281 passed, 3 skipped, 1 warning in 17.18s
+python3 -m pytest -q            # clean clone, no GRID slice, measured 2026-12-12 at c90d74a
+281 passed, 3 skipped, 1 warning in 18.23s
 ```
 
-The count above is measured, not carried forward: 284 tests are collected and 281 pass on a clean clone.
-An earlier run on 2026-12-11, on a tree with fewer tests, recorded 273 collected (270 passed, 3 skipped);
-eleven tests were added on 2026-12-12 for the look-ahead fix. The run on a machine that holds the licensed
-GRID slice was not re-measured here, because that slice is not on this machine, so no number is quoted for it.
+The count above is measured, not carried forward: at `c90d74a`, `--collect-only` reports 284 tests collected and
+a clean clone reports 281 passed and 3 skipped. The 2026-12-11 figures (273 collected, 270 passed, 3 skipped)
+are historical: they describe the smaller tree before the eleven look-ahead tests were added on 2026-12-12,
+and they are not the current count. The run on a machine that holds the licensed GRID slice was not re-measured
+here, because that slice is not on this machine, so no number is quoted for it.
 
-The three skips on a clean clone are the two GRID tests (`tests/test_import_grid.py`, `tests/test_fearless_constraints.py`), which skip because the GRID slice is not redistributed, and one test that needs the Oracle's Elixir slice, which is no longer in the repository (see DATA_LICENSES.md). Canonical count, re-run rather than carried forward: 273 collected. A clean clone reports 270 passed and 3 skipped; any figure of 272 passed comes from a machine that holds the slice. `requirements.txt` carries every test dependency, including numpy and pandas (the win-probability leakage tests import `analytics/model/train_winprob.py`, which needs both; without them the module skips instead of collecting).
+The three skips on a clean clone are the two GRID tests (`tests/test_import_grid.py`, `tests/test_fearless_constraints.py`), which skip because the GRID slice is not redistributed, and one test that needs the Oracle's Elixir slice, which is no longer in the repository (see DATA_LICENSES.md). Current count, re-measured at `c90d74a`: 284 collected, 281 passed and 3 skipped on a clean clone. `requirements.txt` carries every test dependency, including numpy and pandas (the win-probability leakage tests import `analytics/model/train_winprob.py`, which needs both; without them the module skips instead of collecting).
 
 Docker files exist (DEPLOY.md); the image build is verified in CI (GitHub Actions 'docker' job, first green run 2026-12-07).
 

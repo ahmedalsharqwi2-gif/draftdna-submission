@@ -49,3 +49,20 @@ Layout:
 - Run `python3 scripts/reconcile_grid.py --dir data/local/grid_lol_full` for the
   local reconciliation report (referential integrity, duplicates, draft-action
   counts, remake durations).
+
+## Evidence from a real run
+
+The committed tests for this converter run on fabricated mini GRID envelopes (`tests/test_import_grid.py`), not
+on the licensed data: committing anything derived from the GRID slice is redistribution, so a real-data fixture
+cannot live in this repository.
+
+What a real run produced, recorded when it was made: 728 of the 745 series in the slice converted, 1,697 games,
+and 53 Cloud9 series verified against the feed (`docs/GRID_INTEGRATION_PLAN.md`, `docs/COMPLETION_MATRIX.md`).
+`scripts/reconcile_grid.py` runs the integrity pass on that local directory and prints the report - referential
+integrity across teams, players and champions, duplicates, draft-action counts, and remakes without a duration -
+and exits non-zero when an invariant breaks. The report itself is not committed, for the same licence reason; it
+can be shown to judges on request.
+
+Every run writes `_provenance.json` beside its output, so a real run is tied to the commit it ran from. The
+committed evidence is the converter, the integrity checker, the limitations above and the numbers in this
+section; the data itself stays on the owner's machine.
