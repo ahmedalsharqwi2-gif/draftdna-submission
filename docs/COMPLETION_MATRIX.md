@@ -1,7 +1,7 @@
 # Completion matrix
 Statuses: Planned, Implemented, Unit-tested, Integration-tested, Live-verified, Blocked, Deferred.
 "Live-verified" means run against the deployed demo. The public demo bundles one dataset, the SYNTHETIC fictional demo set, labelled SYNTHETIC on every screen and in a banner on every page; the Oracle's Elixir 2014-2026 slice was removed from the repository and from the deployed demo on 2026-12-11 and can be rebuilt locally from your own download (see DATA_LICENSES.md).
-Evidence base: see git log. Test count re-run rather than carried forward: 284 collected; 281 passed + 3 skipped on a clean clone (pytest -q, measured 2026-12-12 at commit 805e950; eleven tests were added on 2026-12-12 for the look-ahead fix, so the earlier 273/270 count is superseded). The run where the licensed GRID slice is present was not re-measured here, because that slice is not on this machine. The skips are the two GRID tests (that slice is not redistributed) and one test that needs the Oracle's Elixir slice, which was removed from the repository on 2026-12-11.
+Evidence base: see git log. Test count re-run rather than carried forward: 285 collected; 282 passed + 3 skipped on a clean clone (pytest -q, measured 2026-12-12 at commit 8e50d69; eleven tests were added on 2026-12-12 for the look-ahead fix, so the earlier 273/270 count is superseded). The run where the licensed GRID slice is present was not re-measured here, because that slice is not on this machine. The skips are the two GRID tests (that slice is not redistributed) and one test that needs the Oracle's Elixir slice, which was removed from the repository on 2026-12-11.
 
 | # | Requirement | Status | Evidence |
 |---|---|---|---|
