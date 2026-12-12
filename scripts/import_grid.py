@@ -36,6 +36,17 @@ def _repo_commit() -> str | None:
     except Exception:
         return None
     return done.stdout.strip() or None
+
+
+def _repo_dirty() -> bool | None:
+    """Whether the working tree carried uncommitted changes when the run started. A stamp
+    that names a commit but not this would claim the committed code made the output."""
+    try:
+        done = subprocess.run(["git", "-C", str(ROOT), "status", "--porcelain"],
+                              capture_output=True, text=True, timeout=5, check=True)
+    except Exception:
+        return None
+    return bool(done.stdout.strip())
 DRAKE = {"slayCloudDrake", "slayInfernalDrake", "slayMountainDrake", "slayOceanDrake",
          "slayHextechDrake", "slayChemtechDrake", "slayElderDragon"}
 
@@ -162,12 +173,24 @@ def convert_series(path: Path, player_team: dict | None = None) -> dict | None:
         except (ValueError, AttributeError):
             return None
 
+    def _ts_ms(a_iso: str, b_iso: str) -> int | None:
+        """Same offset in milliseconds. Two distinct objective events can fall in the same
+        whole second (GRID timestamps carry milliseconds), so the millisecond value is what
+        tells them apart; t_s alone makes them look like duplicates."""
+        try:
+            pa = datetime.fromisoformat(a_iso.replace("Z", "+00:00"))
+            pb = datetime.fromisoformat(b_iso.replace("Z", "+00:00"))
+            return max(int(round((pa - pb).total_seconds() * 1000)), 0)
+        except (ValueError, AttributeError):
+            return None
+
     for oe in obj_events:
         st = gid_to_start.get(oe["game_id"])
         if st and oe["team_id"]:
             t_s = _ts(oe["t"], st)
             if t_s is not None:
                 out["objectives"].append({"game_id": oe["game_id"], "t_s": t_s,
+                                          "t_ms": _ts_ms(oe["t"], st),
                                           "team_id": oe["team_id"], "objective": oe["objective"]})
     return out
 
@@ -285,6 +308,7 @@ def main() -> None:
                 continue
             entity["objectives"].append({
                 "match_id": f"GRID-G-{oe['game_id']}", "t_s": oe["t_s"],
+                "t_ms": oe.get("t_ms"),
                 "team_id": f"GRID-{oe['team_id']}", "objective": oe["objective"]})
         for ps in conv["stats"]:
             if ps["game"] in seq_to_gid and ps["champion_id"]:
@@ -347,6 +371,7 @@ def main() -> None:
     prov = {
         "tool": "scripts/import_grid.py",
         "repo_commit": _repo_commit(),
+        "repo_dirty": _repo_dirty(),
         "generated_at_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "source_data_dir": str(src),
         "series_converted": f"{n_ok}/{len(lol_series)}",

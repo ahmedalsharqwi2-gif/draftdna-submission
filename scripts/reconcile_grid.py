@@ -48,7 +48,9 @@ def main() -> int:
     dup_drafts = [k for k, n in Counter((r["match_id"], r["order"]) for r in data.get("drafts", [])).items() if n > 1]
     if dup_drafts:
         failures.append(f"drafts: {len(dup_drafts)} duplicate (match_id, order) rows")
-    dup_obj = [k for k, n in Counter((r["match_id"], r["t_s"], r["team_id"], r["objective"])
+    # millisecond precision when the row carries it: two distinct objective events can share a
+    # whole second, and an integer-second key reports them as duplicates
+    dup_obj = [k for k, n in Counter((r["match_id"], r.get("t_ms", r["t_s"]), r["team_id"], r["objective"])
                                      for r in data.get("objectives", [])).items() if n > 1]
     if dup_obj:
         failures.append(f"objectives: {len(dup_obj)} duplicate rows (feed rollback leak?)")

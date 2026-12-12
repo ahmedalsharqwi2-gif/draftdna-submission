@@ -100,6 +100,42 @@ def test_convert_series_drafts_stats_objectives(tmp_path):
     assert all(o["t_s"] >= 0 for o in conv["objectives"])
 
 
+def test_same_second_objective_events_are_not_duplicates(tmp_path):
+    """Two distinct objective events can share a whole second: GRID timestamps carry
+    milliseconds and the row keeps whole seconds for compatibility. Without the
+    millisecond value they look like a feed-rollback duplicate, and the reconciliation
+    reports a leak that is not there. A true replay must still be deduped."""
+    from collections import Counter
+
+    def env(seq, occurred, evs):
+        return json.dumps({"id": f"env-{seq}", "correlationId": "c", "occurredAt": occurred,
+                           "seriesId": "1", "sequenceNumber": seq, "events": evs})
+
+    started = {"id": "e0", "includesFullState": True, "type": "series-started-game",
+               "actor": {"type": "series", "id": "1",
+                         "stateDelta": {"games": [{"id": "game-uuid-1", "started": True,
+                                                   "startedAt": "2026-01-01T09:30:00Z"}]}},
+               "action": "started", "target": {"type": "game", "id": "game-uuid-1"}}
+    tower = lambda pid: {"includesFullState": False, "type": "player-completed-destroyTower",
+                         "actor": {"type": "player", "id": pid}, "action": "completed",
+                         "target": {"type": "tower", "id": "t"}}
+    events = [env(1, "2026-01-01T09:30:00Z", [started]),
+              env(2, "2026-01-01T09:35:12.243Z", [dict(tower("p1"), id="e1")]),
+              env(3, "2026-01-01T09:35:12.642Z", [dict(tower("p2"), id="e2")]),
+              env(4, "2026-01-01T09:35:12.243Z", [dict(tower("p1"), id="e1")]),  # replay
+              env(5, "2026-01-01T09:35:13.000Z", [_full_state()])]
+    fp = tmp_path / "events_9_grid.jsonl.zst"
+    fp.write_bytes(zstandard.ZstdCompressor().compress(("\n".join(events) + "\n").encode()))
+
+    conv = convert_series(fp, {"p1": "100", "p2": "100"})
+    turrets = [o for o in conv["objectives"] if o["objective"] == "turret"]
+    assert len(turrets) == 2, turrets                       # replay collapsed, second player kept
+    assert {o["t_s"] for o in turrets} == {312}             # same whole second
+    assert len({o["t_ms"] for o in turrets}) == 2           # distinct at millisecond precision
+    keys = Counter((o["game_id"], o["t_ms"], o["team_id"], o["objective"]) for o in conv["objectives"])
+    assert max(keys.values()) == 1
+
+
 def test_convert_series_no_full_state(tmp_path):
     fp = tmp_path / "events_x_grid.jsonl.zst"
     cctx = zstandard.ZstdCompressor()
