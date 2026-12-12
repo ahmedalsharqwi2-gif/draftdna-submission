@@ -12,6 +12,15 @@ For judges and reviewers, stated plainly: the backtest figures in this repositor
 
 The shipped model file `apps/web/public/data/winprob-v6.json` is fitted on the synthetic demo set only (59 matches, weights fit on the first 41, scored on the remaining 18); no weights or aggregates derived from Oracle's Elixir ship in this repository.
 
+## What was built inside the submission period
+
+The Cloud9 x JetBrains submission period opened on 17 November 2026. This project did not exist before it: the first
+commit in this repository's history is dated 2 December 2026, and every component below was written, tested and
+committed inside the period - the analytics engine and API, the React UI, the synthetic data generator, the Draft Lab,
+the evidence drill-down, the coaching briefing and report exports, the test suite, and the documentation. Nothing was
+carried in from an earlier project. The commit history here is that record: it starts on 2 December 2026 and runs to
+the submission.
+
 ## Win forecast and GRID (read before judging)
 - EXPERIMENTAL win forecast panel: logistic model on pre-game Elo, champion form and patch side rate, fitted on the SYNTHETIC demo set only (59 matches; weights fit on the first 41, scored on the remaining 18: 38.9% accuracy against a 61.1% blue-side baseline on that holdout). An Elo-only model scores the same, so the draft features add nothing measurable, and on a sample this small the model does not beat the baseline at all - the panel prints that next to the number. It is a forecast, kept separate from the heuristic indices (which are never probabilities). Not a proven draft-improvement engine. No weights or aggregates derived from Oracle's Elixir ship here.
 - GRID: the official hackathon GRID data was converted and analysed locally under its license. It is not in this repo or the public demo (git-ignored, guarded; `docs/GRID_DATA.md`). The public demo serves synthetic data only. The demo video was recorded from the deployed public demo at tag `freeze-demo-v2` (commit `35e8935`), which still served the Oracle's Elixir slice; that deployment was replaced by a synthetic-only build on 11 December. It contains no GRID data or footage. GRID has no series-format, Fearless or role fields, so none are claimed.
