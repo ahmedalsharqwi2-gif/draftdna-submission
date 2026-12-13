@@ -59,7 +59,9 @@ python3 -m pytest -q            # clean clone, no GRID slice, measured 2026-12-1
 282 passed, 3 skipped, 1 warning in 18.35s
 ```
 
-Docs-only commits since this run; the numbers have not been re-measured on HEAD.
+Measured at `8e50d69`. Commits since then are documentation plus two web-only changes (a panel that no longer
+fetches the removed real-slice bundle, and the Pages base path); no test or analytics code changed, and the
+test job is green on the current HEAD.
 
 The count above is measured, not carried forward: at `8e50d69`, `--collect-only` reports 285 tests collected and
 a clean clone reports 282 passed and 3 skipped. The 2026-12-11 figures (273 collected, 270 passed, 3 skipped)
