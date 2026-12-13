@@ -12,7 +12,7 @@ A judge who wants to run the same pipeline on their own copy of that public data
 
 For judges and reviewers, stated plainly: the backtest described in docs/BACKTEST.md was measured on Oracle's Elixir pro match data (oracleselixir.com; the game statistics are the property of Riot Games). No written redistribution grant exists: a permission request was sent on 9 December 2026 and no reply has been received. Nothing measured on that data is redistributed here. The measured figures are not published, no data from it is bundled or served, and the shipped win-forecast model (apps/web/public/data/winprob-v6.json) is fitted on the synthetic demo set only (59 matches, weights fit on the first 41, scored on the remaining 18). What this repository keeps is the method, the qualitative finding, and the commands that reproduce the figures on your own import of the same free data. The public demo runs on synthetic data only.
 
-The shipped model file `apps/web/public/data/winprob-v6.json` is fitted on the synthetic demo set only, and no weights or aggregates derived from Oracle's Elixir ship in this repository. The use of the method and of the qualitative finding is limited to this non-commercial hackathon submission.
+The model file that stays in the repository, `apps/web/public/data/winprob-v6.json`, is fitted on the synthetic demo set only and is not shown in the product, and no weights or aggregates derived from Oracle's Elixir ship in this repository. The use of the method and of the qualitative finding is limited to this non-commercial hackathon submission.
 
 ## What was built inside the submission period
 
@@ -23,8 +23,8 @@ the evidence drill-down, the coaching briefing and report exports, the test suit
 carried in from an earlier project. The commit history here is that record: it starts on 2 December 2026 and runs to
 the submission.
 
-## Win forecast and GRID (read before judging)
-- EXPERIMENTAL win forecast panel: logistic model on pre-game Elo, champion form and patch side rate, fitted on the SYNTHETIC demo set only (59 matches; weights fit on the first 41, scored on the remaining 18: 38.9% accuracy against a 61.1% blue-side baseline on that holdout). An Elo-only model scores the same, so the draft features add nothing measurable, and on a sample this small the model does not beat the baseline at all - the panel prints that next to the number. It is a forecast, kept separate from the heuristic indices (which are never probabilities). Not a proven draft-improvement engine. No weights or aggregates derived from Oracle's Elixir ship here.
+## GRID, and the win forecast that was removed (read before judging)
+- **No win forecast in the product.** A pre-game win-probability panel existed until 2026-12-13 and was removed: on its own held-out measurement it scored 38.9% against a 61.1% blue-side baseline over 18 matches, so it does not beat the baseline and has no business in front of a coach. The model code and its synthetic-fitted weights stay in the repository as an offline experiment (`analytics/model/train_winprob.py`, `apps/web/public/data/winprob-v6.json`, `tests/test_winprob_leakage.py`); no screen shows or claims a win probability, and no weights or aggregates derived from Oracle's Elixir ship here.
 - GRID: the official hackathon GRID data was converted and analysed locally under its license. It is not in this repo or the public demo (git-ignored, guarded; `docs/GRID_DATA.md`). The public demo serves synthetic data only. The submission video (https://youtu.be/4y2skmVZYpY) was recorded from the synthetic-only build the public demo serves. It contains no GRID data or footage. An earlier cut, recorded on a deployment that still served the Oracle's Elixir slice before it was removed on 11 December, remains public on the same channel; it is not the submission video. GRID has no series-format, Fearless or role fields, so none are claimed.
 
 ## What works today
