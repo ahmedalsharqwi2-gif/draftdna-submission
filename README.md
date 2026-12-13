@@ -73,6 +73,6 @@ The three skips on a clean clone are the two GRID tests (`tests/test_import_grid
 
 Docker files exist (DEPLOY.md); the image build is verified in CI (GitHub Actions 'docker' job, first green run 2026-12-07).
 
-Docs: docs/COMPLETION_MATRIX.md (requirement status), docs/DEMO_VIDEO_SCRIPT_LIVE.md (the recorded demo and its narration windows), docs/UX_REVIEW.md, docs/DEVPOST_SUBMISSION.md (draft, unsubmitted), docs/INDEPENDENT_VALIDATION.md.
+Docs: docs/COMPLETION_MATRIX.md (requirement status), docs/TIME_TO_ANSWER.md (ten coach questions, what the product answers and what the raw export costs), docs/DEMO_VIDEO_SCRIPT_LIVE.md (the recorded demo and its narration windows), docs/UX_REVIEW.md, docs/DEVPOST_SUBMISSION.md (draft, unsubmitted), docs/INDEPENDENT_VALIDATION.md.
 
 License: MIT. Copyright (c) 2026 Ahmed Abdelfattah Kamal Husnien Alsharqwi (see LICENSE).
