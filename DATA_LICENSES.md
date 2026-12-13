@@ -64,8 +64,10 @@ removed on 11 December 2026, is still public on the same channel; it is not the 
 
 ## Removal / expiry plan
 
-Both licensed sources are used under terms that end with the hackathon period, so the plan below says what is
-removed, and where it lives now, so a judge can check it against the repository rather than take it on trust.
+GRID is used under its proprietary hackathon licence, which ends with the hackathon period. Oracle's Elixir is
+a public-download source under fan-content terms with no explicit redistribution grant, and no written
+permission reply has arrived; the two are handled separately below. The plan says what is removed, and where it
+lives now, so a judge can check it against the repository rather than take it on trust.
 
 The licence's own rule at the end of the period is narrower than deletion: copies need not be deleted, but
 they may not be used (LICENSE.md section 6). The steps below delete them anyway, because a copy that cannot be

@@ -37,9 +37,13 @@ Scope: how DraftDNA uses the official Cloud9 x GRID starter data
    demo and the public winprob model (fitted on the synthetic demo set only)
    contain no GRID data or GRID-derived datasets. No public URL serves
    a GRID-derived bundle.
-3. JUDGES SEE GRID OUTPUTS THE PERMITTED WAY. GRID-powered screens (real
-   draft order, objective timelines, counter-strategy counts) appear in the
-   demo video and submission screenshots as derived statistics/charts (S4(b)).
+3. JUDGES SEE GRID OUTPUTS THE PERMITTED WAY. Superseded: the submitted
+   public video is the synthetic-only cut and carries no GRID footage; the
+   GRID-screen video plan described here was not used for this submission, and
+   no organizer confirmation was obtained. What follows describes that unused
+   plan. GRID-powered screens (real
+   draft order, objective timelines, counter-strategy counts) would appear in
+   the demo video and submission screenshots as derived statistics/charts (S4(b)).
    Raw data excerpts in the submission stay minimal and only what is
    reasonably necessary to demonstrate the Project (S4(b) second sentence).
    Residual question (public video audience vs the "judges and organizers"
@@ -56,5 +60,7 @@ Scope: how DraftDNA uses the official Cloud9 x GRID starter data
 
 - Converter done (53 C9 series verified; full 728/745-series slice built).
 - All 7 fingerprint axes compute on GRID without OE-style fallbacks.
-- Remaining: local-only demo bundle + UI run for the video; gold-diff-at-10
-  enrichment; written confirmation on public-video scope (S4(b)).
+- Remaining: gold-diff-at-10 enrichment. The local-only demo bundle and UI run
+  for a GRID video were not used: the submitted public video is the
+  synthetic-only cut with no GRID footage, so no public-video confirmation
+  under S4(b) was needed or obtained.
