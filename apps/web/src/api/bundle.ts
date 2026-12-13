@@ -150,6 +150,48 @@ export interface MatchBundle {
   stats: PlayerStatLine[];
 }
 
+export interface DraftTendencyCount {
+  champion_id: string;
+  times: number;
+  share?: number | null;
+  match_ids: string[];
+  evidence_ids: string[];
+}
+
+export interface DraftTendencyBanResponse {
+  banned_champion_id: string;
+  pick_champion_id: string;
+  times: number;
+  share_of_those_bans?: number | null;
+  match_ids: string[];
+  evidence_ids: string[];
+}
+
+export interface DraftTendencyGameLength {
+  games: number;
+  mean_s?: number | null;
+  median_s?: number | null;
+  min_s?: number | null;
+  max_s?: number | null;
+  match_ids: string[];
+  evidence_ids: string[];
+}
+
+export interface DraftTendencies {
+  team_id: string;
+  games: number;
+  opening_picks: DraftTendencyCount[];
+  ban_targets: DraftTendencyCount[];
+  ban_responses: DraftTendencyBanResponse[];
+  ban_response_turns: number;
+  opening_repeat_max: number;
+  game3_with_two_game_lead: DraftTendencyCount[];
+  game3_with_two_game_lead_series: string[];
+  game_length: DraftTendencyGameLength;
+  caveats: string[];
+  evidence_ids: string[];
+}
+
 export interface WebBundle {
   meta: BundleMeta;
   teams: BundleTeam[];
@@ -163,6 +205,8 @@ export interface WebBundle {
   roster_fit: Record<string, RosterFit>;
   /** Heuristic weakness flags per team (engine output; offline fallback for the weakness panel). */
   weaknesses?: Record<string, WeaknessReport>;
+  /** Recorded draft tendencies per team (opening picks, bans, ban answers, game-3, length). */
+  draft_tendencies?: Record<string, DraftTendencies>;
   matches: Record<string, MatchBundle>;
 }
 

@@ -31,16 +31,21 @@ timed; a coach's time depends on their skill and on their spreadsheet, and inven
 would repeat the mistake this document exists to fix. The claim below is the narrower, checkable one:
 how much work each route requires, and whether the number comes with its sample.
 
+**Wall clock, measured separately.** `docs/MEASURED_RUN.md` times both routes on these ten questions
+and states who ran them: an agent, not a coach. The product answered all ten in 1.39 s of interaction
+across five clicks; the raw route ran in 5.7 ms of machine time but needed 112 lines of query code,
+24 file loads and 5,488 rows read. On machine time the raw route wins, and that document says so.
+
 ## The ten questions
 
 | # | Question a coach asks before a series | Product route | Printed with denominator and evidence link | Raw export: files joined / rows scanned |
 |---|---|---|---|---|
 | 1 | What is this team's win rate, over how many games? | Dashboard -> Team win rates | yes ("58% - 26 games" on the bar) | matches (59 rows), 1 filter |
-| 2 | What does the opponent pick in game 1 of a series? | **not offered in the public build** | - | drafts + matches (1,003 rows), join on match_id, filter game_number = 1 |
-| 3 | How does the opponent answer a specific ban? | **not offered in the public build** | - | drafts + series (968 rows), series-level logic |
+| 2 | What does the opponent pick in game 1 of a series? | Team Radar -> opponent draft tendencies -> "Opens with" | yes ("2 / 21", each row linking its matches) | drafts + matches (1,003 rows), join on match_id, filter game_number = 1 |
+| 3 | How does the opponent answer a specific ban? | Team Radar -> opponent draft tendencies -> "Answer to an opposing ban" | yes (pairs that repeat, with the turns examined) | drafts + series (968 rows), series-level logic |
 | 4 | How does the opponent do on blue side vs red side? | Team Radar -> macro tendencies (preferred side, with the wins and games behind each side) | yes ("blue 40% on 3 of 11 games, red ...") | matches (59 rows), 2 filters |
-| 5 | How long are this opponent's games, and over how many? | **not offered** | - | matches (59 rows), mean of duration_s |
-| 6 | What does the opponent pick in game 3 when the series is 2-0? | **not offered** | - | drafts + matches + series (1,027 rows), join, then compute the series score per game first |
+| 5 | How long are this opponent's games, and over how many? | Team Radar -> opponent draft tendencies -> "Game length" | yes (mean, median, range, games) | matches (59 rows), mean of duration_s |
+| 6 | What does the opponent pick in game 3 when the series is 2-0? | Team Radar -> opponent draft tendencies -> "Game 3 after a 2-0 series lead" | yes (names the series; empty when no such series exists) | drafts + matches + series (1,027 rows), join, then compute the series score per game first |
 | 7 | Who takes the first objective, and how often? | Team Radar -> tactical fingerprint, macro tendencies | yes (counts and games per row) | objectives + matches (411 rows), first-per-match logic |
 | 8 | Which player has the best vision per game, over how many games? | Team Radar -> player and role fit; Evidence -> player stat lines | yes (games per player) | stats + players (620 rows), mean per player |
 | 9 | What is the gold difference at a point in the game? | Evidence -> gold difference | yes (per match, snapshot by snapshot) | golds + matches (531 rows), pair both teams per match |
@@ -48,12 +53,28 @@ how much work each route requires, and whether the number comes with its sample.
 
 ## What the measurement says
 
-- **Six of the ten questions are answered in the product**, each with the sample behind the number and
-  a route to the matches; four are not answered at all.
-- The four that are not answered are the opponent-tendency questions (game-1 picks, ban response,
-  series-score-aware game-3 picks, game length). Those used to come from a panel that read the
-  Oracle's Elixir slice; that panel is now gated to a local real-data build, so the public demo does
-  not answer them. **This is a product gap, and the submission text does not claim otherwise.**
+- **All ten questions are now answered in the product**, each with the sample behind the number and a
+  route to the matches. The four opponent-tendency questions (game-1 picks, ban response,
+  series-score-aware game-3 picks, game length) were the gap in the 2026-12-13 measurement; the
+  opponent draft tendency panel (`analytics/drafttendency`, Team Radar) closes it on 2026-12-13.
+- **What that panel shows on this dataset is thin, and it says so.** The synthetic generator picks
+  close to uniformly, so for five of the six teams no opening pick repeats more than twice and no
+  answer to an opposing ban repeats at all. The measured values, per team, computed from the shipped
+  files:
+
+| Team | Games with draft actions | Most frequent opening pick | Most frequent ban | Repeated ban answers | Series entered 2-0 | Mean game length |
+|---|---|---|---|---|---|---|
+| Aurora Vale | 21 | Champion 95, 2/21 | Champion 61, 5/21 | 0 of 11 turns | 1 | 33.7 min |
+| Ironfen | 28 | Champion 06, 2/28 | Champion 69, 3/28 | 0 of 12 turns | 1 | 32.0 min |
+| Skyhollow | 14 | Champion 46, 2/14 | Champion 55, 2/14 | 0 of 7 turns | 0 | 31.8 min |
+| Redmarsh | 17 | Champion 46, 2/17 | Champion 24, 3/17 | 0 of 10 turns | 0 | 32.4 min |
+| Tidebreak | 26 | Champion 01, 9/26 | Champion 46, 3/26 | 0 of 14 turns | 0 | 32.1 min |
+| Quillstone | 12 | Champion 06, 2/12 | Champion 97, 2/12 | 0 of 5 turns | 0 | 33.9 min |
+
+  Only Tidebreak's opening pick is a repeated habit (9 of 26 games). The panel prints the counts and
+  says in place that a list with a maximum of two repeats is frequency in this dataset, not a habit;
+  it does not dress that up as scouting. The same code runs on any dataset the engine loads, but the
+  numbers above are the only ones measured, and they come from the synthetic set.
 - **Consistency check, done for this document**: the Dashboard's team win rates were recomputed
   independently from `matches.json` and match exactly - Tidebreak 15/26 = 58%, Ironfen 16/28 = 57%,
   Aurora Vale 6/21 = 29%.
@@ -73,7 +94,7 @@ how much work each route requires, and whether the number comes with its sample.
 
 ```
 python3 scripts/generate_demo.py            # writes data/demo/*.json
-python3 -m pytest -q                        # 285 collected, 282 pass, 3 skip on a clean clone
+python3 -m pytest -q                        # 293 collected, 290 pass, 3 skip on a clean clone
 ```
 
 The row counts in the table are the lengths of those JSON files; the product routes are the panel

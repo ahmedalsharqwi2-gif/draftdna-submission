@@ -24,6 +24,7 @@ from analytics.metrics.definitions import METRICS_VERSION  # noqa: E402
 from analytics.fingerprint.fingerprint import FINGERPRINT_VERSION, build_fingerprints  # noqa: E402
 from analytics.macro.tendencies import MACRO_VERSION, macro_tendencies  # noqa: E402
 from analytics.rosterfit import ROSTERFIT_VERSION, build_roster_fit  # noqa: E402
+from analytics.drafttendency import draft_tendencies  # noqa: E402
 from analytics.weakness import detect_weaknesses  # noqa: E402
 from analytics.weakness.model import WEAKNESS_VERSION  # noqa: E402
 from analytics.providers.synthetic import SyntheticProvider  # noqa: E402
@@ -91,6 +92,8 @@ def build_bundle(ds, label: str, notice: str) -> dict:
                        for t in ds.teams},
         "weaknesses": {t.team_id: json.loads(detect_weaknesses(ds, t.team_id).model_dump_json())
                        for t in ds.teams},
+        "draft_tendencies": {t.team_id: json.loads(draft_tendencies(ds, t.team_id).model_dump_json())
+                             for t in ds.teams},
         "matches": matches,
     }
     return bundle, fp

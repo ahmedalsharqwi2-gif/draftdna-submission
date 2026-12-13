@@ -6,6 +6,7 @@ import { RosterFitPanel } from "../components/RosterFitPanel";
 import { CounterStrategyPanel } from "../components/CounterStrategyPanel";
 import { BriefingPanels } from "../components/BriefingPanels";
 import { WeaknessPanel } from "../components/WeaknessPanel";
+import { DraftTendenciesPanel } from "../components/DraftTendenciesPanel";
 import { Chart, baseGrid, chartText } from "../components/Chart";
 import { DataTag, Empty, Notice, Panel, Spinner, formatPct } from "../components/ui";
 import { useNarrow } from "../lib/useNarrow";
@@ -407,6 +408,7 @@ export function TeamRadar() {
       <CounterStrategyPanel teamId={selected} teamName={team?.name ?? selected} label={label} />
 
       <BriefingPanels teamId={selected} label={label} />
+      <DraftTendenciesPanel teamId={selected} label={label} />
       <WeaknessPanel teamId={selected} label={label} />
     </div>
   );
