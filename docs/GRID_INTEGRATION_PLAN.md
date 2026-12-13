@@ -46,9 +46,8 @@ Scope: how DraftDNA uses the official Cloud9 x GRID starter data
    the demo video and submission screenshots as derived statistics/charts (S4(b)).
    Raw data excerpts in the submission stay minimal and only what is
    reasonably necessary to demonstrate the Project (S4(b) second sentence).
-   Residual question (public video audience vs the "judges and organizers"
-   wording) is being confirmed in writing through the official organizer
-   channel before the video is published.
+   This question did not arise for the submitted video, which is the
+   synthetic-only cut and shows no GRID-derived output.
 4. NO PERSISTENT ML ON GRID. The public winprob model is fitted on the synthetic demo set only. Any
    GRID-derived features used during the hackathon are discarded/unused after
    the Hackathon Period (S3(c), S3(d), S6).
