@@ -3,9 +3,10 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
 export default defineConfig(({ command }) => ({
-  // GitHub Pages serves the app from /draftdna/, so a build without this base path
-  // emits root-relative asset URLs and the deployed page loads blank. Dev keeps "/".
-  base: command === "build" ? (process.env.VITE_BASE ?? "/draftdna/") : "/",
+  // GitHub Pages serves the app from /draftdna-submission/ (the submission repository; the old
+  // /draftdna/ deployment is gone), so a build without this base path emits root-relative asset
+  // URLs and the deployed page loads blank. Dev keeps "/".
+  base: command === "build" ? (process.env.VITE_BASE ?? "/draftdna-submission/") : "/",
   plugins: [react()],
   resolve: {
     alias: {

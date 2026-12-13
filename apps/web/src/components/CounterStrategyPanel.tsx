@@ -28,7 +28,13 @@ export function CounterStrategyPanel({ teamId, teamName, label }: { teamId: stri
   const [data, setData] = useState<Bundle | null>(null);
   const [failed, setFailed] = useState(false);
 
+  // Public builds serve no real-slice asset: the bundle this panel reads was removed from the
+  // repository and the demo on 2026-12-11 (DATA_LICENSES.md). Without the flag the panel is not
+  // rendered at all, so the browser never requests a file that is not there.
+  const REAL_DEMO = import.meta.env.VITE_REAL_DEMO === "1";
+
   useEffect(() => {
+    if (!REAL_DEMO) return;
     let live = true;
     fetch(`${import.meta.env.BASE_URL}data/counterstrategy-c9.json`)
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
@@ -37,9 +43,9 @@ export function CounterStrategyPanel({ teamId, teamName, label }: { teamId: stri
     return () => {
       live = false;
     };
-  }, []);
+  }, [REAL_DEMO]);
 
-  if (failed) return null;
+  if (!REAL_DEMO || failed) return null;
   if (!data)
     return (
       <Panel title="Counter-strategy vs Cloud9" subtitle="Loading opponent tendencies.">
