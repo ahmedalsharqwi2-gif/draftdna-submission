@@ -188,6 +188,12 @@ export interface DraftTendencies {
   game3_with_two_game_lead: DraftTendencyCount[];
   game3_with_two_game_lead_series: string[];
   game_length: DraftTendencyGameLength;
+  /** The window the counts cover; a cutoff keeps a target series out of its own evidence. */
+  window_kind?: "all_matches" | "before_series" | "before_match";
+  window_target?: string | null;
+  window_games?: number;
+  window_note?: string;
+  excluded_match_ids?: string[];
   caveats: string[];
   evidence_ids: string[];
 }

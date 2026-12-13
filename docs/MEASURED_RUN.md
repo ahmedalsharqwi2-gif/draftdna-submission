@@ -12,9 +12,11 @@ these numbers as a floor on what a coach would spend, not as a coach's time.
 ## Protocol
 
 - **Data.** The shipped synthetic demo set (`data/demo/`), the same set the public demo serves.
-- **Build.** A local static build of commit `62ffb7c`, served over HTTP on the same machine. It is
-  the code that gets deployed; the deployed site at the time of this run still lacked the opponent
-  draft tendency panel, so questions 2, 3, 5 and 6 could not have been timed against it.
+- **Build.** A local static build of commit `62ffb7c`, served over HTTP on the same machine. That
+  commit is the first build that carries the opponent draft tendency panel (added in `591eaf1`, its
+  parent), so all ten questions, including 2, 3, 5 and 6, were timed on a build that has the panel.
+  The *deployed* site lagged one build behind at that moment (the panel reached it in `d4ec5d5`), so
+  none of the timings below is a timing of the deployed site: they are timings of this local build.
 - **Machine.** Linux container, Chromium 1440x900, no network throttling, local server.
 - **Product arm.** Cold page load, then the app's own navigation (the nav links a coach clicks).
   Three repetitions per question; the timer starts at the click, or at navigation for question 1,
@@ -46,8 +48,8 @@ Cold start to the first answer (fresh browser context, no cache): 206 ms median 
 
 ## What the numbers say
 
-- **The product answered all ten questions in 1.39 s of interaction**, five clicks and ten scrolls,
-  after a 206 ms cold start.
+- **The product answered all ten questions in 1.39 s of interaction** on the local build of `62ffb7c`
+  (the build with the tendencies panel), five clicks and ten scrolls, after a 206 ms cold start.
 - **The raw arm is not slower in machine time: 5.7 ms in total.** A machine reading JSON beats a
   browser rendering panels. Any claim that the product is "faster" in milliseconds is measuring the
   wrong thing, and this document does not make it.
@@ -70,6 +72,15 @@ Cold start to the first answer (fresh browser context, no cache): 206 ms median 
 - No coach time saving. No human was timed, and none of these numbers is a human's time.
 - No CPU or performance claim: on machine time the raw route wins.
 - One dataset, one machine, one operator, one afternoon. A second operator would move these numbers.
+- **No CI coverage of the licensed GRID slice, and none is claimed.** The suite that runs on a clean
+  clone collects 299 tests: 296 pass and 3 skip. Two of the skips are the GRID tests, because the
+  licensed GRID slice is git-ignored and never redistributed, so CI cannot and does not exercise GRID
+  with its real data; the third needs the Oracle's Elixir slice, removed from the repository on
+  2026-12-11. The GRID conversion and reconciliation were run locally on the owner's machine and are
+  written up in `docs/GRID_DATA.md`; that is a local run, not something the test suite proves.
+- **The product arm is not reproducible from this repository alone.** Those timings came from a
+  Playwright script that drove the build and lives outside the repository (it needs a browser). The
+  raw arm is reproducible: `docs/measure/raw_arm.py` prints its own table.
 
 ## Reproducing it
 

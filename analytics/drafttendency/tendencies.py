@@ -13,6 +13,13 @@ recorded draft actions and match records:
 Every count carries its denominator and the match ids behind it. Nothing is
 inferred: a champion is never reported as a tendency unless the recorded
 actions contain it, and an empty result is reported as empty with the reason.
+
+The window matters. By default every match in the dataset that the team played
+is counted, which is right for scouting a team you are not about to face. A
+consumer preparing for a specific series must pass ``before_series_id`` (or
+``before_match_id``) so that the target series and everything played after it
+are excluded: otherwise the games it is trying to predict are inside its own
+evidence. Every result names the window it used and the matches it left out.
 """
 from __future__ import annotations
 
@@ -74,6 +81,13 @@ class DraftTendencies(BaseModel):
     game3_with_two_game_lead: list[ChampionCount] = []
     game3_with_two_game_lead_series: list[str] = []
     game_length: GameLength = GameLength()
+    # The window the counts were computed over. A cutoff is the only thing that
+    # keeps a target series out of its own evidence.
+    window_kind: str = "all_matches"          # all_matches | before_series | before_match
+    window_target: Optional[str] = None       # the series or match id the cutoff names
+    window_games: int = 0                     # team matches inside the window
+    window_note: str = ""                     # one line, printed next to the counts
+    excluded_match_ids: list[str] = []        # team matches the cutoff left out
     caveats: list[str] = []
     evidence_ids: list[str] = []
     drafttendency_version: str = DRAFTTENDENCY_VERSION
@@ -106,8 +120,44 @@ def _top(counter: Counter, denominator: int, team_id: str, top: int,
     return rows
 
 
-def draft_tendencies(ds: Dataset, team_id: str, top: int = 5) -> DraftTendencies:
-    games = [m for m in ds.matches if team_id in (m.blue_team_id, m.red_team_id)]
+def _order_key(m) -> tuple:
+    """Total chronological order over matches: date, then series, then game."""
+    return (m.played_at, m.series_id, m.game_number or 0, m.match_id)
+
+
+def _window(ds: Dataset, team_id: str,
+            before_series_id: Optional[str],
+            before_match_id: Optional[str]) -> tuple[list, Optional[tuple], str, Optional[str], list[str]]:
+    """Resolve the cutoff into (team matches inside the window, cutoff key, kind, target, excluded ids)."""
+    if before_series_id and before_match_id:
+        raise ValueError("pass at most one cutoff: before_series_id or before_match_id")
+    all_games = [m for m in ds.matches if team_id in (m.blue_team_id, m.red_team_id)]
+    kind, target, cutoff = "all_matches", None, None
+    if before_series_id:
+        target_matches = [m for m in ds.matches if m.series_id == before_series_id]
+        if not target_matches:
+            raise ValueError(f"unknown series {before_series_id!r}: no match carries that series_id")
+        cutoff = min(_order_key(m) for m in target_matches)
+        kind, target = "before_series", before_series_id
+    elif before_match_id:
+        target_matches = [m for m in ds.matches if m.match_id == before_match_id]
+        if not target_matches:
+            raise ValueError(f"unknown match {before_match_id!r}")
+        cutoff = _order_key(target_matches[0])
+        kind, target = "before_match", before_match_id
+    if cutoff is None:
+        return all_games, None, kind, target, []
+    inside = [m for m in all_games if _order_key(m) < cutoff]
+    kept = {m.match_id for m in inside}
+    excluded = sorted(m.match_id for m in all_games if m.match_id not in kept)
+    return inside, cutoff, kind, target, excluded
+
+
+def draft_tendencies(ds: Dataset, team_id: str, top: int = 5, *,
+                     before_series_id: Optional[str] = None,
+                     before_match_id: Optional[str] = None) -> DraftTendencies:
+    games, _cutoff, window_kind, window_target, excluded_ids = _window(
+        ds, team_id, before_series_id, before_match_id)
     by_match = _drafts_by_match(ds)
     played = [m for m in games if by_match.get(m.match_id)]
     caveats: list[str] = []
@@ -178,6 +228,20 @@ def draft_tendencies(ds: Dataset, team_id: str, top: int = 5) -> DraftTendencies
     )
 
     n_games = len(played)
+    if window_kind == "all_matches":
+        window_note = (
+            f"Window: every match in this dataset that this team played ({n_games} with "
+            "recorded draft actions). No cutoff is applied, so a match played after the "
+            "series a coach is preparing for would be counted here too; pass before_series_id "
+            "to keep the target series out of its own evidence."
+        )
+    else:
+        window_note = (
+            f"Window: {n_games} matches for this team strictly before "
+            f"{'series' if window_kind == 'before_series' else 'match'} {window_target}; "
+            f"{len(excluded_ids)} later match(es) in the dataset are excluded."
+        )
+        caveats.append(window_note)
     if n_games < 10:
         caveats.append(
             f"Small sample: {n_games} games carry draft actions for this team."
@@ -244,6 +308,11 @@ def draft_tendencies(ds: Dataset, team_id: str, top: int = 5) -> DraftTendencies
         game3_with_two_game_lead=g3_rows,
         game3_with_two_game_lead_series=g3_series,
         game_length=game_length,
+        window_kind=window_kind,
+        window_target=window_target,
+        window_games=n_games,
+        window_note=window_note,
+        excluded_match_ids=excluded_ids,
         caveats=caveats,
         evidence_ids=evidence,
     )

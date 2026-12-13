@@ -102,6 +102,15 @@ export function DraftTendenciesPanel({ teamId, label }: { teamId: string; label:
             reason is inferred: the dataset records which champion was picked or banned,
             never why.
           </div>
+          {t.window_note && (
+            <div className="text-xs text-ink-mute" data-testid="draft-window">
+              {t.window_note}
+              {t.excluded_match_ids && t.excluded_match_ids.length > 0 && (
+                <> Excluded matches: {t.excluded_match_ids.slice(0, 6).join(", ")}
+                  {t.excluded_match_ids.length > 6 && ` +${t.excluded_match_ids.length - 6}`}.</>
+              )}
+            </div>
+          )}
 
           <CountTable
             rows={t.opening_picks}

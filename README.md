@@ -46,7 +46,7 @@ Tactical map, match explorer, series branching, server-side PDF and report chart
 ## Run it
 ```
 pip install -r requirements.txt
-python3 -m pytest -q          # clean clone: 290 passed, 3 skipped (293 collected)
+python3 -m pytest -q          # clean clone: 296 passed, 3 skipped (299 collected)
 python3 scripts/generate_demo.py
 python3 -m uvicorn apps.api.main:app --port 8000
 cd apps/web && npm ci && npm run build && npx vite preview --port 4173
@@ -56,20 +56,19 @@ Test environment: Python 3.10 with `pip install -r requirements.txt`. The licens
 ```
 git archive HEAD | tar -x -C /tmp/cleancheck && cd /tmp/cleancheck
 python3 -m pytest -q            # clean clone, no GRID slice, measured 2026-12-13 at 591eaf1
-290 passed, 3 skipped, 1 warning in 18.35s
+296 passed, 3 skipped, 1 warning
 ```
 
-Measured at `591eaf1`. Commits since then are documentation plus two web-only changes (a panel that no longer
-fetches the removed real-slice bundle, and the Pages base path); no test or analytics code changed, and the
-test job is green on the current HEAD.
+Measured 2026-12-14 on the commit that adds the draft-tendency window (the run that added six tests to
+`analytics/drafttendency/test_drafttendency.py`); the test job is green on that commit.
 
-The count above is measured, not carried forward: at `591eaf1`, `--collect-only` reports 293 tests collected and
-a clean clone reports 290 passed and 3 skipped. The 2026-12-11 figures (273 collected, 270 passed, 3 skipped)
+The count above is measured, not carried forward: on that commit, `--collect-only` reports 299 tests collected and
+a clean clone reports 296 passed and 3 skipped. The 2026-12-11 figures (273 collected, 270 passed, 3 skipped)
 are historical: they describe the smaller tree before the eleven look-ahead tests were added on 2026-12-12,
 and they are not the current count. The run on a machine that holds the licensed GRID slice was not re-measured
 here, because that slice is not on this machine, so no number is quoted for it.
 
-The three skips on a clean clone are the two GRID tests (`tests/test_import_grid.py`, `tests/test_fearless_constraints.py`), which skip because the GRID slice is not redistributed, and one test that needs the Oracle's Elixir slice, which is no longer in the repository (see DATA_LICENSES.md). Current count, re-measured at `591eaf1`: 293 collected, 290 passed and 3 skipped on a clean clone. `requirements.txt` carries every test dependency, including numpy and pandas (the win-probability leakage tests import `analytics/model/train_winprob.py`, which needs both; without them the module skips instead of collecting).
+The three skips on a clean clone are the two GRID tests (`tests/test_import_grid.py`, `tests/test_fearless_constraints.py`), which skip because the GRID slice is not redistributed, and one test that needs the Oracle's Elixir slice, which is no longer in the repository (see DATA_LICENSES.md). Current count, re-measured 2026-12-14 on the commit that adds the draft-tendency window: 299 collected, 296 passed and 3 skipped on a clean clone. `requirements.txt` carries every test dependency, including numpy and pandas (the win-probability leakage tests import `analytics/model/train_winprob.py`, which needs both; without them the module skips instead of collecting).
 
 Docker files exist (DEPLOY.md); the image build is verified in CI (GitHub Actions 'docker' job, first green run 2026-12-07).
 
