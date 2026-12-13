@@ -59,6 +59,8 @@ python3 -m pytest -q            # clean clone, no GRID slice, measured 2026-12-1
 282 passed, 3 skipped, 1 warning in 18.35s
 ```
 
+Docs-only commits since this run; the numbers have not been re-measured on HEAD.
+
 The count above is measured, not carried forward: at `8e50d69`, `--collect-only` reports 285 tests collected and
 a clean clone reports 282 passed and 3 skipped. The 2026-12-11 figures (273 collected, 270 passed, 3 skipped)
 are historical: they describe the smaller tree before the eleven look-ahead tests were added on 2026-12-12,

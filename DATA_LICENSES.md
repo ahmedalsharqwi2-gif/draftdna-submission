@@ -76,7 +76,7 @@ used is easier to check when it is gone.
 **The GRID licence ends with the hackathon period and expires on its own: no renewal is assumed.** The
 submission deadline is 12 January 2027, 11:00 PT (21:00 Cairo), and after that date no GRID-derived work is
 used in any form - no data, no extract, no derivative, and nothing trained on it. The removal steps below are
-what that end date requires; none of them touches anything the public repository or the demo serves.
+what that end date leads us to do; none of them touches anything the public repository or the demo serves.
 
 - **GRID data is local only: not in this repository, not on the demo, not in any commit.** The official GRID
   starter is cloned outside this repo (default `../stl-hackathon-2026-grid-starter`, override with
