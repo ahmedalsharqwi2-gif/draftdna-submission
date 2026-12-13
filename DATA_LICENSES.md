@@ -73,7 +73,9 @@ The licence's own rule at the end of the period is narrower than deletion: copie
 they may not be used (LICENSE.md section 6). The steps below delete them anyway, because a copy that cannot be
 used is easier to check when it is gone.
 
-**The GRID licence ends with the hackathon period and expires on its own: no renewal is assumed.** The
+**The GRID licence ends with the hackathon period and expires on its own: no renewal is assumed.** We stop using
+GRID-derived work at submission, earlier than the licence requires, because nothing we ship needs it after
+that; the licence period itself runs to the end of judging. The
 submission deadline is 12 January 2027, 11:00 PT (21:00 Cairo), and after that date no GRID-derived work is
 used in any form - no data, no extract, no derivative, and nothing trained on it. The removal steps below are
 what that end date leads us to do; none of them touches anything the public repository or the demo serves.
