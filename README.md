@@ -85,8 +85,14 @@ python3 -m pytest -q            # clean clone, no GRID slice, measured 2026-12-1
 Measured 2026-12-14 on the commit that adds the draft-tendency window (the run that added six tests to
 `analytics/drafttendency/test_drafttendency.py`); the test job is green on that commit.
 
-The count above is measured, not carried forward: on this commit `--collect-only` reports 305 tests collected,
-and a clean clone reports 304 passed and 1 skipped. The 2026-12-11 figures (273 collected, 270 passed, 3 skipped)
+The count above is measured on one commit and one run, not carried forward: commit
+`84a35ad2efc512fe8e571beed7c1efcce4f5820b` (run `49355612022`,
+tests job `151888485209`,
+<https://github.com/ahmedalsharqwi2-gif/draftdna-submission/actions/runs/49355612022/job/151888485209>) collects 305
+tests, and that job's own log ends `304 passed, 1 skipped, 1 warning`. Locally on the same commit
+`--collect-only` also reports 305. This paragraph claims nothing about any other commit: CI re-runs on
+every push to `main`, so the newest run for the current HEAD is always on the Actions tab
+(<https://github.com/ahmedalsharqwi2-gif/draftdna-submission/actions>). The 2026-12-11 figures (273 collected, 270 passed, 3 skipped)
 are historical: they describe the smaller tree before the eleven look-ahead tests were added on 2026-12-12,
 and they are not the current count. The run on a machine that holds the GRID hackathon slice was not re-measured
 here, because that slice is not on this machine, so no number is quoted for it.

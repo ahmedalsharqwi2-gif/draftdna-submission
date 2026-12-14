@@ -11,6 +11,23 @@ Riot notice to display when relevant: "DraftDNA isn't endorsed by Riot Games and
 
 Verification note: the Riot statements above come from the policy page fetched 2026-12-02 (https://developer.riotgames.com/policies/general). The 'one All Products Pack code and one AI Ultimate code per registrant' claim is quoted from https://cloud9.devpost.com/rules section on tools, 'while supplies last'.
 
+## Why an aggregate result can be published while no data is
+
+The source states the permission it grants, in its own words: "All data has been aggregated and released
+by Tim Sevenhuysen of OraclesElixir.com. It is provided free of charge, and is intended for use by
+analysts, commentators, and fans." (https://oracleselixir.com/tools/downloads, read 2026-12-14).
+
+This submission is analyst use. It publishes one summary computed from that data (accuracy, Brier and log
+loss for the Elo-versus-draft ablation, docs/WINPROB_ABLATION.md) and publishes no row, file or slice of
+it. The permission quoted above covers using the data for analysis; nothing here needs a redistribution
+grant, because nothing of the data is redistributed. The one position, applied in README.md,
+docs/DEVPOST_SUBMISSION.md, docs/WINPROB_ABLATION.md and the public submission page, is: no data
+redistributed, one aggregate result published and recomputable from the reader's own download.
+
+If a reviewer reads the terms as forbidding even derived numbers, the remedy is one deletion: remove the
+real-data section of docs/WINPROB_ABLATION.md. The scripts stay, so the same result can be recomputed
+privately from the reader's own download without this repository printing it.
+
 ## Verification a reviewer can run
 
 ```

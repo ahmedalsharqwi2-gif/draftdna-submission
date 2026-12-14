@@ -72,6 +72,7 @@ Cold start to the first answer (fresh browser context, no cache): 206 ms median 
 - No coach time saving. No human was timed, and none of these numbers is a human's time.
 - No CPU or performance claim: on machine time the raw route wins.
 - One dataset, one machine, one operator, one afternoon. A second operator would move these numbers.
+- **CI is verified on the commit this document describes.** Commit `84a35ad2efc512fe8e571beed7c1efcce4f5820b`, run `49355612022`: all four jobs succeeded (tests, training, web, docker), and the tests job log ends `304 passed, 1 skipped, 1 warning`.
 - **No CI coverage of the GRID hackathon slice, and none is claimed.** The suite that runs on a clean
   clone collects every test and one of them skips. Two of the skips are the GRID tests, because the
   GRID hackathon slice is git-ignored and never redistributed, so CI cannot and does not exercise GRID
