@@ -8,6 +8,15 @@ JetBrains tools used: PyCharm Pro (tests, debugger, code inspection) and Junie C
 
 The public demo bundles one dataset: a SYNTHETIC fictional demo set (fictional teams, "Champion NN"), labelled SYNTHETIC on every screen. No third-party match data is bundled or served: the Oracle's Elixir 2014-2026 slice was removed from the repository on 2026-12-11 (see DATA_LICENSES.md). The shipped win-forecast model is fitted on that synthetic set only; the Oracle's Elixir path is optional, is not part of what ships, and nothing in the shipped build depends on it.
 
+The GRID hackathon dataset (`cloud9esports/stl-hackathon-2026-grid-starter`) is proprietary, and its
+licence grants participants a limited licence **for the hackathon period only**: no redistribution (including
+committing the data or any derivative to a public repository or website), no commercial use, no use after the
+period, and no machine-learning model trained on it may be available outside the project or used after the
+hackathon. DraftDNA therefore keeps every GRID file and every derivative out of this repository, out of the
+deployed demo and out of any shipped model: the GRID path exists only in a local build behind
+`VITE_GRID_DEMO=1`, and the public banner states on every page that no number on screen is derived from it.
+Terms read from the starter repository's `LICENSE.md` on 2026-12-14; see DATA_LICENSES.md for the full record.
+
 A judge who wants to run the same pipeline on their own copy of that public data can: `python3 scripts/import_oracles_elixir.py <csv> data/real/c9_2014_2026` imports it locally and `VITE_REAL_DEMO=1 npm run build` shows it in the UI, with nothing committed and nothing published. See DATA_LICENSES.md, DATA_PROVENANCE.md and docs/BACKTEST.md.
 
 For judges and reviewers, stated plainly: the backtest described in docs/BACKTEST.md was measured on Oracle's Elixir pro match data (oracleselixir.com; the game statistics are the property of Riot Games). No written redistribution grant exists: a permission request was sent on 9 December 2026 and no reply has been received. Nothing measured on that data is redistributed here. The measured figures are not published, no data from it is bundled or served, and the shipped win-forecast model (apps/web/public/data/winprob-v6.json) is fitted on the synthetic demo set only (59 matches, weights fit on the first 41, scored on the remaining 18). What this repository keeps is the method, the qualitative finding, and the commands that reproduce the figures on your own import of the same free data. The public demo runs on synthetic data only.

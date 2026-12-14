@@ -109,7 +109,8 @@ export function Layout() {
           >
             docs/BACKTEST.md
           </a>
-          ).
+          ). GRID hackathon data was analysed locally under its hackathon licence; it is not in
+          this build, and no number here is derived from it.
         </p>
       </div>
       <main id="main" className="mx-auto w-full max-w-7xl flex-1 px-4 py-6">
