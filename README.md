@@ -8,6 +8,11 @@ JetBrains tools used: PyCharm Pro (tests, debugger, code inspection) and Junie C
 
 The public demo bundles one dataset: a SYNTHETIC fictional demo set (fictional teams, "Champion NN"), labelled SYNTHETIC on every screen. No third-party match data is bundled or served: the Oracle's Elixir 2014-2026 slice was removed from the repository on 2026-12-11 (see DATA_LICENSES.md). The shipped win-forecast model is fitted on that synthetic set only; the Oracle's Elixir path is optional, is not part of what ships, and nothing in the shipped build depends on it.
 
+JetBrains tooling and its evidence are collected in **[JETBRAINS.md](JETBRAINS.md)**: PyCharm
+Professional screenshots (tests green in the IDE, a breakpoint in the debugger, code inspection), three
+Junie CLI sessions with their verbatim prompts and logs, and the Air attempt that produced no session
+and is therefore not claimed.
+
 The Elo-vs-draft ablation is published in full in `docs/WINPROB_ABLATION.md`, and the result is negative:
 on the 18-match synthetic holdout the full model and the Elo-only fit both score 0.3889 accuracy, Elo-only is
 marginally better on Brier and log loss, and always predicting blue side scores 0.6111. The draft features add
