@@ -44,8 +44,9 @@ In sample, on all 59 matches: accuracy 0.4746, Brier 0.25046, log loss 0.69406.
   is narrower: these three draft features, in this model, add nothing over Elo.
 - The panel is gone from the product. The model file ships as an offline experiment artifact and is not
   wired to any screen.
-- **No study with coaches was run; every figure in this submission was produced by an automated operator on
-  synthetic data.**
+- **No study with coaches was run; every figure was produced by an automated operator, on the synthetic set
+  except the real-data run above.** The demo link went to 30 collegiate esports coaches and programmes on
+  2026-12-13 with a request for one concrete disagreement; none replied.
 
 Reproduce: `python3 scripts/train_winprob_synthetic.py` rewrites `data/model/winprob_v6.json` and prints
 the holdout block. It needs numpy and pandas (`requirements.txt`).

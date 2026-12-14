@@ -18,7 +18,9 @@ on the 18-match synthetic holdout the full model and the Elo-only fit both score
 marginally better on Brier and log loss, and always predicting blue side scores 0.6111. The draft features add
 nothing measurable, so the model is an offline experiment artifact wired to no screen. What the product claims
 instead is the evidence trail and the series cutoff, both visible in the demo. **No study with coaches was run;
-every figure in this submission was produced by an automated operator on synthetic data.**
+every figure was produced by an automated operator, on the synthetic set except the real-data run above,
+which says so where it appears.** We also sent the demo link to 30 collegiate esports coaches and
+programmes on 2026-12-13 and asked for one concrete disagreement with the draft logic; none replied.
 
 The GRID hackathon dataset (`cloud9esports/stl-hackathon-2026-grid-starter`) is proprietary, and its
 licence grants participants a limited licence **for the hackathon period only**: no redistribution (including
