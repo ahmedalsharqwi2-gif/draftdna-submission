@@ -8,11 +8,12 @@ JetBrains tools used: PyCharm Pro (tests, debugger, code inspection) and Junie C
 
 The public demo bundles one dataset: a SYNTHETIC fictional demo set (fictional teams, "Champion NN"), labelled SYNTHETIC on every screen. No third-party match data is bundled or served: the Oracle's Elixir 2014-2026 slice was removed from the repository on 2026-12-11 (see DATA_LICENSES.md). The shipped win-forecast model is fitted on that synthetic set only; the Oracle's Elixir path is optional, is not part of what ships, and nothing in the shipped build depends on it.
 
-The Elo-vs-draft ablation that used to sit behind the removed win-probability panel is published in
-full in `docs/WINPROB_ABLATION.md`: on the 18-match synthetic holdout the full model and the Elo-only fit
-land on the same accuracy (0.3889), Elo-only is marginally better on Brier and log loss, and both are
-worse than always predicting blue side (0.6111). The draft features add nothing measurable on this
-sample, and the document says so.
+The Elo-vs-draft ablation is published in full in `docs/WINPROB_ABLATION.md`, and the result is negative:
+on the 18-match synthetic holdout the full model and the Elo-only fit both score 0.3889 accuracy, Elo-only is
+marginally better on Brier and log loss, and always predicting blue side scores 0.6111. The draft features add
+nothing measurable, so the model is an offline experiment artifact wired to no screen. What the product claims
+instead is the evidence trail and the series cutoff, both visible in the demo. **No study with coaches was run;
+every figure in this submission was produced by an automated operator on synthetic data.**
 
 The GRID hackathon dataset (`cloud9esports/stl-hackathon-2026-grid-starter`) is proprietary, and its
 licence grants participants a limited licence **for the hackathon period only**: no redistribution (including

@@ -44,6 +44,8 @@ In sample, on all 59 matches: accuracy 0.4746, Brier 0.25046, log loss 0.69406.
   answered it was removed from the repository on 2026-12-11, and no number measured on it is published.
 - The panel is gone from the product. The model file ships as an offline experiment artifact and is not
   wired to any screen.
+- **No study with coaches was run; every figure in this submission was produced by an automated operator on
+  synthetic data.**
 
 Reproduce: `python3 scripts/train_winprob_synthetic.py` rewrites `data/model/winprob_v6.json` and prints
 the holdout block. It needs numpy and pandas (`requirements.txt`).
