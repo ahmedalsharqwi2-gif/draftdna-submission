@@ -94,7 +94,7 @@ across five clicks; the raw route ran in 5.7 ms of machine time but needed 112 l
 
 ```
 python3 scripts/generate_demo.py            # writes data/demo/*.json
-python3 -m pytest -q                        # 305 collected, 304 pass, 1 skip on a clean clone
+python3 -m pytest -q                        # green on a clean clone; 1 skip needs the Oracle's Elixir slice
 ```
 
 The row counts in the table are the lengths of those JSON files; the product routes are the panel

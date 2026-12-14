@@ -73,7 +73,7 @@ Cold start to the first answer (fresh browser context, no cache): 206 ms median 
 - No CPU or performance claim: on machine time the raw route wins.
 - One dataset, one machine, one operator, one afternoon. A second operator would move these numbers.
 - **No CI coverage of the GRID hackathon slice, and none is claimed.** The suite that runs on a clean
-  clone collects 305 tests: 304 pass and 1 skip. Two of the skips are the GRID tests, because the
+  clone collects every test and one of them skips. Two of the skips are the GRID tests, because the
   GRID hackathon slice is git-ignored and never redistributed, so CI cannot and does not exercise GRID
   with its real data; the third needs the Oracle's Elixir slice, removed from the repository on
   2026-12-11. The GRID conversion and reconciliation were run locally on the owner's machine and are
