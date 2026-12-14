@@ -94,10 +94,57 @@ TEAM_CODES = {
     "sk telecom t1": "T1", "t1": "T1",
 }
 
+def usable_name(name: str | None) -> bool:
+    """True when a team name yields at least one Latin letter or digit.
+
+    Oracle's Elixir carries a handful of records whose team name is written only in
+    CJK characters (observed in the 2026 file, league WLRQ). Those cannot produce a
+    stable code, and inventing one would silently merge unrelated teams, so the games
+    that contain them are skipped and counted instead.
+    """
+    return bool(re.findall(r"[A-Za-z0-9]+", name or ""))
+
+
+def assign_codes(names) -> dict[str, str]:
+    """Map every recorded team name to a code that is unique per real team.
+
+    Initials alone are not unique on a full-season file: 39 bases collide in the 2026
+    data (e.g. "EE" covers Estral Esports, EXILE esports, EKO Esports and four more),
+    and merging them would attribute one org's games to another. Explicit TEAM_CODES
+    entries keep their code, because those are the documented aliases of one org.
+    Anything else keeps its initials when they are free and otherwise takes the first
+    free numeric suffix in sorted-name order, so the result is deterministic.
+    """
+    mapping: dict[str, str] = {}
+    owner: dict[str, str] = {}
+    for key, assigned in TEAM_CODES.items():
+        owner.setdefault(assigned, key)
+    for name in sorted({n for n in names if usable_name(n)}):
+        key = name.strip().lower()
+        if key in TEAM_CODES:
+            mapping[key] = TEAM_CODES[key]
+            continue
+        words = re.findall(r"[A-Za-z0-9]+", name)
+        base = ("".join(w[0] for w in words) if len(words) > 1 else words[0][:4]).upper()[:5]
+        candidate, n = base, 1
+        while candidate in owner and owner[candidate] != key:
+            n += 1
+            candidate = f"{base}{n}"
+        owner.setdefault(candidate, key)
+        mapping[key] = candidate
+    return mapping
+
+
+_CODE_MAP: dict[str, str] = {}
+
+
 def code(name: str) -> str:
     key = name.strip().lower()
+    if key in _CODE_MAP: return _CODE_MAP[key]
     if key in TEAM_CODES: return TEAM_CODES[key]
     words = re.findall(r"[A-Za-z0-9]+", name)
+    if not words:
+        return ""  # unreachable for rows that passed usable_name(); never invents a code
     base = "".join(w[0] for w in words) if len(words) > 1 else words[0][:4]
     return base.upper()[:5]
 
@@ -110,19 +157,27 @@ def main() -> None:
     for r in rows:
         games[r["gameid"]].append(r)
 
+    global _CODE_MAP
+    _CODE_MAP = assign_codes(r["teamname"] for r in rows if r.get("teamname"))
     team_name_dates: dict[str, tuple[str, str]] = {}  # code -> (latest date, recorded name)
     players: dict[str, dict] = {}
     champions: dict[str, dict] = {}
     tournaments: dict[str, Tournament] = {}
     series: dict[str, Series] = {}
     matches, stats, teamstats, drafts = [], [], [], []
+    skipped_incomplete = 0
+    skipped_unusable = 0
     patches: dict[str, PatchMetadata] = {}
 
     for gid, grows in sorted(games.items()):
         team_rows = [r for r in grows if r["position"] == "team"]
         player_rows = [r for r in grows if r["position"] in ROLE_MAP]
         if len(team_rows) != 2 or len(player_rows) != 10:
+            skipped_incomplete += 1
             continue  # incomplete game record; skip rather than guess
+        if not all(usable_name(r["teamname"]) for r in grows):
+            skipped_unusable += 1
+            continue  # team name cannot produce a stable code; skip rather than invent one
         blue = next((r for r in team_rows if r["side"] == "Blue"), None)
         red = next((r for r in team_rows if r["side"] == "Red"), None)
         if not blue or not red:
@@ -222,6 +277,8 @@ def main() -> None:
     dump("stats.json", stats)
     dump("teamstats.json", teamstats)
     dump("drafts.json", drafts)
+    print(f"skipped: incomplete={skipped_incomplete} unusable_name={skipped_unusable} "
+          f"of {len(games)} game ids in the source")
     print(f"games={len(matches)} series={len(series)} teams={len(team_name_dates)} "
           f"players={len(final_players)} champions={len(final_champs)} "
           f"stats={len(stats)} drafts={len(drafts)} -> {OUT}")

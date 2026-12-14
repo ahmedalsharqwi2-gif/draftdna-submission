@@ -20,9 +20,33 @@ teams, matches, stats, tstats, champions = (L(n) for n in ("teams", "matches", "
 OBJ = ("baron", "dragon", "herald", "tower")
 
 
+# Indexes built once. On the full 2026 file the per-team scan below was 421 x 99,630
+# row reads and the engine reloaded the whole directory for every team; both are pure
+# overhead and change no arithmetic.
+_GAMES_BY_TEAM = {}
+
+
+def _games_for(team):
+    if not _GAMES_BY_TEAM:
+        for m in matches:
+            _GAMES_BY_TEAM.setdefault(m["blue_team_id"], []).append(m)
+            _GAMES_BY_TEAM.setdefault(m["red_team_id"], []).append(m)
+    return _GAMES_BY_TEAM.get(team, [])
+
+
+_TSTATS_BY_TEAM = {}
+
+
+def _tstats_for(team):
+    if not _TSTATS_BY_TEAM:
+        for r in tstats:
+            _TSTATS_BY_TEAM.setdefault(r["team_id"], {})[r["match_id"]] = r
+    return _TSTATS_BY_TEAM.get(team, {})
+
+
 def independent(team):
-    g = [m for m in matches if team in (m["blue_team_id"], m["red_team_id"])]
-    ts = {(r["match_id"]): r for r in tstats if r["team_id"] == team}
+    g = _games_for(team)
+    ts = _tstats_for(team)
     out = {"games_played": float(len(g)),
            "win_rate": sum(m["winner_team_id"] == team for m in g) / len(g),
            "avg_duration_s": sum(m["duration_s"] for m in g) / len(g)}
@@ -54,12 +78,8 @@ def independent(team):
     return out, first_variants
 
 
-def engine(team):
-    sys.path.insert(0, str(ROOT))
-    from analytics.providers.jsondir import JsonDirProvider
-    from analytics.schemas import DataSourceType
+def engine(ds, team):
     from analytics.metrics.compute import compute_team_metrics
-    ds = JsonDirProvider(SRC, DataSourceType.PUBLIC_DATASET).load()
     o = {}
     for m in compute_team_metrics(ds, team):
         k = m.metric_id if m.scope == "all" else f"{m.metric_id}:{m.scope.split(':', 1)[1]}"
@@ -85,12 +105,16 @@ def main():
     from analytics.draft import champion_histories
     from analytics.rosterfit import build_roster_fit
 
+    from analytics.providers.jsondir import JsonDirProvider
+    from analytics.schemas import DataSourceType
+    loaded = JsonDirProvider(SRC, DataSourceType.PUBLIC_DATASET).load()
+
     bad = n = 0
     first_def = {"match": 0, "unexplained": 0, "engine_none_raw_zero": 0}
     for t in teams:
         tid = t["team_id"]
         ind, fv = independent(tid)
-        eng = engine(tid)
+        eng = engine(loaded, tid)
         for k, v in ind.items():
             n += 1
             e = eng.get(k)
@@ -115,7 +139,7 @@ def main():
     print("first_objective_rate (independent from the explicit first_* flags):", first_def)
     print("note: the rate covers games where the first-objective flag is recorded, which is what the engine counts")
 
-    ds = JsonDirProvider(SRC, DataSourceType.PUBLIC_DATASET).load()
+    ds = loaded
     ch, pool = champions_and_pools()
     bad2 = n2 = 0
     for cid, h in champion_histories(ds).items():
