@@ -11,6 +11,28 @@ Riot notice to display when relevant: "DraftDNA isn't endorsed by Riot Games and
 
 Verification note: the Riot statements above come from the policy page fetched 2026-12-02 (https://developer.riotgames.com/policies/general). The 'one All Products Pack code and one AI Ultimate code per registrant' claim is quoted from https://cloud9.devpost.com/rules section on tools, 'while supplies last'.
 
+## Verification a reviewer can run
+
+```
+git ls-files | grep -c '^data/real/'          # 0: no Oracle's Elixir path is tracked
+git ls-files | grep -c '\.csv$'               # the CSVs that exist are synthetic fixtures
+```
+
+Nothing from Oracle's Elixir is redistributed in this repository: no raw row, no slice, no derived
+dataset, and no model weights fitted on it. Two things in the tree carry the `oe_` name and neither is
+that data:
+
+- `scripts/import_oracles_elixir.py` is the importer. It ships so that the owner or a judge can rebuild
+  the slice locally from their own download of the free CSVs.
+- `tests/fixtures/oe_teamstats_fixture.csv` is a hand-written fixture: two invented teams ("Team Alpha",
+  "Team Beta"), one invented game id, and one deliberately malformed value to exercise the importer's
+  optional-field handling. It contains no Oracle's Elixir row.
+
+Aggregate results are not redistributed data. `docs/WINPROB_ABLATION.md` publishes accuracy, Brier and
+log loss for one ablation over 9,963 games. Those are summary statistics: anyone who downloads the same
+free file and runs `scripts/import_oracles_elixir.py` then `scripts/winprob_ablation.py` gets the same
+numbers, and no game, team or champion record is reproduced anywhere in this repository.
+
 ## Owner decision on Oracle's Elixir redistribution (recorded Dec 7 2026, 18:21 Cairo)
 Oracle's Elixir states its match data is provided free of charge for analysts, commentators and fans, that game statistics are the property of Riot Games, and that unclear usage terms should be clarified with its founder (pages read 2026-12-07: https://oracleselixir.com/tools/downloads and https://oracleselixir.com/about). No explicit redistribution licence for a bundled slice was found. Residual risk at the time: a bundled Cloud9 slice was redistributed in the then-public repo and demo without a written grant from Oracle's Elixir. Decision by the project owner (WhatsApp, Dec 7 2026 18:21): keep using the data as is; no rework. That decision was reversed on 11 December 2026 (see the removal sections below); the disclosure stays because the risk was real while it lasted. A written permission request was sent on 9 December 2026 at 18:49 Cairo to tsevenhuysen@oracleselixir.com, subject "Permission request: Cloud9 game data from your downloads in a public hackathon repo". No reply had arrived by 10 December 2026, and there is still no written grant. This risk is disclosed, not resolved.
 
