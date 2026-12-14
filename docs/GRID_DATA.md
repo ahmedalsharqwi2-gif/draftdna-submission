@@ -57,19 +57,21 @@ the Oracle's Elixir data: committing anything derived from the GRID slice is red
 live in this repository. What follows was measured by running the converter on the starter repository itself.
 
 **Run of 2026-12-12** - `scripts/import_grid.py` at commit `1991c53`, working tree clean according to the run's own
-`_provenance.json`, on a fresh clone of the public starter (745 series listed in `lol/series.csv`):
+`_provenance.json`, on a fresh clone of the public starter.
 
-- 728 of 745 series converted; 17 skipped (a series is skipped when its event file is absent from the clone or
-  carries no full state).
-- 1,697 matches, 33,902 draft actions, 3,392 team-game stat rows, 16,960 player-game stat rows, 31,764 objective
-  events, 44 teams, 282 players, 156 champions, 41 tournaments, 28 patches.
-- `scripts/reconcile_grid.py` on that directory: **all invariants hold** - referential integrity across teams,
-  players and champions, no duplicate draft or objective rows, no duplicate draft order per match. It reports 13
-  games whose draft action count is not 20 (paused or remade drafts) and 4 matches with no duration (remakes); both
-  are properties of the source, not failures. The report is not committed, for the same licence reason, and can be
-  shown to judges on request.
+The run's counts are deliberately not printed here. The licence forbids publishing the data or any derived
+dataset, and a table of series, match, draft-action, objective-event, team, player and tournament counts
+derived from that run is a derived dataset. The figures live in a separate evidence sheet that goes to
+judges and organizers only, outside this repository, together with the run's `_provenance.json`. What this
+document keeps is the method: which script ran, at which commit, on what input, and what the reconciliation
+step checks.
 
-The first run of the slice failed that check: 85 objective rows shared `(match_id, whole second, team, objective)`
+The reconciliation invariants themselves are method, not data: referential integrity across teams, players
+and champions; no duplicate draft or objective rows; no duplicate draft order within a match; draft-action
+counts that are not the full sequence flagged as paused or remade drafts; matches with no duration flagged as
+remakes. A run that violates any of them fails.
+
+The first run of the slice failed that check: objective rows could share `(match_id, whole second, team, objective)`
 because GRID timestamps carry milliseconds while the rows kept only whole seconds, so two distinct events inside one
 second looked like a feed-rollback replay. Rows now carry `t_ms` beside `t_s` and the duplicate check keys on it
 (commit `1991c53`); a genuine replay is still deduped on its source identity.

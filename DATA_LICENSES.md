@@ -97,7 +97,7 @@ two older Oracle's-Elixir-derived artifacts (`data/model/winprob_v1.json`, `winp
 backtest figures themselves are not redistributed here: `docs/BACKTEST.md` keeps the method and the finding but
 replaces the measured numbers with one line saying the backtest was run on Oracle's Elixir data. No data, weights or
 aggregates derived from that source ship in this repository.
-The demo video on the submission (https://youtu.be/4y2skmVZYpY) was recorded from the synthetic-only build the
+The demo video on the submission (https://www.youtube.com/watch?v=iJemeAgalWQ) was recorded from the synthetic-only build the
 deployed demo serves, so it carries no Oracle's Elixir screen. An earlier cut, recorded before the slice was
 removed on 11 December 2026, is still public on the same channel; it is not the submission video.
 

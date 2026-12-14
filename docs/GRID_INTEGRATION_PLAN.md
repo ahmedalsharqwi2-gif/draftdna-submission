@@ -57,7 +57,7 @@ Scope: how DraftDNA uses the official Cloud9 x GRID starter data
 
 ## Status
 
-- Converter done (53 C9 series verified; full 728/745-series slice built).
+- Converter done on the full local slice; the converted counts are in the judges' evidence sheet, not in this repository (licence: no derived dataset published).
 - All 7 fingerprint axes compute on GRID without OE-style fallbacks.
 - Remaining: gold-diff-at-10 enrichment. The local-only demo bundle and UI run
   for a GRID video were not used: the submitted public video is the

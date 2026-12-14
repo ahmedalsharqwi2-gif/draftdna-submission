@@ -2,10 +2,16 @@
 
 ## The published cut (the video on the submission)
 
-Status, 2026-12-12: the submission video is https://youtu.be/4y2skmVZYpY - public on YouTube, on the Proverb Court
-channel, 2:17.7. It is the video line in docs/DEVPOST_SUBMISSION.md and the video URL on the Devpost form. It was
-recorded from the synthetic-only build that the public demo serves, so it carries no Oracle's Elixir screen and no
-figure measured on that data.
+Status, 2026-12-14: the submission video is https://www.youtube.com/watch?v=iJemeAgalWQ - public on YouTube, on the
+Proverb Court channel, 2:16.9 (136.96 s measured), 1440x900, no audio, English on-screen text. Its opening card
+carries the disclosure line "Edited from three live takes of the same deployed build", and a "What changed in this
+build" card explains the added opponent-tendencies panel and the removed win-probability panel. It is the video line
+in docs/DEVPOST_SUBMISSION.md and the URL the Devpost form holds. It was recorded from the synthetic-only build that
+the public demo serves, so it carries no Oracle's Elixir screen and no figure measured on that data.
+
+**The scene map below describes the earlier cut**, https://youtu.be/4y2skmVZYpY (2:17.7, recorded 2026-12-12), which
+predates the per-series tendencies selector and the GRID licence banner. That cut is still public on the same channel
+and is not the submission video. A re-recording against the current build is planned and not yet done.
 
 File: `draftdna-demo-synthetic-v6.mp4`, 137.729 s (2:17.7), 16,134,740 bytes, sha256
 `adb0551812b9c8f392e97dbfeb03ecd787422ea9e5d46ae5fa39c2e39efa423b`. Loudness on the file: -18.1 LUFS integrated,
