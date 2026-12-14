@@ -45,7 +45,7 @@ Running the suite on Windows for the first time exposed a real cross-platform de
 
 `tests/test_counterfactual.py` holds four tests that check the counterfactual draft scorer against hand-built cases: the same champion pool with a different opponent produces a different ranking, the recorded per-team order is respected, the fearless lock removes used champions, and an opponent with no recorded games falls back to the opponent-blind list instead of inventing evidence.
 
-They were developed on a Junie branch of the working repository and merged into `main` there with a Junie co-author trailer; that repository's history is not part of this submission, so no branch or commit hash from it is cited here. The suite has grown since: the current commit collects 299 tests, and a clean clone reports 296 passed and 3 skipped. The figures quoted in the session logs (260 passed after the merge, then 273 collected on 2026-12-11) are historical, not the current count.
+They were developed on a Junie branch of the working repository and merged into `main` there with a Junie co-author trailer; that repository's history is not part of this submission, so no branch or commit hash from it is cited here. The suite has grown since: the current commit collects 299 tests, and a clean clone reports 298 passed and 1 skipped. The figures quoted in the session logs (260 passed after the merge, then 273 collected on 2026-12-11) are historical, not the current count.
 
 ### Third Junie session (Dec 11, 2026): the opponent-prep module
 

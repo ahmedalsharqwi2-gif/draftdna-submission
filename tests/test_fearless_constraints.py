@@ -25,6 +25,11 @@ def _engine(fearless=True):
     return DraftEngine(champions=_pool(), series_id="S", session_id="D", team_ids=("A", "B"), fearless=fearless)
 
 
+def _synthetic_dataset():
+    from analytics.providers.synthetic import SyntheticProvider
+    return SyntheticProvider().load()
+
+
 def _play_game(e, start):
     """Each team bans 5 and picks 5 distinct champions, ids from start."""
     ids = [f"C{i:02d}" for i in range(start, start + 15)]
@@ -76,13 +81,39 @@ def test_twenty_first_event_rejected():
     assert ei.value.code == eng.DRAFT_COMPLETE
 
 
-def test_real_grid_series_replays_without_illegal_events():
-    """Replay every recorded game of 40 real series through the engine as
-    non-Fearless (GRID has no format flag): a real draft must never trip a
-    constraint, which validates the engine against real pick/ban order."""
+def _replay_every_draft(ds, limit=None):
+    """Push each recorded match's draft through the engine; return games replayed."""
+    from analytics.draft import DraftEngine, InvalidDraftAction  # noqa: F401
+    champs = {c.champion_id: c for c in ds.champions}
+    by_match: dict[str, list] = {}
+    for d in ds.drafts:
+        by_match.setdefault(d.match_id, []).append(d)
+    n = 0
+    for m in ds.matches:
+        evs = sorted(by_match.get(m.match_id, []), key=lambda d: d.order)
+        if not evs:
+            continue
+        e = DraftEngine(champions=champs, series_id=m.series_id, session_id="r",
+                        team_ids=(m.blue_team_id, m.red_team_id), fearless=False)
+        for d in evs:
+            (e.ban if d.action == "ban" else e.pick)(d.team_id, d.champion_id)
+        n += 1
+        if limit and n >= limit:
+            break
+    return n
+
+
+def test_every_recorded_draft_replays_without_illegal_events():
+    """Replay recorded drafts through the engine as non-Fearless: a recorded
+    draft must never trip a constraint, which is what validates the engine
+    against pick/ban order. CI runs this on the bundled SYNTHETIC set, which
+    ships; when the local-only GRID slice is present it replays 40 real series
+    on top of that (the slice itself is never committed)."""
+    n = _replay_every_draft(_synthetic_dataset())
+    assert n >= 40, f"only {n} synthetic matches replayed"
     full = ROOT / "data" / "local" / "grid_lol_full"
     if not (full / "series.json").exists():
-        pytest.skip("local GRID slice not present")
+        return
     from analytics.providers.jsondir import JsonDirProvider
     ds = JsonDirProvider(full).load()
     champs = {c.champion_id: c for c in ds.champions}

@@ -262,22 +262,34 @@ def test_full_pipeline_boundaries(tmp_path):
     assert rr.returncode == 0, rr.stderr
 
 
-def test_draft_lab_on_real_grid_series():
-    """Run the draft engine over a REAL local GRID series (skipped when the
-    local-only slice is absent, e.g. in CI - the slice is never committed)."""
-    full = ROOT / "data" / "local" / "grid_lol_full"
-    if not (full / "series.json").exists():
-        pytest.skip("local GRID slice not present")
-    from analytics.providers.jsondir import JsonDirProvider
+def _draft_lab_check(ds, expected_actions=None):
+    """Recommend from a recorded draft: the picks already used must not come back."""
     from analytics.service import recommend_for_session
-    ds = JsonDirProvider(full).load()
     s = ds.series[0]
     sess_games = [m for m in ds.matches if m.series_id == s.series_id]
-    assert sess_games, "real GRID series has no games"
+    assert sess_games, "series has no games"
     g1 = [m for m in sess_games if m.game_number == 1]
     drafts_g1 = [d for d in ds.drafts if d.match_id == g1[0].match_id] if g1 else []
-    assert len(drafts_g1) == 20, f"expected a full 20-action draft, got {len(drafts_g1)}"
+    if expected_actions is not None:
+        assert len(drafts_g1) == expected_actions, (
+            f"expected a full {expected_actions}-action draft, got {len(drafts_g1)}")
+    else:
+        assert len(drafts_g1) >= 10, f"draft too short to recommend from: {len(drafts_g1)}"
     used = [d.champion_id for d in drafts_g1 if d.action == "pick"][:4]
     recs = recommend_for_session(ds, session_id="t", series_id=s.series_id,
                                  fearless=False, used=used, action="pick", k=5)
     assert recs and all(r.champion_id not in used for r in recs)
+
+
+def test_draft_lab_recommends_after_a_recorded_draft():
+    """The Draft Lab recommends from a recorded draft. CI runs this on the
+    bundled SYNTHETIC set; when the local-only GRID slice is present the same
+    check also runs on a real 20-action GRID draft (the slice is never
+    committed, so it cannot be the only case the suite covers)."""
+    from analytics.providers.synthetic import SyntheticProvider
+    _draft_lab_check(SyntheticProvider().load())
+    full = ROOT / "data" / "local" / "grid_lol_full"
+    if not (full / "series.json").exists():
+        return
+    from analytics.providers.jsondir import JsonDirProvider
+    _draft_lab_check(JsonDirProvider(full).load(), expected_actions=20)
