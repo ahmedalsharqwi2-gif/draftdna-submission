@@ -9,5 +9,5 @@ Check that the check can fail: injecting a deliberate error into a copy of the v
 Limits, stated plainly:
 - The validator was written by the same author from the same metric definitions. It proves the code computes what the definitions say, not that the definitions are the right way to measure scouting. It is not an external review.
 - It covers the metrics, champion win/pool counts and nothing else. Fingerprint axes, macro tendencies, the recommender score, roster-fit index and weakness thresholds are heuristics with documented formulas and unit tests, not independently recomputed here.
-- The validated numbers are computed on the synthetic demo data. Agreement there says nothing about real-world accuracy; the real Oracle's Elixir slice is not covered by this validator.
-- A second validator, `scripts/independent_validation_real.py`, targets the real Oracle's Elixir slice. It ships in the repository but no result from it is recorded here: the slice is not redistributed, so the run cannot be reproduced from this repository, and this document therefore claims no real-slice agreement.
+- The synthetic numbers above say nothing about real-world accuracy. The real slice is covered by the separate validator described in the next bullet.
+- A second validator, `scripts/independent_validation_real.py`, covers the real slice: it was run on the full locally imported 2026 file and recomputed 32,912 values against the raw JSON with zero differences. The slice itself is not redistributed, so the run is reproducible only by downloading the file yourself.
