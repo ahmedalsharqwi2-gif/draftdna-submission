@@ -36,6 +36,17 @@ OUT = ROOT / "apps" / "web" / "public" / "data" / "web-bundle.json"
 OUT_REAL = ROOT / "apps" / "web" / "public" / "data" / "web-bundle-c9.json"
 
 
+def _team_series_ids(ds, team_id: str) -> list[str]:
+    """Every series this team played, in the order it played them."""
+    first_match: dict[str, str] = {}
+    for m in ds.matches:
+        if team_id not in (m.blue_team_id, m.red_team_id) or not m.series_id:
+            continue
+        if m.series_id not in first_match or m.played_at < first_match[m.series_id]:
+            first_match[m.series_id] = m.played_at
+    return [sid for sid, _ in sorted(first_match.items(), key=lambda kv: (kv[1], kv[0]))]
+
+
 def build_bundle(ds, label: str, notice: str) -> dict:
     fp = dataset_fingerprint(ds)
 
@@ -94,6 +105,16 @@ def build_bundle(ds, label: str, notice: str) -> dict:
                        for t in ds.teams},
         "draft_tendencies": {t.team_id: json.loads(draft_tendencies(ds, t.team_id).model_dump_json())
                              for t in ds.teams},
+        # The same numbers with a cutoff at every series the team played, so the
+        # panel can show a coach what the evidence looked like BEFORE the series
+        # they are preparing for. Keyed by target series id.
+        "draft_tendencies_by_series": {
+            t.team_id: {
+                sid: json.loads(draft_tendencies(ds, t.team_id, before_series_id=sid).model_dump_json())
+                for sid in _team_series_ids(ds, t.team_id)
+            }
+            for t in ds.teams
+        },
         "matches": matches,
     }
     return bundle, fp

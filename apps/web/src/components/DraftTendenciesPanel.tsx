@@ -1,5 +1,7 @@
+import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { useAppData } from "../api/AppDataContext";
+import type { WebBundle } from "../api/bundle";
 import { DataTag, Empty, Panel, SampleNote } from "./ui";
 
 /**
@@ -82,9 +84,36 @@ function CountTable({
   );
 }
 
+function teamSeries(bundle: WebBundle | null | undefined, teamId: string) {
+  if (!bundle) return [] as { series_id: string; opponent_id: string; played_at: string }[];
+  const firstPlayed: Record<string, string> = {};
+  for (const m of Object.values(bundle.matches ?? {})) {
+    const rec = m.match;
+    if (!rec?.series_id) continue;
+    if (teamId !== rec.blue_team_id && teamId !== rec.red_team_id) continue;
+    const cur = firstPlayed[rec.series_id];
+    if (!cur || rec.played_at < cur) firstPlayed[rec.series_id] = rec.played_at;
+  }
+  const opponent: Record<string, string> = {};
+  for (const s of bundle.series ?? []) {
+    opponent[s.series_id] = s.team_a_id === teamId ? s.team_b_id : s.team_a_id;
+  }
+  return Object.keys(firstPlayed)
+    .sort((a, b) => (firstPlayed[a] === firstPlayed[b]
+      ? a.localeCompare(b)
+      : firstPlayed[a] < firstPlayed[b] ? -1 : 1))
+    .map((sid) => ({ series_id: sid, opponent_id: opponent[sid] ?? "", played_at: firstPlayed[sid] }));
+}
+
 export function DraftTendenciesPanel({ teamId, label }: { teamId: string; label: string }) {
   const { bundle } = useAppData();
-  const t = bundle?.draft_tendencies?.[teamId];
+  const [targetSeries, setTargetSeries] = useState("");
+  const series = useMemo(() => teamSeries(bundle, teamId), [bundle, teamId]);
+  const t = targetSeries
+    ? bundle?.draft_tendencies_by_series?.[teamId]?.[targetSeries]
+    : bundle?.draft_tendencies?.[teamId];
+  const teamName = (id: string) =>
+    bundle?.teams.find((x) => x.team_id === id)?.name ?? id;
   const championName = (id: string) =>
     bundle?.champions.find((c) => c.champion_id === id)?.name ?? id;
 
@@ -97,11 +126,36 @@ export function DraftTendenciesPanel({ teamId, label }: { teamId: string; label:
         <Empty>No recorded draft actions for this team in the loaded dataset.</Empty>
       ) : (
         <div className="space-y-4">
-          <div className="text-xs text-ink-mute">
-            Computed from {t.games} recorded games with draft actions for this team. No
-            reason is inferred: the dataset records which champion was picked or banned,
-            never why.
+          <div className="flex flex-wrap items-center gap-2 text-xs text-ink-mute">
+            <label htmlFor="draft-target-series">Preparing for a series?</label>
+            <select
+              id="draft-target-series"
+              data-testid="draft-target-series"
+              value={targetSeries}
+              onChange={(e) => setTargetSeries(e.target.value)}
+              className="rounded-lg border border-edge bg-panel px-2 py-1 text-xs text-ink"
+            >
+              <option value="">All matches (retrospective, no cutoff)</option>
+              {series.map((s) => (
+                <option key={s.series_id} value={s.series_id}>
+                  Before {s.series_id}
+                  {s.opponent_id ? ` vs ${teamName(s.opponent_id)}` : ""}
+                </option>
+              ))}
+            </select>
           </div>
+          {t.games === 0 ? (
+            <div className="text-xs text-ink-mute">
+              No match for this team before {targetSeries}, so there is nothing to report
+              yet. Empty result, not a zero.
+            </div>
+          ) : (
+            <div className="text-xs text-ink-mute">
+              Computed from {t.games} recorded games with draft actions for this team. No
+              reason is inferred: the dataset records which champion was picked or banned,
+              never why.
+            </div>
+          )}
           {t.window_note && (
             <div className="text-xs text-ink-mute" data-testid="draft-window">
               {t.window_note}

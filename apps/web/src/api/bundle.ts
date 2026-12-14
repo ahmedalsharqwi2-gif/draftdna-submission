@@ -213,6 +213,8 @@ export interface WebBundle {
   weaknesses?: Record<string, WeaknessReport>;
   /** Recorded draft tendencies per team (opening picks, bans, ban answers, game-3, length). */
   draft_tendencies?: Record<string, DraftTendencies>;
+  /** The same per team with a cutoff at each series the team played, keyed by target series id. */
+  draft_tendencies_by_series?: Record<string, Record<string, DraftTendencies>>;
   matches: Record<string, MatchBundle>;
 }
 
