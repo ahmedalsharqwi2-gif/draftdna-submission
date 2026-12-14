@@ -11,22 +11,21 @@ Riot notice to display when relevant: "DraftDNA isn't endorsed by Riot Games and
 
 Verification note: the Riot statements above come from the policy page fetched 2026-12-02 (https://developer.riotgames.com/policies/general). The 'one All Products Pack code and one AI Ultimate code per registrant' claim is quoted from https://cloud9.devpost.com/rules section on tools, 'while supplies last'.
 
-## Why an aggregate result can be published while no data is
+## What is and is not published from Oracle's Elixir
 
-The source states the permission it grants, in its own words: "All data has been aggregated and released
-by Tim Sevenhuysen of OraclesElixir.com. It is provided free of charge, and is intended for use by
-analysts, commentators, and fans." (https://oracleselixir.com/tools/downloads, read 2026-12-14).
+The undisputed facts: **no row, no file and no slice of that data is redistributed anywhere** - not in this
+repository, not in the deployed demo, not in the video, not in any model file. The use is analytical, and
+the source describes the data as "provided free of charge, and is intended for use by analysts,
+commentators, and fans" (https://oracleselixir.com/tools/downloads, read 2026-12-14).
 
-This submission is analyst use. It publishes one summary computed from that data (accuracy, Brier and log
-loss for the Elo-versus-draft ablation, docs/WINPROB_ABLATION.md) and publishes no row, file or slice of
-it. The permission quoted above covers using the data for analysis; nothing here needs a redistribution
-grant, because nothing of the data is redistributed. The one position, applied in README.md,
-docs/DEVPOST_SUBMISSION.md, docs/WINPROB_ABLATION.md and the public submission page, is: no data
-redistributed, one aggregate result published and recomputable from the reader's own download.
+There is no written redistribution grant, and a permission request sent on 9 December 2026 has no reply.
+Because that question is unsettled, no derived number from that data is published in this repository
+either, not even an aggregate: the ablation's accuracy, Brier and log loss travel in a separate evidence
+sheet for judges and organizers. What the repository keeps is the method and the scripts, so anyone can
+reproduce the figures from their own download.
 
-If a reviewer reads the terms as forbidding even derived numbers, the remedy is one deletion: remove the
-real-data section of docs/WINPROB_ABLATION.md. The scripts stay, so the same result can be recomputed
-privately from the reader's own download without this repository printing it.
+If a written grant arrives, the figures can be restored to the public documents; until then they stay in
+the judges' sheet.
 
 ## Verification a reviewer can run
 
@@ -45,10 +44,10 @@ that data:
   "Team Beta"), one invented game id, and one deliberately malformed value to exercise the importer's
   optional-field handling. It contains no Oracle's Elixir row.
 
-Aggregate results are not redistributed data. `docs/WINPROB_ABLATION.md` publishes accuracy, Brier and
-log loss for one ablation over 9,963 games. Those are summary statistics: anyone who downloads the same
-free file and runs `scripts/import_oracles_elixir.py` then `scripts/winprob_ablation.py` gets the same
-numbers, and no game, team or champion record is reproduced anywhere in this repository.
+No derived number is published here either: the ablation's figures are in the judges' evidence sheet, and
+`docs/WINPROB_ABLATION.md` keeps the method. Anyone who downloads the same free file and runs
+`scripts/import_oracles_elixir.py` then `scripts/winprob_ablation.py` reproduces them, and no game, team or
+champion record is reproduced anywhere in this repository.
 
 ## Owner decision on Oracle's Elixir redistribution (recorded Dec 7 2026, 18:21 Cairo)
 Oracle's Elixir states its match data is provided free of charge for analysts, commentators and fans, that game statistics are the property of Riot Games, and that unclear usage terms should be clarified with its founder (pages read 2026-12-07: https://oracleselixir.com/tools/downloads and https://oracleselixir.com/about). No explicit redistribution licence for a bundled slice was found. Residual risk at the time: a bundled Cloud9 slice was redistributed in the then-public repo and demo without a written grant from Oracle's Elixir. Decision by the project owner (WhatsApp, Dec 7 2026 18:21): keep using the data as is; no rework. That decision was reversed on 11 December 2026 (see the removal sections below); the disclosure stays because the risk was real while it lasted. A written permission request was sent on 9 December 2026 at 18:49 Cairo to tsevenhuysen@oracleselixir.com, subject "Permission request: Cloud9 game data from your downloads in a public hackathon repo". No reply had arrived by 10 December 2026, and there is still no written grant. This risk is disclosed, not resolved.

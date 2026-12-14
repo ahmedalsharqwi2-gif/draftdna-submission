@@ -7,17 +7,20 @@ Evidence base: see git log. CI on commit `84a35ad2efc512fe8e571beed7c1efcce4f582
 
 1. **Test count, one number on one run.** 305 collected, 304 passed, 1 skipped. Measured on commit
    `84a35ad2efc512fe8e571beed7c1efcce4f5820b`, run `49355612022`, tests job `151888485209`, whose own
-   log ends `304 passed, 1 skipped, 1 warning`. README is the only place that prints it and it names
-   that commit and run; no other commit is claimed green on that run's evidence.
-2. **CI on the HEAD.** Commit `5772123c7675f66aebf081a9bb2759586efb07b9`, run `49380765620`: all four
-   jobs succeeded (tests, training, web, docker). A report of "no statuses for HEAD" comes from the
+   log ends `304 passed, 1 skipped, 1 warning`. **That commit and run are historical** - they are the
+   run the number was read from, not the current tree. Current when this paragraph was written: commit
+   `0e1a7192a11cecdc434c73d7f8cdee1699ee409d`, run `49404481574`, all four jobs green. HEAD moves with
+   every commit; the newest run for the current HEAD is always on the Actions tab, and README names the
+   commit and run its number came from.
+2. **CI on the HEAD.** Verified on commit `0e1a7192a11cecdc434c73d7f8cdee1699ee409d`, run
+   `49404481574`: all four jobs succeeded (tests, training, web, docker). Earlier runs are historical:
+   `5772123` / `49380765620`, `84a35ad` / `49355612022`. A report of "no statuses for HEAD" comes from the
    commit-statuses endpoint, which GitHub Actions does not populate; Actions reports check runs and
    workflow runs instead.
-3. **Data disclosure, one position.** No row, file or slice of Oracle's Elixir is redistributed; one
-   aggregate result is published (the ablation in docs/WINPROB_ABLATION.md) and is recomputable from
-   the reader's own download. The written basis is the source's own statement, quoted in
-   DATA_LICENSES.md. Owner's decision on 2026-12-14: keep the aggregate published; delete the real-data
-   section only if a reviewer produces textual evidence that the terms forbid derived numbers.
+3. **Data disclosure, one position.** No row, file or slice of Oracle's Elixir is redistributed, and no
+   derived number from it is published either: the ablation's figures live in the judges' evidence sheet
+   and the repository keeps the method, so anyone can reproduce them from their own download. The
+   undisputed statement and the open question are both in DATA_LICENSES.md.
 
 | # | Requirement | Status | Evidence |
 |---|---|---|---|

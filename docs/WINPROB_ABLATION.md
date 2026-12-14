@@ -55,35 +55,29 @@ the holdout block. It needs numpy and pandas (`requirements.txt`).
 
 Run `python3 scripts/import_oracles_elixir.py <csv> <dir>` on the free Oracle's Elixir download, then
 `python3 scripts/winprob_ablation.py <dir>`. The second script is the same fit as above; pointed at
-`data/demo` it reproduces the synthetic table exactly (0.3889 / 0.25291 / 0.69898), which is the check that
-it measures the same thing.
+`data/demo` it reproduces the synthetic table exactly, which is the check that it measures the same thing.
 
-- **Data.** The full Oracle's Elixir 2026 file, imported locally: 9,963 complete games, 421 teams. Three
-  games are skipped because a team name is recorded only in CJK characters and cannot produce a stable team
-  code. The file is not redistributed here; download it yourself and run the two scripts.
-- **Split.** The first 6,974 matches in chronological order are the fit, the remaining 2,989 the holdout.
+- **Data.** The full Oracle's Elixir 2026 file, imported locally. The file is not in this repository.
+- **Split.** The earliest matches in chronological order are the fit; the remainder is the holdout, at
+  the same 0.7 fraction the synthetic run uses.
 - **Ablation.** The same fit restricted to `intercept` + `elo_diff_over_400`, scored on the same holdout.
 
-| On the 2,989-match holdout | Accuracy | Brier | Log loss |
-|---|---|---|---|
-| Full model (Elo + champion form + patch side rate) | 0.5878 | 0.24026 | 0.67353 |
-| Elo only | 0.5878 | 0.24027 | 0.67355 |
-| Always predict the majority side (baseline) | 0.5443 | - | - |
+**The figures are deliberately not printed here.** There is no written redistribution grant for that
+data, so no derived number from it is published in this repository, not even an aggregate. The measured
+accuracy, Brier and log loss, the two model variants and the majority-side baseline travel in a separate
+evidence sheet that goes to judges and organizers only, alongside the run that produced them. Anyone can
+reproduce them from the free download with the two scripts above.
 
-In sample, on all 9,963 matches: accuracy 0.5831, Brier 0.24113, log loss 0.67529.
-
-The earlier synthetic result and this real-data result agree on the thing that matters: the draft features
-do not earn a place in the model. The synthetic set was more pessimistic about the model as a whole; the
-real set shows it beats the majority baseline, but only through Elo.
+What the run says, without its numbers: on real games the model beats always predicting the majority
+side, and the whole of that gain comes from Elo - adding champion form and the patch blue-side rate
+changes nothing measurable. The earlier synthetic result and the real-data result agree on the thing
+that matters: the draft features do not earn a place in the model.
 
 What this does and does not say:
 
-- On real games the model beats always predicting the majority side, 0.5878 against 0.5443. Every bit of
-  that gain comes from Elo: adding champion form and the patch blue-side rate moves the fourth decimal and
-  nothing else.
 - It does not say that drafting does not matter in real League of Legends. It says these three draft
   features, in this model, add nothing measurable over Elo on this data.
-- Aggregate results only; no row of the source data is redistributed here.
+- Aggregate results are still results; the reason they are not printed is the licence, not their quality.
 - Caveats: the source dates are day-granular, so within-day order is by match id rather than start time;
   Elo is computed online, so early games are rated from very little history; the import keeps team-level
   aggregates only, because the file carries no objective or position timeline events.
