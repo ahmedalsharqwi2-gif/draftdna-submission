@@ -53,7 +53,7 @@ after : C53, C110, C35, C74, C97, C80, C92, C28, C21, C115
 ## The test that prevents it
 
 `tests/test_no_future_leakage.py`, run by the ordinary `tests` CI job on the synthetic fixture, with no
-licensed data:
+Oracle's Elixir data:
 
 - flipping every match dated at or after a series' first game leaves that series' recommendations
   identical, order and scores;

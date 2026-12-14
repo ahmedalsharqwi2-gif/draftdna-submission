@@ -72,9 +72,9 @@ Cold start to the first answer (fresh browser context, no cache): 206 ms median 
 - No coach time saving. No human was timed, and none of these numbers is a human's time.
 - No CPU or performance claim: on machine time the raw route wins.
 - One dataset, one machine, one operator, one afternoon. A second operator would move these numbers.
-- **No CI coverage of the licensed GRID slice, and none is claimed.** The suite that runs on a clean
+- **No CI coverage of the GRID hackathon slice, and none is claimed.** The suite that runs on a clean
   clone collects 299 tests: 298 pass and 1 skip. Two of the skips are the GRID tests, because the
-  licensed GRID slice is git-ignored and never redistributed, so CI cannot and does not exercise GRID
+  GRID hackathon slice is git-ignored and never redistributed, so CI cannot and does not exercise GRID
   with its real data; the third needs the Oracle's Elixir slice, removed from the repository on
   2026-12-11. The GRID conversion and reconciliation were run locally on the owner's machine and are
   written up in `docs/GRID_DATA.md`; that is a local run, not something the test suite proves.

@@ -52,7 +52,7 @@ frames at 0:09, 1:30, 1:35, 1:40 and 2:16.
 - Team win rates print their denominator on each bar (Tidebreak 58% - 26 games, Ironfen 57% - 28 games).
 - The end card reads "Data shown: a synthetic demo set (fictional teams and champions). No third-party match data is
   bundled or served." and "Narration is synthetic (Google Gemini TTS voice)".
-- No frame shows Oracle's Elixir data, a real team name, or any figure measured on licensed data.
+- No frame shows Oracle's Elixir data, a real team name, or any figure measured on Oracle's Elixir data.
 
 ### How the picture was made
 

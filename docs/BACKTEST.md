@@ -1,6 +1,6 @@
 # Read the opponent: an out-of-sample test of the draft recommendation
 
-Status: measured on licensed data, figures not redistributed. The test was run on the Oracle's Elixir
+Status: measured on Oracle's Elixir data, figures not redistributed. The test was run on the Oracle's Elixir
 slice that used to be in this repository; it was removed on 2026-12-11 because no written
 redistribution grant exists (DATA_LICENSES.md). The measured numbers are therefore not in this
 repository: what is here is the method, the finding in words, and the commands that reproduce the
@@ -19,7 +19,7 @@ the margin should be visible on games the recommendation never saw. That is what
 
 ## Method
 
-Backtest was run on licensed data; figures are not redistributed here. Source: the yearly CSVs
+Backtest was run on Oracle's Elixir data; figures are not redistributed here. Source: the yearly CSVs
 downloaded free from oracleselixir.com, imported with
 `python3 scripts/import_oracles_elixir.py <csv> data/real/c9_2014_2026`. The slice covers the 2014
 through 2026 seasons; both teams are present in every match that was scored.
@@ -131,7 +131,7 @@ the alternative was tried and measured rather than assumed.
 
 ## Reproduction
 
-The figures this document describes come from the licensed slice, imported locally as above. Then:
+The figures this document describes come from the Oracle's Elixir slice (locally imported; no redistribution grant), as above. Then:
 
 ```
 python3 scripts/backtest_advice.py 2025-01-01 2024-01-01 2026-01-01
@@ -143,6 +143,6 @@ is `python3 scripts/backtest_v2.py 2025-01-01 2024-01-01 2026-01-01`, with the w
 `score_all`. `scripts/backtest_advice.py` also exposes `run_extra` and `run_controls` for the component
 and within-opponent sections.
 
-The output of those commands is deliberately not committed. It is derived from licensed data, and this
+The output of those commands is deliberately not committed. It is derived from Oracle's Elixir data, and this
 repository publishes the method and the finding instead of the figures. Running the commands on your own
 import gives you every number this document used to print.

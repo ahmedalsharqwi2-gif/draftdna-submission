@@ -10,7 +10,7 @@ before that and the numbers are still in the shipped model file. This document p
   `intercept`, `elo_diff_over_400`, `champ_form_diff`, `patch_blue_wr_minus_half`
   (`scripts/train_winprob_synthetic.py`, weights in `data/model/winprob_v6.json`).
 - **Data.** The bundled SYNTHETIC demo set only: 59 matches, 6 fictional teams, champions named
-  "Champion NN". No licensed data is used, so every figure below is publishable.
+  "Champion NN". No Oracle's Elixir data is used, so every figure below is publishable.
 - **Split.** Fitted on the first 41 matches in chronological order, scored on the remaining 18.
 - **Ablation.** The same fit restricted to `intercept` + `elo_diff_over_400` (Elo only), scored on the
   same 18 holdout matches.

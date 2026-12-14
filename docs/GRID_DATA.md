@@ -53,7 +53,7 @@ Layout:
 ## Evidence from a real run
 
 The committed tests for this converter run on fabricated mini GRID envelopes (`tests/test_import_grid.py`), not on
-the licensed data: committing anything derived from the GRID slice is redistribution, so a real-data fixture cannot
+the Oracle's Elixir data: committing anything derived from the GRID slice is redistribution, so a real-data fixture cannot
 live in this repository. What follows was measured by running the converter on the starter repository itself.
 
 **Run of 2026-12-12** - `scripts/import_grid.py` at commit `1991c53`, working tree clean according to the run's own
