@@ -13,7 +13,7 @@ Professional screenshots (tests green in the IDE, a breakpoint in the debugger, 
 Junie CLI sessions with their verbatim prompts and logs, and the Air attempt that produced no session
 and is therefore not claimed.
 
-The Elo-vs-draft ablation is published in full in `docs/WINPROB_ABLATION.md`, and the result is negative:
+The Elo-vs-draft ablation is documented in `docs/WINPROB_ABLATION.md`: the synthetic run's table is published there, the real-data run's figures are restricted and live in the judges' evidence sheet, and the result is negative:
 on the 18-match synthetic holdout the full model and the Elo-only fit both score 0.3889 accuracy, Elo-only is
 marginally better on Brier and log loss, and always predicting blue side scores 0.6111. The draft features add
 nothing measurable, so the model is an offline experiment artifact wired to no screen. What the product claims
@@ -27,15 +27,17 @@ licence grants participants a limited licence **for the hackathon period only**:
 committing the data or any derivative to a public repository or website), no commercial use, no use after the
 period, and no machine-learning model trained on it may be available outside the project or used after the
 hackathon. DraftDNA therefore keeps every GRID file and every derivative out of this repository, out of the
-deployed demo and out of any shipped model: the GRID path exists only in a local build behind
-`VITE_GRID_DEMO=1`, and the public banner states on every page that no number on screen is derived from it.
+deployed demo and out of any shipped model. There are two different things and they should not be confused:
+a licensed local analysis on the owner's own machine (its counts are restricted and live in the judges'
+evidence sheet), and the public build, which contains no GRID path, no GRID bundle and no GRID-derived
+number. The public banner states on every page that no number on screen is derived from GRID data.
 Terms read from the starter repository's `LICENSE.md` on 2026-12-14; see DATA_LICENSES.md for the full record.
 
 A judge who wants to run the same pipeline on their own copy of that public data can: `python3 scripts/import_oracles_elixir.py <csv> data/real/c9_2014_2026` imports it locally and `VITE_REAL_DEMO=1 npm run build` shows it in the UI, with nothing committed and nothing published. See DATA_LICENSES.md, DATA_PROVENANCE.md and docs/BACKTEST.md.
 
 For judges and reviewers, stated plainly: the backtest described in docs/BACKTEST.md was measured on Oracle's Elixir pro match data (oracleselixir.com; the game statistics are the property of Riot Games). No written redistribution grant exists: a permission request was sent on 9 December 2026 and no reply has been received. No data from it is redistributed: not a row, not a file, not a slice. The one result this submission computes from that data is the Elo-versus-draft ablation described in docs/WINPROB_ABLATION.md, and its figures are not printed in this repository: with no written redistribution grant, even derived numbers stay out of the public tree. The figures travel in a separate evidence sheet for judges and organizers, and what this repository keeps is the method - the scripts, the feature set, the split and the scoring - so anyone who downloads the same free file can reproduce the ablation privately. The per-champion and per-pick backtest figures in docs/BACKTEST.md are not republished as numbers, and the shipped win-forecast model (apps/web/public/data/winprob-v6.json) is fitted on the synthetic demo set only (59 matches, weights fit on the first 41, scored on the remaining 18). What this repository keeps is the method, the qualitative finding, and the commands that reproduce the figures on your own import of the same free data. The public demo runs on synthetic data only.
 
-The model file that stays in the repository, `apps/web/public/data/winprob-v6.json`, is fitted on the synthetic demo set only and is not shown in the product, and no weights derived from Oracle's Elixir ship in this repository, and the only aggregates published from it are the ablation results in docs/WINPROB_ABLATION.md. The use of the method and of the qualitative finding is limited to this non-commercial hackathon submission.
+The model file that stays in the repository, `apps/web/public/data/winprob-v6.json`, is fitted on the synthetic demo set only and is not shown in the product, and neither weights nor any derived figure from Oracle's Elixir is published in this repository: the ablation's real-data numbers are restricted and live in the judges' evidence sheet, while docs/WINPROB_ABLATION.md keeps the method and the synthetic table. The use of the method and of the qualitative finding is limited to this non-commercial hackathon submission.
 
 ## What was built inside the submission period
 
@@ -47,7 +49,7 @@ carried in from an earlier project. The commit history here is that record: it s
 the submission.
 
 ## GRID, and the win forecast that was removed (read before judging)
-- **No win forecast in the product.** A pre-game win-probability panel existed until 2026-12-13 and was removed: on its own held-out measurement it scored 38.9% against a 61.1% blue-side baseline over 18 matches, so it does not beat the baseline and has no business in front of a coach. The model code and its synthetic-fitted weights stay in the repository as an offline experiment (`analytics/model/train_winprob.py`, `apps/web/public/data/winprob-v6.json`, `tests/test_winprob_leakage.py`); no screen shows or claims a win probability, and no weights derived from Oracle's Elixir ship here; the only aggregates published from it are the ablation results in docs/WINPROB_ABLATION.md.
+- **No win forecast in the product.** A pre-game win-probability panel existed until 2026-12-13 and was removed: on its own held-out measurement it scored 38.9% against a 61.1% blue-side baseline over 18 matches, so it does not beat the baseline and has no business in front of a coach. The model code and its synthetic-fitted weights stay in the repository as an offline experiment (`analytics/model/train_winprob.py`, `apps/web/public/data/winprob-v6.json`, `tests/test_winprob_leakage.py`); no screen shows or claims a win probability, and neither weights nor any derived figure from Oracle's Elixir is published here; the real-data numbers are restricted to the judges' evidence sheet.
 - GRID: the official hackathon GRID data was converted and analysed locally under its license. No GRID build, bundle or dataset is part of this submission: there is no GRID data in this repository, none in the deployed demo, and none in the video. What exists is a local analysis on the owner's machine (git-ignored and guarded; `docs/GRID_DATA.md`), whose counts are kept out of the public tree for the same licence reason. The public demo serves synthetic data only. The submission video (https://www.youtube.com/watch?v=iJemeAgalWQ) was recorded from the synthetic-only build the public demo serves. It contains no GRID data or footage. An earlier cut, recorded on a deployment that still served the Oracle's Elixir slice before it was removed on 11 December, remains public on the same channel; it is not the submission video. GRID has no series-format, Fearless or role fields, so none are claimed.
 
 ## What works today
@@ -101,6 +103,6 @@ The one skip on a clean clone is a test that needs the Oracle's Elixir slice, wh
 
 Docker files exist (DEPLOY.md); the image build is verified in CI (GitHub Actions 'docker' job, first green run 2026-12-07).
 
-Docs: docs/COMPLETION_MATRIX.md (requirement status), docs/TIME_TO_ANSWER.md (ten coach questions, what the product answers and what the raw export costs), docs/DEMO_VIDEO_SCRIPT_LIVE.md (the recorded demo and its narration windows), docs/UX_REVIEW.md, docs/DEVPOST_SUBMISSION.md (the submitted text, unsubmitted), docs/INDEPENDENT_VALIDATION.md.
+Docs: docs/COMPLETION_MATRIX.md (requirement status), docs/TIME_TO_ANSWER.md (ten coach questions, what the product answers and what the raw export costs), docs/DEMO_VIDEO_SCRIPT_LIVE.md (the recorded demo and its narration windows), docs/UX_REVIEW.md, docs/DEVPOST_SUBMISSION.md (the submitted text), docs/INDEPENDENT_VALIDATION.md.
 
 License: MIT. Copyright (c) 2026 Ahmed Abdelfattah Kamal Husnien Alsharqwi (see LICENSE).
