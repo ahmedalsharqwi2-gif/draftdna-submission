@@ -3,6 +3,22 @@ Statuses: Planned, Implemented, Unit-tested, Integration-tested, Live-verified, 
 "Live-verified" means run against the deployed demo. The public demo bundles one dataset, the SYNTHETIC fictional demo set, labelled SYNTHETIC on every screen and in a banner on every page; the Oracle's Elixir 2014-2026 slice was removed from the repository and from the deployed demo on 2026-12-11 and can be rebuilt locally from your own download (see DATA_LICENSES.md).
 Evidence base: see git log. CI on commit `84a35ad2efc512fe8e571beed7c1efcce4f5820b` is green in all four jobs (run `49355612022`: tests, training, web, docker); the tests job log ends `304 passed, 1 skipped, 1 warning`. The README carries the current test count, re-run rather than carried forward (eleven tests were added on 2026-12-12 for the look-ahead fix, and six on 2026-12-14 for the importer's team codes, so earlier counts are superseded). The run where the GRID hackathon slice is present was not re-measured here, because that slice is not on this machine. The single skip needs the Oracle's Elixir slice, which was removed from the repository on 2026-12-11. The two tests that used to skip for the GRID slice now run on the bundled SYNTHETIC set in CI and add the real GRID replay only where the GRID slice exists.
 
+## Review findings closed (2026-12-14, room review #2349)
+
+1. **Test count, one number on one run.** 305 collected, 304 passed, 1 skipped. Measured on commit
+   `84a35ad2efc512fe8e571beed7c1efcce4f5820b`, run `49355612022`, tests job `151888485209`, whose own
+   log ends `304 passed, 1 skipped, 1 warning`. README is the only place that prints it and it names
+   that commit and run; no other commit is claimed green on that run's evidence.
+2. **CI on the HEAD.** Commit `5772123c7675f66aebf081a9bb2759586efb07b9`, run `49380765620`: all four
+   jobs succeeded (tests, training, web, docker). A report of "no statuses for HEAD" comes from the
+   commit-statuses endpoint, which GitHub Actions does not populate; Actions reports check runs and
+   workflow runs instead.
+3. **Data disclosure, one position.** No row, file or slice of Oracle's Elixir is redistributed; one
+   aggregate result is published (the ablation in docs/WINPROB_ABLATION.md) and is recomputable from
+   the reader's own download. The written basis is the source's own statement, quoted in
+   DATA_LICENSES.md. Owner's decision on 2026-12-14: keep the aggregate published; delete the real-data
+   section only if a reviewer produces textual evidence that the terms forbid derived numbers.
+
 | # | Requirement | Status | Evidence |
 |---|---|---|---|
 | 2 | Genuine JetBrains usage (Air/Junie/IDE) | Implemented (IDE + Junie verified) | Real PyCharm Pro 2026.3 session on the owner's laptop Dec 2-3 2026: 183 tests green, breakpoint debug of the draft engine, whole-project Code Inspection; a Windows path bug found and fixed. Plus two real Junie CLI 26.11.4 sessions Dec 7 2026 (junie-lite free tier): (1) Junie wrote tests/test_validation_junie.py (36 cases), suite 183 -> 219 green; (2) Junie implemented the TeamMatchStats feature end to end (schema, importer, metrics/macro fallbacks, tests, docs), suite 219 -> 225 green. Both human-reviewed with diff reads, mutation checks and raw-CSV spot-checks. See docs/AI_SHOWCASE.md, audit_evidence/junie/ and audit_evidence/junie2/ |
