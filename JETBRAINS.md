@@ -20,8 +20,8 @@ in `docs/AI_SHOWCASE.md`.
 
 ## Junie CLI 26.11.4 (Junie Lite, JetBrains' free tier)
 
-Three real sessions on 2026-12-07, authenticated with the owner's JetBrains account through the
-official OAuth flow. No paid plan and no card were used. Each session keeps its verbatim prompt and
+Three real sessions - two on 2026-12-07 and one on 2026-12-11 - authenticated with the owner's JetBrains
+account through the official OAuth flow. No paid plan and no card were used. Each session keeps its verbatim prompt and
 its log:
 
 | Session | Prompt | Log | Result |
