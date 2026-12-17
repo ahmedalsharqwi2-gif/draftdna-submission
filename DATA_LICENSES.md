@@ -144,3 +144,49 @@ what that end date leads us to do; none of them touches anything the public repo
   run started from, the source directory, the UTC timestamp, the series converted and the row counts - so a
   derived artifact can be tied back to the exact code that produced it. The stamp is local-only, like the
   output it sits in.
+
+## GRID data: owner, deadline and destruction attestation (added 2026-12-17)
+
+The GRID row above says the data and every derivative stay local and that models trained on it must not
+outlive the hackathon. This section names who is responsible, by when, and how the destruction is
+attested. It is the commitment and the attestation form; **it makes no claim that destruction has already
+happened.**
+
+**Owner responsible:** Ahmed Abdelfattah Kamal Husnien Alsharqwi, the project owner and sole entrant
+(the copyright holder named in LICENSE). He is the only person who holds a copy of the GRID data or of
+anything derived from it.
+
+**What must be destroyed, in every location, including backups:**
+
+- the cloned starter repository (`cloud9esports/stl-hackathon-2026-grid-starter`) and its working copy;
+- `data/local/grid_lol/` in this project - the imported entity JSONs and the `_provenance.json` written
+  next to them;
+- any database, cache, export, notebook output or chart data derived from it;
+- every model file, checkpoint or fitted weight produced from it;
+- any copy on another machine, external drive, cloud drive or chat/email attachment used while building.
+
+**Deadline:** no later than **2027-01-12, 21:00 Cairo** - the end of the Cloud9 x JetBrains submission
+period (`docs/RULES_CHECK.md`). If the organizers state in writing that the hackathon period extends
+through judging (2027-01-27 to 2027-02-03), the later date applies, but the earlier date is the one to
+meet and nothing waits on that answer. Derived outputs already shown to judges or included as small
+excerpts in the submission are permitted by the GRID terms and are not part of this destruction.
+
+**How it is executed:** delete the paths above with the platform's normal delete (no recycle bin), then
+confirm nothing remains - `git ls-files | grep -i grid` in this repository must return nothing, the
+pre-commit guard `scripts/check_no_grid_data.sh` must stay installed, and the local directories must be
+gone. The Oracle's Elixir side of this file is unaffected: that data was already removed from the public
+repository on 2026-12-11.
+
+**Attestation** (completed and dated at the moment of destruction, signed by the owner):
+
+| Field | Value |
+|---|---|
+| Date and time of destruction | _not yet executed - due by 2027-01-12 21:00 Cairo_ |
+| Executed by | _Ahmed Abdelfattah Kamal Husnien Alsharqwi_ |
+| Paths destroyed | _to be listed at execution_ |
+| Method | _to be recorded at execution_ |
+| Verification after destruction | _`git ls-files \| grep -i grid` empty; local paths absent; guard still installed_ |
+| Any copy that could not be destroyed, and why | _to be recorded at execution_ |
+
+Status as of 2026-12-17: not yet executed. The data is still used locally under the hackathon licence,
+which is what that licence allows until the period ends.
