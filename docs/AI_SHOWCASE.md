@@ -1,6 +1,6 @@
 # JetBrains usage - what we actually did (AI_SHOWCASE)
 
-This file records the genuine JetBrains usage on DraftDNA for the Cloud9 x JetBrains hackathon. Two real sessions are documented: a PyCharm session on the project owner's laptop on Dec 2-3, 2026 (Cairo), and a Junie CLI session on Dec 7, 2026. Nothing here is simulated.
+This file records the genuine JetBrains usage on DraftDNA for the Cloud9 x JetBrains hackathon. Four real sessions are documented: a PyCharm session on the project owner's laptop on Dec 2-3, 2026 (Cairo), and three Junie CLI sessions - two on Dec 7, 2026 and one on Dec 11, 2026. Nothing here is simulated.
 
 ## Setup (real)
 
