@@ -15,16 +15,17 @@ from analytics.ingest.pipeline import ingest_files, verify_originals
 from analytics.validation import quality_report, fingerprint
 from analytics.briefing.model import Briefing
 from analytics.analyst.claims import Explanation
+from draftdna_settings import get_settings
 from . import adapters
 
 app = FastAPI(title="DraftDNA API", version="0.1.0",
               description="Esports draft analytics. Default data is SYNTHETIC. Recommendations are heuristics, not probabilities.")
 
-STORE_ROOT = Path(tempfile.gettempdir()) / "draftdna_api"
+STORE_ROOT = get_settings().api_store_root or (Path(tempfile.gettempdir()) / "draftdna_api")
 STATE: dict = {"dataset": None, "label": None, "store": None, "report": None}
 SESSIONS: dict[str, DraftSession] = {}
 DECISIONS: list[CoachDecision] = []
-MAX_UPLOAD = 25 * 1024 * 1024
+MAX_UPLOAD = get_settings().api_max_upload_bytes
 
 
 def _dataset() -> Dataset:
