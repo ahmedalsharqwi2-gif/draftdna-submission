@@ -13,6 +13,12 @@ Professional screenshots (tests green in the IDE, a breakpoint in the debugger, 
 Junie CLI sessions with their verbatim prompts and logs, and the Air attempt that produced no session
 and is therefore not claimed.
 
+## Configuration, versions and authorship
+
+- **Run settings are a file, not a code edit.** `configs/default.json` holds the parameters a run depends on (synthetic seed and series count, the API's store root and upload cap, the draft heuristics' sample-size knobs) and `analytics/settings.py` reads them. Point `DRAFTDNA_CONFIG` at another JSON file to override; unknown keys are ignored and a wrong type is an error. The defaults in the file are the constants the code used to hardcode, so nothing changes unless the file says so, and the engine bundle falls back to them when it runs without a config file.
+- **Exact versions are pinned in `requirements.lock`** (`pip install -r requirements.lock` gives the versions a clean install resolves to; regenerate with `pip freeze` after changing `requirements.txt`). CI installs from `requirements.txt` so a new release surfaces early rather than hiding behind a pin.
+- **Authorship:** every commit here is the owner's. Commits authored as `DraftDNA agent <agent@localhost>` are his own automation, reviewed by him before they landed, not a second person; AI assistants wrote code under his direction and he accepted it, as `JETBRAINS.md` and `docs/AI_SHOWCASE.md` record with prompts and logs. Third-party material is limited to what `DATA_LICENSES.md` and `DATA_PROVENANCE.md` describe. See `AUTHORS.md`.
+
 The Elo-vs-draft ablation is documented in `docs/WINPROB_ABLATION.md`: the synthetic run's table is published there, the real-data run's figures are restricted and live in the judges' evidence sheet, and the result is negative:
 on the 18-match synthetic holdout the full model and the Elo-only fit both score 0.3889 accuracy, Elo-only is
 marginally better on Brier and log loss, and always predicting blue side scores 0.6111. The draft features add
