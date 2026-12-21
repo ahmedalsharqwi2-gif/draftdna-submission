@@ -1,0 +1,14 @@
+{
+  "synthetic": {
+    "seed": 20270112,
+    "series": 24
+  },
+  "api": {
+    "store_root": null,
+    "max_upload_bytes": 26214400
+  },
+  "draft": {
+    "small_sample_games": 5,
+    "form_shrink_games": 2
+  }
+}
